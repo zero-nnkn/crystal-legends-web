@@ -4,10 +4,11 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T01:27:24.258Z",
+    "syncedAt": "2026-12-28T15:40:50.368Z",
     "count": 14,
     "collectionId": "a1919b6f-d193-8277-8f90-87c5aa59acac",
-    "viewId": "79819b6f-d193-83fe-8b64-884809d94f7d"
+    "viewId": "79819b6f-d193-83fe-8b64-884809d94f7d",
+    "withImages": 14
   },
   "staffs": [
     {
@@ -103,7 +104,9 @@
           ]
         }
       ],
-      "heroSlug": "versatile-knight"
+      "heroSlug": "versatile-knight",
+      "image": "images/staffs/versatile-knight.jpg",
+      "heroImage": "images/heroes/versatile-knight.jpg"
     },
     {
       "id": "3bb19b6f-d193-802b-bcf4-f5806e5f69d8",
@@ -198,7 +201,9 @@
           ]
         }
       ],
-      "heroSlug": "valkyrie"
+      "heroSlug": "valkyrie",
+      "image": "images/staffs/valkyrie.jpg",
+      "heroImage": "images/heroes/valkyrie.jpg"
     },
     {
       "id": "3bb19b6f-d193-8026-a4da-d4d4b889e2af",
@@ -293,7 +298,9 @@
           ]
         }
       ],
-      "heroSlug": "queen-of-pain"
+      "heroSlug": "queen-of-pain",
+      "image": "images/staffs/queen-of-pain.jpg",
+      "heroImage": "images/heroes/queen-of-pain.jpg"
     },
     {
       "id": "3bb19b6f-d193-8086-990b-f82370cf0ee8",
@@ -388,7 +395,9 @@
           ]
         }
       ],
-      "heroSlug": "shadow-fiend"
+      "heroSlug": "shadow-fiend",
+      "image": "images/staffs/shadow-fiend.jpg",
+      "heroImage": "images/heroes/shadow-fiend.jpg"
     },
     {
       "id": "3bb19b6f-d193-8075-83c9-ef53ab3e26ce",
@@ -483,7 +492,9 @@
           ]
         }
       ],
-      "heroSlug": "spirit-of-ashes"
+      "heroSlug": "spirit-of-ashes",
+      "image": "images/staffs/spirit-of-ashes.jpg",
+      "heroImage": "images/heroes/spirit-of-ashes.jpg"
     },
     {
       "id": "3bb19b6f-d193-80e7-8e8e-cb5ad451077e",
@@ -578,7 +589,9 @@
           ]
         }
       ],
-      "heroSlug": "captain"
+      "heroSlug": "captain",
+      "image": "images/staffs/captain.jpg",
+      "heroImage": "images/heroes/captain.jpg"
     },
     {
       "id": "3bb19b6f-d193-800f-82ae-e1d53f28bf46",
@@ -673,7 +686,9 @@
           ]
         }
       ],
-      "heroSlug": "selena"
+      "heroSlug": "selena",
+      "image": "images/staffs/selena.jpg",
+      "heroImage": "images/heroes/selena.jpg"
     },
     {
       "id": "3bb19b6f-d193-80e6-8dff-f76b50ea24c8",
@@ -768,7 +783,9 @@
           ]
         }
       ],
-      "heroSlug": "divine-bull"
+      "heroSlug": "divine-bull",
+      "image": "images/staffs/divine-bull.jpg",
+      "heroImage": "images/heroes/divine-bull.jpg"
     },
     {
       "id": "43719b6f-d193-81e6-bf3b-f9e623de1b24",
@@ -863,7 +880,9 @@
           ]
         }
       ],
-      "heroSlug": "electric-soul"
+      "heroSlug": "electric-soul",
+      "image": "images/staffs/electric-soul.jpg",
+      "heroImage": "images/heroes/electric-soul.jpg"
     },
     {
       "id": "43719b6f-d193-8132-ba9d-c73a3c126b4e",
@@ -958,7 +977,9 @@
           ]
         }
       ],
-      "heroSlug": "sniper"
+      "heroSlug": "sniper",
+      "image": "images/staffs/sniper.jpg",
+      "heroImage": "images/heroes/sniper.jpg"
     },
     {
       "id": "43719b6f-d193-819e-85f5-dd62be3c125b",
@@ -1053,7 +1074,9 @@
           ]
         }
       ],
-      "heroSlug": "dragon-knight"
+      "heroSlug": "dragon-knight",
+      "image": "images/staffs/dragon-knight.jpg",
+      "heroImage": "images/heroes/dragon-knight.jpg"
     },
     {
       "id": "3f919b6f-d193-814a-baa7-c1842b9ad892",
@@ -1148,7 +1171,9 @@
           ]
         }
       ],
-      "heroSlug": "necromancer"
+      "heroSlug": "necromancer",
+      "image": "images/staffs/necromancer.jpg",
+      "heroImage": "images/heroes/necromancer.jpg"
     },
     {
       "id": "3f919b6f-d193-8124-b97d-d41e00221782",
@@ -1243,7 +1268,9 @@
           ]
         }
       ],
-      "heroSlug": "venom-dragon"
+      "heroSlug": "venom-dragon",
+      "image": "images/staffs/venom-dragon.jpg",
+      "heroImage": "images/heroes/venom-dragon.jpg"
     },
     {
       "id": "3f919b6f-d193-8135-a52f-cb6cbad8157d",
@@ -1338,7 +1365,9 @@
           ]
         }
       ],
-      "heroSlug": "lich-queen"
+      "heroSlug": "lich-queen",
+      "image": "images/staffs/lich-queen.jpg",
+      "heroImage": "images/heroes/lich-queen.jpg"
     }
   ]
 }

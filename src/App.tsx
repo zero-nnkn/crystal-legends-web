@@ -4,9 +4,10 @@ import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { HeroesPage } from './pages/HeroesPage';
 import { HeroDetailPage } from './pages/HeroDetailPage';
-import { EquipmentPage } from './pages/EquipmentPage';
+import { EquipmentPage, StaffsPage } from './pages/EquipmentPage';
 import { SchedulePage } from './pages/SchedulePage';
 import { LabPage } from './pages/LabPage';
+import { TierListPage } from './pages/TierListPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -19,7 +20,9 @@ export default function App() {
             <Route path="heroes" element={<HeroesPage />} />
             <Route path="heroes/:slug" element={<HeroDetailPage />} />
             <Route path="equipment" element={<EquipmentPage />} />
+            <Route path="staffs" element={<StaffsPage />} />
             <Route path="schedule" element={<SchedulePage />} />
+            <Route path="tier-list" element={<TierListPage />} />
             <Route path="lab" element={<LabPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

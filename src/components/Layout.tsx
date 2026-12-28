@@ -1,265 +1,235 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useI18n } from '../lib/i18n';
-import { communityLinks, heroesFile } from '../lib/data';
-import { cx } from '../lib/utils';
+import { interpolate, useI18n } from '../lib/i18n';
+import { communityLinks, equipmentItems, heroesFile, scheduleEntries, staffs } from '../lib/data';
+import { cx, formatDate } from '../lib/utils';
 import {
-  CrystalMark,
+  IconArrowRight,
   IconCalendar,
   IconChat,
   IconFacebook,
   IconFlask,
   IconHome,
+  IconList,
   IconMenu,
   IconShield,
+  IconStaff,
   IconSwords,
   IconX,
   IconYoutube,
 } from './Icons';
 
-const NAV_ITEMS = [
-  { to: '/', key: 'home', icon: IconHome, end: true },
-  { to: '/heroes', key: 'heroes', icon: IconSwords, end: false },
-  { to: '/equipment', key: 'equipment', icon: IconShield, end: false },
-  { to: '/schedule', key: 'schedule', icon: IconCalendar, end: false },
-  { to: '/lab', key: 'lab', icon: IconFlask, end: false },
-] as const;
+const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
-function CommunityIconLink({
-  name,
-  href,
-  label,
-  compact = false,
-}: {
-  name: (typeof communityLinks)[number]['key'];
-  href: string;
-  label: string;
-  compact?: boolean;
-}) {
-  const color =
-    name === 'youtube'
-      ? 'hover:border-rose-400/60 hover:bg-rose-500/15 hover:text-rose-200'
-      : name === 'zalo'
-        ? 'hover:border-sky-400/60 hover:bg-sky-500/15 hover:text-sky-200'
-        : 'hover:border-blue-400/60 hover:bg-blue-500/15 hover:text-blue-200';
-  const Icon = name === 'youtube' ? IconYoutube : name === 'zalo' ? IconChat : IconFacebook;
+type NavItem = {
+  to: string;
+  key: 'home' | 'heroes' | 'mythicGear' | 'divineStaffs' | 'schedule' | 'tierList' | 'lab';
+  icon: (props: { size?: number }) => ReactNode;
+  end?: boolean;
+};
+
+type NavGroup = {
+  labelKey: 'groupLookup' | 'groupMeta' | 'groupTools';
+  items: NavItem[];
+};
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    labelKey: 'groupLookup',
+    items: [
+      { to: '/', key: 'home', icon: IconHome, end: true },
+      { to: '/heroes', key: 'heroes', icon: IconSwords },
+      { to: '/equipment', key: 'mythicGear', icon: IconShield },
+      { to: '/staffs', key: 'divineStaffs', icon: IconStaff },
+    ],
+  },
+  {
+    labelKey: 'groupMeta',
+    items: [
+      { to: '/schedule', key: 'schedule', icon: IconCalendar },
+      { to: '/tier-list', key: 'tierList', icon: IconList },
+    ],
+  },
+  {
+    labelKey: 'groupTools',
+    items: [{ to: '/lab', key: 'lab', icon: IconFlask }],
+  },
+];
+
+function readCollapsed(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useI18n();
+  const syncedDate = formatDate(heroesFile.meta.syncedAt.slice(0, 10));
+
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      title={label}
-      className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] text-slate-300 transition',
-        compact ? 'h-9 w-9' : 'h-9 px-2.5 text-xs font-semibold',
-        color,
-      )}
-    >
-      <Icon size={17} />
-      {!compact && <span>{label}</span>}
-    </a>
+    <div className="flex h-full flex-col">
+      <Link to="/" onClick={onNavigate} className="block px-5 pb-4 pt-5" aria-label={`${t.brand} — ${t.brandSub}`}>
+        <span className="block text-[18px] font-extrabold leading-tight tracking-tight text-ink">{t.brand}</span>
+        <span className="mt-0.5 block text-[12px] font-medium text-muted">{t.brandSub}</span>
+      </Link>
+
+      <div className="mx-4 mb-4 flex items-center justify-between gap-2 rounded-lg border border-borderwarm bg-ivory/75 px-3 py-2">
+        <div className="min-w-0">
+          <p className="text-[10.5px] leading-tight text-muted">{t.patch.current}</p>
+          <p className="truncate text-[13px] font-bold leading-snug text-ink">{t.patch.dome}</p>
+        </div>
+        <span className="rounded-md bg-amber px-1.5 py-0.5 text-[10.5px] font-extrabold leading-tight text-[#2b1a0e]">
+          {t.patch.o2}
+        </span>
+      </div>
+
+      <nav aria-label={t.nav.groupLookup} className="scroll-slim flex-1 space-y-4 overflow-y-auto px-3 pb-4">
+        {NAV_GROUPS.map((group) => (
+          <div key={group.labelKey}>
+            <p className="px-3 pb-1.5 text-[11.5px] font-semibold text-muted">{t.nav[group.labelKey]}</p>
+            <div className="space-y-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    onClick={onNavigate}
+                    className={({ isActive }) =>
+                      cx(
+                        'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors',
+                        isActive
+                          ? 'bg-ivory font-bold text-ink shadow-[inset_3px_0_0_#D48622]'
+                          : 'font-medium text-inksoft hover:bg-ivory/70 hover:text-ink',
+                      )
+                    }
+                  >
+                    <Icon size={16} />
+                    {t.nav[item.key]}
+                  </NavLink>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      <div className="border-t border-borderwarm/70 px-5 py-4 text-[11px] leading-relaxed text-muted">
+        <p>{t.footer.standardNote}</p>
+        <p className="mt-1">
+          {t.common.updated}: {syncedDate}
+        </p>
+      </div>
+    </div>
   );
 }
 
 function LanguageToggle() {
   const { lang, setLang, t } = useI18n();
   return (
-    <div
-      role="group"
-      aria-label={t.common.language}
-      className="flex items-center rounded-xl border border-white/10 bg-slate-950/60 p-0.5"
-    >
-      {(['vi', 'en'] as const).map((code) => {
+    <div role="group" aria-label={t.common.language} className="flex items-center gap-1.5 text-[12.5px]">
+      {(
+        [
+          ['vi', t.common.vi],
+          ['en', t.common.en],
+        ] as const
+      ).map(([code, label], index) => {
         const active = lang === code;
         return (
-          <button
-            key={code}
-            type="button"
-            onClick={() => setLang(code)}
-            aria-pressed={active}
-            className={cx(
-              'rounded-[10px] px-2.5 py-1.5 text-[11px] font-extrabold tracking-wider transition',
-              active
-                ? 'bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950 shadow-[0_6px_18px_-8px_rgba(34,211,238,0.8)]'
-                : 'text-slate-400 hover:text-white',
+          <span key={code} className="inline-flex items-center gap-1.5">
+            {index > 0 && (
+              <span className="text-borderwarm" aria-hidden="true">
+                /
+              </span>
             )}
-          >
-            {code === 'vi' ? 'VN' : 'EN'}
-          </button>
+            <button
+              type="button"
+              onClick={() => setLang(code)}
+              aria-pressed={active}
+              className={cx(
+                'border-b-2 pb-0.5 transition-colors',
+                active
+                  ? 'border-amber font-bold text-ink'
+                  : 'border-transparent font-medium text-muted hover:text-ink',
+              )}
+            >
+              {label}
+            </button>
+          </span>
         );
       })}
     </div>
   );
 }
 
-function Header() {
-  const { t } = useI18n();
-  const location = useLocation();
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [location.pathname]);
-
-  return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#050810]/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t.brand}>
-          <CrystalMark size={34} className="transition duration-300 group-hover:rotate-[8deg] group-hover:scale-105" />
-          <span className="flex flex-col leading-none">
-            <span className="text-[15px] font-extrabold tracking-tight text-white">
-              Crystal Legends <span className="text-gradient">Lab</span>
-            </span>
-            <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500 sm:block">
-              Global · O2 Full Gear
-            </span>
-          </span>
-        </Link>
-
-        <nav aria-label="Main navigation" className="mx-auto hidden items-center gap-1 lg:flex">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                cx(
-                  'relative rounded-xl px-3.5 py-2 text-[13px] font-semibold transition',
-                  isActive
-                    ? 'bg-white/[0.07] text-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)_inset]'
-                    : 'text-slate-400 hover:bg-white/[0.04] hover:text-white',
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  {t.nav[item.key]}
-                  {isActive && (
-                    <span
-                      className="absolute inset-x-3 -bottom-[13px] h-[2px] rounded-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-fuchsia-400"
-                      aria-hidden="true"
-                    />
-                  )}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2">
-          <div className="hidden items-center gap-1.5 xl:flex">
-            {communityLinks.map((link) => (
-              <CommunityIconLink key={link.key} name={link.key} href={link.href} label={link.label} compact />
-            ))}
-          </div>
-          <LanguageToggle />
-          <button
-            type="button"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-label={mobileOpen ? t.nav.close : t.nav.menu}
-            aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-200 transition hover:bg-white/10 lg:hidden"
-          >
-            {mobileOpen ? <IconX size={19} /> : <IconMenu size={19} />}
-          </button>
-        </div>
-      </div>
-
-      {mobileOpen && (
-        <div className="border-t border-white/[0.07] bg-[#060a15]/95 px-4 pb-5 pt-3 backdrop-blur-xl lg:hidden">
-          <nav aria-label="Mobile navigation" className="grid gap-1.5">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    cx(
-                      'flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition',
-                      isActive
-                        ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-100'
-                        : 'border-transparent bg-white/[0.02] text-slate-300 hover:bg-white/[0.05] hover:text-white',
-                    )
-                  }
-                >
-                  <Icon size={17} />
-                  {t.nav[item.key]}
-                </NavLink>
-              );
-            })}
-          </nav>
-          <div className="mt-4 border-t border-white/[0.07] pt-4">
-            <p className="label-caps mb-2">{t.nav.community}</p>
-            <div className="flex flex-wrap gap-2">
-              {communityLinks.map((link) => (
-                <CommunityIconLink key={link.key} name={link.key} href={link.href} label={link.label} />
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </header>
-  );
-}
-
 function Footer() {
   const { t } = useI18n();
-  const syncedDate = heroesFile.meta.syncedAt.slice(0, 10).split('-').reverse().join('/');
+  const syncedDate = formatDate(heroesFile.meta.syncedAt.slice(0, 10));
+  const dataNote = interpolate(t.footer.dataNote, {
+    heroes: heroesFile.heroes.length,
+    gear: equipmentItems.length,
+    staffs: staffs.length,
+    schedule: scheduleEntries.length,
+  });
+  const communityIcons: Record<string, ReactNode> = {
+    youtube: <IconYoutube size={15} />,
+    zalo: <IconChat size={15} />,
+    facebook: <IconFacebook size={15} />,
+  };
 
   return (
-    <footer className="mt-20 border-t border-white/[0.07] bg-[#040711]/70">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+    <footer className="mt-12 border-t border-borderwarm/70 bg-creamlight/70">
+      <div className="mx-auto grid max-w-[1560px] gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
         <div>
-          <div className="flex items-center gap-2.5">
-            <CrystalMark size={28} />
-            <span className="text-sm font-extrabold tracking-tight text-white">
-              Crystal Legends <span className="text-gradient">Lab</span>
-            </span>
-          </div>
-          <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-400">{t.footer.tagline}</p>
-          <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-500">{t.footer.dataNote}</p>
-          <p className="mt-2 text-[11px] text-slate-500">
-            {t.common.synced}: {syncedDate} · {t.common.o2Long}
-          </p>
+          <p className="text-[15px] font-extrabold tracking-tight text-ink">{t.brand}</p>
+          <p className="text-[12px] font-medium text-muted">{t.brandSub}</p>
+          <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted">{t.footer.tagline}</p>
+          <p className="mt-2 max-w-md text-[12px] leading-relaxed text-muted">{dataNote}</p>
         </div>
         <div>
-          <p className="label-caps mb-3">{t.footer.community}</p>
-          <ul className="space-y-2 text-sm">
-            {communityLinks.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-slate-300 transition hover:text-cyan-200"
-                >
-                  {link.label}
-                  <span className="text-xs text-slate-500">{link.handle}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="label-caps mb-3">{t.footer.navigate}</p>
-          <ul className="space-y-2 text-sm">
-            {NAV_ITEMS.map((item) => (
+          <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.navigate}</p>
+          <ul className="space-y-1.5 text-[13px]">
+            {NAV_GROUPS.flatMap((group) => group.items).map((item) => (
               <li key={item.to}>
-                <Link to={item.to} className="text-slate-300 transition hover:text-cyan-200">
+                <Link to={item.to} className="text-inksoft transition-colors hover:text-teal">
                   {t.nav[item.key]}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
+        <div>
+          <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.community}</p>
+          <ul className="space-y-2 text-[13px]">
+            {communityLinks.map((link) => (
+              <li key={link.key}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-inksoft transition-colors hover:text-teal"
+                >
+                  {communityIcons[link.key]}
+                  <span>{link.label}</span>
+                  <span className="text-[11.5px] text-muted">{link.handle}</span>
+                  <IconArrowRight size={12} className="text-muted" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[11.5px] text-muted">
+            {t.common.source} · {t.common.updated}: {syncedDate}
+          </p>
+        </div>
       </div>
-      <div className="border-t border-white/[0.05]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 py-5 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div className="border-t border-borderwarm/50">
+        <div className="mx-auto flex max-w-[1560px] flex-col gap-1.5 px-4 py-4 text-[11.5px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <span>{t.footer.rights}</span>
-          <span>{t.footer.standardNote}</span>
+          <span>{t.footer.disclaimer}</span>
         </div>
       </div>
     </footer>
@@ -276,20 +246,124 @@ function ScrollToTop() {
 
 export function Layout() {
   const { t } = useI18n();
+  const location = useLocation();
+  const [collapsed, setCollapsed] = useState<boolean>(readCollapsed);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, collapsed ? '1' : '0');
+    } catch {
+      // ignore storage access errors
+    }
+  }, [collapsed]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [mobileOpen]);
+
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-cyan-400 focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
       >
         {t.nav.home}
       </a>
       <ScrollToTop />
-      <Header />
-      <main id="main" className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-        <Outlet />
-      </main>
-      <Footer />
+
+      {!collapsed && (
+        <aside
+          aria-label={t.brand}
+          className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-borderwarm bg-cream lg:flex lg:flex-col"
+        >
+          <SidebarBody />
+        </aside>
+      )}
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-borderwarm/70 bg-creamlight/90 px-3 backdrop-blur sm:px-5">
+          <button
+            type="button"
+            onClick={() => setCollapsed((value) => !value)}
+            aria-label={collapsed ? t.nav.expand : t.nav.collapse}
+            aria-expanded={!collapsed}
+            title={collapsed ? t.nav.expand : t.nav.collapse}
+            className="hidden h-8 w-8 items-center justify-center rounded-md text-[17px] font-semibold leading-none text-inksoft transition-colors hover:bg-ivory hover:text-ink lg:inline-flex"
+          >
+            {collapsed ? '→' : '←'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label={t.nav.menu}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-ivory hover:text-ink lg:hidden"
+          >
+            <IconMenu size={19} />
+          </button>
+          <Link to="/" className="text-[13.5px] font-extrabold tracking-tight text-ink lg:hidden">
+            {t.brand}
+          </Link>
+
+          <div className="ml-auto flex items-center gap-2 sm:gap-4">
+            <LanguageToggle />
+            <Link
+              to="/lab"
+              className="btn btn-ink h-8 px-2.5 text-[12px] sm:px-3 sm:text-xs"
+              aria-current={location.pathname.startsWith('/lab') ? 'page' : undefined}
+            >
+              {t.nav.labCta}
+            </Link>
+          </div>
+        </header>
+
+        <main id="main" className="mx-auto w-full max-w-[1560px] flex-1 px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-ink/50"
+            onClick={() => setMobileOpen(false)}
+            aria-hidden="true"
+          />
+          <aside
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.brand}
+            className="absolute inset-y-0 left-0 flex w-[276px] max-w-[86vw] flex-col border-r border-borderwarm bg-cream shadow-[0_24px_60px_-20px_rgba(21,13,7,0.7)]"
+          >
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label={t.nav.close}
+              title={t.nav.close}
+              className="absolute right-3 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-ivory hover:text-ink"
+            >
+              <IconX size={18} />
+            </button>
+            <SidebarBody onNavigate={() => setMobileOpen(false)} />
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

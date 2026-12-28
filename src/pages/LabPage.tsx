@@ -6,24 +6,29 @@ import {
   useState,
   type ChangeEvent,
   type FormEvent,
+  type MouseEvent as ReactMouseEvent,
 } from 'react';
-import { Link } from 'react-router-dom';
-import { useI18n, interpolate } from '../lib/i18n';
+import { Link, useSearchParams } from 'react-router-dom';
+import { interpolate, useI18n } from '../lib/i18n';
 import {
   ATTRIBUTE_KEYS,
   ATTRIBUTE_META,
-  attributeLabel,
   bossDisplayName,
   bosses,
   bossesById,
-  getAttributeMeta,
+  damageTypeLabel,
   heroes,
   heroesById,
+  heroesOrdered,
   heroMatchesQuery,
 } from '../lib/data';
 import type { AttributeKey, Boss, ExperimentLog } from '../lib/types';
 import {
   COMP_SIZE,
+  LAB_BOSS_KEY,
+  LAB_COMPS_KEY,
+  LAB_LOGS_KEY,
+  LAB_TEAM_KEY,
   buildExportBundle,
   emptyTeam,
   loadComps,
@@ -35,15 +40,20 @@ import {
   parseImportText,
   sortLogs,
   writeStorage,
-  LAB_BOSS_KEY,
-  LAB_COMPS_KEY,
-  LAB_LOGS_KEY,
-  LAB_TEAM_KEY,
 } from '../lib/labStorage';
-import { createId, cx, downloadTextFile, formatDate, formatNumber, todayIso } from '../lib/utils';
-import { AttributeBadge, PageHero, SearchInput, SectionHeading } from '../components/ui';
 import {
-  IconArrowRight,
+  assetUrl,
+  createId,
+  cx,
+  downloadTextFile,
+  formatClock,
+  formatDate,
+  formatNumber,
+  parseClock,
+  todayIso,
+} from '../lib/utils';
+import { Breadcrumbs, EmptyState, PageHeader, Pill, SearchInput } from '../components/ui';
+import {
   IconCalendar,
   IconCheck,
   IconClock,
@@ -52,7 +62,6 @@ import {
   IconInfo,
   IconPlus,
   IconSave,
-  IconSparkles,
   IconSwords,
   IconTrash,
   IconUpload,
@@ -64,97 +73,46 @@ interface Toast {
   message: string;
 }
 
-const DAMAGE_TYPE_META: Record<string, { vi: string; en: string; className: string }> = {
-  physical: { vi: 'Vật lý', en: 'Physical', className: 'border-rose-400/35 bg-rose-500/10 text-rose-200' },
-  magic: { vi: 'Phép', en: 'Magic', className: 'border-sky-400/35 bg-sky-500/10 text-sky-200' },
-  hybrid: { vi: 'Hỗn hợp', en: 'Hybrid', className: 'border-amber-400/35 bg-amber-500/10 text-amber-200' },
-};
+const TIMELINE_SECONDS = 90;
+const AXIS_TICKS = [90, 75, 60, 45, 30, 15, 0].map((remaining) => ({
+  remaining,
+  label: formatClock(remaining),
+  pct: ((TIMELINE_SECONDS - remaining) / TIMELINE_SECONDS) * 100,
+}));
 
-function DamageTypePill({ type }: { type: string }) {
-  const { lang } = useI18n();
-  const meta = DAMAGE_TYPE_META[type] ?? {
-    vi: type,
-    en: type,
-    className: 'border-slate-400/35 bg-slate-500/10 text-slate-200',
-  };
-  return (
-    <span
-      className={cx(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
-        meta.className,
-      )}
-    >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-      {lang === 'vi' ? meta.vi : meta.en}
-    </span>
-  );
-}
-
-function HeroMonogram({ name, attribute, size = 'md' }: { name: string; attribute?: AttributeKey; size?: 'sm' | 'md' }) {
-  const meta = getAttributeMeta(attribute);
-  return (
-    <span
-      className={cx(
-        'relative flex shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-gradient-to-br font-extrabold text-white',
-        meta.borderClass,
-        meta.gradientClass,
-        size === 'sm' ? 'h-7 w-7 text-[11px]' : 'h-10 w-10 text-sm',
-      )}
-      aria-hidden="true"
-    >
-      <span className="absolute inset-[1.5px] rounded-[9px] bg-slate-950/75" />
-      <span className={cx('relative', meta.textClass)}>{(name.trim().charAt(0) || '?').toUpperCase()}</span>
-    </span>
-  );
-}
-
-function CompSlots({
-  slots,
-  tone,
+function MiniPortrait({
+  heroId,
+  className,
+  label,
 }: {
-  slots: (string | null)[];
-  tone: 'safe' | 'highroll';
+  heroId: string | null;
+  className?: string;
+  label?: string;
 }) {
-  const { t } = useI18n();
+  const hero = heroId ? heroesById.get(heroId) : undefined;
+  if (!hero) {
+    return (
+      <span
+        className={cx(
+          'flex items-center justify-center rounded border border-dashed border-borderwarm bg-paper/60 text-[10px] text-mutedsoft',
+          className,
+        )}
+        aria-hidden="true"
+      >
+        —
+      </span>
+    );
+  }
   return (
-    <div className="grid grid-cols-5 gap-1.5">
-      {Array.from({ length: COMP_SIZE }, (_, index) => {
-        const heroId = slots[index];
-        const hero = heroId ? heroesById.get(heroId) : undefined;
-        return (
-          <div
-            key={index}
-            className={cx(
-              'flex min-w-0 flex-col items-center gap-1 rounded-xl border px-1.5 py-2 text-center',
-              hero
-                ? tone === 'safe'
-                  ? 'border-emerald-400/30 bg-emerald-400/[0.07]'
-                  : 'border-amber-400/30 bg-amber-400/[0.07]'
-                : 'border-dashed border-white/12 bg-white/[0.015]',
-            )}
-          >
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
-              {interpolate(t.lab.slot, { n: index + 1 })}
-            </span>
-            {hero ? (
-              <>
-                <HeroMonogram name={hero.name} attribute={hero.attribute} size="sm" />
-                <span className="line-clamp-2 break-words text-[11px] font-bold leading-tight text-slate-100">
-                  {hero.name}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-dashed border-white/15 text-slate-600">
-                  <IconPlus size={13} />
-                </span>
-                <span className="text-[10px] text-slate-600">{t.lab.emptySlot}</span>
-              </>
-            )}
-          </div>
-        );
-      })}
-    </div>
+    <span className={cx('block overflow-hidden rounded border border-amber/65 bg-[#2a1a0e]', className)} title={label ?? hero.name}>
+      <img
+        src={assetUrl(hero.image)}
+        alt={label ?? hero.name}
+        className="h-full w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
   );
 }
 
@@ -180,40 +138,44 @@ function CompPanel({
   onClear: () => void;
 }) {
   const { t } = useI18n();
+  const hasAny = slots.some(Boolean);
   return (
     <div
       className={cx(
-        'rounded-2xl border p-3.5',
-        tone === 'safe'
-          ? 'border-emerald-400/20 bg-emerald-400/[0.035]'
-          : 'border-amber-400/20 bg-amber-400/[0.035]',
+        'rounded-lg border p-3.5',
+        tone === 'safe' ? 'border-teal/35 bg-tealwash/25' : 'border-amber/40 bg-amberwash/25',
       )}
     >
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
+      <div className="mb-2.5 flex items-start justify-between gap-2">
         <div>
-          <h3
-            className={cx(
-              'flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wide',
-              tone === 'safe' ? 'text-emerald-200' : 'text-amber-200',
-            )}
-          >
-            {tone === 'safe' ? '🛡' : '⚡'} {title}
-          </h3>
-          <p className="mt-0.5 text-[11px] text-slate-400">{description}</p>
+          <h4 className="text-[13.5px] font-extrabold text-ink">{title}</h4>
+          <p className="mt-0.5 text-[11.5px] text-muted">{description}</p>
         </div>
         {hasOverride && (
-          <button type="button" onClick={onClear} className="chip px-2.5 py-1 text-[11px]">
+          <button type="button" onClick={onClear} className="chip px-2 py-1 text-[11px]">
             {t.lab.clearComp}
           </button>
         )}
       </div>
-      <CompSlots slots={slots} tone={tone} />
+      {!hasAny && <p className="mb-2 text-[11.5px] text-muted">{t.lab.compEmpty}</p>}
+      <div className="grid grid-cols-5 gap-1.5" data-testid={`comp-${tone}`}>
+        {Array.from({ length: COMP_SIZE }, (_, index) => (
+          <MiniPortrait
+            key={index}
+            heroId={slots[index] ?? null}
+            className={cx(
+              'aspect-[328/526] w-full',
+              slots[index] && (tone === 'safe' ? 'border-teal/55' : 'border-amber/70'),
+            )}
+          />
+        ))}
+      </div>
       <button
         type="button"
         onClick={onSave}
         disabled={!canSave}
         title={canSave ? saveLabel : t.lab.needFullTeam}
-        className="btn mt-3 w-full px-3 py-2 text-xs"
+        className={cx('btn mt-2.5 w-full', tone === 'safe' && 'btn-outline-teal')}
       >
         <IconSave size={14} />
         {saveLabel}
@@ -224,6 +186,7 @@ function CompPanel({
 
 export function LabPage() {
   const { t, lang } = useI18n();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [selectedBossId, setSelectedBossId] = useState<string>(loadSelectedBossId);
   const [team, setTeam] = useState<(string | null)[]>(loadTeam);
@@ -243,9 +206,10 @@ export function LabPage() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const timelineRef = useRef<HTMLTextAreaElement>(null);
+  const pickerInputRef = useRef<HTMLInputElement>(null);
+  const processedQueryRef = useRef('');
 
   const boss: Boss = bossesById.get(selectedBossId) ?? bosses[0];
-  const selectedBoss = boss;
 
   // Persist lab state to localStorage.
   useEffect(() => {
@@ -263,7 +227,7 @@ export function LabPage() {
 
   useEffect(() => {
     if (!toast) return undefined;
-    const timer = window.setTimeout(() => setToast(null), 4800);
+    const timer = window.setTimeout(() => setToast(null), 4600);
     return () => window.clearTimeout(timer);
   }, [toast]);
 
@@ -278,23 +242,89 @@ export function LabPage() {
   const isFull = filledTeam.length === COMP_SIZE;
   const selectedSet = useMemo(() => new Set(filledTeam), [filledTeam]);
 
+  // Deep links from hero detail / boss synergy cards:
+  // /lab?boss=<bossId>&hero=<heroSlug> selects the boss and adds the hero.
+  useEffect(() => {
+    const bossParam = searchParams.get('boss');
+    const heroParam = searchParams.get('hero');
+    if (!bossParam && !heroParam) {
+      processedQueryRef.current = '';
+      return;
+    }
+    const key = `${bossParam ?? ''}|${heroParam ?? ''}`;
+    if (processedQueryRef.current === key) return;
+    processedQueryRef.current = key;
+
+    if (bossParam && bossesById.has(bossParam)) setSelectedBossId(bossParam);
+    if (heroParam) {
+      const hero = heroes.find((item) => item.slug === heroParam || item.id === heroParam);
+      if (hero) {
+        if (team.includes(hero.id)) {
+          showToast('info', interpolate(t.lab.toastHeroAlready, { name: hero.name }));
+        } else if (filledTeam.length >= COMP_SIZE) {
+          showToast('error', t.lab.toastTeamFull);
+        } else {
+          setTeam((prev) => {
+            const next = [...prev];
+            const emptyIndex = next.findIndex((id) => !id);
+            if (emptyIndex >= 0) next[emptyIndex] = hero.id;
+            return next;
+          });
+          showToast('success', interpolate(t.lab.toastHeroAdded, { name: hero.name }));
+        }
+      }
+    }
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams, team, filledTeam.length, t, showToast]);
+
   const override = comps[boss.id];
   const safeSlots = normalizeHeroSlots(override ? override.safeComp : boss.safeComp);
   const highSlots = normalizeHeroSlots(override ? override.highRollComp : boss.highRollComp);
-  const hasOverride = Boolean(override);
+  const safeOverridden = Boolean(override && normalizeHeroSlots(override.safeComp).some(Boolean));
+  const highOverridden = Boolean(override && normalizeHeroSlots(override.highRollComp).some(Boolean));
 
-  const pickerResults = useMemo(() => {
-    return heroes.filter((hero) => {
-      if (pickerAttr !== 'all' && hero.attribute !== pickerAttr) return false;
-      if (pickerQuery.trim() && !heroMatchesQuery(hero, pickerQuery)) return false;
-      return true;
-    });
-  }, [pickerAttr, pickerQuery]);
+  const pickerResults = useMemo(
+    () =>
+      heroesOrdered.filter((hero) => {
+        if (pickerAttr !== 'all' && hero.attribute !== pickerAttr) return false;
+        if (pickerQuery.trim() && !heroMatchesQuery(hero, pickerQuery)) return false;
+        return true;
+      }),
+    [pickerAttr, pickerQuery],
+  );
 
   const filteredLogs = useMemo(
     () => (logFilter === 'all' ? logs : logs.filter((log) => log.bossId === logFilter)),
     [logs, logFilter],
   );
+
+  const timelineData = useMemo(() => {
+    const markers: Array<{
+      elapsed: number;
+      remainingLabel: string;
+      elapsedLabel: string;
+      leftPct: number;
+      label: string;
+    }> = [];
+    const outOfRange: string[] = [];
+    for (const checkpoint of boss.timelineCheckpoints) {
+      const elapsed = parseClock(checkpoint.time);
+      if (elapsed === null) continue;
+      if (elapsed > TIMELINE_SECONDS) {
+        outOfRange.push(checkpoint.time);
+        continue;
+      }
+      markers.push({
+        elapsed,
+        remainingLabel: formatClock(TIMELINE_SECONDS - elapsed),
+        elapsedLabel: checkpoint.time,
+        leftPct: (elapsed / TIMELINE_SECONDS) * 100,
+        label: checkpoint.label[lang],
+      });
+    }
+    markers.sort((a, b) => a.elapsed - b.elapsed);
+    return { markers, outOfRange };
+  }, [boss, lang]);
 
   const toggleHero = (heroId: string) => {
     if (selectedSet.has(heroId)) {
@@ -347,44 +377,59 @@ export function LabPage() {
     );
   };
 
-  const handleClearComp = () => {
+  const handleClearComp = (kind: 'safeComp' | 'highRollComp') => {
     setComps((prev) => {
+      const current = prev[boss.id];
+      if (!current) return prev;
+      const safeComp = kind === 'safeComp' ? emptyTeam() : normalizeHeroSlots(current.safeComp);
+      const highRollComp = kind === 'highRollComp' ? emptyTeam() : normalizeHeroSlots(current.highRollComp);
       const next = { ...prev };
-      delete next[boss.id];
+      if (!safeComp.some(Boolean) && !highRollComp.some(Boolean)) delete next[boss.id];
+      else next[boss.id] = { safeComp, highRollComp };
       return next;
     });
     showToast('info', t.lab.compCleared);
   };
 
-  const insertCheckpoint = (time: string) => {
+  const appendTimeline = (text: string) => {
     setForm((prev) => {
-      const current = prev.timelineNotes;
-      let next: string;
-      if (!current.trim()) next = `${time} `;
-      else if (/[\s·,;|-]$/.test(current)) next = `${current}${time} `;
-      else next = `${current} · ${time} `;
-      return { ...prev, timelineNotes: next };
+      const current = prev.timelineNotes.trimEnd();
+      if (!current) return { ...prev, timelineNotes: text };
+      const separator = /[\s·,;|]$/.test(current) ? ' ' : ' · ';
+      return { ...prev, timelineNotes: `${current}${separator}${text}` };
     });
     timelineRef.current?.focus();
   };
 
+  const handleTrackClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const remaining = Math.round((1 - ratio) * TIMELINE_SECONDS);
+    appendTimeline(formatClock(remaining));
+  };
+
   const handleSaveLog = (event: FormEvent) => {
     event.preventDefault();
-    if (!selectedBoss || !isFull || !form.date) {
+    if (!boss || !isFull || !form.date) {
       showToast('error', t.lab.logError);
       return;
     }
-    const damageValue = form.totalDamage.trim();
-    const damage = Number(damageValue);
-    if (!damageValue || !Number.isFinite(damage) || damage < 0) {
+    const rawDamage = form.totalDamage.replace(/[.,\s]/g, '');
+    if (!rawDamage || !/^\d+$/.test(rawDamage)) {
+      showToast('error', t.lab.logErrorDamage);
+      return;
+    }
+    const damage = Number(rawDamage);
+    if (!Number.isFinite(damage) || damage < 0) {
       showToast('error', t.lab.logErrorDamage);
       return;
     }
     const newLog: ExperimentLog = {
       id: createId('log'),
       date: form.date,
-      bossId: selectedBoss.id,
-      bossName: selectedBoss.name,
+      bossId: boss.id,
+      bossName: boss.name,
       heroIds: filledTeam,
       heroNames: filledTeam.map((id) => heroesById.get(id)?.name ?? ''),
       totalDamage: Math.round(damage),
@@ -443,147 +488,222 @@ export function LabPage() {
       const merged = mergeImported(logs, comps, parsed);
       setLogs(merged.logs);
       setComps(merged.comps);
-      showToast(
-        'success',
-        interpolate(t.lab.importSuccess, { logs: parsed.logs.length, comps: parsed.compsCount }),
-      );
+      showToast('success', interpolate(t.lab.importSuccess, { logs: parsed.logs.length, comps: parsed.compsCount }));
     } catch {
       showToast('error', t.lab.importError);
     }
   };
 
-  const totalDamageSum = useMemo(
-    () => logs.reduce((sum, log) => sum + (log.totalDamage ?? 0), 0),
-    [logs],
-  );
-
-  const toastTone =
-    toast?.kind === 'success'
-      ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-100'
-      : toast?.kind === 'error'
-        ? 'border-rose-400/45 bg-rose-500/15 text-rose-100'
-        : 'border-cyan-400/45 bg-cyan-500/15 text-cyan-100';
+  const toastDot =
+    toast?.kind === 'success' ? 'bg-teal' : toast?.kind === 'error' ? 'bg-amber' : 'bg-[#FAF3DF]';
 
   return (
-    <div className="space-y-9">
-      <PageHero
-        eyebrow={`Eternal Dream · ${t.common.o2Long}`}
-        title={t.lab.title}
-        subtitle={t.lab.subtitle}
-        icon={<IconFlask size={15} />}
-      >
-        <div className="flex flex-wrap gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200">
-            <IconFlask size={14} className="text-cyan-300" />
-            {bosses.length} {t.common.bosses}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200">
-            <IconSwords size={14} className="text-rose-300" />
-            {heroes.length} {t.common.heroes}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200">
-            <IconClock size={14} className="text-emerald-300" />
-            {interpolate(t.lab.pillLogs, { count: logs.length })}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-xs font-semibold text-slate-200">
-            <IconSave size={14} className="text-amber-300" />
-            {interpolate(t.lab.pillComps, { count: Object.keys(comps).length })}
-          </span>
-        </div>
-      </PageHero>
+    <div className="space-y-6">
+      <Breadcrumbs items={[{ label: t.heroes.breadcrumbRoot, to: '/' }, { label: t.lab.breadcrumb }]} />
 
-      {/* 1. Boss selection */}
-      <section aria-labelledby="lab-step-boss" className="space-y-4">
-        <SectionHeading
-          eyebrow={interpolate(t.lab.stepLabel, { n: 1 })}
-          title={<span id="lab-step-boss">{t.lab.bossTitle}</span>}
-          subtitle={t.lab.bossSub}
-        />
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-          {bosses.map((b) => {
-            const active = b.id === boss.id;
-            const meta = DAMAGE_TYPE_META[b.damageType];
+      <PageHeader
+        title={t.lab.title}
+        meta={`Eternal Dream · ${bosses.length} ${t.common.bosses} · ${heroes.length} ${t.common.heroes}`}
+        description={t.lab.subtitle}
+      />
+
+      {/* 1. Boss selector with real boss illustrations */}
+      <section aria-labelledby="lab-boss" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="lab-boss" className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+              {t.lab.bossTitle}
+            </h2>
+            <p className="mt-1 text-[13px] text-muted">{t.lab.bossSub}</p>
+          </div>
+          <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">
+            <IconFlask size={12} />
+            Eternal Dream
+          </Pill>
+        </div>
+
+        <div className="boss-grid" data-testid="boss-grid">
+          {bosses.map((item, index) => {
+            const active = item.id === boss.id;
             return (
               <button
-                key={b.id}
+                key={item.id}
                 type="button"
-                onClick={() => setSelectedBossId(b.id)}
+                data-boss={item.id}
                 aria-pressed={active}
+                onClick={() => setSelectedBossId(item.id)}
                 className={cx(
-                  'group relative overflow-hidden rounded-2xl border px-3 py-3 text-left transition duration-150',
-                  active
-                    ? 'border-cyan-400/60 bg-gradient-to-br from-cyan-400/15 via-indigo-500/10 to-fuchsia-500/10 shadow-[0_0_32px_-14px_rgba(34,211,238,0.8)]'
-                    : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]',
+                  'portrait-card aspect-[328/526] w-full text-left',
+                  active && 'portrait-card--portal ring-2 ring-teal/35 ring-offset-2 ring-offset-ivory',
                 )}
               >
-                {active && (
-                  <span
-                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-cyan-300 via-indigo-300 to-fuchsia-300"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="flex items-start justify-between gap-2">
-                  <span className="min-w-0">
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
-                      #{String(bosses.findIndex((item) => item.id === b.id) + 1).padStart(2, '0')}
-                    </span>
-                    <span
-                      className={cx(
-                        'mt-0.5 block text-[13px] font-extrabold leading-snug',
-                        active ? 'text-white' : 'text-slate-200 group-hover:text-white',
-                      )}
-                    >
-                      {bossDisplayName(b, lang)}
-                    </span>
-                  </span>
-                  <span
-                    className={cx(
-                      'mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-[10px] font-bold',
-                      active
-                        ? 'border-cyan-300/50 bg-cyan-400/15 text-cyan-100'
-                        : 'border-white/10 bg-white/[0.04] text-slate-400',
-                    )}
-                    aria-hidden="true"
-                  >
-                    {b.damageType === 'physical' ? '⚔' : b.damageType === 'magic' ? '✦' : '◈'}
-                  </span>
-                </span>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-400">
-                  <span className={cx('h-1.5 w-1.5 rounded-full', meta?.className.includes('rose') ? 'bg-rose-400' : meta?.className.includes('sky') ? 'bg-sky-400' : 'bg-amber-400')} aria-hidden="true" />
-                  {lang === 'vi' ? meta?.vi ?? b.damageType : meta?.en ?? b.damageType}
-                </span>
+                <img
+                  src={assetUrl(item.image)}
+                  alt={bossDisplayName(item, lang)}
+                  width={328}
+                  height={526}
+                  loading={index < 6 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                <span className="portrait-vignette" aria-hidden="true" />
+                <span className="portrait-attr">{damageTypeLabel(item.damageType, lang)}</span>
+                {active && <span className="portrait-badge portrait-badge--portal">{t.lab.selected}</span>}
+                <span className="portrait-name">{bossDisplayName(item, lang)}</span>
               </button>
             );
           })}
         </div>
+      </section>
 
-        {/* Selected boss briefing + comps */}
-        <div className="panel panel-accent overflow-hidden">
-          <div className="border-b border-white/[0.07] bg-gradient-to-r from-indigo-500/[0.08] to-cyan-500/[0.04] p-4 sm:p-5">
+      {/* Selected boss briefing + 90s timeline + saved comps */}
+      <section className="panel overflow-hidden" aria-label={bossDisplayName(boss, lang)}>
+        <div className="grid gap-4 p-4 sm:p-5 lg:grid-cols-[160px_minmax(0,1fr)] lg:items-start">
+          <div className="relative aspect-[328/526] w-[128px] overflow-hidden rounded-lg border-2 border-amber bg-[#2a1a0e] shadow-[0_14px_28px_-18px_rgba(21,13,7,0.75)] sm:w-[150px]">
+            <img
+              src={assetUrl(boss.image)}
+              alt={bossDisplayName(boss, lang)}
+              className="h-full w-full object-cover"
+              decoding="async"
+            />
+            <span className="portrait-vignette" aria-hidden="true" />
+          </div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-200">
-                <IconFlask size={18} />
-              </span>
-              <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+              <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
                 {bossDisplayName(boss, lang)}
-              </h3>
-              <DamageTypePill type={boss.damageType} />
-              {boss.aliases.filter((alias) => alias !== boss.name).map((alias) => (
-                <span
-                  key={alias}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[11px] text-slate-400"
-                >
-                  {alias}
-                </span>
-              ))}
+              </h2>
+              <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">
+                {damageTypeLabel(boss.damageType, lang)}
+              </Pill>
             </div>
-            <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-300">
-              <span className="mr-1.5 font-bold text-cyan-200">{t.lab.bossNotes}:</span>
+            {boss.aliases.filter((alias) => alias !== boss.name && alias !== boss.nameVi).length > 0 && (
+              <p className="mt-1 text-[12px] text-muted">
+                {t.lab.bossAliases}:{' '}
+                {boss.aliases.filter((alias) => alias !== boss.name && alias !== boss.nameVi).join(', ')}
+              </p>
+            )}
+            <p className="mt-2.5 max-w-4xl text-[13.5px] leading-relaxed text-inksoft">
+              <span className="font-bold text-ink">{t.lab.bossNotes}: </span>
               {boss.notes[lang]}
             </p>
           </div>
+        </div>
 
-          <div className="grid gap-3 p-4 sm:p-5 lg:grid-cols-2">
+        {/* 90-second timeline strip */}
+        <div className="border-t border-borderwarm/70 px-4 py-4 sm:px-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h3 className="flex items-center gap-1.5 text-[15px] font-extrabold text-ink">
+                <IconClock size={15} className="text-teal" />
+                {t.lab.timelineTitle}
+              </h3>
+              <p className="mt-0.5 text-[12px] text-muted">{t.lab.timelineSub}</p>
+            </div>
+            <div className="flex items-center gap-2 text-[11.5px] font-semibold text-muted">
+              <span className="tabular-nums text-[#8a5214]">1:30</span>
+              <span className="text-borderwarm">→</span>
+              <span className="tabular-nums text-tealdeep">0:00</span>
+            </div>
+          </div>
+
+          <div className="mt-4 px-2">
+            <div
+              className="timeline-track"
+              data-testid="timeline-track"
+              role="group"
+              aria-label={`${t.lab.timelineTitle} 1:30 → 0:00`}
+              onClick={handleTrackClick}
+            >
+              {AXIS_TICKS.map((tick) => (
+                <span
+                  key={tick.remaining}
+                  className="timeline-tick timeline-tick--major"
+                  style={{ left: `${tick.pct}%` }}
+                  aria-hidden="true"
+                />
+              ))}
+              {timelineData.markers.map((marker) => {
+                const atStart = marker.leftPct <= 0;
+                const atEnd = marker.leftPct >= 100;
+                return (
+                  <button
+                    key={`${marker.elapsed}-${marker.label}`}
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      appendTimeline(`${marker.remainingLabel} ${marker.label}`);
+                    }}
+                    style={{
+                      left: `${marker.leftPct}%`,
+                      transform: atStart
+                        ? 'translateY(-50%)'
+                        : atEnd
+                          ? 'translate(-100%, -50%)'
+                          : 'translate(-50%, -50%)',
+                    }}
+                    title={`${marker.elapsedLabel} · ${marker.label} (${marker.remainingLabel})`}
+                    aria-label={interpolate(t.lab.insertCheckpoint, { time: marker.remainingLabel })}
+                    className="absolute top-1/2 z-10 inline-flex items-center justify-center rounded-full p-1.5 transition-transform hover:scale-110"
+                  >
+                    <span className="block h-3.5 w-3.5 rounded-full border-2 border-ivory bg-amber shadow-[0_0_0_2px_rgba(212,134,34,0.4)]" />
+                  </button>
+                );
+              })}
+            </div>
+            <div className="relative mt-1 h-4">
+              {AXIS_TICKS.map((tick) => (
+                <span
+                  key={tick.remaining}
+                  className={cx(
+                    'absolute top-0 text-[10.5px] font-semibold tabular-nums',
+                    tick.remaining === 90 ? 'text-[#8a5214]' : tick.remaining === 0 ? 'text-tealdeep' : 'text-muted',
+                  )}
+                  style={{
+                    left: `${tick.pct}%`,
+                    transform:
+                      tick.pct === 0 ? 'none' : tick.pct === 100 ? 'translateX(-100%)' : 'translateX(-50%)',
+                  }}
+                >
+                  {tick.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {timelineData.markers.length === 0 && (
+              <span className="text-[12px] text-muted">{t.lab.timelineEmpty}</span>
+            )}
+            {timelineData.markers.map((marker) => (
+              <button
+                key={`${marker.elapsed}-${marker.label}-chip`}
+                type="button"
+                onClick={() => appendTimeline(`${marker.remainingLabel} ${marker.label}`)}
+                title={interpolate(t.lab.insertCheckpoint, { time: marker.remainingLabel })}
+                className="chip text-[11.5px]"
+              >
+                <span className="font-extrabold tabular-nums text-[#8a5214]">{marker.remainingLabel}</span>
+                <span>{marker.label}</span>
+              </button>
+            ))}
+            {timelineData.outOfRange.map((time) => (
+              <span key={time} className="text-[11px] text-mutedsoft">
+                {interpolate(t.lab.timelineOutOfRange, { time })}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Suggested comps */}
+        <div className="border-t border-borderwarm/70 px-4 py-4 sm:px-5">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h3 className="text-[15px] font-extrabold text-ink">{t.lab.compsTitle}</h3>
+              <p className="mt-0.5 text-[12px] text-muted">{t.lab.compsSub}</p>
+            </div>
+            <span className="text-[11px] text-muted">{t.lab.compNote}</span>
+          </div>
+          <div className="mt-3 grid gap-3 lg:grid-cols-2">
             <CompPanel
               title={t.lab.safeComp}
               description={t.lab.safeCompDesc}
@@ -592,8 +712,8 @@ export function LabPage() {
               canSave={isFull}
               onSave={() => handleSaveComp('safeComp')}
               saveLabel={t.lab.saveSafe}
-              hasOverride={hasOverride}
-              onClear={handleClearComp}
+              hasOverride={safeOverridden}
+              onClear={() => handleClearComp('safeComp')}
             />
             <CompPanel
               title={t.lab.highRollComp}
@@ -603,215 +723,197 @@ export function LabPage() {
               canSave={isFull}
               onSave={() => handleSaveComp('highRollComp')}
               saveLabel={t.lab.saveHighRoll}
-              hasOverride={hasOverride}
-              onClear={handleClearComp}
+              hasOverride={highOverridden}
+              onClear={() => handleClearComp('highRollComp')}
             />
-          </div>
-
-          <div className="border-t border-white/[0.07] px-4 py-4 sm:px-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-300">
-                  <IconClock size={14} className="text-cyan-300" />
-                  {t.lab.checkpoints}
-                </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">{t.lab.checkpointsSub}</p>
-              </div>
-              <span className="text-[11px] text-slate-500">{t.lab.compNote}</span>
-            </div>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {boss.timelineCheckpoints.map((checkpoint) => (
-                <button
-                  key={checkpoint.time}
-                  type="button"
-                  onClick={() => insertCheckpoint(checkpoint.time)}
-                  title={interpolate(t.lab.timelineInsert, { time: checkpoint.time })}
-                  className="chip border-cyan-400/25 bg-cyan-400/[0.06] text-xs text-cyan-100 hover:border-cyan-300/60 hover:bg-cyan-400/15"
-                >
-                  <IconPlus size={12} />
-                  <span className="font-extrabold tabular-nums">{checkpoint.time}</span>
-                  <span className="font-medium text-slate-300">{checkpoint.label[lang]}</span>
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Team builder */}
-      <section aria-labelledby="lab-step-team" className="space-y-4">
-        <SectionHeading
-          eyebrow={interpolate(t.lab.stepLabel, { n: 2 })}
-          title={<span id="lab-step-team">{t.lab.teamTitle}</span>}
-          subtitle={t.lab.teamSub}
-          right={
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-bold text-slate-200">
-                {interpolate(t.lab.teamCount, { count: filledTeam.length })}
-              </span>
-              <button
-                type="button"
-                onClick={() => setTeam(emptyTeam())}
-                disabled={filledTeam.length === 0}
-                className="btn px-3 py-1.5 text-xs"
-              >
-                <IconTrash size={14} />
-                {t.lab.clearTeam}
-              </button>
-            </div>
-          }
-        />
+      {/* 2. 5-slot formation bar + hero picker */}
+      <section aria-labelledby="lab-formation" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="lab-formation" className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+              {t.lab.formationTitle}
+            </h2>
+            <p className="mt-1 text-[13px] text-muted">{t.lab.formationSub}</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Pill className={cx(isFull && 'border-teal/45 bg-tealwash text-tealdeep')}>
+              {interpolate(t.lab.teamCount, { count: filledTeam.length })}
+            </Pill>
+            <button
+              type="button"
+              onClick={() => setTeam(emptyTeam())}
+              disabled={filledTeam.length === 0}
+              className="btn px-2.5 py-1.5 text-[11.5px]"
+            >
+              <IconTrash size={13} />
+              {t.lab.clearTeam}
+            </button>
+          </div>
+        </div>
 
         <div className="panel p-4 sm:p-5">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid max-w-[840px] grid-cols-5 gap-2 sm:gap-3" data-testid="formation-bar">
             {Array.from({ length: COMP_SIZE }, (_, index) => {
               const heroId = team[index];
               const hero = heroId ? heroesById.get(heroId) : undefined;
-              const meta = getAttributeMeta(hero?.attribute);
+              if (!hero) {
+                return (
+                  <button
+                    key={index}
+                    type="button"
+                    data-slot={index + 1}
+                    onClick={() => pickerInputRef.current?.focus()}
+                    className="flex aspect-[328/526] w-full flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-borderwarm bg-paper/50 px-1 text-muted transition-colors hover:border-teal/60 hover:bg-tealwash/30 hover:text-tealdeep"
+                  >
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-borderwarm bg-cream">
+                      <IconPlus size={15} />
+                    </span>
+                    <span className="text-center text-[10px] font-semibold leading-tight sm:text-[11.5px]">
+                      {t.lab.emptySlot}
+                    </span>
+                    <span className="text-[9.5px] text-mutedsoft sm:text-[10.5px]">
+                      {interpolate(t.lab.slot, { n: index + 1 })}
+                    </span>
+                  </button>
+                );
+              }
               return (
                 <div
                   key={index}
-                  className={cx(
-                    'relative flex min-h-[92px] items-center gap-3 rounded-2xl border p-3 transition',
-                    hero
-                      ? `bg-white/[0.035] ${meta.borderClass}`
-                      : 'border-dashed border-white/12 bg-white/[0.015]',
-                  )}
+                  data-slot={index + 1}
+                  data-hero={hero.slug}
+                  className="relative aspect-[328/526] w-full overflow-hidden rounded-lg border-2 border-amber bg-[#2a1a0e]"
                 >
-                  <span className="absolute left-3 top-2 text-[9px] font-bold uppercase tracking-[0.14em] text-slate-600">
-                    {interpolate(t.lab.slot, { n: index + 1 })}
+                  <Link
+                    to={`/heroes/${hero.slug}`}
+                    className="block h-full w-full"
+                    aria-label={`${hero.name} — ${interpolate(t.lab.slot, { n: index + 1 })}`}
+                  >
+                    <img
+                      src={assetUrl(hero.image)}
+                      alt={hero.name}
+                      width={328}
+                      height={526}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                    <span className="portrait-vignette" aria-hidden="true" />
+                  </Link>
+                  <span className="pointer-events-none absolute left-1.5 top-1.5 rounded bg-[#2a1a0e]/80 px-1.5 py-0.5 text-[10px] font-bold text-ivory">
+                    {index + 1}
                   </span>
-                  {hero ? (
-                    <>
-                      <HeroMonogram name={hero.name} attribute={hero.attribute} />
-                      <div className="min-w-0 flex-1 pt-3">
-                        <p className="truncate text-sm font-extrabold text-white">{hero.name}</p>
-                        <div className="mt-1">
-                          <AttributeBadge attribute={hero.attribute} />
-                        </div>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => removeAt(index)}
-                        aria-label={interpolate(t.lab.removeHero, { name: hero.name })}
-                        title={interpolate(t.lab.removeHero, { name: hero.name })}
-                        className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-slate-950/60 text-slate-400 transition hover:border-rose-400/50 hover:bg-rose-500/15 hover:text-rose-200"
-                      >
-                        <IconX size={14} />
-                      </button>
-                    </>
-                  ) : (
-                    <div className="flex w-full flex-col items-center justify-center gap-1 pt-3 text-center">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-dashed border-white/15 text-slate-600">
-                        <IconPlus size={16} />
-                      </span>
-                      <span className="text-[11px] font-semibold text-slate-500">{t.lab.emptySlot}</span>
-                    </div>
-                  )}
+                  <span className="pointer-events-none absolute inset-x-1 bottom-1 text-center text-[10px] font-bold leading-tight text-ivory [text-shadow:0_1px_3px_rgba(12,7,3,0.9)] sm:text-[12px]">
+                    {hero.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeAt(index)}
+                    aria-label={interpolate(t.lab.removeHero, { name: hero.name })}
+                    title={interpolate(t.lab.removeHero, { name: hero.name })}
+                    className="absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md border border-ivory/25 bg-[#2a1a0e]/80 text-ivory transition-colors hover:border-amber hover:bg-amber hover:text-[#2b1a0e]"
+                  >
+                    <IconX size={13} />
+                  </button>
                 </div>
               );
             })}
           </div>
-          <p className="mt-3 flex items-start gap-1.5 text-xs text-slate-500">
-            <IconInfo size={14} className="mt-0.5 shrink-0" />
-            {t.lab.teamHint}
-          </p>
+          <p className="mt-2.5 text-[12px] text-muted">{t.lab.currentTeamNote}</p>
 
-          <div className="mt-5 border-t border-white/[0.07] pt-4">
-            <div className="mb-3 flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-              <p className="label-caps flex items-center gap-1.5">
-                <IconSwords size={13} />
+          <div className="mt-4 border-t border-borderwarm/70 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="flex items-center gap-1.5 text-[15px] font-extrabold text-ink">
+                <IconSwords size={15} className="text-amber" />
                 {t.lab.pickerTitle}
-                <span className="ml-1 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] text-slate-400">
+                <span className="text-[12px] font-medium text-muted">
                   {interpolate(t.lab.pickerResults, { count: pickerResults.length })}
                 </span>
-              </p>
-              <div className="flex flex-wrap items-center gap-1.5">
+              </h3>
+              <span className="text-[11.5px] text-muted">{isFull ? t.lab.pickerFull : t.lab.pickerHint}</span>
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              <SearchInput
+                inputRef={pickerInputRef}
+                value={pickerQuery}
+                onChange={setPickerQuery}
+                placeholder={t.lab.pickerSearch}
+                ariaLabel={t.lab.pickerSearch}
+                className="w-full sm:w-72"
+              />
+              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t.lab.pickerTitle}>
                 <button
                   type="button"
                   onClick={() => setPickerAttr('all')}
-                  className={cx('chip px-2.5 py-1 text-[11px]', pickerAttr === 'all' && 'chip-active')}
+                  className={cx('chip text-[11.5px]', pickerAttr === 'all' && 'chip-active')}
+                  aria-pressed={pickerAttr === 'all'}
                 >
-                  {t.attributes.all}
+                  {t.common.all}
                 </button>
                 {ATTRIBUTE_KEYS.map((key) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setPickerAttr(pickerAttr === key ? 'all' : key)}
-                    className={cx('chip px-2.5 py-1 text-[11px]', pickerAttr === key && 'chip-active')}
+                    className={cx('chip text-[11.5px]', pickerAttr === key && 'chip-active')}
+                    aria-pressed={pickerAttr === key}
                   >
-                    <span aria-hidden="true">{ATTRIBUTE_META[key].emoji}</span>
-                    {attributeLabel(key, lang)}
+                    {ATTRIBUTE_META[key].label[lang]}
                   </button>
                 ))}
               </div>
             </div>
-            <SearchInput
-              value={pickerQuery}
-              onChange={setPickerQuery}
-              placeholder={t.lab.searchHeroes}
-              ariaLabel={t.lab.searchHeroes}
-            />
-            {pickerResults.length === 0 ? (
-              <p className="mt-4 rounded-xl border border-dashed border-white/10 px-4 py-6 text-center text-sm text-slate-500">
-                {t.lab.pickerEmpty}
-              </p>
-            ) : (
-              <div className="scroll-slim mt-3 max-h-[24rem] overflow-y-auto rounded-2xl border border-white/[0.06] bg-slate-950/35 p-2">
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+            <div className="scroll-slim mt-3 max-h-[360px] overflow-y-auto rounded-lg border border-borderwarm/70 bg-paper/50 p-2">
+              {pickerResults.length === 0 ? (
+                <p className="px-2 py-8 text-center text-[13px] text-muted">{t.lab.pickerEmpty}</p>
+              ) : (
+                <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 xl:grid-cols-10">
                   {pickerResults.map((hero) => {
                     const selected = selectedSet.has(hero.id);
-                    const blocked = !selected && isFull;
-                    const meta = getAttributeMeta(hero.attribute);
                     return (
                       <button
                         key={hero.id}
                         type="button"
-                        onClick={() => toggleHero(hero.id)}
+                        data-picker-hero={hero.slug}
                         aria-pressed={selected}
+                        onClick={() => toggleHero(hero.id)}
+                        title={hero.name}
                         className={cx(
-                          'flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition',
+                          'relative aspect-[328/526] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
                           selected
-                            ? 'border-cyan-400/60 bg-cyan-400/10 shadow-[0_0_0_1px_rgba(34,211,238,0.12)_inset]'
-                            : blocked
-                              ? 'border-white/[0.05] bg-white/[0.015] opacity-45'
-                              : 'border-white/[0.07] bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.055]',
+                            ? 'border-teal ring-2 ring-teal/25'
+                            : 'border-transparent hover:border-amber/75',
+                          !selected && isFull && 'opacity-55',
                         )}
                       >
-                        <HeroMonogram name={hero.name} attribute={hero.attribute} size="sm" />
-                        <span className="min-w-0 flex-1">
-                          <span className={cx('block truncate text-[13px] font-bold', selected ? 'text-white' : 'text-slate-200')}>
-                            {hero.name}
+                        <img
+                          src={assetUrl(hero.image)}
+                          alt={hero.name}
+                          width={328}
+                          height={526}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                        <span className="portrait-vignette" aria-hidden="true" />
+                        {selected && (
+                          <span className="absolute right-1 top-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-teal text-ivory shadow">
+                            <IconCheck size={12} />
                           </span>
-                          <span className={cx('block truncate text-[10px] font-semibold', meta.textClass)}>
-                            {attributeLabel(hero.attribute, lang)}
-                          </span>
-                        </span>
-                        <span
-                          className={cx(
-                            'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border text-xs',
-                            selected
-                              ? 'border-cyan-300/60 bg-cyan-400/20 text-cyan-100'
-                              : 'border-white/10 bg-white/[0.03] text-slate-500',
-                          )}
-                          aria-hidden="true"
-                        >
-                          {selected ? <IconCheck size={13} /> : <IconPlus size={13} />}
+                        )}
+                        <span className="absolute inset-x-0.5 bottom-0.5 text-center text-[9.5px] font-bold leading-tight text-ivory [text-shadow:0_1px_2px_rgba(12,7,3,0.95)]">
+                          {hero.name}
                         </span>
                       </button>
                     );
                   })}
                 </div>
-              </div>
-            )}
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-              <span>{t.lab.teamHint}</span>
-              {filledTeam.length > 0 && (
-                <span className="inline-flex items-center gap-1.5 text-slate-400">
-                  <IconCheck size={13} className="text-emerald-400" />
-                  {filledTeam.map((id) => heroesById.get(id)?.name).filter(Boolean).join(' · ')}
-                </span>
               )}
             </div>
           </div>
@@ -819,109 +921,83 @@ export function LabPage() {
       </section>
 
       {/* 3. Daily experiment log */}
-      <section aria-labelledby="lab-step-log" className="space-y-4">
-        <SectionHeading
-          eyebrow={interpolate(t.lab.stepLabel, { n: 3 })}
-          title={<span id="lab-step-log">{t.lab.logTitle}</span>}
-          subtitle={t.lab.logSub}
-        />
+      <section aria-labelledby="lab-log" className="space-y-3">
+        <div>
+          <h2 id="lab-log" className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+            {t.lab.logTitle}
+          </h2>
+          <p className="mt-1 text-[13px] text-muted">{t.lab.logSub}</p>
+        </div>
 
-        <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
-          {/* Form */}
-          <form onSubmit={handleSaveLog} className="panel space-y-4 p-4 sm:p-5">
+        <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+          <form onSubmit={handleSaveLog} className="panel space-y-3.5 p-4 sm:p-5">
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block">
-                <span className="label-caps mb-1.5 flex items-center gap-1.5">
-                  <IconCalendar size={13} />
+                <span className="field-label flex items-center gap-1.5">
+                  <IconCalendar size={13} className="text-teal" />
                   {t.lab.date}
                 </span>
                 <input
                   type="date"
                   value={form.date}
                   onChange={(event) => setForm((prev) => ({ ...prev, date: event.target.value }))}
-                  required
                   className="input"
+                  required
                 />
               </label>
-              <label className="block">
-                <span className="label-caps mb-1.5 flex items-center gap-1.5">
-                  <IconFlask size={13} />
+              <div>
+                <span className="field-label flex items-center gap-1.5">
+                  <IconFlask size={13} className="text-amber" />
                   {t.lab.boss}
                 </span>
-                <select
-                  value={selectedBossId}
-                  onChange={(event) => setSelectedBossId(event.target.value)}
-                  className="input"
-                >
-                  {bosses.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {bossDisplayName(b, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <div className="flex h-[38px] items-center gap-2 rounded-lg border border-borderwarm bg-cream/60 px-2.5 text-[13px] font-semibold text-ink">
+                  <span className="h-7 w-5 shrink-0 overflow-hidden rounded border border-amber/60 bg-[#2a1a0e]">
+                    <img
+                      src={assetUrl(boss.image)}
+                      alt={bossDisplayName(boss, lang)}
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                  <span className="truncate">{bossDisplayName(boss, lang)}</span>
+                </div>
+              </div>
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="label-caps flex items-center gap-1.5">
-                  <IconSwords size={13} />
-                  {t.lab.teamUsed}
-                </span>
-                <span
-                  className={cx(
-                    'text-[11px] font-bold',
-                    isFull ? 'text-emerald-300' : 'text-amber-300',
-                  )}
-                >
-                  {interpolate(t.lab.teamCount, { count: filledTeam.length })}
-                </span>
+              <span className="field-label">{t.lab.teamUsed}</span>
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: COMP_SIZE }, (_, index) => {
+                  const heroId = team[index];
+                  const hero = heroId ? heroesById.get(heroId) : undefined;
+                  return (
+                    <MiniPortrait
+                      key={index}
+                      heroId={heroId}
+                      label={hero ? hero.name : t.lab.emptySlot}
+                      className="aspect-[328/526] min-w-0 flex-1"
+                    />
+                  );
+                })}
               </div>
-              <div
-                className={cx(
-                  'rounded-2xl border p-3',
-                  isFull ? 'border-emerald-400/25 bg-emerald-400/[0.04]' : 'border-dashed border-amber-400/30 bg-amber-400/[0.03]',
-                )}
-              >
-                {filledTeam.length === 0 ? (
-                  <p className="text-xs text-slate-400">{t.lab.teamHint}</p>
-                ) : (
-                  <div className="flex flex-wrap gap-1.5">
-                    {filledTeam.map((id) => {
-                      const hero = heroesById.get(id);
-                      if (!hero) return null;
-                      const meta = getAttributeMeta(hero.attribute);
-                      return (
-                        <span
-                          key={id}
-                          className={cx(
-                            'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold',
-                            meta.badgeClass,
-                          )}
-                        >
-                          <span aria-hidden="true">{meta.emoji}</span>
-                          {hero.name}
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
-                {!isFull && (
-                  <p className="mt-2 flex items-start gap-1.5 text-[11px] text-amber-200/80">
-                    <IconInfo size={13} className="mt-0.5 shrink-0" />
-                    {t.lab.needFullTeam}
-                  </p>
-                )}
-              </div>
+              {!isFull && (
+                <p className="mt-1.5 flex items-start gap-1.5 text-[11.5px] text-[#8a5214]">
+                  <IconInfo size={13} className="mt-0.5 shrink-0" />
+                  {t.lab.needFullTeam}
+                </p>
+              )}
+              {isFull && (
+                <p className="mt-1.5 flex items-center gap-1.5 text-[11.5px] text-muted">
+                  <IconCheck size={13} className="text-teal" />
+                  {t.lab.teamFromBuilder}
+                </p>
+              )}
             </div>
 
             <label className="block">
-              <span className="label-caps mb-1.5 block">{t.lab.totalDamage}</span>
+              <span className="field-label">{t.lab.totalDamage}</span>
               <input
-                type="number"
+                type="text"
                 inputMode="numeric"
-                min={0}
-                step={1}
                 value={form.totalDamage}
                 onChange={(event) => setForm((prev) => ({ ...prev, totalDamage: event.target.value }))}
                 placeholder={t.lab.totalDamagePlaceholder}
@@ -929,33 +1005,37 @@ export function LabPage() {
               />
             </label>
 
-            <label className="block">
-              <span className="label-caps mb-1.5 block">{t.lab.timelineNotes}</span>
-              <textarea
-                ref={timelineRef}
-                value={form.timelineNotes}
-                onChange={(event) => setForm((prev) => ({ ...prev, timelineNotes: event.target.value }))}
-                placeholder={t.lab.timelineNotesPlaceholder}
-                rows={3}
-                className="input resize-y leading-relaxed"
-              />
-            </label>
-            <div className="-mt-1 flex flex-wrap gap-1.5">
-              {boss.timelineCheckpoints.map((checkpoint) => (
-                <button
-                  key={checkpoint.time}
-                  type="button"
-                  onClick={() => insertCheckpoint(checkpoint.time)}
-                  title={interpolate(t.lab.timelineInsert, { time: checkpoint.time })}
-                  className="chip px-2 py-0.5 text-[10px]"
-                >
-                  + {checkpoint.time}
-                </button>
-              ))}
+            <div>
+              <label className="block" htmlFor="lab-timeline-notes">
+                <span className="field-label">{t.lab.timelineNotes}</span>
+                <textarea
+                  id="lab-timeline-notes"
+                  ref={timelineRef}
+                  value={form.timelineNotes}
+                  onChange={(event) => setForm((prev) => ({ ...prev, timelineNotes: event.target.value }))}
+                  placeholder={t.lab.timelineNotesPlaceholder}
+                  rows={3}
+                  className="input resize-y leading-relaxed"
+                />
+              </label>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {timelineData.markers.map((marker) => (
+                  <button
+                    key={`form-${marker.elapsed}`}
+                    type="button"
+                    onClick={() => appendTimeline(`${marker.remainingLabel} ${marker.label}`)}
+                    className="chip px-2 py-1 text-[10.5px]"
+                    title={interpolate(t.lab.timelineInsert, { time: marker.remainingLabel })}
+                  >
+                    <span className="font-extrabold tabular-nums text-[#8a5214]">{marker.remainingLabel}</span>
+                    <span>{marker.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
 
             <label className="block">
-              <span className="label-caps mb-1.5 block">{t.lab.rngReset}</span>
+              <span className="field-label">{t.lab.rngReset}</span>
               <input
                 type="text"
                 value={form.rngResetCondition}
@@ -966,7 +1046,7 @@ export function LabPage() {
             </label>
 
             <label className="block">
-              <span className="label-caps mb-1.5 block">{t.lab.note}</span>
+              <span className="field-label">{t.lab.note}</span>
               <textarea
                 value={form.note}
                 onChange={(event) => setForm((prev) => ({ ...prev, note: event.target.value }))}
@@ -976,45 +1056,35 @@ export function LabPage() {
               />
             </label>
 
-            <button type="submit" className="btn btn-primary w-full">
-              <IconSave size={16} />
+            <button type="submit" className="btn btn-amber w-full">
+              <IconSave size={15} />
               {t.lab.saveLog}
             </button>
-            <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500">
+            <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-muted">
               <IconInfo size={13} className="mt-0.5 shrink-0" />
               {t.lab.storageNote}
             </p>
           </form>
 
-          {/* Logs list + export/import */}
-          <div className="panel space-y-4 p-4 sm:p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="panel space-y-3.5 p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="label-caps mb-1 flex items-center gap-1.5 text-cyan-300/80">
-                  <IconSparkles size={13} />
-                  {t.lab.logsEyebrow}
-                </p>
-                <h3 className="text-lg font-extrabold tracking-tight text-white">{t.lab.logsTitle}</h3>
-                <p className="mt-0.5 text-xs text-slate-400">
+                <h3 className="text-[16px] font-extrabold text-ink">{t.lab.logsTitle}</h3>
+                <p className="mt-0.5 text-[12px] text-muted">
                   {interpolate(t.lab.logsSub, { count: logs.length })}
-                  {logs.length > 0 && (
-                    <span className="ml-1.5 text-slate-500">
-                      · Σ {formatNumber(totalDamageSum, lang)} {t.lab.damage.toLowerCase()}
-                    </span>
-                  )}
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <button type="button" onClick={handleExport} className="btn px-3 py-2 text-xs">
-                  <IconDownload size={15} />
+                <button type="button" onClick={handleExport} className="btn px-2.5 py-1.5 text-[11.5px]">
+                  <IconDownload size={14} />
                   {t.lab.exportJson}
                 </button>
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="btn px-3 py-2 text-xs"
+                  className="btn px-2.5 py-1.5 text-[11.5px]"
                 >
-                  <IconUpload size={15} />
+                  <IconUpload size={14} />
                   {t.lab.importJson}
                 </button>
                 <input
@@ -1023,70 +1093,82 @@ export function LabPage() {
                   accept="application/json,.json"
                   onChange={handleImportFile}
                   className="hidden"
-                  aria-label={t.lab.importJson}
+                  aria-hidden="true"
+                  tabIndex={-1}
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.07] bg-slate-950/40 px-3 py-2.5">
-              <label className="flex flex-1 flex-wrap items-center gap-2 text-xs text-slate-400">
-                <span className="label-caps">{t.lab.filterByBoss}</span>
+            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-borderwarm/70 bg-cream/40 px-2.5 py-2">
+              <label className="flex flex-1 flex-wrap items-center gap-2 text-[12px] text-muted">
+                <span className="font-semibold">{t.lab.filterByBoss}</span>
                 <select
                   value={logFilter}
                   onChange={(event) => setLogFilter(event.target.value)}
-                  className="input w-auto min-w-[9rem] flex-1 py-1.5 pl-3 pr-8 text-xs"
+                  className="input w-auto min-w-[9rem] flex-1 py-1.5 pl-2.5 pr-7 text-[12px]"
                 >
                   <option value="all">{t.lab.allBosses}</option>
-                  {bosses.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {bossDisplayName(b, lang)} ({logs.filter((log) => log.bossId === b.id).length})
+                  {bosses.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {bossDisplayName(item, lang)}
                     </option>
                   ))}
                 </select>
               </label>
-              {logs.length > 0 && (
-                <button type="button" onClick={handleClearLogs} className="btn btn-danger px-2.5 py-1.5 text-[11px]">
-                  <IconTrash size={13} />
-                  {t.lab.clearLogs}
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={handleClearLogs}
+                disabled={logs.length === 0}
+                className="btn px-2.5 py-1.5 text-[11px]"
+              >
+                <IconTrash size={13} />
+                {t.lab.clearLogs}
+              </button>
             </div>
 
             {filteredLogs.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/12 px-5 py-12 text-center">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-400">
-                  <IconFlask size={24} />
-                </div>
-                <p className="text-sm font-semibold text-slate-300">
-                  {logs.length === 0 ? t.lab.noLogs : t.lab.noLogsFiltered}
-                </p>
-                <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">{t.lab.exportBundle}</p>
-              </div>
+              <EmptyState
+                icon={<IconFlask size={22} />}
+                title={logs.length === 0 ? t.lab.noLogs : t.lab.noLogsFiltered}
+                hint={t.lab.exportBundle}
+              />
             ) : (
-              <ul className="space-y-3">
+              <ul className="space-y-2.5">
                 {filteredLogs.map((log) => {
                   const logBoss = bossesById.get(log.bossId);
                   return (
-                    <li
-                      key={log.id}
-                      className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.035] to-transparent p-3.5 transition hover:border-white/15"
-                    >
+                    <li key={log.id} data-log-id={log.id} className="rounded-lg border border-borderwarm/80 bg-paper/70 p-3">
                       <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div className="flex min-w-0 flex-wrap items-center gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-400/30 bg-indigo-500/10 px-2 py-1 text-[11px] font-bold text-indigo-100">
-                            <IconCalendar size={12} />
-                            {formatDate(log.date)}
-                          </span>
-                          <span className="text-sm font-extrabold text-white">
-                            {logBoss ? bossDisplayName(logBoss, lang) : log.bossName}
-                          </span>
-                          {logBoss && <DamageTypePill type={logBoss.damageType} />}
+                        <div className="flex min-w-0 items-center gap-2">
+                          {logBoss && (
+                            <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/65 bg-[#2a1a0e]">
+                              <img
+                                src={assetUrl(logBoss.image)}
+                                alt={bossDisplayName(logBoss, lang)}
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </span>
+                          )}
+                          <div className="min-w-0">
+                            <p className="flex flex-wrap items-center gap-1.5 text-[13px] font-extrabold text-ink">
+                              <span className="inline-flex items-center gap-1 rounded-md border border-teal/35 bg-tealwash/70 px-1.5 py-0.5 text-[11px] font-bold text-tealdeep">
+                                <IconCalendar size={11} />
+                                {formatDate(log.date)}
+                              </span>
+                              <span className="truncate">{logBoss ? bossDisplayName(logBoss, lang) : log.bossName}</span>
+                            </p>
+                            <p className="mt-0.5 text-[10.5px] text-muted">
+                              {t.lab.createdAt}: {new Date(log.createdAt).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')}
+                            </p>
+                          </div>
                         </div>
                         <div className="flex items-center gap-2">
                           <div className="text-right">
-                            <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{t.lab.damage}</p>
-                            <p className="text-base font-extrabold tabular-nums text-cyan-200">
-                              {log.totalDamage !== null ? formatNumber(log.totalDamage, lang) : '—'}
+                            <p className="text-[10px] font-semibold text-muted">{t.lab.damage}</p>
+                            <p className="text-[15px] font-extrabold tabular-nums text-[#8a5214]">
+                              {formatNumber(log.totalDamage, lang)}
                             </p>
                           </div>
                           <button
@@ -1094,9 +1176,9 @@ export function LabPage() {
                             onClick={() => handleDeleteLog(log.id)}
                             aria-label={t.lab.deleteLog}
                             title={t.lab.deleteLog}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition hover:border-rose-400/50 hover:bg-rose-500/15 hover:text-rose-200"
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-borderwarm bg-paper text-muted transition-colors hover:border-amber hover:bg-amberwash hover:text-[#8a5214]"
                           >
-                            <IconTrash size={14} />
+                            <IconTrash size={13} />
                           </button>
                         </div>
                       </div>
@@ -1104,99 +1186,60 @@ export function LabPage() {
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {log.heroIds.map((heroId, index) => {
                           const hero = heroesById.get(heroId);
-                          const name = hero?.name ?? log.heroNames[index] ?? t.lab.unknownHero;
-                          const meta = getAttributeMeta(hero?.attribute);
                           return (
                             <span
                               key={`${log.id}-${heroId}-${index}`}
-                              className={cx(
-                                'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-semibold',
-                                hero ? meta.badgeClass : 'border-slate-400/30 bg-slate-500/10 text-slate-300',
-                              )}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm/70 bg-cream/50 py-0.5 pl-0.5 pr-1.5 text-[11px] font-semibold text-inksoft"
                             >
-                              {hero && <span aria-hidden="true">{meta.emoji}</span>}
-                              {name}
+                              <MiniPortrait heroId={heroId} className="h-8 w-5" />
+                              <span className="max-w-[110px] truncate">
+                                {hero?.name ?? log.heroNames[index] ?? t.lab.unknownHero}
+                              </span>
                             </span>
                           );
                         })}
-                        {log.heroIds.length === 0 && <span className="text-[11px] text-slate-500">—</span>}
                       </div>
 
                       {(log.timelineNotes || log.rngResetCondition || log.note) && (
-                        <div className="mt-3 space-y-2 border-t border-white/[0.06] pt-2.5 text-xs">
+                        <dl className="mt-2.5 space-y-1 text-[12px] leading-relaxed">
                           {log.timelineNotes && (
-                            <div>
-                              <p className="label-caps mb-0.5 flex items-center gap-1 text-cyan-300/80">
-                                <IconClock size={11} />
-                                {t.lab.timeline}
-                              </p>
-                              <p className="whitespace-pre-wrap break-words leading-relaxed text-slate-300">
-                                {log.timelineNotes}
-                              </p>
+                            <div className="flex gap-1.5">
+                              <dt className="shrink-0 font-bold text-ink">{t.lab.timeline}:</dt>
+                              <dd className="min-w-0 whitespace-pre-line text-inksoft">{log.timelineNotes}</dd>
                             </div>
                           )}
                           {log.rngResetCondition && (
-                            <div>
-                              <p className="label-caps mb-0.5 text-amber-300/80">{t.lab.rng}</p>
-                              <p className="whitespace-pre-wrap break-words leading-relaxed text-slate-300">
-                                {log.rngResetCondition}
-                              </p>
+                            <div className="flex gap-1.5">
+                              <dt className="shrink-0 font-bold text-ink">{t.lab.rng}:</dt>
+                              <dd className="min-w-0 whitespace-pre-line text-inksoft">{log.rngResetCondition}</dd>
                             </div>
                           )}
                           {log.note && (
-                            <div>
-                              <p className="label-caps mb-0.5 text-slate-400">{t.lab.logNote}</p>
-                              <p className="whitespace-pre-wrap break-words leading-relaxed text-slate-400">{log.note}</p>
+                            <div className="flex gap-1.5">
+                              <dt className="shrink-0 font-bold text-ink">{t.lab.logNote}:</dt>
+                              <dd className="min-w-0 whitespace-pre-line text-inksoft">{log.note}</dd>
                             </div>
                           )}
-                        </div>
+                        </dl>
                       )}
-
-                      <p className="mt-2.5 text-right text-[10px] text-slate-600">
-                        {t.lab.createdAt}: {new Date(log.createdAt).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')}
-                      </p>
                     </li>
                   );
                 })}
               </ul>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3 text-[11px] text-slate-500">
-              <span className="inline-flex items-start gap-1.5">
-                <IconInfo size={13} className="mt-0.5 shrink-0" />
-                {t.lab.exportBundle}
-              </span>
-              <Link to="/heroes" className="inline-flex items-center gap-1 font-semibold text-cyan-300 transition hover:text-cyan-200">
-                {t.home.quickHeroesCta}
-                <IconArrowRight size={13} />
-              </Link>
-            </div>
+            <p className="flex items-start gap-1.5 border-t border-borderwarm/60 pt-3 text-[11px] leading-relaxed text-muted">
+              <IconInfo size={13} className="mt-0.5 shrink-0" />
+              {t.lab.exportBundle}
+            </p>
           </div>
         </div>
       </section>
 
       {toast && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={cx(
-            'animate-fade-up fixed bottom-5 left-1/2 z-[70] w-[min(92vw,28rem)] -translate-x-1/2 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-2xl backdrop-blur-xl',
-            toastTone,
-          )}
-        >
-          <div className="flex items-start gap-2">
-            {toast.kind === 'success' ? (
-              <IconCheck size={17} className="mt-0.5 shrink-0" />
-            ) : toast.kind === 'error' ? (
-              <IconX size={17} className="mt-0.5 shrink-0" />
-            ) : (
-              <IconInfo size={17} className="mt-0.5 shrink-0" />
-            )}
-            <span className="flex-1">{toast.message}</span>
-            <button type="button" onClick={() => setToast(null)} className="text-current opacity-60 transition hover:opacity-100" aria-label={t.common.clear}>
-              <IconX size={15} />
-            </button>
-          </div>
+        <div role="status" className="toast toast-in">
+          <span className={cx('mt-1.5 h-2 w-2 shrink-0 rounded-full', toastDot)} aria-hidden="true" />
+          <span>{toast.message}</span>
         </div>
       )}
     </div>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 526" role="img" aria-label="Fuzzy Behemoth">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#3A2616"/><stop offset="0.55" stop-color="#26170d"/><stop offset="1" stop-color="#140c07"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#D48622" stop-opacity="0.85"/><stop offset="0.55" stop-color="#D48622" stop-opacity="0.26"/><stop offset="1" stop-color="#D48622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4a29"/><stop offset="1" stop-color="#2b1b0f"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0b45c"/><stop offset="0.55" stop-color="#D48622"/><stop offset="1" stop-color="#8a5214"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF3DF"/><stop offset="1" stop-color="#c9b489"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9ff0f7"/><stop offset="0.6" stop-color="#1A96AA"/><stop offset="1" stop-color="#0d4e58"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="fang" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF3DF"/><stop offset="1" stop-color="#b79d6c"/>
+    </linearGradient>
+  </defs>
+  
+  <rect x="0" y="0" width="328" height="526" fill="url(#bg)"/>
+  <circle cx="164" cy="176" r="128" fill="url(#halo)"/>
+  <g opacity="0.5">
+    <path d="M0 420 C60 392 108 436 164 416 C220 396 272 438 328 410 L328 526 L0 526 Z" fill="#1A96AA" opacity="0.22"/>
+    <path d="M0 462 C72 438 120 476 176 458 C244 436 290 470 328 452 L328 526 L0 526 Z" fill="#0f5f6c" opacity="0.35"/>
+  </g>
+  <g opacity="0.35">
+    <path d="M0 352 C56 330 108 356 164 340 C226 322 280 352 328 334" fill="none" stroke="#D48622" stroke-width="2"/>
+    <path d="M0 380 C70 360 120 382 180 368 C242 352 284 376 328 360" fill="none" stroke="#1A96AA" stroke-width="2"/>
+  </g>
+  <!-- rock ledges -->
+  <path d="M0 480 L44 452 L88 486 L132 462 L182 492 L238 458 L282 488 L328 466 L328 526 L0 526 Z" fill="#1c1109"/>
+  <path d="M0 496 L58 474 L112 504 L172 480 L236 506 L286 484 L328 498 L328 526 L0 526 Z" fill="#2b1a0e"/>
+  <!-- back fur / shoulders -->
+  <path d="M56 466 C38 388 48 288 88 226 C108 194 126 176 150 158 L178 158 C206 176 226 198 244 226 C284 288 292 390 272 466 Z" fill="#2e1d10"/>
+  <!-- fur tufts -->
+  <g fill="url(#fur)" stroke="#1b1008" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M56 466 C36 392 44 300 84 236 L72 230 C40 292 26 396 44 470 Z" fill="#4a311b"/>
+    <path d="M272 466 C292 392 284 300 244 236 L256 230 C288 292 302 396 284 470 Z" fill="#4a311b"/>
+    <path d="M84 236 L98 206 L110 238 L126 198 L140 232 L154 188 L164 226 L176 188 L190 232 L204 198 L216 238 L230 206 L244 236 C218 246 198 256 164 256 C130 256 110 246 84 236 Z" fill="#5a3c21"/>
+    <path d="M74 280 L90 252 L104 282 L118 246 L132 278 L146 240 L160 274 L174 240 L188 278 L202 246 L216 282 L230 252 L246 280 C268 330 262 420 244 466 L84 466 C66 420 60 330 74 280 Z" fill="url(#fur)"/>
+    <path d="M96 334 L112 304 L126 336 L142 298 L158 332 L174 298 L190 334 L206 304 L222 336 C230 386 224 434 206 462 L122 462 C104 434 88 386 96 334 Z" fill="#3f2a17" stroke="none"/>
+  </g>
+  <!-- fur highlights -->
+  <g fill="none" stroke="#D48622" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round">
+    <path d="M92 300 C86 340 88 384 100 420"/><path d="M236 300 C242 340 240 384 228 420"/>
+    <path d="M116 240 C132 232 148 230 164 230 C180 230 196 232 212 240"/>
+    <path d="M120 372 C132 382 146 386 164 386 C182 386 196 382 208 372"/>
+  </g>
+  <!-- arms and claws -->
+  <g>
+    <path d="M72 300 C40 320 20 364 26 412 C40 430 66 434 84 420 C76 384 82 342 104 314 Z" fill="#4a311b" stroke="#1b1008" stroke-width="3"/>
+    <path d="M256 300 C288 320 308 364 302 412 C288 430 262 434 244 420 C252 384 246 342 224 314 Z" fill="#4a311b" stroke="#1b1008" stroke-width="3"/>
+    <path d="M28 406 L14 448 L38 432 L42 462 L58 434 L68 456 L74 422 Z" fill="url(#ivory)" stroke="#2b1a0e" stroke-width="2"/>
+    <path d="M300 406 L314 448 L290 432 L286 462 L270 434 L260 456 L254 422 Z" fill="url(#ivory)" stroke="#2b1a0e" stroke-width="2"/>
+  </g>
+  <!-- horns -->
+  <g stroke="#3a220d" stroke-width="3" stroke-linejoin="round">
+    <path d="M116 186 C80 160 58 112 68 56 C86 96 110 128 142 150 Z" fill="url(#horn)"/>
+    <path d="M212 186 C248 160 270 112 260 56 C242 96 218 128 186 150 Z" fill="url(#horn)"/>
+    <path d="M92 128 C96 104 92 82 84 68" fill="none" stroke="#7a4612" stroke-width="3" stroke-linecap="round"/>
+    <path d="M236 128 C232 104 236 82 244 68" fill="none" stroke="#7a4612" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- ears -->
+  <path d="M96 184 L64 158 L88 214 Z" fill="#3a2616" stroke="#1b1008" stroke-width="2.5"/>
+  <path d="M232 184 L264 158 L240 214 Z" fill="#3a2616" stroke="#1b1008" stroke-width="2.5"/>
+  <!-- head -->
+  <path d="M94 206 C94 164 124 140 164 140 C204 140 234 164 234 206 C234 258 206 292 164 292 C122 292 94 258 94 206 Z" fill="#4D3621" stroke="#1b1008" stroke-width="3.5"/>
+  <!-- brow ridge -->
+  <path d="M104 202 C120 184 142 180 160 192 C144 194 128 204 116 220 Z" fill="#2b1a0e"/>
+  <path d="M224 202 C208 184 186 180 168 192 C184 194 200 204 212 220 Z" fill="#2b1a0e"/>
+  <!-- eyes -->
+  <g>
+    <path d="M118 214 C130 204 146 204 156 214 C146 226 128 228 118 214 Z" fill="url(#eye)" stroke="#0c1c1f" stroke-width="2.5"/>
+    <path d="M210 214 C198 204 182 204 172 214 C182 226 200 228 210 214 Z" fill="url(#eye)" stroke="#0c1c1f" stroke-width="2.5"/>
+    <ellipse cx="139" cy="215" rx="3.2" ry="6.5" fill="#0d1416"/>
+    <ellipse cx="189" cy="215" rx="3.2" ry="6.5" fill="#0d1416"/>
+    <circle cx="136" cy="211" r="2.2" fill="#FAF3DF"/>
+    <circle cx="186" cy="211" r="2.2" fill="#FAF3DF"/>
+  </g>
+  <!-- muzzle -->
+  <path d="M118 248 C126 232 146 226 164 226 C182 226 202 232 210 248 C214 272 196 296 164 296 C132 296 114 272 118 248 Z" fill="#6b4a2a" stroke="#1b1008" stroke-width="3"/>
+  <path d="M146 250 C152 242 176 242 182 250 C184 260 178 268 164 268 C150 268 144 260 146 250 Z" fill="#1b1008"/>
+  <ellipse cx="155" cy="251" rx="3" ry="2" fill="#FAF3DF" opacity="0.55"/>
+  <ellipse cx="173" cy="251" rx="3" ry="2" fill="#FAF3DF" opacity="0.55"/>
+  <!-- mouth & fangs -->
+  <path d="M120 276 C138 294 190 294 208 276 C202 312 186 330 164 330 C142 330 126 312 120 276 Z" fill="#170d07" stroke="#1b1008" stroke-width="2.5"/>
+  <g fill="url(#fang)">
+    <path d="M130 282 L140 284 L134 314 Z"/><path d="M152 288 L166 288 L159 324 Z"/><path d="M178 288 L192 288 L185 322 Z"/><path d="M198 282 L208 280 L204 310 Z"/>
+    <path d="M142 316 L152 314 L148 334 Z" opacity="0.9"/><path d="M178 316 L188 314 L184 332 Z" opacity="0.9"/>
+  </g>
+  <path d="M140 300 C152 308 176 308 188 300 C182 312 172 318 164 318 C156 318 146 312 140 300 Z" fill="#D48622" opacity="0.8"/>
+  <!-- forehead rune -->
+  <path d="M164 160 L172 176 L164 192 L156 176 Z" fill="#D48622" opacity="0.9"/>
+  <path d="M164 168 L167 176 L164 184 L161 176 Z" fill="#FAF3DF" opacity="0.85"/>
+  <!-- chest rune -->
+  <g opacity="0.95">
+    <path d="M164 344 L182 374 L164 404 L146 374 Z" fill="#3A2616" stroke="#D48622" stroke-width="2.5"/>
+    <path d="M164 358 L173 374 L164 390 L155 374 Z" fill="#1A96AA"/>
+    <circle cx="164" cy="374" r="4" fill="#FAF3DF"/>
+  </g>
+  <!-- ground shadow -->
+  <ellipse cx="164" cy="486" rx="132" ry="22" fill="#0c0704" opacity="0.55"/>
+  
+  <rect x="0" y="0" width="328" height="526" fill="url(#vignette)"/>
+  <rect x="0.5" y="0.5" width="327" height="525" fill="none" stroke="#D48622" stroke-opacity="0.35"/>
+  <g opacity="0.16" fill="#FAF3DF">
+    <circle cx="34" cy="42" r="2.2"/><circle cx="292" cy="68" r="1.8"/><circle cx="56" cy="112" r="1.4"/>
+    <circle cx="278" cy="210" r="1.6"/><circle cx="36" cy="354" r="1.5"/><circle cx="296" cy="436" r="2"/>
+    <circle cx="246" cy="34" r="1.3"/><circle cx="82" cy="486" r="1.7"/>
+  </g>
+</svg>

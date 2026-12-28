@@ -3,6 +3,7 @@
  * Written into src/data/bosses.json on the first sync (or with --reset-bosses).
  * After that, owners can maintain bosses.json directly.
  */
+import { BESPOKE_BOSS_ART, BOSS_NOTION_PORTRAIT_MAP } from './boss-art.mjs';
 
 const EMPTY_COMP = () => [null, null, null, null, null];
 
@@ -15,7 +16,7 @@ const CHECKPOINTS = [
   { time: '2:00', label: { vi: 'Chốt sát thương', en: 'Final burn' } },
 ];
 
-export const BOSSES_SEED = [
+const RAW_BOSSES = [
   {
     id: 'fuzzy-behemoth',
     slug: 'fuzzy-behemoth',
@@ -197,3 +198,23 @@ export const BOSSES_SEED = [
     timelineCheckpoints: CHECKPOINTS,
   },
 ];
+
+export const BOSSES_SEED = RAW_BOSSES.map((boss) => {
+  const mappedHero = BOSS_NOTION_PORTRAIT_MAP[boss.slug];
+  if (mappedHero) {
+    return {
+      ...boss,
+      image: `images/bosses/${boss.slug}.jpg`,
+      imageSource: `hero:${mappedHero}`,
+    };
+  }
+  const bespoke = BESPOKE_BOSS_ART[boss.slug];
+  if (bespoke) {
+    return {
+      ...boss,
+      image: `images/bosses/${bespoke.file}`,
+      imageSource: 'bespoke',
+    };
+  }
+  return boss;
+});

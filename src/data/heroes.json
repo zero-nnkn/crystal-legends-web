@@ -4,332 +4,33 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T01:27:24.258Z",
+    "syncedAt": "2026-12-28T15:40:50.368Z",
     "collectionId": "37919b6f-d193-81e0-9987-000bb2d820e7",
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
-    "count": 132,
-    "withSkills": 132,
-    "withAwakening": 48,
-    "skillsTotal": 528
+    "count": 115,
+    "withSkills": 115,
+    "withAwakening": 2,
+    "skillsTotal": 460,
+    "rawCount": 132,
+    "cutoff": {
+      "heroCutoffDate": "2025-11-04",
+      "latestHeroes": [
+        "dome"
+      ],
+      "nextWeekHeroes": [
+        "morphling"
+      ],
+      "nextPatchAwakening": [
+        "zeus",
+        "doomsday-envoy"
+      ],
+      "equipmentCutoff": "dagon",
+      "removedCnHeroes": 17,
+      "removedPostDagonItems": 6
+    },
+    "withImages": 115
   },
   "heroes": [
-    {
-      "id": "3b319b6f-d193-800e-a947-deb75ef46659",
-      "slug": "roshan",
-      "name": "Roshan",
-      "attribute": "strength",
-      "tags": [
-        "anniversary"
-      ],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Núi Thịnh Nộ",
-          "description": [
-            "Khi vào trận, Roshan sẽ trồi lên từ chiến trường, nhận Kiên Định, Bất Tử và Không thể bị chọn làm mục tiêu trong một khoảng thời gian.",
-            "Roshan rơi vào trạng thái cuồng nộ, nhấc phần mặt đất phía trước lên, gây (2800+1.4*Công vật lý) sát thương vật lý lên kẻ địch trong phạm vi chỉ định phía trước, đồng thời hất chúng bay về phía trung tâm khu vực mặt đất bị nhấc lên. Đòn tấn công này không thể bị Né tránh.",
-            "Trong lúc nhấc mặt đất, Roshan nhận Miễn khống chế và Không thể bị chọn làm mục tiêu.",
-            "Đồng thời biến chiến trường thành Địa Ngục Núi Lửa trong 20 giây. Khi ở trong môi trường này, uy lực kỹ năng của Roshan tăng 10%, đòn đánh thường gây thêm (1*Công vật lý) sát thương vật lý lên kẻ địch trong một phạm vi nhất định quanh mục tiêu.",
-            "Nếu đã học kỹ năng \"Đá Hỏa Dược\", mỗi lần Roshan sử dụng kỹ năng sẽ khiến núi lửa phun ra một Đá Hỏa Dược.",
-            "Nếu đang ở trong Địa Ngục Núi Lửa, sử dụng kỹ năng này lần nữa chỉ làm mới thời gian tồn tại của Địa Ngục Núi Lửa."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.6*Công vật lý",
-            "Trong Địa Ngục Núi Lửa, cộng thêm 15% uy lực cho các kỹ năng",
-            "Thời gian tồn tại của Địa Ngục Núi Lửa tăng thêm 5 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Búa Nện",
-          "description": [
-            "Roshan liên tục nện mặt đất quanh mình 3 lần, mỗi lần đều hất tung kẻ địch xung quanh và gây (2000+1.4*Công vật lý) sát thương vật lý.",
-            "Lần nện cuối cùng tạo ra một hố sụt tồn tại 8 giây. Nếu một kẻ địch đứng trong hố quá 4 giây, sẽ bị dòng dung nham phun lên từ dưới đất hất tung, đồng thời gây (1200+1.5*Công vật lý) sát thương vật lý trong phạm vi nhỏ. Càng nhiều kẻ địch đứng trong hố, dung nham sẽ phun càng nhanh."
-          ],
-          "upgrades": [
-            "Hệ số sát thương của cú nện tăng lên 1.6*Công vật lý",
-            "Hệ số sát thương của dung nham tăng lên 1.7*Công vật lý",
-            "Sát thương dung nham khiến mục tiêu bị Choáng 1 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Đá Hỏa Dược",
-          "description": [
-            "Roshan phun ra những tảng Đá Hỏa Dược có nhiệt độ cực cao, rơi xuống nơi tập trung đông kẻ địch nhất trên chiến trường, gây (3200+1.4*Công vật lý) sát thương vật lý lên kẻ địch xung quanh và tồn tại 3 giây.",
-            "Khi Đá Hỏa Dược kết thúc thời gian tồn tại sẽ phát nổ, gây tiếp (3200+1.4*Công vật lý) sát thương vật lý lên kẻ địch xung quanh. Nếu Đá Hỏa Dược bị Roshan tấn công hoặc bị vụ nổ của Đá Hỏa Dược khác ảnh hưởng, nó sẽ phát nổ ngay lập tức.",
-            "Trong Địa Ngục Núi Lửa, mỗi lần Roshan sử dụng kỹ năng sẽ khiến núi lửa phun ra một Đá Hỏa Dược."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.5*Công vật lý",
-            "Hệ số sát thương tăng lên 1.6*Công vật lý",
-            "Bán kính vụ nổ Đá Hỏa Dược tăng thêm 25, trong Địa Ngục Núi Lửa tăng thêm 35 nữa"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Bảo Hộ Bất Diệt",
-          "description": [
-            "Trong cơ thể Roshan ẩn chứa sự bảo hộ bất diệt. Khi vào trận, tăng 10% Công vật lý, Giáp vật lý và Kháng phép của Roshan.",
-            "Tuy nhiên, khi Roshan bị anh hùng đối phương tiêu diệt, kẻ đó sẽ nhận được Bảo Hộ Bất Diệt, tạo một lớp khiên có giá trị bằng 25% Máu tối đa của chính anh hùng đó."
-          ],
-          "upgrades": [
-            "Cộng thêm 10% Công vật lý từ hiệu ứng Bảo Hộ Bất Diệt",
-            "Cộng thêm 25% Giáp vật lý và Kháng phép từ hiệu ứng Bảo Hộ Bất Diệt",
-            "Bảo Hộ Bất Diệt giúp Roshan nhận Miễn khống chế trong 18 giây mỗi khi vào trận"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "38819b6f-d193-80cd-89e3-d210d19407db",
-      "slug": "naix",
-      "name": "Naix",
-      "attribute": "strength",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Ký Sinh Cực Hạn",
-          "description": [
-            "Naix ký sinh vào anh hùng địch có Năng lượng cao nhất, hoàn toàn khống chế mục tiêu. Trong thời gian khống chế, mục tiêu không thể hồi Máu và Năng lượng. Cơ thể của Naix sẽ rơi vào trạng thái ngủ đông, nhận Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế.",
-            "Thời gian ký sinh kéo dài 9 giây (nếu trên sân chỉ còn 1 anh hùng địch thì chỉ kéo dài 3 giây). Khi kết thúc ký sinh, Naix gây (1700+2*Công vật lý) sát thương vật lý lên kẻ địch xung quanh, đồng thời hồi cho bản thân lượng Máu bằng (5*Sức mạnh).",
-            "(Trong thời gian ký sinh, Naix không thể sử dụng Chiêu cuối của mục tiêu. Naix không thể ký sinh lên Naix khác hoặc Triệu Hồi Sư.)",
-            "Đòn đánh thường của Naix gây 2 đòn, mỗi đòn gây (0.8*Công vật lý) sát thương vật lý."
-          ],
-          "upgrades": [
-            "Sát thương khi kết thúc ký sinh tăng lên 2.1*Công vật lý",
-            "Sát thương khi kết thúc ký sinh tăng lên 2.2*Công vật lý",
-            "Sát thương khi kết thúc ký sinh tăng lên 2.4*Công vật lý"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Trọng Kích Địa Ngục",
-          "description": [
-            "Naix gây (1250+1*Công vật lý) sát thương vật lý lên mục tiêu ở cự ly gần và đẩy lùi chúng, sau đó nhảy tới phía trước, gây (1650+1.2*Công vật lý) sát thương vật lý lên kẻ địch trong phạm vi và khiến chúng Choáng 3 giây. Cấp chính xác của hiệu ứng Choáng tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Sát thương của cú nhảy tăng lên 1.3*Công vật lý",
-            "Sát thương khi đánh trúng mục tiêu ở gần tăng lên 1.1*Công vật lý",
-            "Sát thương của cú nhảy tăng lên 1.4*Công vật lý"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Vuốt Naix",
-          "description": [
-            "Naix kích hoạt trạng thái cường hóa móng vuốt, tăng 25 điểm Tốc độ hành động, 25 điểm Tốc độ ra đòn, (800+0.4*Sức mạnh) Công vật lý và 40% Hút máu, kéo dài 8 giây.",
-            "Trong thời gian cường hóa, khi gây sát thương bằng các kỹ năng khác ngoài Ký Sinh Cực Hạn, Naix sẽ gây thêm sát thương vật lý bằng 3% Máu tối đa của mục tiêu (tối đa không vượt quá 3*Công vật lý của Naix)."
-          ],
-          "upgrades": [
-            "Công vật lý nhận được từ cường hóa tăng lên 0.5*Sức mạnh",
-            "Trong thời gian cường hóa, sát thương cộng thêm tăng lên 5% Máu tối đa của mục tiêu (tối đa không vượt quá 5*Công vật lý của Naix)",
-            "Trong thời gian cường hóa, Naix nhận 60% Kháng hiệu ứng trạng thái"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Nuốt Chửng",
-          "description": [
-            "Kéo anh hùng địch tới trước mặt và nuốt chửng, gây 4 đợt sát thương vật lý. Ba đợt đầu mỗi đợt gây (850+1.3*Công vật lý) sát thương vật lý, đợt thứ tư gây (850+1*Công vật lý) sát thương vật lý. Đòn đánh này chắc chắn trúng đích.",
-            "Trong thời gian nuốt chửng, mục tiêu rơi vào trạng thái Đứng Yên, đồng thời bản thân nhận Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế.",
-            "Sau khi kết thúc Nuốt Chửng, Naix tiến hóa, vĩnh viễn tăng Máu tối đa thêm 4% Máu tối đa cơ bản và Công vật lý thêm 4% Công vật lý cơ bản mỗi lần, cộng dồn tối đa 4 lần. Kỹ năng này không có hiệu lực với mục tiêu đang ở trạng thái Kiên Định hoặc Miễn khống chế."
-          ],
-          "upgrades": [
-            "Mỗi lần tăng Máu tối đa tăng lên 5% Máu tối đa cơ bản",
-            "Sát thương của 3 đợt đầu tăng lên 1.4*Công vật lý",
-            "Mỗi lần tăng Công vật lý tăng lên 6% Công vật lý cơ bản"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-81b9-a7d0-f534832847cf",
-      "slug": "puppet-butcher-sbut",
-      "name": "Puppet Butcher - SBut",
-      "attribute": "strength",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Nuốt Chửng",
-          "description": [
-            "Nuốt anh hùng địch có sát thương gây ra cao nhất phía trước vào bụng trong 6 giây, mỗi giây khiến mục tiêu mất Máu bằng (1250+0.04*Máu tối đa của Puppet Butcher). Trong thời gian này mục tiêu cũng chịu cả sát thương mà Puppet Butcher phải nhận, còn Puppet Butcher mỗi giây hồi (1250+0.04*Máu tối đa) Máu. Không tác dụng lên Boss. Sát thương kỹ năng có thể giết chết mục tiêu."
-          ],
-          "upgrades": [
-            "Thời gian nuốt tăng thêm 1 giây",
-            "Sát thương tăng lên 0.05*Máu tối đa",
-            "Thời gian nuốt tăng thêm 1 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Móc Thịt",
-          "description": [
-            "Ném móc kéo kẻ địch đầu tiên trúng phải về phía mình, gây (1300+1.5*Công vật lý) sát thương chuẩn và Choáng 2 giây."
-          ],
-          "upgrades": [
-            "Sát thương tăng lên 1.6*Công vật lý",
-            "Sát thương tăng lên 1.8*Công vật lý",
-            "Nếu kéo trúng phần lớn các loại phân thân hoặc vật triệu hồi thì tiêu diệt ngay lập tức"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Phân Thây",
-          "description": [
-            "Chém mục tiêu 5 lần, mỗi lần gây (450+1.2*Công vật lý) sát thương vật lý. Đòn cuối kéo mục tiêu lại gần, gây Choáng 1 giây. Trong lúc thi triển nhận Miễn khống chế. Không thể bị Né tránh."
-          ],
-          "upgrades": [
-            "Sát thương tăng lên 1.4*Công vật lý",
-            "Hiệu quả Hút máu của kỹ năng này gấp 3 lần",
-            "Thời gian Choáng tăng thêm 2 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Khiên Thịt",
-          "description": [
-            "Quấn mình bằng một lớp bông dày trong 6 giây, giảm sát thương nhận vào (trừ sát thương chuẩn) một lượng bằng (1230+1.5*Sức mạnh), tối thiểu vẫn nhận 1 sát thương. Đồng thời tăng 30 điểm hiệu suất hồi năng lượng khi bị thương và hiệu suất nhận năng lượng từ kỹ năng. Hiệu ứng không thể bị Giải trừ."
-          ],
-          "upgrades": [
-            "Giá trị giảm sát thương tăng lên 1.8*Sức mạnh",
-            "Thời gian duy trì tăng thêm 2 giây",
-            "Giá trị giảm sát thương tăng lên 2*Sức mạnh"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-817b-a3bd-e2584cd3f62f",
-      "slug": "abyss-lord",
-      "name": "Abyss Lord",
-      "attribute": "strength",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Cổng Vực Sâu",
-          "description": [
-            "Mở Cổng Vực Sâu trong 8 giây. Cứ mỗi 4 giây triệu hồi 2 lính vực sâu cấp 80 (Chiến binh và Cung thủ), kế thừa 75% chỉ số cơ bản của Abyss Lord. Đòn đánh thường của lính gây sát thương vật lý bằng 100% Công vật lý của chính tên lính đó và làm mục tiêu mất 80 Năng lượng. Lính tồn tại 10 giây, khi chết phát nổ gây (1600+1.35*Công vật lý) sát thương vật lý trong phạm vi nhỏ. Dùng lại kỹ năng sẽ làm mới thời gian tồn tại của cổng."
-          ],
-          "upgrades": [
-            "Thời gian tồn tại của Cổng Vực Sâu tăng thêm 4 giây",
-            "Sát thương nổ của lính tăng lên 1.5*Công vật lý",
-            "Vụ nổ của lính cũng gây hiệu ứng mất Năng lượng như đòn đánh thường"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Giáo Lửa Tà",
-          "description": [
-            "Triệu hồi một cây giáo lửa tà vào khu vực đông địch nhất, gây (2000+1*Công vật lý) sát thương vật lý và thiêu đốt mục tiêu, gây 800 sát thương mỗi giây trong 8 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.1*Công vật lý",
-            "Hệ số sát thương tăng lên 1.2*Công vật lý",
-            "Sát thương thiêu đốt nhận thêm 25% Công vật lý của Abyss Lord"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Lưỡi Đao Vực Sâu",
-          "description": [
-            "Cắm trường mâu xuống đất, tạo một rừng giáo tại khu vực đông địch nhất, hất tung kẻ địch trong vùng, gây (1600+1.1*Công vật lý) sát thương vật lý và Choáng 3 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.2*Công vật lý",
-            "Hệ số sát thương tăng lên 1.3*Công vật lý",
-            "Thời gian Choáng tăng thêm 1 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Hào quang",
-          "name": "Uy Áp Bá Chủ",
-          "description": [
-            "Giảm 10% Công vật lý của toàn bộ kẻ địch. Mỗi khi một kẻ địch chết, Abyss Lord nhận thêm 240 Công vật lý cho đến hết trận."
-          ],
-          "upgrades": [
-            "Giảm thêm 2.5% Công vật lý của toàn bộ kẻ địch",
-            "Giảm thêm 2.5% Công vật lý của toàn bộ kẻ địch",
-            "Mỗi kẻ địch chết tăng thêm 60 Công vật lý"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
     {
       "id": "37919b6f-d193-816b-b5f4-d0560e722b60",
       "slug": "mammoth",
@@ -405,7 +106,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-08-12",
+      "image": "images/heroes/mammoth.jpg"
     },
     {
       "id": "37919b6f-d193-81bc-b213-de3ef32a2518",
@@ -480,16 +183,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-09-23",
+      "image": "images/heroes/chaos-knight.jpg"
     },
     {
       "id": "37919b6f-d193-8023-98be-e2018a303ffa",
       "slug": "slaughterflower",
       "name": "Slaughterflower",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -545,73 +248,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Kỹ năng Thức Tỉnh - Rìu Xé Hồn",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Tên tiếng Anh: Soul Splitter Axe",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng Thức Tỉnh",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Lần thi triển đầu tiên của Sương Mù Ăn Mòn được kích hoạt sớm hơn, đồng thời gây thêm sát thương trúng độc bằng 1% Máu tối đa của Slaughterflower, tối đa gây thêm 1000 Sát thương trúng độc.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sương Mù Ăn Mòn hiện kéo dài thêm 5 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mọi sát thương trực tiếp mà Slaughterflower phải chịu sẽ được giảm đi một lượng bằng 0.5 × Sức mạnh.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -624,7 +261,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/slaughterflower.jpg"
     },
     {
       "id": "37a19b6f-d193-8049-b3b4-c90d39c5b411",
@@ -632,7 +271,7 @@
       "name": "Doomsday Envoy",
       "attribute": "strength",
       "tags": [
-        "awakening"
+        "next-patch-awakening"
       ],
       "skills": [
         {
@@ -777,7 +416,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/doomsday-envoy.jpg"
     },
     {
       "id": "37b19b6f-d193-8012-8eaf-ff15da65eb51",
@@ -860,16 +501,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/crimson-mars.jpg"
     },
     {
       "id": "39019b6f-d193-803b-a8d3-c7cb81757e38",
       "slug": "little",
       "name": "Little",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -924,68 +565,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Kỹ năng Thức Tỉnh - Gậy Hồi Âm",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: +27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: +15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: +20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: +70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: +47",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: +840",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng Thức Tỉnh",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Núi Lở giảm thời gian hồi chiêu, năng lượng nhận được đổi thành 120 điểm.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Núi Lở gây 3 đợt sát thương, uy lực tăng thêm 0.1 × Công vật lý.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Little miễn nhiễm Choáng, Đóng băng và Hoảng sợ, đồng thời tăng 10% ngưỡng bị ngắt chiêu.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -998,7 +578,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/little.jpg"
     },
     {
       "id": "3bb19b6f-d193-80f7-886b-eb2bc6a96918",
@@ -1075,16 +657,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/versatile-knight.jpg"
     },
     {
       "id": "3c019b6f-d193-80a7-b4f2-d43a048e6837",
       "slug": "axe-monarch",
       "name": "Axe Monarch",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -1139,68 +721,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Rìu Xẻ Núi",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Cơn Khát Chiến Tranh\" mỗi giây gây thêm sát thương chảy máu bằng 1 × Giáp vật lý, và thời gian hồi chiêu giảm xuống còn 9 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Axe Monarch được giảm 50% sát thương bạo kích vật lý phải chịu, \"Xoáy Phản Công\" không còn khoảng cách kích hoạt ngắn nhất và uy lực tăng thêm 2.5 × Giáp vật lý.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Axe Monarch giờ đây thực sự sẽ gầm rống! Axe Monarch phát ra tiếng gầm khiến kẻ địch xung quanh bị [Khiêu khích] và [Tận Thế] trong 3 giây, buộc phải tấn công Axe Monarch, và Giáp vật lý của Axe Monarch trong khoảng thời gian này sẽ được nhân đôi.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1213,7 +734,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/axe-monarch.jpg"
     },
     {
       "id": "3c019b6f-d193-8091-b732-f2e620179fd4",
@@ -1288,7 +811,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-06-30",
+      "image": "images/heroes/alchemist.jpg"
     },
     {
       "id": "3c019b6f-d193-80c8-8358-cd813933f55c",
@@ -1363,16 +888,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-06-04",
+      "image": "images/heroes/branco-bull.jpg"
     },
     {
       "id": "3c819b6f-d193-8033-9d4e-c7d8fc0997df",
       "slug": "bone-monarch",
       "name": "Bone Monarch",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -1427,68 +952,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức tỉnh - Bất Hủ Vương Nhẫn",
-          "depth": 0
-        },
-        {
-          "kind": "heading",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "heading",
-          "text": "Hiệu quả cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Bạo Kích\" còn gây cho mục tiêu (0.2*Công vật lý) sát thương thiêu đốt, sau khi trúng mục tiêu bị giảm 50% Hồi máu và hiệu suất hút máu, duy trì 5 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Bone Monarch sẽ chọn tất cả kẻ địch trong phạm vi kỹ năng làm mục tiêu của \"Phi Chùy\", nhưng phạm vi kỹ năng và uy lực giảm 30%; sau khi Trọng Sinh sẽ lập tức thi triển một lần \"Phi Chùy\".",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mỗi khi có 1 đồng đội tử vong, uy lực kỹ năng của \"Bạo Kích\" tăng 2.5%. (Cần kỹ năng tiến giai 3 có hiệu lực)",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1501,7 +965,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/bone-monarch.jpg"
     },
     {
       "id": "3c819b6f-d193-8132-9a6d-c29205646098",
@@ -1509,7 +975,6 @@
       "name": "Divine Bull",
       "attribute": "strength",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -1566,68 +1031,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Đại Địa Chi Chùy",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sát thương cộng thêm của Dư Chấn tăng lên 0.4 × Cường độ phép.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Divine Bull tăng thêm 20% Sức mạnh.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Phạm vi ảnh hưởng của Dư Chấn được mở rộng, đồng thời mỗi lần kích hoạt Dư Chấn có thể cộng dồn 20 điểm Giáp vật lý và Kháng phép, duy trì đến khi kết thúc trận chiến.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1640,7 +1044,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/divine-bull.jpg"
     },
     {
       "id": "3de19b6f-d193-8126-ba58-f3bca4d1fd9d",
@@ -1715,418 +1121,18 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "3de19b6f-d193-80c1-aa8b-f25ba29aa65d",
-      "slug": "legion-commander",
-      "name": "Legion Commander",
-      "attribute": "strength",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Cùng Ta, Quyết Đấu!",
-          "description": [
-            "Legion Commander càn quét toàn bộ chiến trường, lao tới tướng địch hiện có năng lượng cao nhất, khi chạm đất gây (1800+1.7*Công vật lý) sát thương vật lý và 0.5 giây Choáng cho kẻ địch xung quanh, sau đó phát động quyết đấu kéo dài 10 giây. Trong thời gian quyết đấu, cả hai bên nhận Tận Thế và bỏ qua các đơn vị khác để tấn công lẫn nhau. Nếu mục tiêu tử vong trong thời gian quyết đấu, Legion Commander sẽ nhận được 200 điểm năng lượng và tăng 10% công vật lý. Trong thời gian xung phong, Legion Commander sẽ nhận được Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế, kéo dài 1.5 giây."
-          ],
-          "upgrades": [
-            "Trong thời gian quyết đấu giảm 30% hồi máu và hiệu quả trị liệu nhận được của mục tiêu",
-            "Trong thời gian quyết đấu bản thân nhận 18 điểm tốc độ ra đòn và tốc độ hành động",
-            "Trong thời gian quyết đấu bản thân nhận Miễn khống chế; nếu đã học \"Khoảnh Khắc Dũng Khí\", đòn đánh thường sẽ biến thành \"Khoảnh Khắc Dũng Khí\" được giảm hồi chiêu và không thể bị né tránh"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Khoảnh Khắc Dũng Khí",
-          "description": [
-            "Tích lực vung chém về phía trước, đẩy lùi nhẹ kẻ địch xung quanh và gây (1700+1.5*Công vật lý) sát thương vật lý."
-          ],
-          "upgrades": [
-            "Kẻ địch bị trúng đích giảm 20% sát thương vật lý gây ra, kéo dài 5 giây",
-            "Hệ số sát thương tăng lên 1.6*Công vật lý",
-            "Kẻ địch bị trúng đích giảm thêm 20% sát thương vật lý gây ra cho bản thân, kéo dài 5 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Hạo Khí Trường Tồn",
-          "description": [
-            "Legion Commander giương cao quân kỳ trên chiến trường, đẩy lùi kẻ địch xung quanh và gây (2010+1*Công vật lý) sát thương vật lý, đồng thời tăng cho phe ta 15 điểm tốc độ ra đòn và tốc độ hành động, kéo dài 8.5 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.1*Công vật lý",
-            "Hệ số sát thương tăng lên 1.2*Công vật lý",
-            "Khi chiến kỳ tồn tại, kỹ năng của phe ta hồi năng lượng tăng 10%"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Đoàn Kết Một Lòng",
-          "description": [
-            "Mỗi khi phe ta có một tướng đồng minh sống sót, Legion Commander nhận 1 tầng Kiên Thủ: Đỡ đòn (250+0.1*Sức mạnh) sát thương, và mỗi giây hồi (200+0.1*Sức mạnh) điểm máu (Tối đa 4 tầng và không thể bị Giải trừ)."
-          ],
-          "upgrades": [
-            "Hệ số đỡ đòn tăng lên 0.15*Sức mạnh",
-            "Hệ số đỡ đòn tăng lên 0.2*Sức mạnh",
-            "Mỗi tầng Kiên Thủ cung cấp thêm 7.5% kháng hiệu ứng sát thương duy trì và 10% hồi năng lượng khi nhận sát thương"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-8198-ae0b-ee05b5be7c7e",
-      "slug": "gyrocopter",
-      "name": "Gyrocopter",
-      "attribute": "agility",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "",
-          "name": "Đả Kích Hạt Nhân Chiến Thuật",
-          "description": [
-            "Phóng tên lửa hạt nhân vào mục tiêu xa nhất trên chiến trường, gây (1600 + 1.3 × Công vật lý) Sát thương vật lý diện rộng."
-          ],
-          "upgrades": [
-            "Cấp 1: Kẻ địch trúng đòn bị Choáng 3 giây và giảm Giáp vật lý bằng (0.05 × Mẫn tiệp của Gyrocopter), kéo dài 7 giây.",
-            "Cấp 2: Hệ số sát thương tăng lên 1.4 × Công vật lý.",
-            "Cấp 3: Thả gói cứu thương tại khu vực đồng minh tập trung nhất, đồng minh hồi máu mỗi giây bằng (1 × Mẫn tiệp của Gyrocopter) và tăng Xuyên giáp vật lý bằng (0.05 × Mẫn tiệp của Gyrocopter), kéo dài 4.5 giây."
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Phi Đạn Hỏa Ngục",
-          "description": [
-            "Bắn tên lửa Địa Ngục vào mục tiêu xa nhất, gây (1200 + 0.7 × Công vật lý) Sát thương vật lý trong phạm vi nhỏ và gây Choáng 3 giây. Cấp trúng hiệu ứng Choáng tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Cấp 1: Trong thời gian Choáng, kẻ địch bị giảm Giáp vật lý bằng (0.03 × Mẫn tiệp của Gyrocopter).",
-            "Cấp 2: Bắn thêm 1 tên lửa, hệ số sát thương tăng lên 0.8 × Công vật lý.",
-            "Cấp 3: Thời gian Choáng tăng lên 4 giây."
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Súng Máy Gatling",
-          "description": [
-            "Máy bay lao qua đội hình địch, dùng súng máy quét bắn tất cả kẻ địch. Tổng cộng gây 12 lần sát thương. Mỗi lần sát thương gây (400 + 0.15 × Công vật lý) Sát thương vật lý và gây hiệu ứng Phản Ẩn trong 5 giây.",
-            "Kẻ địch bị quét còn nhận thêm (480 + 0.3 × Công vật lý) sát thương bỏng, đồng thời giảm 20% Hồi máu trong 5 giây. Trong lúc quét bắn, Gyrocopter ở trạng thái Không thể bị chọn làm mục tiêu và Miễn khống chế."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương quét bắn tăng thêm lên 0.25 × Công vật lý",
-            "Cấp 2: Năng lượng nhận từ kỹ năng tăng 50%, trong lúc quét bắn nhận được 20% Miễn giảm sát thương vật lý cuối cùng và 20% Miễn giảm sát thương phép cuối cùng, đồng thời cướp 15 điểm năng lượng của mục tiêu.",
-            "Cấp 3: Khi bắt đầu quét bắn nhận được (1800 + 0.5 × Công vật lý của Gyrocopter) lá chắn, kéo dài 10 giây."
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Đầu Đạn Xuyên Giáp",
-          "description": [
-            "Khi thi triển kỹ năng, mỗi anh hùng địch trên sân giúp tăng 8% uy lực kỹ năng (tối đa 120%)."
-          ],
-          "upgrades": [
-            "Cấp 1: Mức tăng uy lực tăng thêm 0.5%.",
-            "Cấp 2: Mức tăng uy lực tăng thêm 1.5%.",
-            "Cấp 3: Đơn vị triệu hồi của đối phương cũng được tính vào số mục tiêu."
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-8163-a608-ef737e28d88a",
-      "slug": "jim",
-      "name": "Jim",
-      "attribute": "agility",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Pháo Laser",
-          "description": [
-            "Đánh lui kẻ địch ở gần, gây (0.3*Công vật lý) sát thương vật lý và Choáng 0.5 giây, sau đó bắn tia laser chói lóa gây (1730+1.2*Công vật lý) sát thương vật lý."
-          ],
-          "upgrades": [
-            "Hệ số sát thương laser tăng lên 1.3*Công vật lý",
-            "Hệ số sát thương laser tăng lên 1.4*Công vật lý",
-            "Nếu đã học Hỏa Lực Đầy Đủ, chiêu cuối có thể kích nổ sớm Bom Liên Hoàn"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Thuốc Kích Thích",
-          "description": [
-            "Tiêm thuốc kích thích: hy sinh 20% Máu hiện tại, chuyển đòn đánh thường thành bắn 3 phát liên tiếp (hiệu quả hồi năng lượng của đòn thường giảm 30 điểm, mỗi phát sau giảm 10% uy lực). Đồng thời tăng 35 điểm Tốc độ hành động và Tốc độ ra đòn, 30% Giảm sát thương vật lý cuối cùng và Giảm sát thương phép cuối cùng, 450 điểm Công vật lý, kéo dài 6 giây và không thể bị Giải trừ."
-          ],
-          "upgrades": [
-            "Tăng thêm 100 điểm Công vật lý",
-            "Nhận Miễn khống chế trong trạng thái hưng phấn",
-            "Tăng thêm 150 điểm Công vật lý"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Hỏa Lực Đầy Đủ",
-          "description": [
-            "Đòn đánh thường gắn Bom Liên Hoàn lên mục tiêu, sau 8 giây tự nổ (tối đa 6 tầng), gây (1450+0.2*Công vật lý) × số tầng sát thương vật lý diện rộng. Kẻ địch mang Bom Liên Hoàn chết thì bom tự phát nổ."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.3*Công vật lý",
-            "Hệ số sát thương tăng lên 0.35*Công vật lý, đủ 6 tầng thì bom tự nổ",
-            "Đòn đánh thường chọn kẻ địch trong tầm có Máu hiện tại thấp nhất"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Nút Khẩn Cấp",
-          "description": [
-            "Mỗi khi sát thương nhận vào cộng dồn đạt 40%, hồi (250+0.03*Máu tối đa) Máu mỗi giây trong 4 giây."
-          ],
-          "upgrades": [
-            "Lượng hồi máu tăng thêm 150 điểm",
-            "Lượng hồi máu tăng thêm 200 điểm",
-            "Chỉ cần nhận sát thương bằng 30% Máu tối đa là kích hoạt hồi máu"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-81da-a7cf-fa4f924b193d",
-      "slug": "swordmaster-kenshin-syu",
-      "name": "Swordmaster Kenshin - SYu",
-      "attribute": "agility",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Kiếm Tâm Bất Diệt",
-          "description": [
-            "Đạt tới cảnh giới tối cao của kiếm đạo, chém liên tục anh hùng địch có năng lượng cao nhất 5 lần. Mỗi lần gây (1250+1*Công vật lý) sát thương vật lý trong phạm vi nhỏ và đốt 80 năng lượng.",
-            "Khi thi triển nhận Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế trong 3 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.1*Công vật lý",
-            "Hệ số sát thương tăng lên 1.2*Công vật lý",
-            "Khi sắp chết sẽ lập tức tung một lần Kiếm Tâm Bất Diệt rồi mới tử vong"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Bước Gió",
-          "description": [
-            "Lao tới tấn công anh hùng có Giáp vật lý thấp nhất, gây (1660+1.2*Công vật lý) sát thương vật lý. Trong thời gian thi triển, Swordmaster Kenshin Không thể bị chọn làm mục tiêu."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.3*Công vật lý",
-            "Hệ số sát thương tăng lên 1.4*Công vật lý",
-            "Sau khi thi triển nhận 50 Chính xác vật lý, 50 Xuyên giáp vật lý và 50 Sát thương bạo kích vật lý trong 8 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Phân Thân",
-          "description": [
-            "Tạo ra 2 phân thân để đánh lạc hướng đối thủ. Phân thân kế thừa 80% thuộc tính cơ bản của Swordmaster Kenshin và tồn tại tối đa 12 giây. Khi thi triển, Swordmaster Kenshin nhận Bất Tử và Không thể bị chọn làm mục tiêu trong 1 giây."
-          ],
-          "upgrades": [
-            "Phân thân kế thừa thêm 5% thuộc tính cơ bản",
-            "Khi thi triển tự Giải trừ hiệu ứng trên bản thân",
-            "Phân thân kế thừa thêm 10% thuộc tính cơ bản"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Lốc Kiếm",
-          "description": [
-            "Hóa thành cơn lốc kiếm mang sức mạnh hủy diệt, gây (1250+0.3*Công vật lý) sát thương vật lý lên kẻ địch xung quanh, tổng cộng 8 lần sát thương. Trong thời gian xoay nhận Miễn khống chế và 100% Giảm sát thương phép cuối cùng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.4*Công vật lý",
-            "Hệ số sát thương tăng lên 0.45*Công vật lý",
-            "Trong thời gian xoay nhận thêm 50% Giảm sát thương vật lý cuối cùng"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-81ee-89d0-c2c1629ff721",
-      "slug": "weaver",
-      "name": "Weaver",
-      "attribute": "agility",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "",
-          "name": "Tua Ngược Linh Hồn",
-          "description": [
-            "Điều khiển không gian, liên tục xuyên qua một khu vực.",
-            "Ưu tiên xuyên qua các điểm \"thu nhỏ không gian\".",
-            "Mỗi lần xuyên qua địch gây: (1120 + 1.2 × Công vật lý) Sát thương vật lý.",
-            "Hất nhẹ kẻ địch bị xuyên qua.",
-            "Không gây nhiều lần lên cùng một mục tiêu trong thời gian ngắn.",
-            "Loại bỏ một phần hiệu ứng bất lợi khi thi triển.",
-            "Để lại 4 côn trùng thời gian.",
-            "Sau khi kết thúc:",
-            "Côn trùng tấn công mục tiêu có % máu thấp nhất.",
-            "Mỗi con gây: (960 + 1.1 × Công vật lý) Sát thương vật lý.",
-            "Trong lúc xuyên qua nhận: Bất Tử, Không thể bị chọn làm mục tiêu, Miễn khống chế."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương xuyên qua tăng lên 1.3 × Công vật lý",
-            "Cấp 2: Sát thương côn trùng thời gian tăng lên 1.2 × Công vật lý",
-            "Cấp 3: Sát thương xuyên qua tăng lên 1.4 × Công vật lý"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Lướt Không Gian",
-          "description": [
-            "Vào trạng thái Ẩn thân, nhận Miễn khống chế và lao tới trước 2 lần.",
-            "Mỗi lần xuyên qua địch gây: (800 + 0.8 × Công vật lý) Sát thương vật lý.",
-            "Hất nhẹ mục tiêu.",
-            "Sau khi kết thúc:",
-            "+15 Tốc độ hành động",
-            "+15 Tốc độ ra đòn",
-            "Kéo dài 3 giây"
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương tăng lên 0.9 × Công vật lý",
-            "Cấp 2: Tốc độ hành động và Tốc độ ra đòn tăng lên 20 điểm",
-            "Cấp 3: Sát thương tăng lên 1.0 × Công vật lý"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Quay Ngược Thời Gian",
-          "description": [
-            "Trở về vị trí của 6 giây trước và hồi phục lượng Máu tương ứng thời điểm đó.",
-            "Có thể giải trừ hiệu ứng bất lợi trước khi thi triển.",
-            "Mỗi trận tối đa kích hoạt 2 lần.",
-            "Sau khi dùng:",
-            "Vĩnh viễn tăng: (320 + 0.1 × Công vật lý) Công vật lý.",
-            "Chỉ kích hoạt khi Máu 6 giây trước cao hơn Máu hiện tại. Nếu Máu hiện tại trên 20% Máu tối đa và lượng Máu mất trong 6 giây qua dưới 20% thì không thi triển.",
-            "Khi thi triển nhận Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế."
-          ],
-          "upgrades": [
-            "Cấp 1: Mỗi lần dùng tăng thêm 150 Công vật lý",
-            "Cấp 2: Hệ số cộng Công vật lý tăng lên 0.13",
-            "Cấp 3: Nếu chưa dùng đủ 2 lần, khi nhận sát thương chí tử sẽ giữ lại 1 Máu và hồi sinh 1 lần (tối đa 1 lần mỗi trận); sát thương chí tử đó không hồi năng lượng"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Bầy Côn Trùng",
-          "description": [
-            "Phóng côn trùng ra xung quanh.",
-            "Gây: (1200 + 1.1 × Công vật lý) Sát thương vật lý.",
-            "Giảm:",
-            "Giáp vật lý = (125 + 0.05 × Mẫn tiệp)",
-            "Phản Ẩn",
-            "Duy trì 6 giây."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương tăng lên 1.2 × Công vật lý",
-            "Cấp 2: Thời gian giảm giáp và Phản Ẩn tăng thêm 2 giây",
-            "Cấp 3: Hệ số Mẫn tiệp của hiệu ứng giảm giáp tăng lên 0.08"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/thorn.jpg"
     },
     {
       "id": "37919b6f-d193-80ae-af20-d1ff29a32fb4",
       "slug": "morphling",
       "name": "Morphling",
       "attribute": "agility",
-      "tags": [],
+      "tags": [
+        "next-week"
+      ],
       "skills": [
         {
           "slot": 1,
@@ -2205,7 +1211,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-11-04",
+      "image": "images/heroes/morphling.jpg"
     },
     {
       "id": "37a19b6f-d193-8094-baca-fa8034cc7c36",
@@ -2296,7 +1304,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-05-20",
+      "image": "images/heroes/sanguine.jpg"
     },
     {
       "id": "37b19b6f-d193-80df-ba1e-c598cfd0e8c6",
@@ -2377,7 +1387,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/python.jpg"
     },
     {
       "id": "37f19b6f-d193-80a3-bf79-d92f04f1992c",
@@ -2459,93 +1471,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "39d19b6f-d193-8073-b0fb-d17b19515836",
-      "slug": "phantom-assassin-reverse-blade-spa",
-      "name": "Phantom Assassin · Reverse Blade - SPA",
-      "attribute": "agility",
-      "tags": [
-        "anniversary"
-      ],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "",
-          "name": "Lốc Dao",
-          "description": [
-            "Phóng dao sắc bén vào kẻ địch quanh mình, gây (2050 + 1.9 × Công vật lý + 10% Máu tối đa mục tiêu (tối đa không vượt quá 6 × Công vật lý)) Sát thương vật lý, đồng thời khiến kẻ địch bị Cấm đánh thường, duy trì 5 giây."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương gia tăng tăng lên 2 × Công vật lý",
-            "Cấp 2: Thời gian Cấm đánh thường tăng thêm 1 giây",
-            "Cấp 3: Sát thương gia tăng tăng lên 2.1 × Công vật lý"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Phi Tiêu Choáng",
-          "description": [
-            "Đối với anh hùng có Mẫn tiệp cao nhất của kẻ địch ném ra một phi tiêu, gây (1630 + 1.7 × Công vật lý) Sát thương vật lý và khiến kẻ địch Choáng 3 giây. Cấp hiệu ứng Choáng tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương gia tăng tăng lên 1.9 × Công vật lý",
-            "Cấp 2: Thời gian Choáng tăng thêm 1 giây",
-            "Cấp 3: Sát thương gia tăng tăng lên 2.1 × Công vật lý"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Đột Kích Bóng Tối",
-          "description": [
-            "Lướt đến bên cạnh anh hùng địch có Mẫn tiệp cao nhất, gây 3 đoạn (1200 + 1 × Công vật lý) Sát thương vật lý, đồng thời bản thân nhận Miễn khống chế, và tăng 30 điểm Tốc độ hành động cùng 30 điểm Tốc độ ra đòn, duy trì 6 giây. Khi giải phóng Đột Kích Bóng Tối, bản thân nhận Bất Tử, Miễn khống chế và Không thể bị chọn làm mục tiêu."
-          ],
-          "upgrades": [
-            "Cấp 1: Sát thương gia tăng tăng lên 1.2 × Công vật lý",
-            "Cấp 2: Bản thân tăng Tốc độ hành động và Tốc độ ra đòn thêm 10 điểm",
-            "Cấp 3: Thời gian bản thân tăng ích tăng thêm 2 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Bóng Ma Vô Hình",
-          "description": [
-            "Vào trạng thái ảo ảnh, bản thân nhận Không thể bị chọn làm mục tiêu, và tăng 140 điểm Né tránh vật lý, duy trì 7 giây. Trong trạng thái ảo ảnh, ngoại trừ Lốc Dao, mỗi lần thứ 2 gây sát thương sẽ kích hoạt đòn chí mạng, nhất định bạo kích và đòn tấn công này có thêm 60% Sát thương bạo kích vật lý. Mỗi lần vào trận, tướng tự vào trạng thái ảo ảnh 3 giây. Khi giải phóng Bóng Ma Vô Hình, bản thân nhận Bất Tử, Miễn khống chế và Không thể bị chọn làm mục tiêu."
-          ],
-          "upgrades": [
-            "Cấp 1: Đòn chí mạng tăng Sát thương bạo kích vật lý thêm 10%",
-            "Cấp 2: Đòn chí mạng tăng Sát thương bạo kích vật lý thêm 10%",
-            "Cấp 3: Thời gian trạng thái ảo ảnh tăng thêm 3 giây"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": "2025-10-14",
+      "image": "images/heroes/serpent.jpg"
     },
     {
       "id": "3bb19b6f-d193-8064-b829-cdbb66960795",
       "slug": "lil-deer",
       "name": "Lil' Deer",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -2600,68 +1535,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Trượng Chữa Lành Rừng Sâu",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mục tiêu của [Mê Hoặc] tăng lên thành 3.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Đòn đánh thường sẽ biến thành [Phóng Lao], thời gian hồi chiêu rút ngắn, Năng lượng nhận được thành 120 điểm, và uy lực sẽ tăng lên dựa theo khoảng cách giữa Lil' Deer và kẻ địch.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "[Hồi Phục] hiện tại sẽ tiến hành thêm 4 đợt trị liệu, lượng trị liệu của các đợt thêm này giảm 50%.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -2674,7 +1548,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/lil-deer.jpg"
     },
     {
       "id": "3bb19b6f-d193-8099-b911-db54d4298fa6",
@@ -2682,7 +1558,6 @@
       "name": "Selena",
       "attribute": "agility",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -2739,68 +1614,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Vòng Trăng Bạc",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Lưỡi Trăng\" số lần nảy tăng lên thành 5 lần.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Lời Cầu Trăng\" tăng thêm cho toàn đội lượng Công vật lý tương đương 3% Công vật lý của Selena.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sau khi thi triển \"Ánh Trăng\" hoặc \"Nguyệt Thực\" sẽ nhận được 3 giây không thể bị [Giải trừ] của 50% miễn giảm Sát thương vật lý cuối cùng, miễn giảm Sát thương phép cuối cùng và 30% kháng sát thương duy trì, đồng thời mỗi giây gây 1.2 × Công vật lý Sát thương vật lý cho khu vực xung quanh.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -2813,7 +1627,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/selena.jpg"
     },
     {
       "id": "3bb19b6f-d193-80ce-9101-c12d9a107cca",
@@ -2890,7 +1706,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/valkyrie.jpg"
     },
     {
       "id": "3bb19b6f-d193-8052-a98e-cd29280dd60b",
@@ -2967,16 +1785,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-12-05",
+      "image": "images/heroes/spirit-of-ashes.jpg"
     },
     {
       "id": "3c019b6f-d193-80c4-aefa-c67819074b7a",
       "slug": "phantom-assassin",
       "name": "Phantom Assassin",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -3031,68 +1849,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Liệt Ảnh Song Phong",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Đột Kích Bóng Ma\" tăng thêm 30% Công vật lý và thời gian duy trì hiệu ứng của \"Đột Kích Bóng Ma\" nâng cấp cấp 2 tăng lên thành 6 giây. (Cần kỹ năng nâng cấp cấp 2 có hiệu lực).",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Mờ Ảo\" giúp Phantom Assassin nhận được 3 lần siêu né tránh, siêu né tránh có thể 100% né tránh 1 lần sát thương trực tiếp bất kỳ, mỗi khi tiêu hao 1 lần siêu né tránh nhận được 100 điểm Năng lượng.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trong thời gian \"Đột Kích Bóng Ma\", tất cả đòn đánh thường đều chắc chắn bạo kích.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -3105,16 +1862,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/phantom-assassin.jpg"
     },
     {
       "id": "3c819b6f-d193-8030-ac75-d2bc602cc6fa",
       "slug": "soul-guard",
       "name": "Soul Guard",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -3169,68 +1926,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Kính Ngục Ma Phong",
-          "depth": 0
-        },
-        {
-          "kind": "heading",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "heading",
-          "text": "Hiệu quả cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Thời gian tung khi vào sân của \"Ảo Ảnh\" được đẩy sớm, đồng thời giảm thời gian hồi chiêu. Khi ảo ảnh ở trên sân, Soul Guard nhận 25% giảm sát thương vật lý cuối cùng và giảm sát thương phép cuối cùng.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Ngăn Cách Linh Hồn\" khi hoán đổi linh hồn nhận [Không thể bị chọn làm mục tiêu] và [Miễn khống chế], đồng thời trộm 100 điểm Mẫn tiệp và toàn bộ Năng lượng của kẻ địch.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Ở trạng thái ác ma, Năng lượng nhận được từ đòn đánh thường không còn bị giảm, đồng thời lập tức sục sôi 3 tầng Máu Ác Ma.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -3243,16 +1939,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-09-05",
+      "image": "images/heroes/soul-guard.jpg"
     },
     {
       "id": "3c819b6f-d193-817e-a082-c58d673b0f7c",
       "slug": "swordmaster",
       "name": "Swordmaster",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -3307,142 +2003,6 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Nanh Lửa (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Swordmaster nhận thêm 10% Mẫn tiệp, đồng thời hiệu ứng Miễn khống chế và Giảm sát thương phép cuối cùng của \"Cơn Lốc Kiếm\" sẽ duy trì thêm 2 giây sau khi \"Cơn Lốc Kiếm\" kết thúc.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Cột Hồi Máu\" mỗi giây đính kèm thêm lượng hồi phục bằng 3% Máu tối đa của mục tiêu.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Chém Vô Địch\" mỗi nhát chém chuyển thành sát thương phạm vi.",
-          "depth": 0
-        }
-      ],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "40e19b6f-d193-80d4-af15-d510ba8ebc8a",
-      "slug": "flame-lizard",
-      "name": "Flame Lizard",
-      "attribute": "intelligence",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Cay Nồng",
-          "description": [
-            "Flame Lizard nuốt một miếng ớt đỏ lớn, tức thì nổi giận đùng đùng, vào trạng thái Cay Nồng, tăng 35% cường độ phép đồng thời mở rộng phạm vi tấn công của \"Phun Lửa Dữ Dội\", kéo dài 14 giây. Ngay sau đó hất văng và gây Choáng kẻ địch lân cận 2 giây, gây cho chúng (1500+1.6*Cường độ phép) sát thương phép. Sau khi vào trạng thái Cay Nồng, Flame Lizard lập tức xóa thời gian hồi chiêu của \"Phun Lửa Dữ Dội\" và kỹ năng kế tiếp chắc chắn là \"Phun Lửa Dữ Dội\" (cần mở khóa \"Phun Lửa Dữ Dội\"). Trong trạng thái Cay Nồng, Flame Lizard không thể thi triển chiêu cuối."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.7*Cường độ phép",
-            "Trong trạng thái Cay Nồng bản thân nhận Miễn khống chế và Kiên Định, đồng thời tăng 60 điểm bạo kích phép",
-            "Hệ số sát thương tăng lên 1.8*Cường độ phép"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Phun Lửa Dữ Dội",
-          "description": [
-            "Flame Lizard liên tục phun lửa cuồn cuộn về phía trước, đẩy lùi nhẹ kẻ địch trong phạm vi và gây 4 lần (900+0.5*Cường độ phép) sát thương phép. Mỗi lần gây sát thương đều gắn cho mục tiêu 1 tầng thiêu đốt, làm giảm (40+0.03*Trí lực) kháng phép, 3 điểm tốc độ ra đòn và tốc độ hành động, kéo dài 12 giây, cộng dồn tối đa 5 tầng, khi cộng dồn sẽ làm mới thời gian duy trì."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.55*Cường độ phép",
-            "Hệ số sát thương tăng lên 0.65*Cường độ phép",
-            "Lần sát thương thứ 4 còn gắn thêm trạng thái \"Cháy Giòn\"; khi mục tiêu mang trạng thái này bị Choáng, Flame Lizard gây thêm sát thương phép bằng 7.5% máu tối đa của kẻ địch, trong trạng thái Cay Nồng gây gấp đôi, tối đa gây thêm (2*Cường độ phép) sát thương"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Quét Đuôi",
-          "description": [
-            "Khi có kẻ địch đến gần, Flame Lizard quất chiếc đuôi lực lưỡng đánh văng kẻ địch xung quanh ra xa, đồng thời gây Choáng 3.5 giây và gây (1300+0.9*Cường độ phép) sát thương phép. Kỹ năng này không thể bị né tránh."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.95*Cường độ phép",
-            "Hệ số sát thương tăng lên 1*Cường độ phép",
-            "Trong trạng thái Cay Nồng, kỹ năng này chắc chắn bạo kích"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Tái Sinh",
-          "description": [
-            "Cơ thể của Flame Lizard có khả năng tái sinh cực mạnh, càng đánh càng hăng. Mỗi khi chịu sát thương sẽ kích hoạt 1 tầng hiệu ứng hồi máu, mỗi giây hồi (100+0.08*Trí lực) máu, kéo dài 8 giây, cộng dồn tối đa 10 tầng, khi cộng dồn sẽ làm mới thời gian duy trì."
-          ],
-          "upgrades": [
-            "Khi máu dưới 40%, lập tức nhận 3 tầng hiệu ứng hồi máu (không vượt quá số tầng tối đa)",
-            "Hệ số hồi phục tăng lên 0.1*Trí lực",
-            "Mỗi lần chịu sát thương có 50% xác suất nhận thêm 1 tầng hiệu ứng hồi máu (không vượt quá số tầng tối đa)"
-          ]
-        }
-      ],
       "awakening": [],
       "baseStats": {
         "hp": null,
@@ -3456,7 +2016,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/swordmaster.jpg"
     },
     {
       "id": "37919b6f-d193-8191-8399-ca41bceecffc",
@@ -3533,7 +2095,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-07-22",
+      "image": "images/heroes/frost-dragon.jpg"
     },
     {
       "id": "37919b6f-d193-81b5-b9d5-e962f8b1ba07",
@@ -3608,123 +2172,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "37919b6f-d193-81f8-b19a-da28ba900864",
-      "slug": "chen",
-      "name": "Chen",
-      "attribute": "intelligence",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "",
-          "name": "Triệu Hồi Thánh Quang",
-          "description": [
-            "Chen triệu hồi một đồng minh quay trở lại chiến trường.",
-            "Ưu tiên anh hùng có số lần bị triệu hồi ít nhất; nếu bằng nhau sẽ chọn người chết sớm nhất.",
-            "Một anh hùng có thể được triệu hồi nhiều lần trong một trận, nhưng không thể tồn tại đồng thời hai bản thể.",
-            "Đồng minh được triệu hồi nhận:",
-            "Sinh Mệnh = (50 + Trí Lực của Chen / 40)% Máu gốc (tối đa 100%).",
-            "15% Giảm sát thương vật lý cuối cùng.",
-            "15% Giảm sát thương phép cuối cùng.",
-            "10% Kháng sát thương duy trì.",
-            "Hiệu ứng kéo dài 10 giây.",
-            "Chen hồi (2 × Cường độ phép) Máu.",
-            "Đại chiêu và hiệu ứng tử vong của một số anh hùng được triệu hồi sẽ không kích hoạt.",
-            "Nếu Chen chết, đơn vị được triệu hồi cũng chết theo.",
-            "Khi bắt đầu trận đấu:",
-            "Tăng 30% Sức mạnh, Nhanh nhẹn và Trí lực.",
-            "Tăng 15 Tốc độ hành động và 15 Tốc độ ra đòn.",
-            "Hiệu ứng mất khi có đồng minh tử trận."
-          ],
-          "upgrades": [
-            "Cấp 1: Khi không có đồng minh tử trận, lượng tăng Sức mạnh, Nhanh nhẹn và Trí lực tăng thêm 5%.",
-            "Cấp 2: Đồng minh được triệu hồi nhận thêm 5% Giảm sát thương vật lý cuối cùng và Giảm sát thương phép cuối cùng.",
-            "Cấp 3: Đồng minh được triệu hồi nhận thêm 5% Kháng sát thương duy trì."
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Thần Thánh Hộ Phù",
-          "description": [
-            "Ban Thánh Phù cho đồng minh có tỷ lệ Máu thấp nhất.",
-            "Tăng 240 Giáp vật lý và 160 Kháng phép.",
-            "Hồi (1600 + 0.15 × Cường độ phép) Máu mỗi giây trong 8 giây."
-          ],
-          "upgrades": [
-            "Cấp 1: Đồng minh được tăng thêm (0.08 × Trí lực của Chen) Giáp vật lý và Kháng phép.",
-            "Cấp 2: Hệ số hồi máu duy trì tăng lên 0.2 × Cường độ phép.",
-            "Cấp 3: Khi hiệu ứng kết thúc, nếu mục tiêu còn dưới 70% Máu tối đa, lập tức hồi (1.2 × Cường độ phép) Máu."
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Thánh Linh Cảm Hóa",
-          "description": [
-            "Chen dùng Thánh Quang cảm hóa kẻ địch.",
-            "Mê Hoặc tối đa 1 anh hùng địch và tối đa 3 đơn vị triệu hồi trong 4 giây.",
-            "Đơn vị bị Mê Hoặc nhận:",
-            "(800 + 0.1 × Cường độ phép của Chen) Công vật lý.",
-            "+50 Tốc độ hành động.",
-            "+50 Tốc độ ra đòn.",
-            "Đồng thời mất 8% Máu tối đa mỗi giây.",
-            "Sát thương tối đa không vượt quá 5 × Cường độ phép của Chen.",
-            "Tỷ lệ trúng hiệu ứng Mê Hoặc tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Cấp 1: Có thể Mê Hoặc tối đa 4 đơn vị triệu hồi.",
-            "Cấp 2: Thời gian Mê Hoặc tăng thêm 1 giây.",
-            "Cấp 3: Có thể Mê Hoặc tối đa 6 đơn vị triệu hồi; đơn vị triệu hồi bị Mê Hoặc vĩnh viễn và không còn nhận sát thương duy trì."
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Khảo Nghiệm Trung Thành",
-          "description": [
-            "Dùng Thánh Quang trừng phạt kẻ địch.",
-            "Gây (2100 + 1.6 × Cường độ phép) Sát thương phép.",
-            "Giảm 25 Tốc độ hành động và 25 Tốc độ ra đòn trong 4 giây.",
-            "Nếu mục tiêu có đơn vị triệu hồi trên sân:",
-            "Gây thêm (2500 + 1.8 × Cường độ phép) Sát thương phép lên kẻ triệu hồi.",
-            "Gây Choáng 4 giây.",
-            "Ưu tiên chọn mục tiêu là anh hùng có triệu hồi.",
-            "Khi sử dụng kỹ năng, Chen nhận trạng thái: Bất Tử, Không thể bị chọn làm mục tiêu, Miễn khống chế."
-          ],
-          "upgrades": [
-            "Cấp 1: Hệ số sát thương cơ bản tăng lên 1.8 × Cường độ phép.",
-            "Cấp 2: Thời gian Choáng và thời gian giảm Tốc độ hành động, Tốc độ ra đòn tăng thêm 1 giây.",
-            "Cấp 3: Sát thương lên kẻ triệu hồi luôn chí mạng, tăng lên 2 × Cường độ phép và bỏ qua 50% Kháng phép."
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": "2025-06-10",
+      "image": "images/heroes/gemini.jpg"
     },
     {
       "id": "39d19b6f-d193-80e1-86f8-ec084be6090e",
       "slug": "storm-mage",
       "name": "Storm Mage",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -3779,68 +2236,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Kỹ năng Thức Tỉnh - Thánh Trượng Trảm Thiên (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: +20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: +27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: +15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: +570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: +67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: +185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng Thức Tỉnh",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Nếu \"Mũi Tên Bí Pháp\" đã đột phá đến bậc 3, thì mỗi khi Storm Mage gây bạo kích phép, 100% triệu hồi 1 mũi tên bí pháp.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Hiện tại \"Hào Quang Bí Ẩn\" và \"Ấn Cổ Xưa\" sẽ tung thêm một lần lên một kẻ địch ngẫu nhiên gần mục tiêu (ưu tiên tướng); lần tung thêm bị giảm 15% uy lực.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Khi vào chiến đấu, nhận lá chắn bằng 50% Máu tối đa (giá trị lá chắn tối đa 17.500 điểm), duy trì đến khi chiến đấu kết thúc và không thể bị Giải trừ. Trong thời gian lá chắn tồn tại, mỗi giây nhận 20 điểm Năng lượng.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -3853,14 +2249,18 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-09-26",
+      "image": "images/heroes/storm-mage.jpg"
     },
     {
       "id": "37919b6f-d193-81de-bdd8-f5d885ff18d7",
       "slug": "dome",
       "name": "Dome",
       "attribute": "intelligence",
-      "tags": [],
+      "tags": [
+        "latest"
+      ],
       "skills": [
         {
           "slot": 1,
@@ -3937,7 +2337,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-11-04",
+      "image": "images/heroes/dome.jpg"
     },
     {
       "id": "3c819b6f-d193-810a-bea4-d91b9edf4381",
@@ -3945,7 +2347,7 @@
       "name": "Zeus",
       "attribute": "intelligence",
       "tags": [
-        "awakening"
+        "next-patch-awakening"
       ],
       "skills": [
         {
@@ -4075,7 +2477,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/zeus.jpg"
     },
     {
       "id": "3f919b6f-d193-813a-9fc9-cb33d97e3db7",
@@ -4152,7 +2556,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/lich-queen.jpg"
     },
     {
       "id": "37b19b6f-d193-80c7-8102-ee49887d54cc",
@@ -4243,16 +2649,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/bryrona.jpg"
     },
     {
       "id": "37a19b6f-d193-80f0-b884-dafed4c88195",
       "slug": "sorcerer",
       "name": "Sorcerer",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -4315,43 +2721,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Kỹ năng Thức Tỉnh - Gậy Phép Tà Niệm",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Tên tiếng Anh: Staff of Malevolence",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị (Lv.25): Sức mạnh 20, Trí lực 27, Mẫn tiệp 15, Máu tối đa 570, Công vật lý 67, Cường độ phép 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng Thức Tỉnh",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Lời Nguyền Bóng Tối sẽ có hiệu lực với toàn bộ đơn vị trong một phạm vi lấy mục tiêu làm trung tâm.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sorcerer giờ đây sẽ triệu hồi cùng lúc 2 Địa Ngục Hỏa, đồng thời có thể tồn tại nhiều Địa Ngục Hỏa cùng lúc, nhưng Máu của mỗi Địa Ngục Hỏa chỉ còn 66% so với ban đầu.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mỗi con trong 2 Địa Ngục Hỏa được triệu hồi nhận 33% Miễn giảm sát thương phép cuối cùng và 33% Miễn giảm sát thương vật lý cuối cùng.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -4364,7 +2734,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/sorcerer.jpg"
     },
     {
       "id": "3f919b6f-d193-81d3-b70c-dbb28dde8116",
@@ -4441,87 +2813,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "3c019b6f-d193-801d-98cb-d642abacee72",
-      "slug": "visage",
-      "name": "Visage",
-      "attribute": "intelligence",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Áo Choàng Người Gác Mộ",
-          "description": [
-            "Visage đứng yên duy trì thi triển phép một khoảng thời gian, trong quá trình thi triển bản thân nhận Miễn khống chế, đồng thời gắn lá chắn bằng (4000+2.5*Trí lực của Visage) cho các tướng đồng minh khác. Lá chắn này chỉ có thể cản 80% sát thương, sát thương mà lá chắn đã cản sẽ chuyển sang Visage, gây ra sát thương cùng loại có uy lực bằng với sát thương đã cản. Cuối cùng Visage sẽ phản công kẻ địch có tích lũy sát thương đầu ra cao nhất, gây (1300+1.4*Cường độ phép + tổng sát thương lá chắn đã cản cho phe ta) sát thương chuẩn.",
-            "Trong thời gian Chiêu cuối, nếu Visage đã học Giáp Vảy Rồng, sẽ trực tiếp nhận được số tầng vảy rồng cao nhất. Trong thời gian Chiêu cuối, Visage có thể cản 1 lần sát thương chí mạng và lập tức tung phản công. Nếu có kẻ địch có Máu thấp hơn 25%, sẽ thi triển hiệu ứng Đoạt Hồn lên kẻ đó, mỗi giây gây (1.5*Trí lực của Visage) sát thương duy trì và giảm 50% hiệu suất Hồi máu và Hút máu của kẻ đó. Nếu kẻ địch bị Đoạt Hồn tử vong, sẽ lập tức bị kéo xuống địa ngục, không thể kích hoạt hiệu ứng cận kề cái chết."
-          ],
-          "upgrades": [
-            "Lượng lá chắn Visage cung cấp cho phe ta tăng thêm 500 điểm",
-            "Hệ số Cường độ phép của sát thương phản công tăng lên 1.6",
-            "Hệ số Trí lực của lá chắn Visage cung cấp cho phe ta tăng lên 3"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Triệu Hồi Rồng Con",
-          "description": [
-            "Visage triệu hồi một con rồng nhỏ tại vị trí tướng địch xa nhất, rồng nhỏ mang Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế. Đòn đánh thường của rồng nhỏ gây (1*Cường độ phép của rồng nhỏ) sát thương phép và gây Choáng 0.3 giây. Rồng nhỏ kế thừa 60% thuộc tính cơ bản của Visage và tồn tại tối đa 10 giây; lúc sắp chết sẽ phát nổ, gây (1.5*Cường độ phép của rồng nhỏ) sát thương phép và Choáng 3 giây lên kẻ địch trong phạm vi. Cấp chính xác của hiệu ứng Choáng tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Thuộc tính rồng nhỏ kế thừa từ Visage tăng 10%",
-            "Hệ số Cường độ phép của đòn đánh thường của rồng nhỏ tăng lên 1.2",
-            "Thuộc tính rồng nhỏ kế thừa từ Visage tăng 20%"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Thu Hồn",
-          "description": [
-            "Khi kẻ địch và đồng đội trên chiến trường mất Máu, Visage sẽ thu thập linh hồn và lưu trữ trong Hồn Khí. Mỗi khi một tướng địch bất kỳ tích lũy mất 35% Máu tối đa, hoặc một tướng phe ta bất kỳ tích lũy mất 50% Máu tối đa, sẽ tăng một tầng Hồn Khí. Mỗi tầng Hồn Khí duy trì 6 giây, số tầng càng cao, đòn đánh thường của Visage càng mạnh:",
-            "1 tầng: đòn đánh thường biến thành (1700+1.1*Cường độ phép) sát thương phép.",
-            "2 tầng: uy lực đòn đánh thường tăng thêm 1.5*Trí lực, đồng thời mỗi đòn đánh thường tăng cho bản thân 25 điểm Tốc độ hành động và Tốc độ ra đòn, duy trì 6 giây (không thể cộng dồn).",
-            "3 tầng: đòn đánh thường nảy thêm một lần.",
-            "Mỗi tầng Hồn Khí còn tăng 15 cấp Hút máu cho Visage. Đòn đánh thường sau khi cường hóa vẫn có thể hút máu."
-          ],
-          "upgrades": [
-            "Hệ số Cường độ phép của đòn đánh thường ở 1 tầng Hồn Khí tăng lên 1.3",
-            "Hệ số Trí lực của đòn đánh thường ở 2 tầng Hồn Khí tăng lên 1.8",
-            "Thời gian duy trì của mỗi tầng Hồn Khí tăng 2 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Giáp Vảy Rồng",
-          "description": [
-            "Visage dùng vảy rồng để bảo vệ bản thân, mỗi tầng vảy rồng tăng (30+0.03*Trí lực) điểm Giáp vật lý và (30+0.03*Trí lực) điểm Kháng phép. Khi vào sân, Visage có 1 tầng vảy rồng không thể bị phá vỡ, và cứ mỗi 6 giây sẽ tăng thêm 1 tầng. Cần 4 lần sát thương trực tiếp để phá vỡ 1 tầng vảy rồng. Tối đa 4 tầng."
-          ],
-          "upgrades": [
-            "Giáp vật lý và Kháng phép mỗi tầng vảy rồng cung cấp tăng thêm 15 điểm",
-            "Hệ số Trí lực của Giáp vật lý và Kháng phép mỗi tầng vảy rồng cung cấp tăng lên 0.05",
-            "Số lần sát thương cần để phá vỡ 1 tầng vảy rồng tăng lên 5 lần"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": "2023-12-26",
+      "image": "images/heroes/necromancer.jpg"
     },
     {
       "id": "37919b6f-d193-80f5-9b0f-e36577a3cff1",
@@ -4596,7 +2890,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-09-01",
+      "image": "images/heroes/explosive-expert.jpg"
     },
     {
       "id": "3bb19b6f-d193-80a4-bec3-e311241cdc43",
@@ -4604,7 +2900,6 @@
       "name": "Queen of Pain",
       "attribute": "intelligence",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -4661,68 +2956,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Đoản Đao Đau Đớn",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Phi Tiêu Độc\" sẽ phóng thêm vào 1 mục tiêu.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sau khi thi triển \"Tiếng Thét\" kết thúc sẽ nhận được 20% Né tránh phép thuật, duy trì 5 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Tướng nam tấn công trực tiếp trúng Queen of Pain có 10% xác suất bị [Mê Hoặc] trong 3 giây.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -4735,7 +2969,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/queen-of-pain.jpg"
     },
     {
       "id": "37f19b6f-d193-80c3-b0b5-dc09a82bdcbb",
@@ -4810,82 +3046,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "3f919b6f-d193-8155-932a-f24f5179c7e9",
-      "slug": "batrider",
-      "name": "Batrider",
-      "attribute": "intelligence",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Cảm Ứng Gông Cùm",
-          "description": [
-            "Batrider bắt đầu bay lên không trung và bay về phía kẻ địch xa bản thân nhất, trong thời gian bay tăng 200 điểm né tránh vật lý và 60% né tránh phép, đồng thời nhận Miễn khống chế và Kiên Định. Trên đường bay ném cầu lửa vào kẻ địch ngẫu nhiên, ném tối đa 7 quả cầu lửa, mỗi quả cầu lửa gây (2400+1.2*Cường độ phép) sát thương phép. Khi bay về, Batrider bắt 1 tướng địch gần đó (kẻ địch ở trạng thái Bất Tử, Tàng hình, Không thể bị chọn làm mục tiêu, Miễn khống chế hoặc Kiên Định không thể bị bắt), trói và kéo về phía trước vị trí xuất phát. Mục tiêu sau khi được giải phóng, nhận thêm 4 giây Choáng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.3*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.4*Cường độ phép",
-            "Sau khi thi triển Cảm Ứng Gông Cùm nhận thêm 40% giảm sát thương vật lý cuối cùng và giảm sát thương phép cuối cùng, kéo dài 8 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Hỏa Diễm Xung Kích",
-          "description": [
-            "Batrider phun lửa về phía trước, đẩy lùi kẻ địch trong phạm vi và gây (1600+1.3*Cường độ phép) sát thương phép, kẻ địch chịu sát thương bị giảm 40% hồi máu và hiệu quả trị liệu nhận được, kéo dài 5 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.4*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.5*Cường độ phép",
-            "Hiệu quả giảm hồi máu và trị liệu nhận được tăng thêm 10%"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Dầu Dính Nhớt",
-          "description": [
-            "Batrider ném thùng dầu về phía trước, gắn 1 tầng Dầu Dính Nhớt cho kẻ địch trong phạm vi, kéo dài 18 giây, cộng dồn tối đa 3 tầng và khi cộng dồn sẽ làm mới thời gian duy trì. Mỗi tầng giảm 10 điểm tốc độ hành động và tốc độ ra đòn của mục tiêu. Kẻ địch có dính dầu khi bị cầu lửa Cảm Ứng Gông Cùm, Hỏa Diễm Xung Kích hoặc Bom Điều Khiển Từ Xa của Batrider đánh trúng sẽ bén lửa, khiến kẻ địch chịu thiêu đốt kéo dài 6 giây. Mỗi tầng dầu khi cháy gây (800+0.05*Cường độ phép) sát thương thiêu đốt mỗi giây. Bén lửa không tiêu hao dầu. Nhiều lần bén lửa tạo ra thiêu đốt có thể có hiệu lực đồng thời, tính giờ độc lập, bội số mỗi lần thiêu đốt được xác định khi kích hoạt. Dầu và thiêu đốt đều có thể bị Giải trừ."
-          ],
-          "upgrades": [
-            "Số tầng cộng dồn tối đa của Dầu Dính Nhớt tăng lên 5 tầng, và mỗi lần cộng dồn sẽ cộng dồn thêm 1 tầng",
-            "Thời gian cháy của Dầu Dính Nhớt tăng lên 8 giây",
-            "Hệ số sát thương thiêu đốt tăng lên 0.08*Cường độ phép"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Bom Điều Khiển Từ Xa",
-          "description": [
-            "Batrider thả bom điều khiển từ xa vào vị trí kẻ địch tập trung đông nhất, bom nổ sau khoảng 1.5 giây, gây (1600+1.2*Cường độ phép) sát thương phép cho kẻ địch trong phạm vi hình tròn tâm nổ và khiến kẻ địch bị Choáng 3 giây. Bom nổ còn khiến kẻ địch bị hất văng theo hướng ra xa tâm nổ. Cấp độ trúng hiệu ứng Choáng tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.3*Cường độ phép",
-            "Bán kính nổ của bom điều khiển từ xa tăng 50 yard",
-            "Thời gian cơ bản của Choáng tăng thêm 1 giây"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": "2024-11-26",
+      "image": "images/heroes/fantasy-venerable.jpg"
     },
     {
       "id": "3c019b6f-d193-804b-bd25-d3d4f87920f3",
@@ -4960,7 +3123,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/eye-of-watcher.jpg"
     },
     {
       "id": "37f19b6f-d193-80e0-9e47-d75ca57e9d48",
@@ -5045,16 +3210,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-09-17",
+      "image": "images/heroes/dark-savant.jpg"
     },
     {
       "id": "44119b6f-d193-8199-890c-f69534cd3dfd",
       "slug": "dark-knight",
       "name": "Dark Knight",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -5109,68 +3274,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Nỗi Đau Băng Giá (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sát thương chuyển hóa tối đa của \"Khiên Hồi Máu\" tăng thêm 0.2*Máu tối đa của Dark Knight",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Khi Dark Knight trên sân, hiệu quả hồi máu và hút máu của địch giảm 20%",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Khi Máu của Dark Knight dưới 30%, tiêu hao 500 năng lượng để nhận hiệu ứng \"Khiên Hồi Máu\", nhưng chỉ có 40% sát thương chuyển hóa tối đa; mỗi trận 1 lần",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5183,7 +3287,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/dark-knight.jpg"
     },
     {
       "id": "44119b6f-d193-8181-a0d7-db602d39c389",
@@ -5258,7 +3364,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-12-17",
+      "image": "images/heroes/mecha-racoon.jpg"
     },
     {
       "id": "44119b6f-d193-8154-9eda-f3a6bd3124be",
@@ -5339,7 +3447,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-01-07",
+      "image": "images/heroes/bounty-hunter.jpg"
     },
     {
       "id": "44119b6f-d193-8144-ae7e-f5ffdab196bd",
@@ -5414,16 +3524,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-02-06",
+      "image": "images/heroes/sorceress-dragon.jpg"
     },
     {
       "id": "44119b6f-d193-813a-8e04-d14a569b9678",
       "slug": "storm-bear",
       "name": "Storm Bear",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -5478,68 +3588,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Vuốt Ánh Kim (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Năng lượng nhận từ đánh thường và \"Vả Đất\" đổi thành 150 điểm.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mỗi lần gây sát thương kỹ năng hoặc đánh thường, Storm Bear đặt 1 tầng \"Vết Rách\" lên địch. Khi đánh địch có \"Vết Rách\", uy lực đòn đó tăng (0.2*số tầng)*Công vật lý. Cộng tối đa 5 tầng.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trong 3 giây sau khi tung \"Vả Đất\", Storm Bear giảm 70% mọi sát thương phải nhận và được 70% kháng trạng thái.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5552,7 +3601,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/storm-bear.jpg"
     },
     {
       "id": "44119b6f-d193-81fc-b381-eab38beb925e",
@@ -5638,16 +3689,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-01-21",
+      "image": "images/heroes/enchanter.jpg"
     },
     {
       "id": "44119b6f-d193-81f6-993d-c15fad212235",
       "slug": "nemesis",
       "name": "Nemesis",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -5702,68 +3753,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Thương Chiến Thần (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Thúc Quân Tấn Công\" kèm hiệu ứng Giải trừ.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trong lúc \"Xung Phong Dũng Cảm\" nhận hiệu ứng Miễn khống chế.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Thúc Quân Tấn Công\" đổi thành kỹ năng diện rộng lấy mục tiêu làm tâm.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5776,7 +3766,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/nemesis.jpg"
     },
     {
       "id": "44119b6f-d193-8193-9d21-f365c88d6542",
@@ -5784,7 +3776,6 @@
       "name": "Shadow Fiend",
       "attribute": "agility",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -5841,68 +3832,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Sừng Ảnh Ma (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Đòn đánh thường trúng đích có (10*số linh hồn tướng đã hút+10)% tỷ lệ gây Sợ Hãi mục tiêu 1 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Ma Vương Giáng Lâm\" giảm thêm (0.03*Mẫn tiệp của Shadow Fiend) điểm giáp vật lý của địch.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Đòn Bóng Tối\" nay chỉ tung 1 đòn vào nơi địch tập trung đông nhất, kèm một đòn đánh thường có 80% uy lực lên đơn vị trúng chiêu; thời gian hồi chiêu giảm còn 10 giây.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5915,16 +3845,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/shadow-fiend.jpg"
     },
     {
       "id": "44119b6f-d193-8164-b81a-f7dead3e9dcc",
       "slug": "apespear",
       "name": "Apespear",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -5979,68 +3909,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Thương Hầu Vương (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Giáo Băng\" sẽ nảy thêm 1 lần.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Apespear tăng công vật lý theo (số ảo ảnh của mình trên sân *8)%.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Đòn đánh thường của bản thể và ảo ảnh khi gây sát thương sẽ phá hủy 20 năng lượng của mục tiêu.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6053,7 +3922,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/apespear.jpg"
     },
     {
       "id": "44119b6f-d193-81da-8c8e-d7c7bf8e7385",
@@ -6128,16 +3999,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-08-06",
+      "image": "images/heroes/grim.jpg"
     },
     {
       "id": "44119b6f-d193-815f-8b46-dd860fcf3ff2",
       "slug": "undead-lord",
       "name": "Undead Lord",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -6192,68 +4063,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Khóa Trấn Hồn (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Vua Bầy Xác\": mức máu tối đa cần mất để gọi Tiểu Cương Thi giảm 10%.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Bia Mộ Bất Hủ\": gọi Tiểu Cương Thi không còn làm bia mất máu, và máu của bia tăng lên 7 điểm.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Vua Xác Sống Giáng Lâm\": tăng 30% máu tối đa của Undead Lord, sau đó hồi 30% máu tối đa.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6266,16 +4076,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/undead-lord.jpg"
     },
     {
       "id": "44119b6f-d193-81ab-86f9-db64044873c0",
       "slug": "dark-raven",
       "name": "Dark Raven",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -6330,68 +4140,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Trượng Trói Hồn (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Uy lực của \"Thần Thực\" tăng 7*chênh lệch Trí lực giữa Dark Raven và mục tiêu (thấp nhất là 0), đồng thời gây 3 lần sát thương lên vật triệu hồi và ảo ảnh.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Giam Cầm\" cướp thêm 20% Trí lực của mục tiêu, thời gian cướp kéo dài cả trận.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Giam Cầm\" khi vào trận được thi triển sớm hơn và cướp thêm 50 điểm năng lượng.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6404,16 +4153,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/dark-raven.jpg"
     },
     {
       "id": "44119b6f-d193-81bf-871c-c0533541c1c1",
       "slug": "enchantress",
       "name": "Enchantress",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -6468,68 +4217,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Tinh Xoáy (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Bữa Tiệc Trái Tim\": sau khi tim vỡ còn làm mục tiêu bị giảm 30% giảm sát thương vật lý cuối và giảm sát thương phép cuối.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Người Cổ Vũ\": tăng thêm cho toàn đội 20% giáp vật lý, giảm sát thương vật lý cuối, kháng phép, giảm sát thương phép cuối cùng 10% ngưỡng ngắt chiêu.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Tiễn Bạn Một Đoạn\": cấp 200 điểm năng lượng cho đồng đội được đưa vào trận địch, và hủy 200 điểm năng lượng của kẻ địch bị gửi đi.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6542,7 +4230,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/enchantress.jpg"
     },
     {
       "id": "44119b6f-d193-812c-bd73-e3db5e37bccd",
@@ -6617,7 +4307,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-03-18",
+      "image": "images/heroes/storm-spirit.jpg"
     },
     {
       "id": "44119b6f-d193-8177-8c17-dae75f44087c",
@@ -6692,16 +4384,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-04-16",
+      "image": "images/heroes/void-nemesis.jpg"
     },
     {
       "id": "44119b6f-d193-813d-aaa3-dde75190ef5b",
       "slug": "voodoo-doctor",
       "name": "Voodoo Doctor",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -6756,68 +4448,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Trượng Bí Dược (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Hồi chiêu của \"Bí Thuật Vu Độc\", \"Thuốc Tê Liệt\" và \"Lời Nguyền\" giảm 3 giây, đồng thời lần thi triển đầu tiên của \"Bí Thuật Vu Độc\" được đẩy sớm hơn.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trong lúc thi triển \"Lính Canh Tử Thần\", Voodoo Doctor ở trạng thái Miễn khống chế.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sát thương của \"Lính Canh Tử Thần\" chuyển thành sát thương chuẩn và có thể nảy 1 lần.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6830,7 +4461,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/voodoo-doctor.jpg"
     },
     {
       "id": "44119b6f-d193-8199-b8e2-f0c68a2e8307",
@@ -6905,7 +4538,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/bone-archer.jpg"
     },
     {
       "id": "44119b6f-d193-81e8-bf21-d91425118e97",
@@ -6980,7 +4615,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/wolfy.jpg"
     },
     {
       "id": "44119b6f-d193-818b-bacd-ec2e8c751e8f",
@@ -7055,7 +4692,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/wavehunter.jpg"
     },
     {
       "id": "44119b6f-d193-8149-a737-e3a89bdb9c38",
@@ -7130,7 +4769,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/the-witcher.jpg"
     },
     {
       "id": "44119b6f-d193-817a-8851-fc1b56959fd8",
@@ -7205,7 +4846,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/matron-spider.jpg"
     },
     {
       "id": "44119b6f-d193-8109-b63b-da4104045d46",
@@ -7280,7 +4923,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/tidal-wave.jpg"
     },
     {
       "id": "44119b6f-d193-817a-a1ec-f203e11519a2",
@@ -7355,16 +5000,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-04-28",
+      "image": "images/heroes/bugsy.jpg"
     },
     {
       "id": "44119b6f-d193-81eb-98e0-c32bd4e8b3ac",
       "slug": "medusa",
       "name": "Medusa",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -7419,68 +5064,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Cung Rắn Hoàng Kim - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Rắn Bí Thuật kèm thêm sát thương vật lý bằng lượng Năng lượng cướp được *70",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mũi Tên Phân Tách cướp 8 Năng lượng của mục tiêu",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mỗi khi nhận 250 Năng lượng, Medusa nhận khiên chặn mọi sát thương bằng 1*Cường độ phép",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -7493,7 +5077,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/medusa.jpg"
     },
     {
       "id": "44119b6f-d193-81df-ab0f-d1aeed91a27e",
@@ -7568,7 +5154,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-02-25",
+      "image": "images/heroes/sand-lord.jpg"
     },
     {
       "id": "44119b6f-d193-8107-8930-de8a95d1fc65",
@@ -7643,16 +5231,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/dual-dragon.jpg"
     },
     {
       "id": "44119b6f-d193-81ba-a6eb-c38007d130e4",
       "slug": "phoenix",
       "name": "Phoenix",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -7707,68 +5295,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Kim Quan Bất Diệt - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Siêu Tân Tinh: phạm vi sát thương và Choáng khi tái sinh rộng hơn, số lần chịu đòn tối đa của cầu lửa tăng 1",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Thái Dương Thiêu Đốt hồi máu cho đồng đội chạm vào lửa, lượng hồi bằng uy lực sát thương",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mỗi 1% Máu đã mất nhận thêm 1% cường độ phép",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -7781,7 +5308,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/phoenix.jpg"
     },
     {
       "id": "44119b6f-d193-8180-a068-ce1458265c7e",
@@ -7856,7 +5385,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-10-15",
+      "image": "images/heroes/minotaur.jpg"
     },
     {
       "id": "44119b6f-d193-8117-8198-fb1e3bc3f2ef",
@@ -7931,7 +5462,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-11-14",
+      "image": "images/heroes/divine-guard.jpg"
     },
     {
       "id": "44119b6f-d193-81ee-a6c5-c695a043f7c7",
@@ -8006,7 +5539,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/alice.jpg"
     },
     {
       "id": "44119b6f-d193-8115-a1b3-ca86455fcf4e",
@@ -8081,7 +5616,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/golem.jpg"
     },
     {
       "id": "44119b6f-d193-8163-8a42-dd597ae98aa6",
@@ -8156,91 +5693,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "44119b6f-d193-8108-ab4b-dff2f1b10738",
-      "slug": "earth-spirit",
-      "name": "Earth Spirit",
-      "attribute": "strength",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Đại Địa Bùng Nổ",
-          "description": [
-            "Đập mạnh xuống đất, tạo liên tiếp 4 cột đá về phía anh hùng xa nhất trong phạm vi, gây sát thương phép, hất tung và Choáng 2 giây cho kẻ địch phía trước và gần mỗi cột. Vùng phía trước và cột thứ nhất: (2400+1*Cường độ phép); mỗi cột sau tăng thêm 0.1*Cường độ phép; đòn cuối (2400+1.3*Cường độ phép). Trong lúc thi triển có Miễn khống chế."
-          ],
-          "upgrades": [
-            "Sát thương mọi đợt chấn động tăng thêm 0.2*Cường độ phép",
-            "Sát thương mọi đợt chấn động tăng thêm 0.2*Cường độ phép",
-            "Thời gian Choáng của mọi đợt chấn động tăng thêm 2 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Cát Bay Đá Chạy",
-          "description": [
-            "Bắn 3 viên đá vào kẻ địch ngẫu nhiên, mỗi viên gây (1200+0.8*Cường độ phép) sát thương phép, đẩy lùi nhẹ và Cấm đánh thường 4 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1*Cường độ phép",
-            "Mục tiêu ngẫu nhiên sẽ bao gồm kẻ địch có công vật lý cao nhất",
-            "Thời gian Cấm đánh thường tăng thêm 3 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Cự Thạch Lăn",
-          "description": [
-            "Hóa thành tảng đá lớn lăn về phía có nhiều kẻ địch, gây (2000+0.9*Cường độ phép) sát thương phép và đẩy lùi nhẹ, sau đó gọi một tàn nham rồi lăn quay về. Trong lúc thi triển nhận Miễn khống chế và Không thể bị chọn làm mục tiêu."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.2*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.5*Cường độ phép",
-            "Trong lúc thi triển tăng thêm 80% giảm sát thương vật lý cuối và giảm sát thương phép cuối"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Gọi Tàn Nham",
-          "description": [
-            "Chọn kẻ địch có công vật lý cao nhất và gọi một tàn nham gần đó. Khi tàn nham còn tồn tại, kẻ địch trên sân bị giảm (160+0.1*Cường độ phép) công vật lý. Kỹ năng Đại Địa Bùng Nổ và Cự Thạch Lăn có thể kích nổ tàn nham trong phạm vi: nổ gây (1600+1.3*Cường độ phép) sát thương phép lên kẻ địch gần đó, Choáng 1 giây và tăng hiệu quả giảm công vật lý lên 3 lần trong 8 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương nổ tăng lên 1.4*Cường độ phép",
-            "Hệ số sát thương nổ tăng lên 1.5*Cường độ phép",
-            "Khi tàn nham xuất hiện, giảm 10 tốc độ hành động và 10 tốc độ ra đòn của kẻ địch gần đó trong 4 giây"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/spider-maiden.jpg"
     },
     {
       "id": "44119b6f-d193-81bb-b008-e05a290a6d86",
       "slug": "mageblade",
       "name": "Mageblade",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -8295,68 +5757,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Khắc Tinh Pháp Sư - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Hư Không Năng Lượng\" làm kẻ địch Choáng 1 giây",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Giảm sát thương phép cuối của Mageblade tăng 20%",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Kẻ địch trúng \"Đốt Năng Lượng\" không hồi được Năng lượng trong 2 giây",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -8369,7 +5770,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/mageblade.jpg"
     },
     {
       "id": "44119b6f-d193-81f0-a4e7-c465806cedf7",
@@ -8444,7 +5847,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/pixie-sprite.jpg"
     },
     {
       "id": "44119b6f-d193-81aa-9405-e7a82f8270d7",
@@ -8519,7 +5924,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/echidna.jpg"
     },
     {
       "id": "44119b6f-d193-81fd-a4af-c79f7c10d3b5",
@@ -8594,7 +6001,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2025-04-08",
+      "image": "images/heroes/beast-king.jpg"
     },
     {
       "id": "44119b6f-d193-8164-9367-e989b8c92610",
@@ -8669,7 +6078,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/crimson-count.jpg"
     },
     {
       "id": "44119b6f-d193-817e-9338-e0120db38587",
@@ -8744,7 +6155,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-08-27",
+      "image": "images/heroes/jammer.jpg"
     },
     {
       "id": "44119b6f-d193-8138-96bf-fa8c2679df15",
@@ -8819,7 +6232,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/blue-doom.jpg"
     },
     {
       "id": "44119b6f-d193-815e-909d-f7648eef0926",
@@ -8894,7 +6309,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-11-05",
+      "image": "images/heroes/timbernatic.jpg"
     },
     {
       "id": "44119b6f-d193-8136-9223-d833000f6601",
@@ -8969,7 +6386,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-05-14",
+      "image": "images/heroes/frost-spirit.jpg"
     },
     {
       "id": "44119b6f-d193-8197-a5c6-ece318720f9e",
@@ -9044,7 +6463,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/ancient-stag.jpg"
     },
     {
       "id": "44119b6f-d193-8148-bab1-fbfe13fd5da1",
@@ -9121,7 +6542,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-06-25",
+      "image": "images/heroes/night-overlord.jpg"
     },
     {
       "id": "44119b6f-d193-8114-a8d2-f2f96b525cac",
@@ -9196,7 +6619,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/misty-shaman.jpg"
     },
     {
       "id": "44119b6f-d193-8150-a4da-ca2b8a7e15c2",
@@ -9273,16 +6698,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-07-16",
+      "image": "images/heroes/spectre.jpg"
     },
     {
       "id": "44019b6f-d193-8171-a191-e09c052fe596",
       "slug": "demon-warlock",
       "name": "Demon Warlock",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -9337,68 +6762,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Pháp Trượng Vịt Đen - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Gai Đâm Xuyên gây 5 lần sát thương lên vật triệu hồi và ảo ảnh",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Ngón Tay Tử Thần nảy thêm 1 lần",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Yêu Thuật trở thành hiệu ứng diện rộng",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9411,16 +6775,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/demon-warlock.jpg"
     },
     {
       "id": "44019b6f-d193-81f6-b8aa-f0b42aa2debe",
       "slug": "lil-naga",
       "name": "Lil' Naga",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -9475,68 +6839,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Lưỡi Dao Hải Thần - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi né đòn sẽ gọi 1 ảo ảnh (hồi 6 giây). Cấp ảo ảnh bằng cấp Bậc Thầy Võ Nghệ, kế thừa 60% thuộc tính cơ bản, tồn tại tối đa 15 giây",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Cứ 12 giây gọi 2 ảo ảnh, và gọi ngay 2 ảo ảnh khi vào trận",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Ảo ảnh biết dùng Chém Dòng Xiết, cấp kỹ năng bằng cấp Bậc Thầy Võ Nghệ",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9549,16 +6852,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/lil-naga.jpg"
     },
     {
       "id": "44019b6f-d193-81b3-81c9-d04a2f33ccdb",
       "slug": "bone-mage",
       "name": "Bone Mage",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -9613,68 +6916,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Quyền Trượng Bất Hủ - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi Bone Mage còn trên sân, giảm 15% năng lượng hồi khi bị đánh và năng lượng hồi từ kỹ năng của toàn bộ kẻ địch",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Máu hồi từ Hút Sinh Mệnh vượt Máu tối đa được đổi thành Năng lượng: mỗi 1% Máu tối đa vượt hồi 10 Năng lượng, tối đa 100 mỗi lần",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi sắp chết, đặt máu về 1, tự vào trạng thái Hư Vô 6 giây (không tăng sát thương phép phải chịu) và làm mới hồi chiêu Nổ Hư Vô; tối đa 1 lần mỗi trận",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9687,7 +6929,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/bone-mage.jpg"
     },
     {
       "id": "44019b6f-d193-81cd-b056-d6f0bfa7abbb",
@@ -9762,16 +7006,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/dark-shepherd.jpg"
     },
     {
       "id": "44019b6f-d193-815e-b2bf-c210d0b980cf",
       "slug": "blue-pudge",
       "name": "Blue Pudge",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -9826,68 +7070,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Huỳnh Quang Trí Tuệ - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sau khi thi triển Nổ Tung có 20% nhận ngay 1000 Năng lượng",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi vào trận nhận một khiên lửa, giảm 80% sát thương của 5 lần sát thương trực tiếp đầu tiên, duy trì tối đa 10 giây",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi vào trận nhận cường độ phép từ Sức mạnh: mỗi điểm Sức mạnh cho 1 cường độ phép",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9900,16 +7083,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/blue-pudge.jpg"
     },
     {
       "id": "44019b6f-d193-81d1-8106-cb63efc95e99",
       "slug": "silencer",
       "name": "Silencer",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -9964,68 +7147,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Lưỡi Dao Vô Ngôn - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Lời Trăn Trối gây thêm 2 giây Phong Ấn",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Lời Trăn Trối trở thành kỹ năng diện rộng",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Lời Nguyền Câm Lặng giúp Silencer hồi Năng lượng bằng 20% lượng Năng lượng kẻ địch mất",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -10038,7 +7160,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/silencer.jpg"
     },
     {
       "id": "44019b6f-d193-8180-973d-c002922304ed",
@@ -10113,7 +7237,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/light-mage.jpg"
     },
     {
       "id": "44019b6f-d193-8194-938f-c8ad3ecf00c7",
@@ -10188,7 +7314,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/stoutback.jpg"
     },
     {
       "id": "44019b6f-d193-81e3-8675-e9c3d8fd1a90",
@@ -10263,7 +7391,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/seafarer.jpg"
     },
     {
       "id": "44019b6f-d193-81a1-b653-f6800e26d5df",
@@ -10341,16 +7471,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/warrior-monk.jpg"
     },
     {
       "id": "44019b6f-d193-81cf-a679-f139fa52de07",
       "slug": "brewmaster",
       "name": "Brewmaster",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -10405,68 +7535,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Nét Bút Thần - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Túy Quyền\" không thể bị né tránh, mỗi đòn gây thêm 0.65*Công vật lý sát thương phép",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Kẻ địch bị \"Nguyên Tố Ưu Ái\" thổi bay sẽ bị Choáng thay vì Giam Cầm; Choáng này không thể bị Giải trừ và mục tiêu còn bị gắn hiệu ứng Kiên Định",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi bắt đầu thi triển mọi kỹ năng, Brewmaster nhận 2 giây Miễn khống chế",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -10479,7 +7548,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-08-10",
+      "image": "images/heroes/brewmaster.jpg"
     },
     {
       "id": "44019b6f-d193-8165-894c-d679b7dd21b5",
@@ -10554,7 +7625,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/tinker.jpg"
     },
     {
       "id": "44019b6f-d193-8179-bb57-ecfebd31b0fc",
@@ -10629,7 +7702,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-01-16",
+      "image": "images/heroes/ronin-blade.jpg"
     },
     {
       "id": "44019b6f-d193-81a0-a16c-c343b84f454e",
@@ -10704,7 +7779,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/fishfolk.jpg"
     },
     {
       "id": "44019b6f-d193-8118-b9d7-c28f45e1c434",
@@ -10779,7 +7856,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2024-03-05",
+      "image": "images/heroes/prophet.jpg"
     },
     {
       "id": "44019b6f-d193-8147-84ce-c1d1c99ffa5a",
@@ -10854,16 +7933,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/guardian-treant.jpg"
     },
     {
       "id": "43f19b6f-d193-817f-89a8-c168de4e013a",
       "slug": "icy",
       "name": "Icy",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -10918,68 +7997,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Quyền Trượng Hoàng Kim - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Thời gian hồi Phong Ấn Băng giảm còn 9 giây",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi máu dưới 30%, tự đóng băng mình 3 giây, nhận Đóng băng và Bất Tử, mỗi giây hồi 10% máu tối đa. Mỗi trận 1 lần",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sau mỗi lần dùng Băng Nổ và Phong Ấn Băng, hồi 25 năng lượng cho toàn bộ tướng đồng minh (trừ bản thân)",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -10992,7 +8010,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/icy.jpg"
     },
     {
       "id": "43f19b6f-d193-8117-88ff-e338a0c979b7",
@@ -11000,7 +8020,6 @@
       "name": "Captain",
       "attribute": "strength",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -11057,68 +8076,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Đao Chém Chiến Hạm - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Đao Nước giảm (30+0.02*Công vật lý) giáp vật lý của đơn vị trúng đòn trong 6 giây (bỏ qua Miễn khống chế)",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Cột Nước tác dụng thêm lên 1 kẻ địch nữa; cột nước bổ sung không kế thừa hiệu ứng đột phá kỹ năng",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sau khi hiệu ứng Choáng của Thuyền Ma kết thúc, kẻ địch bị ảnh hưởng bị giảm 200 công vật lý và 400 cường độ phép trong 5 giây",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11131,16 +8089,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/captain.jpg"
     },
     {
       "id": "43f19b6f-d193-81d7-a286-c9d9f6b2b1a5",
       "slug": "shadow",
       "name": "Shadow",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11195,68 +8153,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Trường Cung Du Hiệp - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Tên Băng trở thành đòn đánh thường của Shadow",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi Shadow có mặt trên sân, toàn đội được tăng 9 điểm tốc độ hành động và tốc độ ra đòn",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sát thương của Shadow có 50% tỉ lệ bỏ qua 75% giáp vật lý của mục tiêu",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11269,16 +8166,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/shadow.jpg"
     },
     {
       "id": "43f19b6f-d193-812b-8d5d-d14e517df54c",
       "slug": "dark-prophet",
       "name": "Dark Prophet",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11333,68 +8230,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Lời Thì Thầm Cõi Chết - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Câm Lặng còn giảm 50 điểm tốc độ hành động và tốc độ ra đòn của mục tiêu",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Hệ số cường độ phép của Triệu Hồi Vong Linh thành 0.6, số lần gây sát thương tăng lên 33 và mỗi lần lấy cắp 10 năng lượng của mục tiêu",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "44% sát thương trực tiếp Dark Prophet phải chịu sẽ được hồi dần trong 5 giây sau đó",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11407,16 +8243,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/dark-prophet.jpg"
     },
     {
       "id": "43f19b6f-d193-817b-82bf-fc8f15c226cb",
       "slug": "vulcano",
       "name": "Vulcano",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11471,68 +8307,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Quạt Ráng Chiều - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sau khi kỹ năng gây sát thương, Vulcano nhận khiên chặn mọi loại sát thương bằng 30% sát thương gây ra. Khiên không thể bị Giải trừ",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Đòn đánh thường chuyển thành gây (1*Cường độ phép) sát thương phép",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Giảm thời gian hồi chiêu của Sóng Lửa Rồng và Cột Lửa. Sau mỗi kỹ năng chủ động, Vulcano cộng 1 tầng Hồn Lửa (tối đa 5); mỗi tầng giảm thời gian hồi đòn đánh thường và tăng 10 điểm tốc độ hành động",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11545,16 +8320,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/vulcano.jpg"
     },
     {
       "id": "43f19b6f-d193-8107-ab88-c608109b5625",
       "slug": "white-tiger",
       "name": "White Tiger",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11609,68 +8384,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Cung Lướt Gió - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi Tên Nguyệt Thần chạm mục tiêu, tạo một lần Mưa Sao Băng lên mục tiêu và kẻ địch trong phạm vi nhỏ xung quanh (không chịu ảnh hưởng của đột phá kỹ năng)",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi White Tiger có mặt trên sân, sát thương vật lý và sát thương phép do đồng đội gây ra tăng 7%",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Hổ Nhảy còn tăng 60 năng lượng cho toàn đội",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11683,16 +8397,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/white-tiger.jpg"
     },
     {
       "id": "43f19b6f-d193-81e2-8870-dd7dec92e9b5",
       "slug": "centaur",
       "name": "Centaur",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11747,68 +8461,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Rìu Xẻ Đất - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khiên của Xung Phong Chiến Trận kéo dài tối đa tới 10 giây",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khiên của Xung Phong Chiến Trận hấp thụ thêm lượng sát thương bằng 10% máu tối đa của Centaur",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Centaur nhận thêm 15% Sức mạnh, và khi bị đòn đánh thường sẽ phản lại sát thương vật lý bằng 1*Sức mạnh của Centaur",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11821,16 +8474,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/centaur.jpg"
     },
     {
       "id": "43f19b6f-d193-81f8-b0a0-cc4dc32e6d50",
       "slug": "swiftwind",
       "name": "Swiftwind",
       "attribute": "intelligence",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -11885,68 +8538,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Cung Đại Bàng - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Loại sát thương của \"Dồn Hỏa Lực\" chuyển thành sát thương phép, vẫn có thể kích hoạt hiệu ứng hút máu.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mỗi lần tấn công, \"Dồn Hỏa Lực\" tìm thêm 1 mục tiêu ngẫu nhiên.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi chịu sát thương trực tiếp, Swiftwind có 30% xác suất bỏ qua lần sát thương đó.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11959,7 +8551,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/swiftwind.jpg"
     },
     {
       "id": "43719b6f-d193-8171-b653-cdef51516eeb",
@@ -11967,7 +8561,6 @@
       "name": "Electric Soul",
       "attribute": "agility",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -12024,68 +8617,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Tia Chớp - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Vòng Điện\" không thể bị Né tránh và giảm 20 điểm Tốc độ hành động và Tốc độ ra đòn của mục tiêu trong 6 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Liên Kết Điện\" cướp thêm 33% Công vật lý của mục tiêu, mỗi lần tối đa không vượt quá 66%*Công vật lý ban đầu của Electric Soul.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi Electric Soul chịu sát thương tấn công trực tiếp, có 33% xác suất triệu hồi một tia sét đánh xuống mục tiêu, gây (1.66*Công vật lý) sát thương vật lý không thể bị Né tránh.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12098,7 +8630,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/electric-soul.jpg"
     },
     {
       "id": "43719b6f-d193-8152-bdb3-ec939a4baba3",
@@ -12106,7 +8640,6 @@
       "name": "Sniper",
       "attribute": "agility",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -12163,68 +8696,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Súng Huyền Thoại - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi đòn đánh thường hoặc kỹ năng của Sniper gây bạo kích, sẽ cộng dồn 1 tầng hiệu ứng Tay Súng Nhanh, mỗi tầng cung cấp 2 điểm Tốc độ hành động và Tốc độ ra đòn.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Bắn Vỡ Đầu có 50% xác suất chắc chắn bạo kích.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mỗi trận chiến một lần, Sniper sẽ bắn một phát cực mạnh vào anh hùng địch đến quá gần, gây (500+0.5*Công vật lý) sát thương vật lý và Cấm đánh thường 2 giây, đồng thời đẩy lùi mục tiêu.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12237,7 +8709,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/sniper.jpg"
     },
     {
       "id": "43719b6f-d193-8125-89a1-e0f9516dbe00",
@@ -12314,97 +8788,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
-    },
-    {
-      "id": "43719b6f-d193-810f-9777-ea50d447a490",
-      "slug": "black-dragon",
-      "name": "Black Dragon",
-      "attribute": "agility",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Long Viêm Xung Kích",
-          "description": [
-            "Hình thái Bay: Black Dragon dùng thân mình lao vào kẻ địch có giáp thấp nhất, gây (3200+1.1*Công vật lý) sát thương vật lý diện rộng, khiến kẻ địch Choáng 5.5 giây và gắn Lời Nguyền Hắc Long, sau đó biến thân thành Hình thái Người; khi biến thân sẽ nhận Bất Tử trong thời gian ngắn.",
-            "Hình thái Người: Gây (3200+1.5*Công vật lý) sát thương vật lý bỏ qua khiên lên kẻ địch yếu nhất và gắn Lời Nguyền Hắc Long, sau đó kích nổ khu vực xung quanh bản thân, gây (1600+1.0*Công vật lý) sát thương vật lý lên kẻ địch trong một phạm vi nhất định, rồi biến trở lại Hình thái Bay.",
-            "Lời Nguyền Hắc Long: Kéo dài 8 giây, mục tiêu rơi vào trạng thái Cấm hồi máu, không thể hồi máu; nếu mục tiêu tử vong trong thời gian này, Black Dragon hồi máu bằng 15% máu tối đa của bản thân và 200 điểm năng lượng, đồng thời giảm 4 giây thời gian hồi chiêu của Nghịch Lân."
-          ],
-          "upgrades": [
-            "Hệ số sát thương ở Hình thái Bay tăng lên 1.3*Công vật lý",
-            "Hệ số sát thương của vụ nổ diện rộng ở Hình thái Người tăng lên 1.2*Công vật lý, đồng thời gắn Lời Nguyền Hắc Long lên kẻ địch bị trúng",
-            "Thời gian duy trì của Lời Nguyền Hắc Long kéo dài lên 10 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Hắc Long Ba",
-          "description": [
-            "Hình thái Bay: Black Dragon bắn ma pháp đạn tấn công kẻ địch trong phạm vi, gây (1600+1.4*Công vật lý) sát thương vật lý, đồng thời giảm 20% Công vật lý và Cường độ phép của chúng, kéo dài 7 giây.",
-            "Hình thái Người: Tấn công liên tiếp 5 lần lên một kẻ địch phía trước, mỗi lần gây (1600+0.8*Công vật lý) sát thương vật lý. Ở đòn thứ 5, nếu mục tiêu là kẻ địch Sức mạnh, gây thêm sát thương chuẩn bằng 5% máu tối đa của mục tiêu (tối đa 7500 điểm); nếu là kẻ địch Mẫn tiệp, khiến mục tiêu bị Cấm đánh thường 5.5 giây; nếu là kẻ địch Trí lực, khiến mục tiêu bị Câm lặng 5.5 giây. Khi chuỗi liên kích ở Hình thái Người kết thúc, gây (2400+1.5*Công vật lý) sát thương vật lý lên kẻ địch trong một phạm vi nhất định quanh mục tiêu, đồng thời khiến chúng không thể thi triển Chiêu cuối trong 2 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương ở Hình thái Bay tăng lên 1.6*Công vật lý; hệ số sát thương mỗi đòn ở Hình thái Người tăng lên 0.9*Công vật lý",
-            "Lượng Công vật lý và Cường độ phép bị giảm ở Hình thái Bay tăng lên 30%",
-            "Ma pháp đạn ở Hình thái Bay gây thêm hiệu ứng sát thương vật lý diện rộng giống Hình thái Người lên kẻ địch quanh mục tiêu chính, đồng thời khiến chúng không thể thi triển Chiêu cuối trong 2 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Bay Lượn",
-          "description": [
-            "Hình thái Bay: Black Dragon bay lượn lên không trung trong 5 giây, trong thời gian này nhận Không thể bị chọn làm mục tiêu và mỗi giây hồi 3000 điểm máu cùng 40 điểm năng lượng; nếu chịu sát thương vượt quá 10% máu tối đa trong thời gian này, trạng thái sẽ kết thúc sớm.",
-            "Hình thái Người: Black Dragon dùng long cốt xuyên thủng kẻ địch có sát thương đầu ra cao nhất, khiến mục tiêu bị Đóng băng 6 giây; trong thời gian này, hồi năng khi chịu sát thương của mục tiêu giảm 80%, đồng thời mỗi giây chịu 1200 điểm sát thương duy trì."
-          ],
-          "upgrades": [
-            "Trong thời gian bay lượn ở Hình thái Bay, mỗi giây hồi thêm (0.2*Mẫn tiệp bản thân) điểm máu và (0.5*Tăng trưởng Mẫn tiệp bản thân) điểm năng lượng",
-            "Kẻ địch bị xuyên thủng ở Hình thái Người chịu thêm 200 điểm sát thương duy trì mỗi giây",
-            "Lượng sát thương cần để kết thúc sớm trạng thái bay lượn ở Hình thái Bay tăng lên 15% máu tối đa; trong thời gian khống chế ở Hình thái Người, mức giảm hồi năng khi chịu sát thương của kẻ địch tăng lên 100%"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Nghịch Lân",
-          "description": [
-            "Hình thái Bay: Giảm 15% sát thương phép phải chịu, đồng thời nhận 200 điểm Giáp vật lý và 32 điểm Chính xác vật lý.",
-            "Hình thái Người: Giảm 15% sát thương vật lý phải chịu, đồng thời nhận 600 điểm Công vật lý và 32 điểm Né tránh vật lý.",
-            "Ở cả hai hình thái, khi chịu một số hiệu ứng khống chế, sẽ lập tức giải trừ khống chế và khiến nguồn gây khống chế bị Sợ hãi 1.5 giây; bản thân nhận 600 điểm Công vật lý, 40 điểm Tốc độ ra đòn và 40 điểm Tốc độ hành động, kéo dài 8 giây. Khi kích hoạt lại chỉ làm mới thời gian duy trì của phần cộng thêm. Thời gian hồi kích hoạt là 10 giây. Cấp chính xác của hiệu ứng Sợ hãi tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Mức giảm sát thương tương ứng ở cả hai hình thái tăng lên 30%",
-            "Tốc độ ra đòn và Tốc độ hành động nhận được sau khi kích hoạt tăng lên 50 điểm",
-            "Thời gian giữa các lần kích hoạt rút ngắn còn 7 giây, thời gian Sợ hãi kéo dài lên 2.5 giây"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
+      },
+      "startDate": "2024-03-26",
+      "image": "images/heroes/dragon-knight.jpg"
     },
     {
       "id": "42319b6f-d193-81f1-a648-f691ac64384d",
       "slug": "gallant-assassin",
       "name": "Gallant Assassin",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -12459,68 +8852,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Linh Năng Chiết Quang - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Mọi sát thương bắn tóe của Gallant Assassin đều khiến mục tiêu mỗi giây chịu (200+0.5*Mẫn tiệp) điểm sát thương bóng tối, kéo dài 5 giây, tối đa 4 tầng, khi cộng dồn sẽ làm mới thời gian duy trì.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi sát thương trực tiếp của Gallant Assassin đánh trúng, giảm thêm 30% giá trị khiên của mục tiêu, tối đa không vượt quá 2*Công vật lý.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Thời gian hồi chiêu của \"Khúc Xạ\" được rút ngắn; khi chủ động thi triển \"Khúc Xạ\", Gallant Assassin vào trạng thái Tàng hình kéo dài 15 giây, khiên Khúc Xạ bị phá sẽ thoát khỏi Tàng hình; đồng thời khi đang có khiên Khúc Xạ, tăng 15% hồi năng kỹ năng.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12533,16 +8865,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": "2023-10-24",
+      "image": "images/heroes/gallant-assassin.jpg"
     },
     {
       "id": "42319b6f-d193-8125-b5ca-d232bcbfd6d9",
       "slug": "silver-sting",
       "name": "Silver Sting",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -12597,142 +8929,6 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Ngân Sương Tài Quyết - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Ám Sát Câm Lặng\" tăng 80% uy lực lên kẻ địch đang bị Cấm đánh thường hoặc Câm lặng.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sát thương bổ sung của \"Đòn Kết Liễu\" tăng lên 7.5*chênh lệch Mẫn tiệp của cả hai.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Sát thương Silver Sting gây ra từ phía sau lưng kẻ địch bỏ qua giáp vật lý.",
-          "depth": 0
-        }
-      ],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      }
-    },
-    {
-      "id": "42319b6f-d193-81bf-bdbc-edc6f33229fc",
-      "slug": "lina-nirvana",
-      "name": "Lina · Nirvana",
-      "attribute": "intelligence",
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Tia Sét Diệt Thần",
-          "description": [
-            "Phóng một tia sét về phía trước, gây cho kẻ địch phía trước (2100+1.3*Cường độ phép) sát thương phép, đồng thời tiến vào trạng thái Dục Hỏa, tăng bản thân 20% Cường độ phép và 10% hút máu từ sát thương cuối cùng, và nhận hiệu ứng Miễn khống chế, kéo dài 8 giây. Khi ở trạng thái Dục Hỏa chỉ thi triển đòn đánh thường; đòn đánh thường có thể nảy 2 lần và hồi chiêu giảm xuống còn 1 giây. Đòn đánh thường của Lina · Nirvana gây 1*Cường độ phép sát thương phép; khi ở trạng thái Dục Hỏa, mỗi đòn đánh thường gây thêm 0.2*Cường độ phép sát thương thiêu đốt, kéo dài 3 giây, sát thương thiêu đốt có thể cộng dồn. Khi thi triển Tia Sét Diệt Thần, Lina · Nirvana nhận Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế, kéo dài đến khi thi triển Tia Sét Diệt Thần kết thúc."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.4*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.5*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.6*Cường độ phép"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Sóng Lửa Rồng",
-          "description": [
-            "Triệu hồi một con phượng hoàng bay về phía trước, gây cho kẻ địch trên đường đi (1335+0.5*Cường độ phép) sát thương phép."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.6*Cường độ phép",
-            "Sóng Lửa Rồng kèm hiệu ứng thiêu đốt, mỗi giây gây 0.3*Cường độ phép sát thương thiêu đốt, kéo dài 6 giây",
-            "Khi hiệu ứng thiêu đốt kèm theo còn tồn tại, đồng thời giảm 20% kháng phép của địch"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Vòng Lửa Choáng",
-          "description": [
-            "Triệu hồi ngọn lửa dưới chân kẻ địch có máu hiện tại cao nhất trong cảnh, gây cho kẻ địch trong phạm vi nhỏ (1439+0.4*Cường độ phép) sát thương phép và Choáng 2 giây. Cấp độ trúng hiệu ứng Choáng tăng theo cấp độ."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 0.45*Cường độ phép",
-            "Hệ số sát thương tăng lên 0.6*Cường độ phép",
-            "Thời gian Choáng tăng lên 3 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Bị động",
-          "name": "Hồn Lửa",
-          "description": [
-            "Mỗi lần Lina · Nirvana thi triển kỹ năng hoặc đánh thường, bản thân tăng 10 điểm tốc độ hành động và 10 điểm tốc độ ra đòn, kéo dài 9 giây, cộng dồn tối đa 6 tầng. Đồng thời mỗi lần gây sát thương sẽ nhận khiên bằng 30% lượng sát thương gây ra."
-          ],
-          "upgrades": [
-            "Lượng khiên nhận được tăng thêm 5% lượng sát thương gây ra",
-            "Lượng khiên nhận được tăng thêm 5% lượng sát thương gây ra",
-            "Số tầng tối đa của tốc độ hành động và tốc độ ra đòn bản thân nhận được tăng lên 8 tầng"
-          ]
-        }
-      ],
       "awakening": [],
       "baseStats": {
         "hp": null,
@@ -12746,16 +8942,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/silver-sting.jpg"
     },
     {
       "id": "40119b6f-d193-81a8-babe-f7edaecd3da1",
       "slug": "troll",
       "name": "Troll",
       "attribute": "agility",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -12810,68 +9006,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Song Phủ Săn Đầu - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Rút ngắn hồi chiêu \"Rìu Xoáy\" và Giải trừ kẻ địch 1 lần.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "\"Tiếng Gầm Chiến Trận\" tăng thêm 15% Công vật lý cho Troll, đồng thời Câm lặng toàn bộ kẻ địch 1.5 giây và gây 1 lần sát thương vật lý bằng 7.5% Máu tối đa của địch (tối đa 5*Công vật lý của Troll).",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Khi Troll có mặt trên sân, sát thương đòn đánh thường của phe ta tăng 20%; mỗi đòn đánh thường của Troll tăng cho bản thân 5 điểm tốc độ hành động và tốc độ ra đòn, tối đa 10 tầng.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12884,16 +9019,16 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/troll.jpg"
     },
     {
       "id": "40119b6f-d193-8114-818f-dc1b5715217b",
       "slug": "gearwork",
       "name": "Gearwork",
       "attribute": "strength",
-      "tags": [
-        "awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -12948,68 +9083,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Mũi Khoan Lõi Nóng Chảy - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Tên Lửa Phân Tách giảm thời gian hồi chiêu và bắn thêm 4 tên lửa mẹ, mỗi quả tách thêm 3 tên lửa nhỏ.",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Kẻ địch bị Vận Hành Nhiệt Độ Cao làm bỏng giảm 70 điểm Giáp vật lý mỗi lần, kéo dài đến hết trận (tối đa 5 tầng, cần kỹ năng tiến bậc 2).",
-          "depth": 0
-        },
-        {
-          "kind": "numbered",
-          "text": "Trong lúc Quá Nhiệt, Gearwork hồi 120 điểm năng lượng mỗi giây.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -13022,7 +9096,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/gearwork.jpg"
     },
     {
       "id": "3f919b6f-d193-8190-be58-cac331988021",
@@ -13030,7 +9106,6 @@
       "name": "Venom Dragon",
       "attribute": "agility",
       "tags": [
-        "awakening",
         "divine-staff"
       ],
       "skills": [
@@ -13087,68 +9162,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Trang bị Thức Tỉnh: Cánh Kịch Độc - Lv.25",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 150",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Kẻ địch gây sát thương vật lý lên Venom Dragon ở cự ly gần bị giảm 10% Công vật lý và 10% Giáp vật lý trong 3 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Cú Cắn Kịch Độc\" kèm thêm Cấm đánh thường 5 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Đòn đánh thường biến thành \"Quả Cầu Độc Dịch\", và \"Quả Cầu Độc Dịch\" được tính là đòn đánh thường.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -13161,7 +9175,9 @@
         "magicDodge": null,
         "attackSpeed": null,
         "energy": null
-      }
+      },
+      "startDate": null,
+      "image": "images/heroes/venom-dragon.jpg"
     }
   ]
 }

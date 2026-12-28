@@ -45,89 +45,21 @@ export const scheduleByHeroSlug = new Map(
 );
 export const bossesById = new Map(bosses.map((b) => [b.id, b]));
 
-export interface AttributeMeta {
-  key: AttributeKey;
-  emoji: string;
-  label: Record<Lang, string>;
-  /** Complete Tailwind class strings (kept literal so the JIT sees them). */
-  badgeClass: string;
-  textClass: string;
-  dotClass: string;
-  gradientClass: string;
-  barClass: string;
-  cardGlowClass: string;
-  borderClass: string;
-}
-
-export const ATTRIBUTE_META: Record<AttributeKey, AttributeMeta> = {
-  strength: {
-    key: 'strength',
-    emoji: '❤️',
-    label: { vi: 'Sức mạnh', en: 'Strength' },
-    badgeClass: 'bg-rose-500/15 text-rose-200 border-rose-400/35',
-    textClass: 'text-rose-300',
-    dotClass: 'bg-rose-400',
-    gradientClass: 'from-rose-500 to-orange-400',
-    barClass: 'bg-gradient-to-r from-rose-500 to-orange-400',
-    cardGlowClass: 'hover:shadow-[0_0_40px_-12px_rgba(251,113,133,0.55)]',
-    borderClass: 'border-rose-400/30',
-  },
-  agility: {
-    key: 'agility',
-    emoji: '💚',
-    label: { vi: 'Mẫn tiệp', en: 'Agility' },
-    badgeClass: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35',
-    textClass: 'text-emerald-300',
-    dotClass: 'bg-emerald-400',
-    gradientClass: 'from-emerald-500 to-teal-400',
-    barClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
-    cardGlowClass: 'hover:shadow-[0_0_40px_-12px_rgba(52,211,153,0.5)]',
-    borderClass: 'border-emerald-400/30',
-  },
-  intelligence: {
-    key: 'intelligence',
-    emoji: '💙',
-    label: { vi: 'Trí lực', en: 'Intelligence' },
-    badgeClass: 'bg-sky-500/15 text-sky-200 border-sky-400/35',
-    textClass: 'text-sky-300',
-    dotClass: 'bg-sky-400',
-    gradientClass: 'from-sky-500 to-indigo-400',
-    barClass: 'bg-gradient-to-r from-sky-500 to-indigo-400',
-    cardGlowClass: 'hover:shadow-[0_0_40px_-12px_rgba(56,189,248,0.5)]',
-    borderClass: 'border-sky-400/30',
-  },
-  unknown: {
-    key: 'unknown',
-    emoji: '✦',
-    label: { vi: 'Chưa rõ', en: 'Unknown' },
-    badgeClass: 'bg-slate-500/15 text-slate-200 border-slate-400/35',
-    textClass: 'text-slate-300',
-    dotClass: 'bg-slate-400',
-    gradientClass: 'from-slate-500 to-slate-400',
-    barClass: 'bg-slate-400',
-    cardGlowClass: 'hover:shadow-[0_0_40px_-12px_rgba(148,163,184,0.45)]',
-    borderClass: 'border-slate-400/30',
-  },
-};
-
 export const ATTRIBUTE_KEYS: AttributeKey[] = ['strength', 'agility', 'intelligence'];
 
-export const TAG_META: Record<string, { label: Record<Lang, string>; className: string; symbol: string }> = {
-  awakening: {
-    label: { vi: 'Thức tỉnh', en: 'Awakening' },
-    className: 'bg-violet-500/15 text-violet-200 border-violet-400/35',
-    symbol: '✦',
-  },
-  'divine-staff': {
-    label: { vi: 'Trượng Thần', en: 'Divine Staff' },
-    className: 'bg-amber-500/15 text-amber-200 border-amber-400/35',
-    symbol: '⚜',
-  },
-  anniversary: {
-    label: { vi: 'Tướng kỷ niệm', en: 'Anniversary' },
-    className: 'bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/35',
-    symbol: '★',
-  },
+export const ATTRIBUTE_META: Record<AttributeKey, { key: AttributeKey; label: Record<Lang, string>; short: string }> = {
+  strength: { key: 'strength', label: { vi: 'Sức mạnh', en: 'Strength' }, short: 'STR' },
+  agility: { key: 'agility', label: { vi: 'Nhanh nhẹn', en: 'Agility' }, short: 'AGI' },
+  intelligence: { key: 'intelligence', label: { vi: 'Trí tuệ', en: 'Intelligence' }, short: 'INT' },
+  unknown: { key: 'unknown', label: { vi: 'Chưa rõ', en: 'Unknown' }, short: '—' },
+};
+
+export const TAG_META: Record<string, { label: Record<Lang, string>; symbol: string }> = {
+  latest: { label: { vi: 'Mới nhất', en: 'Latest' }, symbol: '●' },
+  'next-week': { label: { vi: 'Tuần sau', en: 'Next week' }, symbol: '→' },
+  'next-patch-awakening': { label: { vi: 'Thức tỉnh bản sau', en: 'Next patch awakening' }, symbol: '✦' },
+  'divine-staff': { label: { vi: 'Trượng Thần', en: 'Divine Staff' }, symbol: '⚜' },
+  anniversary: { label: { vi: 'Tướng kỷ niệm', en: 'Anniversary Hero' }, symbol: '★' },
 };
 
 export const KNOWN_TAGS = Object.keys(TAG_META);
@@ -143,8 +75,61 @@ export const attributeCounts = ATTRIBUTE_KEYS.reduce<Record<AttributeKey, number
 export const communityLinks = [
   { key: 'youtube', label: 'YouTube', handle: '@justplaygame96', href: 'https://www.youtube.com/@justplaygame96' },
   { key: 'zalo', label: 'Zalo', handle: 'Crystal Legends VN', href: 'https://zalo.me/g/qpovzy102' },
-  { key: 'facebook', label: 'Facebook', handle: 'Dota Truyền Kỳ', href: 'https://www.facebook.com/groups/dotatruyenkytq' },
+  { key: 'facebook', label: 'Facebook', handle: 'Dota Truyền Kỳ', href: 'https://www.facebook.com/dotatruyenkytq' },
 ] as const;
+
+export type HeroBadgeKind = 'latest' | 'next-week' | 'next-patch-awakening' | 'o2';
+
+/** The single top-right badge shown on a portrait card. */
+export function heroBadgeKind(hero: Hero): HeroBadgeKind {
+  if (hero.tags.includes('latest')) return 'latest';
+  if (hero.tags.includes('next-week')) return 'next-week';
+  if (hero.tags.includes('next-patch-awakening')) return 'next-patch-awakening';
+  return 'o2';
+}
+
+/**
+ * True for the marquee heroes that use the teal Portal accent on cards and
+ * portraits: latest patch, next week and next-patch awakening.
+ */
+export function isPortalHero(hero: Hero): boolean {
+  return (
+    hero.tags.includes('latest') ||
+    hero.tags.includes('next-week') ||
+    hero.tags.includes('next-patch-awakening')
+  );
+}
+
+/**
+ * Default roster order: latest (Dome) → next week (Morphling) → next-patch
+ * awakening (Zeus, Doomsday Envoy) → newest limited window → launch roster
+ * alphabetically.
+ */
+export const heroesOrdered: Hero[] = [...heroes].sort((a, b) => {
+  const priority = (hero: Hero): number => {
+    if (hero.tags.includes('latest')) return 0;
+    if (hero.tags.includes('next-week')) return 1;
+    if (hero.tags.includes('next-patch-awakening')) return 2;
+    if (hero.startDate) return 3;
+    return 4;
+  };
+  const pa = priority(a);
+  const pb = priority(b);
+  if (pa !== pb) return pa - pb;
+  if (pa === 3) {
+    const byDate = (b.startDate || '').localeCompare(a.startDate || '');
+    if (byDate !== 0) return byDate;
+  }
+  return a.name.localeCompare(b.name);
+});
+
+/** Equipment sorted in collection order (ends at Dagon). */
+export const equipmentOrdered: EquipmentItem[] = [...equipmentItems];
+
+export const heroCountByTag = heroes.reduce<Record<string, number>>((acc, hero) => {
+  for (const tag of hero.tags) acc[tag] = (acc[tag] ?? 0) + 1;
+  return acc;
+}, {});
 
 export function normalizeQuery(query: string): string {
   return normalizeText(query);
@@ -158,16 +143,29 @@ export function matchesSearch(fields: Array<string | null | undefined>, query: s
 }
 
 export function heroMatchesQuery(hero: Hero, query: string): boolean {
-  const tags = hero.tags.map((tag) => TAG_META[tag]?.label.en ?? tag).join(' ');
-  const tagLabelsVi = hero.tags.map((tag) => TAG_META[tag]?.label.vi ?? tag).join(' ');
-  return matchesSearch([hero.name, hero.slug, hero.attribute, tags, tagLabelsVi], query);
+  const tagLabels = hero.tags
+    .flatMap((tag) => [TAG_META[tag]?.label.vi ?? tag, TAG_META[tag]?.label.en ?? tag])
+    .join(' ');
+  return matchesSearch(
+    [hero.name, hero.slug, hero.attribute, attributeLabel(hero.attribute, 'vi'), attributeLabel(hero.attribute, 'en'), tagLabels],
+    query,
+  );
 }
 
-export function getAttributeMeta(attribute: AttributeKey | string | undefined): AttributeMeta {
+export function getAttributeMeta(attribute: AttributeKey | string | undefined) {
   if (attribute === 'strength' || attribute === 'agility' || attribute === 'intelligence') {
     return ATTRIBUTE_META[attribute];
   }
   return ATTRIBUTE_META.unknown;
+}
+
+export function attributeLabel(attribute: AttributeKey | string | undefined, lang: Lang): string {
+  return getAttributeMeta(attribute).label[lang];
+}
+
+export function tagLabel(tag: string, lang: Lang): string {
+  const meta = TAG_META[tag];
+  return meta ? meta.label[lang] : tag;
 }
 
 export function equipmentDisplayName(item: EquipmentItem, lang: Lang): string {
@@ -195,17 +193,6 @@ export function scheduleStatusLabel(entry: ScheduleEntry, lang: Lang): string {
   return entry.soulChest3Status || (lang === 'vi' ? 'Chưa rõ' : 'Unknown');
 }
 
-/** Attribute → display label in the active language. */
-export function attributeLabel(attribute: AttributeKey | string | undefined, lang: Lang): string {
-  return getAttributeMeta(attribute).label[lang];
-}
-
-export function tagLabel(tag: string, lang: Lang): string {
-  const meta = TAG_META[tag];
-  if (meta) return meta.label[lang];
-  return tag;
-}
-
 export function localizedStatus(status: string, lang: Lang): string {
   if (!status) return '';
   const key = status.trim().toLowerCase();
@@ -213,4 +200,11 @@ export function localizedStatus(status: string, lang: Lang): string {
   if (key === 'chưa bắt đầu') return lang === 'vi' ? 'Chưa bắt đầu' : 'Not started';
   if (key === 'hoàn thành' || key === 'đã xong') return lang === 'vi' ? 'Hoàn thành' : 'Completed';
   return status;
+}
+
+export function damageTypeLabel(type: string, lang: Lang): string {
+  if (type === 'physical') return lang === 'vi' ? 'Vật lý' : 'Physical';
+  if (type === 'magic') return lang === 'vi' ? 'Phép' : 'Magic';
+  if (type === 'hybrid') return lang === 'vi' ? 'Hỗn hợp' : 'Hybrid';
+  return type;
 }

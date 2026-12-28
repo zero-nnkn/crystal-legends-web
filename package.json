@@ -9,10 +9,13 @@
     "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "sync": "node scripts/sync-notion.mjs",
+    "sync:all": "npm run sync && npm run fetch:images",
     "fetch:initial": "node scripts/fetch-initial-data.mjs",
+    "fetch:images": "node scripts/fetch-images.mjs",
     "check:cjk": "node scripts/check-cjk.mjs",
+    "check:data": "node scripts/check-data.mjs",
     "typecheck": "tsc --noEmit",
-    "verify": "npm run check:cjk && npm run build"
+    "verify": "npm run check:cjk && npm run check:data && npm run build"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.2.7",

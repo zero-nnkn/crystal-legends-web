@@ -20,6 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { BOSSES_SEED } from './bosses-seed.mjs';
+import { CUTOFF_META, applyGlobalCutoff } from './global-cutoff.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -928,6 +929,21 @@ async function main() {
   // Sort tags deterministically.
   for (const hero of heroesBuild.heroes) hero.tags.sort();
 
+  // Enforce the owner-approved Global cutoff before writing any JSON:
+  // 115 Global heroes up to Dome/Morphling (2025-11-04), 39 schedule rows,
+  // 7 Tier-1 mythic items up to Dagon, and next-patch awakening tags only on
+  // Zeus and Doomsday Envoy.
+  const cutoff = applyGlobalCutoff({
+    heroes: heroesBuild.heroes,
+    schedule: scheduleBuild.entries,
+    equipment,
+    staffs,
+  });
+  const keptHeroes = cutoff.heroes;
+  const keptEquipment = cutoff.equipment;
+  const keptStaffs = cutoff.staffs;
+  const keptSchedule = cutoff.schedule;
+
   const syncedAt = new Date().toISOString();
 
   const heroesJson = {
@@ -935,37 +951,41 @@ async function main() {
       syncedAt,
       collectionId: heroesBuild.collectionId,
       viewId: heroesBuild.viewId,
-      count: heroesBuild.heroes.length,
-      withSkills: heroesBuild.heroes.filter((h) => h.skills.length > 0).length,
-      withAwakening: heroesBuild.heroes.filter((h) => h.awakening.length > 0).length,
-      skillsTotal: heroesBuild.heroes.reduce((sum, h) => sum + h.skills.length, 0),
+      count: keptHeroes.length,
+      withSkills: keptHeroes.filter((h) => h.skills.length > 0).length,
+      withAwakening: keptHeroes.filter((h) => h.awakening.length > 0).length,
+      skillsTotal: keptHeroes.reduce((sum, h) => sum + h.skills.length, 0),
+      rawCount: heroesBuild.heroes.length,
+      cutoff: CUTOFF_META,
     }),
-    heroes: heroesBuild.heroes,
+    heroes: keptHeroes,
   };
 
   const equipmentJson = {
     meta: makeMeta({
       syncedAt,
-      count: equipment.length,
-      tier1: equipment.filter((i) => i.tier === 1).length,
-      tier2: equipment.filter((i) => i.tier === 2).length,
+      count: keptEquipment.length,
+      tier1: keptEquipment.filter((i) => i.tier === 1).length,
+      tier2: keptEquipment.filter((i) => i.tier === 2).length,
+      rawCount: equipment.length,
+      cutoff: CUTOFF_META,
       ...extraIds.equipmentTier1,
       tier1CollectionId: extraIds.equipmentTier1.collectionId,
       tier1ViewId: extraIds.equipmentTier1.viewId,
       tier2CollectionId: extraIds.equipmentTier2.collectionId,
       tier2ViewId: extraIds.equipmentTier2.viewId,
     }),
-    items: equipment,
+    items: keptEquipment,
   };
 
   const staffsJson = {
     meta: makeMeta({
       syncedAt,
-      count: staffs.length,
+      count: keptStaffs.length,
       collectionId: extraIds.staffs.collectionId,
       viewId: extraIds.staffs.viewId,
     }),
-    staffs,
+    staffs: keptStaffs,
   };
 
   const scheduleJson = {
@@ -973,11 +993,13 @@ async function main() {
       syncedAt,
       collectionId: scheduleBuild.collectionId,
       viewId: scheduleBuild.viewId,
-      count: scheduleBuild.entries.length,
-      upcoming: scheduleBuild.entries.filter((e) => e.soulChest3StatusKey === 'upcoming').length,
-      inChest: scheduleBuild.entries.filter((e) => e.soulChest3StatusKey === 'in').length,
+      count: keptSchedule.length,
+      upcoming: keptSchedule.filter((e) => e.soulChest3StatusKey === 'upcoming').length,
+      inChest: keptSchedule.filter((e) => e.soulChest3StatusKey === 'in').length,
+      rawCount: scheduleBuild.entries.length,
+      cutoff: CUTOFF_META,
     }),
-    entries: scheduleBuild.entries,
+    entries: keptSchedule,
   };
 
   console.log('\nWriting JSON files:');
@@ -1017,11 +1039,12 @@ async function main() {
   const missingSkills = heroesJson.heroes.filter((h) => h.skills.length === 0).map((h) => h.name);
 
   console.log('\nSync summary:');
-  console.log(`  Heroes:            ${heroesJson.heroes.length} (skills: ${skillCount}, upgrades: ${upgradeCount}, awakening: ${awakeningCount})`);
+  console.log(`  Heroes:            ${heroesJson.heroes.length} (skills: ${skillCount}, upgrades: ${upgradeCount}, next-patch awakening: ${awakeningCount})`);
   if (missingSkills.length) console.log(`  Heroes w/o skills: ${missingSkills.join(', ')}`);
-  console.log(`  Mythic Equipment:  ${equipment.length} (Tier 1: ${equipmentJson.meta.tier1}, Tier 2: ${equipmentJson.meta.tier2})`);
-  console.log(`  Divine Staffs:     ${staffs.length}`);
-  console.log(`  Release Schedule:  ${scheduleBuild.entries.length} (upcoming: ${scheduleJson.meta.upcoming}, in chest: ${scheduleJson.meta.inChest})`);
+  console.log(`  Mythic Equipment:  ${keptEquipment.length} (Tier 1: ${equipmentJson.meta.tier1}, Tier 2: ${equipmentJson.meta.tier2})`);
+  console.log(`  Divine Staffs:     ${keptStaffs.length}`);
+  console.log(`  Release Schedule:  ${keptSchedule.length} (upcoming: ${scheduleJson.meta.upcoming}, in chest: ${scheduleJson.meta.inChest})`);
+  console.log(`  Cutoff removed:    ${cutoff.summary.removedHeroes} heroes, ${cutoff.summary.removedSchedule} schedule rows, ${cutoff.summary.removedEquipment} items`);
   console.log(`  Eternal Dream:     ${BOSSES_SEED.length} bosses (seed)`);
   console.log(`  CJK characters:    0`);
   console.log(`  Elapsed:           ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);

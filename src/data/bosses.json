@@ -6,7 +6,12 @@
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
     "syncedAt": "2026-12-28T01:09:54.144Z",
     "count": 12,
-    "note": "Seeded Global Eternal Dream boss framework. Maintain directly in src/data/bosses.json or run `npm run sync -- --reset-bosses`."
+    "note": "Seeded Global Eternal Dream boss framework. Maintain directly in src/data/bosses.json or run `npm run sync -- --reset-bosses`.",
+    "withImages": 12,
+    "imageSources": {
+      "notionPortrait": 9,
+      "bespokeSvg": 3
+    }
   },
   "bosses": [
     {
@@ -79,7 +84,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/fuzzy-behemoth.svg",
+      "imageSource": "bespoke"
     },
     {
       "id": "gunboat-overlord",
@@ -151,7 +158,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/gunboat-overlord.svg",
+      "imageSource": "bespoke"
     },
     {
       "id": "naga-goddess",
@@ -224,7 +233,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/naga-goddess.jpg",
+      "imageSource": "hero:medusa"
     },
     {
       "id": "nature-prophet",
@@ -297,7 +308,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/nature-prophet.jpg",
+      "imageSource": "hero:prophet"
     },
     {
       "id": "monkey-king",
@@ -369,7 +382,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/monkey-king.jpg",
+      "imageSource": "hero:apespear"
     },
     {
       "id": "crimson-mars",
@@ -441,7 +456,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/crimson-mars.jpg",
+      "imageSource": "hero:crimson-mars"
     },
     {
       "id": "wild-dragoness",
@@ -514,7 +531,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/wild-dragoness.svg",
+      "imageSource": "bespoke"
     },
     {
       "id": "seductive-queen",
@@ -586,7 +605,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/seductive-queen.jpg",
+      "imageSource": "hero:queen-of-pain"
     },
     {
       "id": "frenzy-warlock",
@@ -658,7 +679,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/frenzy-warlock.jpg",
+      "imageSource": "hero:demon-warlock"
     },
     {
       "id": "fallen-angel",
@@ -731,7 +754,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/fallen-angel.jpg",
+      "imageSource": "hero:doomsday-envoy"
     },
     {
       "id": "torch-swordman",
@@ -804,7 +829,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/torch-swordman.jpg",
+      "imageSource": "hero:swordmaster"
     },
     {
       "id": "frozen-witch",
@@ -876,7 +903,9 @@
             "en": "Final burn"
           }
         }
-      ]
+      ],
+      "image": "images/bosses/frozen-witch.jpg",
+      "imageSource": "hero:lich-queen"
     }
   ]
 }

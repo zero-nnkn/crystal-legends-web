@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 328 526" role="img" aria-label="Wild Dragoness">
+  <defs>
+    <linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3a2616"/><stop offset="0.5" stop-color="#24160d"/><stop offset="1" stop-color="#101a1c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.48" cy="0.34" r="0.52">
+      <stop offset="0" stop-color="#D48622" stop-opacity="0.9"/><stop offset="0.5" stop-color="#D48622" stop-opacity="0.3"/><stop offset="1" stop-color="#D48622" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scale" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0b45c"/><stop offset="0.45" stop-color="#D48622"/><stop offset="1" stop-color="#7a4612"/>
+    </linearGradient>
+    <linearGradient id="scaleDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b5741d"/><stop offset="1" stop-color="#4d3621"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF3DF"/><stop offset="1" stop-color="#c9a66a"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4D3621"/><stop offset="0.6" stop-color="#2b1a0e"/><stop offset="1" stop-color="#1A96AA" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FAF3DF"/><stop offset="0.65" stop-color="#D48622"/><stop offset="1" stop-color="#6b3c0c"/>
+    </linearGradient>
+    <radialGradient id="eye" cx="0.45" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#c9f9fd"/><stop offset="0.45" stop-color="#1A96AA"/><stop offset="1" stop-color="#0a3138"/>
+    </radialGradient>
+    <linearGradient id="tealFlame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fe9f2"/><stop offset="0.5" stop-color="#1A96AA"/><stop offset="1" stop-color="#0c3f48"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+  
+  <rect x="0" y="0" width="328" height="526" fill="url(#bg)"/>
+  <circle cx="164" cy="176" r="128" fill="url(#halo)"/>
+  <g opacity="0.5">
+    <path d="M0 420 C60 392 108 436 164 416 C220 396 272 438 328 410 L328 526 L0 526 Z" fill="#1A96AA" opacity="0.22"/>
+    <path d="M0 462 C72 438 120 476 176 458 C244 436 290 470 328 452 L328 526 L0 526 Z" fill="#0f5f6c" opacity="0.35"/>
+  </g>
+  <g opacity="0.35">
+    <path d="M0 352 C56 330 108 356 164 340 C226 322 280 352 328 334" fill="none" stroke="#D48622" stroke-width="2"/>
+    <path d="M0 380 C70 360 120 382 180 368 C242 352 284 376 328 360" fill="none" stroke="#1A96AA" stroke-width="2"/>
+  </g>
+  <!-- distant peaks -->
+  <path d="M0 448 L52 394 L92 432 L132 382 L168 422 L214 372 L262 426 L300 394 L328 418 L328 526 L0 526 Z" fill="#1a1008" opacity="0.85"/>
+  <!-- wings -->
+  <g stroke="#1b1008" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M136 282 C84 222 48 172 26 104 C72 126 120 148 158 182 C172 210 176 250 170 292 Z" fill="url(#wing)"/>
+    <path d="M192 282 C244 222 280 172 302 104 C256 126 208 148 170 182 C156 210 152 250 158 292 Z" fill="url(#wing)"/>
+    <!-- wing ribs -->
+    <g fill="none" stroke="#D48622" stroke-width="3" opacity="0.8" stroke-linecap="round">
+      <path d="M134 274 C104 230 76 182 48 130"/><path d="M146 262 C128 216 110 174 94 138"/>
+      <path d="M194 274 C224 230 252 182 280 130"/><path d="M182 262 C200 216 218 174 234 138"/>
+    </g>
+  </g>
+  <!-- body / neck -->
+  <path d="M112 500 C110 436 118 382 140 330 C152 300 178 286 196 300 C226 322 232 392 228 446 C226 470 222 488 220 500 Z" fill="url(#scaleDark)" stroke="#1b1008" stroke-width="3.5"/>
+  <!-- belly plates -->
+  <path d="M142 330 C132 382 130 444 136 500 L188 500 C196 446 196 384 188 330 C176 318 154 318 142 330 Z" fill="url(#belly)" opacity="0.92"/>
+  <g fill="none" stroke="#8a6a3a" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+    <path d="M140 356 C156 366 174 366 190 356"/><path d="M136 386 C154 396 176 396 194 386"/>
+    <path d="M134 416 C152 426 176 426 194 416"/><path d="M134 446 C152 456 174 456 192 446"/>
+    <path d="M134 476 C152 486 174 486 190 476"/>
+  </g>
+  <!-- neck scales -->
+  <g fill="none" stroke="#D48622" stroke-width="2.5" opacity="0.6" stroke-linecap="round">
+    <path d="M116 414 C122 408 130 408 134 414"/><path d="M114 442 C120 436 128 436 132 442"/>
+    <path d="M224 414 C218 408 210 408 206 414"/><path d="M226 442 C220 436 212 436 208 442"/>
+  </g>
+  <!-- dorsal spines -->
+  <g fill="url(#scale)" stroke="#3a220d" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M112 440 L92 418 L114 410 Z"/><path d="M118 400 L96 374 L122 370 Z"/>
+    <path d="M132 360 L112 332 L140 332 Z"/>
+    <path d="M228 440 L248 418 L226 410 Z"/><path d="M222 400 L244 374 L218 370 Z"/>
+    <path d="M208 360 L228 332 L200 332 Z"/>
+  </g>
+  <!-- head -->
+  <g>
+    <!-- neck to skull -->
+    <path d="M124 322 C122 282 132 240 154 212 C170 192 198 184 224 192 C244 198 258 216 262 238 C266 260 256 280 238 292 C220 304 196 314 178 330 Z" fill="url(#scale)" stroke="#1b1008" stroke-width="3.5"/>
+    <!-- snout (facing left/down) -->
+    <path d="M156 222 C126 226 98 244 82 268 C74 282 78 296 94 300 C118 306 148 298 170 284 C182 276 188 262 186 246 C184 232 172 222 156 222 Z" fill="url(#scale)" stroke="#1b1008" stroke-width="3.5"/>
+    <!-- upper snout ridge highlight -->
+    <path d="M150 228 C126 232 104 246 90 266" fill="none" stroke="#FAF3DF" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+    <!-- nostril -->
+    <path d="M96 258 C102 252 112 252 118 258 C112 262 102 264 96 258 Z" fill="#2b1a0e"/>
+    <ellipse cx="105" cy="255" rx="3.4" ry="1.8" fill="#FAF3DF" opacity="0.5"/>
+    <!-- brow & eye -->
+    <path d="M158 224 C176 212 200 210 220 222 C202 228 184 236 170 248 Z" fill="#4D3621" stroke="#1b1008" stroke-width="2.5"/>
+    <path d="M168 236 C180 226 200 224 214 234 C204 250 184 254 170 248 Z" fill="url(#eye)" stroke="#0a252a" stroke-width="2.5"/>
+    <ellipse cx="191" cy="238" rx="4.2" ry="8.5" fill="#0b1719" transform="rotate(-18 191 238)"/>
+    <circle cx="186" cy="234" r="2.4" fill="#FAF3DF"/>
+    <!-- lower jaw -->
+    <path d="M98 296 C116 310 146 310 172 298 C196 286 214 270 224 250 C238 270 230 300 204 320 C176 340 136 338 110 318 C100 310 94 302 98 296 Z" fill="#3a2616" stroke="#1b1008" stroke-width="3.5"/>
+    <!-- mouth interior -->
+    <path d="M104 294 C126 302 156 300 178 288 C192 280 204 268 214 256 C218 274 208 294 186 308 C160 324 128 320 108 306 Z" fill="#4a130b"/>
+    <path d="M118 306 C142 316 170 310 190 296 C182 308 164 320 142 322 C130 322 122 316 118 306 Z" fill="#D48622" opacity="0.75"/>
+    <!-- fangs -->
+    <g fill="url(#belly)" stroke="#3a220d" stroke-width="1.6">
+      <path d="M116 292 L124 292 L120 314 Z"/><path d="M138 298 L147 296 L143 320 Z"/><path d="M160 298 L170 294 L164 318 Z"/>
+      <path d="M180 290 L190 284 L182 310 Z"/>
+      <path d="M126 318 L136 318 L131 335 Z"/><path d="M148 326 L158 324 L153 342 Z"/>
+    </g>
+    <!-- cheek frill -->
+    <g fill="url(#scaleDark)" stroke="#1b1008" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M214 284 L252 302 L222 310 Z"/><path d="M222 262 L262 272 L234 286 Z"/><path d="M226 240 L266 242 L238 260 Z"/>
+    </g>
+    <!-- horns -->
+    <g fill="url(#horn)" stroke="#3a220d" stroke-width="3" stroke-linejoin="round">
+      <path d="M206 212 C224 180 252 146 288 124 C272 166 254 196 236 220 C226 222 214 220 206 212 Z"/>
+      <path d="M190 208 C196 172 212 136 238 104 C236 146 228 180 216 208 C208 214 198 214 190 208 Z"/>
+      <path d="M232 226 C256 216 282 216 306 226 C284 236 262 242 242 242 Z"/>
+    </g>
+    <!-- horn ridges -->
+    <g fill="none" stroke="#7a4612" stroke-width="2.4" opacity="0.8" stroke-linecap="round">
+      <path d="M224 192 C238 170 252 150 270 136"/><path d="M204 186 C210 164 218 146 228 130"/>
+    </g>
+    <!-- crown / crest gem -->
+    <g>
+      <path d="M176 186 L188 162 L200 178 L212 158 L222 184 L208 196 L190 198 Z" fill="url(#scale)" stroke="#3a220d" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M198 172 L206 184 L198 194 L190 184 Z" fill="#1A96AA" stroke="#0a2d32" stroke-width="1.5"/>
+      <circle cx="194" cy="180" r="2" fill="#FAF3DF" opacity="0.8"/>
+    </g>
+  </g>
+  <!-- teal flame breath -->
+  <g>
+    <path d="M84 280 C58 268 38 278 28 300 C44 302 54 314 50 334 C72 326 86 306 86 290 Z" fill="url(#tealFlame)" opacity="0.9"/>
+    <path d="M72 286 C56 280 44 288 38 300 C50 302 56 312 54 324 C66 316 74 302 74 292 Z" fill="#FAF3DF" opacity="0.75"/>
+    <path d="M92 300 C72 320 50 342 26 358 C48 362 66 354 82 336 C78 352 70 368 58 382 C82 372 98 348 102 322 Z" fill="url(#tealFlame)" opacity="0.7"/>
+    <g fill="#8fe9f2" opacity="0.85">
+      <circle cx="44" cy="346" r="3"/><circle cx="64" cy="364" r="2.2"/><circle cx="30" cy="372" r="2"/><circle cx="82" cy="252" r="2.4"/>
+    </g>
+  </g>
+  <!-- foreground rock + embers -->
+  <path d="M0 492 C44 470 86 494 128 484 C170 474 210 496 252 486 C284 478 308 492 328 484 L328 526 L0 526 Z" fill="#160e08"/>
+  <path d="M0 508 C54 492 96 512 150 502 C206 492 252 514 300 502 L328 506 L328 526 L0 526 Z" fill="#0d0805"/>
+  <g fill="#D48622">
+    <circle cx="72" cy="148" r="3" opacity="0.8"/><circle cx="252" cy="78" r="2.4" opacity="0.7"/>
+    <circle cx="284" cy="342" r="2.8" opacity="0.7"/><circle cx="40" cy="414" r="2.4" opacity="0.6"/>
+    <circle cx="226" cy="454" r="2.2" opacity="0.6"/>
+  </g>
+  
+  <rect x="0" y="0" width="328" height="526" fill="url(#vignette)"/>
+  <rect x="0.5" y="0.5" width="327" height="525" fill="none" stroke="#D48622" stroke-opacity="0.35"/>
+  <g opacity="0.16" fill="#FAF3DF">
+    <circle cx="34" cy="42" r="2.2"/><circle cx="292" cy="68" r="1.8"/><circle cx="56" cy="112" r="1.4"/>
+    <circle cx="278" cy="210" r="1.6"/><circle cx="36" cy="354" r="1.5"/><circle cx="296" cy="436" r="2"/>
+    <circle cx="246" cy="34" r="1.3"/><circle cx="82" cy="486" r="1.7"/>
+  </g>
+</svg>

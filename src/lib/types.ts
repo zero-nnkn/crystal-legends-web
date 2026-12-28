@@ -49,6 +49,10 @@ export interface Hero {
   skills: Skill[];
   awakening: DetailNode[];
   baseStats: BaseStats;
+  /** First limited-window start date (YYYY-MM-DD), when the hero is in the schedule. */
+  startDate?: string | null;
+  /** Relative path such as "images/heroes/dome.jpg". */
+  image?: string;
 }
 
 export interface DataMeta {
@@ -80,6 +84,7 @@ export interface EquipmentItem {
   nameEn: string;
   status: string;
   sections: DetailSection[];
+  image?: string;
 }
 
 export interface EquipmentFile {
@@ -98,6 +103,8 @@ export interface Staff {
   status: string;
   heroSlug: string | null;
   sections: DetailSection[];
+  image?: string;
+  heroImage?: string | null;
 }
 
 export interface StaffsFile {
@@ -152,6 +159,8 @@ export interface Boss {
   safeComp: BossCompSlots;
   highRollComp: BossCompSlots;
   timelineCheckpoints: BossCheckpoint[];
+  image?: string;
+  imageSource?: string;
 }
 
 export interface BossesFile {

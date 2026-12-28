@@ -1,28 +1,36 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useI18n, interpolate } from '../lib/i18n';
+import { interpolate, useI18n } from '../lib/i18n';
 import {
+  bosses,
+  bossDisplayName,
+  damageTypeLabel,
   getAttributeMeta,
-  heroes,
   heroesBySlug,
+  heroesOrdered,
   scheduleByHeroSlug,
   scheduleStatusLabel,
   staffByHeroSlug,
+  tagLabel,
 } from '../lib/data';
-import type { BaseStats, DetailNode } from '../lib/types';
-import { cx, formatDate, formatNumber } from '../lib/utils';
-import { AttributeBadge, DetailNodes, Pill, TagBadge } from '../components/ui';
+import { loadComps, normalizeHeroSlots } from '../lib/labStorage';
+import type { BaseStats } from '../lib/types';
+import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
+import { Breadcrumbs, DetailNodes, EmptyState, Pill } from '../components/ui';
 import {
   IconArrowLeft,
   IconArrowRight,
   IconCalendar,
   IconCheck,
+  IconFlask,
   IconInfo,
+  IconPlus,
   IconShield,
   IconSparkles,
   IconStaff,
   IconSwords,
 } from '../components/Icons';
+import type { Copy } from '../lib/i18n';
 
 const STAT_KEYS: Array<keyof BaseStats> = [
   'hp',
@@ -38,367 +46,536 @@ const STAT_KEYS: Array<keyof BaseStats> = [
   'energy',
 ];
 
-function SkillTagPill({ tag }: { tag: string }) {
-  const { lang } = useI18n();
-  if (!tag) return null;
-  const lower = tag.toLowerCase();
-  const normalized = lower.trim();
-  let label = tag;
-  if (normalized === 'bị động' || normalized === 'passive') label = lang === 'vi' ? 'Bị động' : 'Passive';
-  else if (normalized === 'aura' || normalized === 'hào quang') label = lang === 'vi' ? 'Hào quang' : 'Aura';
-  const tone = lower.includes('ultimate')
-    ? 'border-amber-400/40 bg-amber-400/10 text-amber-200'
-    : lower.includes('aura') || lower.includes('hào quang')
-      ? 'border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-200'
-      : lower.includes('bị động') || lower.includes('passive')
-        ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-200'
-        : 'border-sky-400/40 bg-sky-400/10 text-sky-200';
-  return (
-    <span className={cx('inline-flex items-center rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider', tone)}>
-      {label}
-    </span>
-  );
+const TAB_IDS = ['skills', 'stats-gear', 'boss-synergies'] as const;
+type TabId = (typeof TAB_IDS)[number];
+
+function skillTagLabel(tag: string, t: Copy): string {
+  const norm = tag.trim().toLowerCase();
+  if (!norm) return '';
+  if (norm === 'ultimate') return t.hero.ultimate;
+  if (norm === 'bị động' || norm === 'passive') return t.hero.passive;
+  if (norm === 'aura' || norm === 'hào quang') return t.hero.aura;
+  return tag;
 }
 
-function AwakeningList({ nodes }: { nodes: DetailNode[] }) {
-  return <DetailNodes nodes={nodes} />;
+function tagChipClass(tag: string): string {
+  if (tag === 'next-patch-awakening') return 'border-teal/60 bg-tealwash text-tealdeep';
+  if (tag === 'latest' || tag === 'next-week') return 'border-teal/50 bg-tealwash/70 text-tealdeep';
+  if (tag === 'divine-staff') return 'border-amber/50 bg-amberwash text-[#8a5214]';
+  return 'border-borderwarm bg-cream/70 text-inksoft';
+}
+
+function HeroNotFound({ t }: { t: Copy }) {
+  return (
+    <div className="space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: t.heroes.breadcrumbRoot, to: '/' },
+          { label: t.hero.breadcrumb, to: '/heroes' },
+          { label: t.common.notFoundTag },
+        ]}
+      />
+      <EmptyState
+        icon={<IconSwords size={24} />}
+        title={t.hero.notFound}
+        hint={t.hero.notFoundDesc}
+        action={
+          <Link to="/heroes" className="btn btn-ink">
+            <IconArrowLeft size={15} />
+            {t.hero.back}
+          </Link>
+        }
+      />
+    </div>
+  );
 }
 
 export function HeroDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const { t, lang } = useI18n();
-
   const hero = slug ? heroesBySlug.get(slug) : undefined;
-  const heroIndex = slug ? heroes.findIndex((h) => h.slug === slug) : -1;
 
-  const staff = hero ? staffByHeroSlug.get(hero.slug) : undefined;
-  const schedule = hero ? scheduleByHeroSlug.get(hero.slug) : undefined;
+  const [activeTab, setActiveTab] = useState<TabId>('skills');
+  const savedComps = useMemo(() => loadComps(), []);
 
-  const prevHero = useMemo(() => {
-    if (heroIndex < 0 || heroes.length === 0) return undefined;
-    return heroes[(heroIndex - 1 + heroes.length) % heroes.length];
-  }, [heroIndex]);
-  const nextHero = useMemo(() => {
-    if (heroIndex < 0 || heroes.length === 0) return undefined;
-    return heroes[(heroIndex + 1) % heroes.length];
-  }, [heroIndex]);
+  useEffect(() => {
+    setActiveTab('skills');
+  }, [slug]);
 
-  if (!hero) {
-    return (
-      <div className="panel mx-auto flex max-w-xl flex-col items-center px-6 py-16 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-slate-400">
-          <IconSwords size={26} />
-        </div>
-        <p className="label-caps mb-1.5 text-rose-300">{t.common.notFoundTag}</p>
-        <h1 className="text-2xl font-extrabold text-white">{t.hero.notFound}</h1>
-        <p className="mt-2 text-sm text-slate-400">{t.hero.notFoundDesc}</p>
-        <Link to="/heroes" className="btn btn-primary mt-6">
-          <IconArrowLeft size={16} />
-          {t.hero.back}
-        </Link>
-      </div>
+  useEffect(() => {
+    if (!hero) return undefined;
+    const elements = TAB_IDS.map((id) => document.getElementById(id)).filter(
+      (element): element is HTMLElement => Boolean(element),
     );
-  }
+    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) setActiveTab(visible[0].target.id as TabId);
+      },
+      { rootMargin: '-110px 0px -62% 0px', threshold: 0 },
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, [hero]);
 
-  const attr = getAttributeMeta(hero.attribute);
-  const initial = hero.name.trim().charAt(0).toUpperCase() || '?';
+  if (!hero) return <HeroNotFound t={t} />;
+
+  const heroIndex = heroesOrdered.findIndex((item) => item.id === hero.id);
+  const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
+  const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
+  const staff = staffByHeroSlug.get(hero.slug);
+  const schedule = scheduleByHeroSlug.get(hero.slug);
+  const meta = getAttributeMeta(hero.attribute);
+  const isPortal = hero.tags.some((tag) => ['latest', 'next-week', 'next-patch-awakening'].includes(tag));
   const hasStats = STAT_KEYS.some((key) => hero.baseStats[key] !== null && hero.baseStats[key] !== undefined);
+  const badgeLabel = hero.tags.includes('latest')
+    ? t.card.latest
+    : hero.tags.includes('next-week')
+      ? t.card.nextWeek
+      : hero.tags.includes('next-patch-awakening')
+        ? t.card.nextAwakening
+        : t.card.o2;
+
+  const scrollToSection = (id: TabId) => {
+    setActiveTab(id);
+    const element = document.getElementById(id);
+    if (!element) return;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  const savedInBosses = bosses.filter((boss) => {
+    const override = savedComps[boss.id];
+    if (!override) return false;
+    const safe = normalizeHeroSlots(override.safeComp);
+    const high = normalizeHeroSlots(override.highRollComp);
+    return safe.includes(hero.id) || high.includes(hero.id);
+  });
 
   return (
-    <div className="space-y-6">
-      <Link
-        to="/heroes"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-400 transition hover:text-cyan-200"
-      >
-        <IconArrowLeft size={16} />
-        {t.hero.back}
-      </Link>
+    <div className="space-y-4">
+      <Breadcrumbs
+        items={[
+          { label: t.heroes.breadcrumbRoot, to: '/' },
+          { label: t.hero.breadcrumb, to: '/heroes' },
+          { label: hero.name },
+        ]}
+      />
 
-      {/* Hero header */}
-      <section className="panel panel-accent relative overflow-hidden p-5 sm:p-7">
-        <div
-          className={cx('pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r', attr.gradientClass)}
+      <header className="panel relative overflow-hidden p-4 sm:p-6">
+        <span
+          className={cx('absolute inset-x-0 top-0 h-[3px]', isPortal ? 'bg-teal' : 'bg-amber')}
           aria-hidden="true"
         />
-        <div
-          className={cx(
-            'pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-gradient-to-br opacity-20 blur-3xl',
-            attr.gradientClass,
-          )}
-          aria-hidden="true"
-        />
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div
             className={cx(
-              'relative flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl border bg-gradient-to-br text-4xl font-extrabold text-white shadow-2xl',
-              attr.borderClass,
-              attr.gradientClass,
+              'relative w-[164px] shrink-0 overflow-hidden rounded-xl border-2 bg-[#2a1a0e] shadow-[0_14px_30px_-18px_rgba(21,13,7,0.8)] sm:w-[200px]',
+              isPortal ? 'border-teal' : 'border-amber',
             )}
+            style={{ aspectRatio: '328 / 526' }}
           >
-            <span className="absolute inset-[3px] rounded-[21px] bg-slate-950/75" aria-hidden="true" />
-            <span className={cx('relative', attr.textClass)}>{initial}</span>
+            <img
+              src={assetUrl(hero.image)}
+              alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+              width={328}
+              height={526}
+              className="h-full w-full object-cover"
+              decoding="async"
+              data-testid="hero-detail-portrait"
+            />
+            <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
+            {isPortal && (
+              <span className="portrait-badge portrait-badge--portal left-auto right-2 top-2">{badgeLabel}</span>
+            )}
           </div>
+
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-gradient-to-r from-amber-400/15 to-orange-400/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-amber-200">
-                <IconShield size={13} />
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream px-2 py-0.5 text-[11.5px] font-semibold text-ink">
+                <span className="font-extrabold text-[#8a5214]">{meta.short}</span>
+                {meta.label[lang]}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash px-2 py-0.5 text-[11.5px] font-bold text-[#8a5214]">
+                <IconShield size={12} />
                 {t.common.o2Badge}
               </span>
-              <AttributeBadge attribute={hero.attribute} size="md" />
               {hero.tags.map((tag) => (
-                <TagBadge key={tag} tag={tag} />
+                <span
+                  key={tag}
+                  className={cx(
+                    'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11.5px] font-semibold',
+                    tagChipClass(tag),
+                  )}
+                >
+                  {tagLabel(tag, lang)}
+                </span>
               ))}
             </div>
-            <h1 className="mt-2.5 break-words text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl">
+
+            <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[36px]">
               {hero.name}
             </h1>
-            <p className="mt-1.5 text-xs text-slate-400">
-              {t.hero.o2Sub} · {interpolate(t.heroes.skillCount, { count: hero.skills.length })}
-              {hero.awakening.length > 0 ? ` · ${t.heroes.awakening}` : ''}
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-2 sm:flex-col">
-            {staff && (
-              <Link
-                to={`/equipment#staff-${staff.slug}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs font-bold text-amber-100 transition hover:border-amber-300/60 hover:bg-amber-400/20"
-              >
-                <IconStaff size={16} />
-                {t.hero.linkedStaff}
-              </Link>
-            )}
-            {schedule && (
-              <Link
-                to={`/schedule?q=${encodeURIComponent(hero.name)}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-100 transition hover:border-emerald-300/60 hover:bg-emerald-400/20"
-              >
-                <IconCalendar size={16} />
-                {t.hero.inSchedule}
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
+            <p className="mt-1.5 text-[13px] text-muted">{t.hero.o2Sub}</p>
 
-      <div className="grid gap-5 lg:grid-cols-[1.55fr_0.95fr] lg:items-start">
-        {/* Left: skills + awakening */}
-        <div className="space-y-5">
-          <section>
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-              <div>
-                <p className="label-caps mb-1 text-cyan-300/80">{t.common.o2Badge}</p>
-                <h2 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">{t.hero.skillsTitle}</h2>
-                <p className="mt-1 text-sm text-slate-400">{t.hero.skillsSub}</p>
+            {hero.tags.includes('next-patch-awakening') && (
+              <div className="mt-3 flex items-start gap-2 rounded-lg border border-teal/40 bg-tealwash/60 px-3 py-2 text-[12.5px] leading-relaxed text-tealdeep">
+                <IconSparkles size={15} className="mt-0.5 shrink-0" />
+                <div>
+                  <p className="font-bold">{t.hero.awakeningTitle}</p>
+                  <p className="mt-0.5 text-[12px] text-[#1a5c66]">{t.hero.awakeningNote}</p>
+                </div>
               </div>
-              {lang === 'en' && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-slate-400">
-                  <IconInfo size={13} />
-                  {t.common.sourceLanguageNote}
-                </span>
+            )}
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link to={`/lab?hero=${hero.slug}`} className="btn btn-amber">
+                <IconFlask size={15} />
+                {t.hero.bossTry}
+              </Link>
+              {staff && (
+                <Link to={`/staffs#staff-${staff.slug}`} className="btn btn-outline-teal">
+                  <IconStaff size={15} />
+                  {t.hero.openStaff}: {staff.name}
+                </Link>
+              )}
+              {schedule && (
+                <Link to={`/schedule?q=${encodeURIComponent(hero.name)}`} className="btn">
+                  <IconCalendar size={15} />
+                  {formatDate(schedule.limitedStart)} → {formatDate(schedule.limitedEnd)}
+                </Link>
               )}
             </div>
+          </div>
+        </div>
+      </header>
 
-            {hero.skills.length === 0 ? (
-              <div className="panel p-6 text-sm text-slate-400">{t.common.loading}</div>
-            ) : (
-              <div className="space-y-4">
-                {hero.skills.map((skill, index) => (
-                  <article
-                    key={`${skill.slot}-${skill.name}`}
-                    style={{ animationDelay: `${index * 40}ms` }}
-                    className="panel animate-fade-up overflow-hidden p-4 sm:p-5"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
+      <div className="detail-tabs" role="tablist" aria-label={hero.name}>
+        {(
+          [
+            ['skills', t.hero.tabs.skills],
+            ['stats-gear', t.hero.tabs.statsGear],
+            ['boss-synergies', t.hero.tabs.bossSynergies],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === id}
+            aria-controls={id}
+            onClick={() => scrollToSection(id)}
+            className="detail-tab"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {/* Skills */}
+      <section id="skills" className="section-anchor space-y-3 pt-1">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.skillsTitle}</h2>
+            <p className="mt-1 text-[13px] text-muted">{t.hero.skillsSub}</p>
+          </div>
+          {lang === 'en' && (
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
+              <IconInfo size={13} />
+              {t.common.sourceLanguageNote}
+            </span>
+          )}
+        </div>
+
+        {hero.awakening.length > 0 && hero.tags.includes('next-patch-awakening') && (
+          <article className="panel overflow-hidden border-teal/45 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-teal/50 bg-tealwash text-tealdeep">
+                <IconSparkles size={16} />
+              </span>
+              <h3 className="text-base font-extrabold text-ink sm:text-lg">{t.hero.awakeningTitle}</h3>
+              <span className="inline-flex items-center rounded-md border border-teal/50 bg-tealwash px-2 py-0.5 text-[11px] font-bold text-tealdeep">
+                {t.hero.awakeningBadge}
+              </span>
+            </div>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t.hero.awakeningNote}</p>
+            <div className="mt-3 rounded-lg border border-borderwarm/70 bg-paper/70 p-3">
+              <p className="mb-2 text-[11.5px] font-bold text-tealdeep">{t.hero.awakeningPreviewTitle}</p>
+              <DetailNodes nodes={hero.awakening} />
+            </div>
+          </article>
+        )}
+
+        {hero.skills.length === 0 ? (
+          <div className="panel p-6 text-sm text-muted">{t.common.loading}</div>
+        ) : (
+          <div className="space-y-3">
+            {hero.skills.map((skill) => {
+              const isUltimate = skill.tag.trim().toLowerCase() === 'ultimate';
+              const tagLabelText = skillTagLabel(skill.tag, t);
+              return (
+                <article
+                  key={`${skill.slot}-${skill.name}`}
+                  className={cx(
+                    'panel overflow-hidden p-4 sm:p-5',
+                    isUltimate && 'border-amber/65 shadow-[inset_3px_0_0_#D48622]',
+                  )}
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={cx(
+                        'inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 text-xs font-extrabold',
+                        isUltimate
+                          ? 'bg-amber text-[#2b1a0e]'
+                          : 'border border-borderwarm bg-cream text-inksoft',
+                      )}
+                    >
+                      S{skill.slot}
+                    </span>
+                    <span className="text-[11.5px] font-semibold text-muted">
+                      {interpolate(t.hero.skillLabel, { n: skill.slot })}
+                    </span>
+                    {tagLabelText && (
                       <span
                         className={cx(
-                          'inline-flex h-9 min-w-9 items-center justify-center rounded-xl bg-gradient-to-br px-2 text-sm font-extrabold text-slate-950 shadow-lg',
-                          attr.gradientClass,
+                          'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
+                          isUltimate
+                            ? 'border-amber/60 bg-amberwash text-[#8a5214]'
+                            : 'border-borderwarm bg-paper text-inksoft',
                         )}
                       >
-                        S{skill.slot}
+                        {tagLabelText}
                       </span>
-                      <span className="label-caps text-slate-500">{t.hero.skill} {skill.slot}</span>
-                      <SkillTagPill tag={skill.tag} />
-                    </div>
-                    <h3 className="mt-2.5 text-lg font-extrabold tracking-tight text-white sm:text-xl">{skill.name}</h3>
+                    )}
+                  </div>
+                  <h3 className="mt-2 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{skill.name}</h3>
 
-                    <div className="mt-3 space-y-2">
-                      {skill.description.map((line, lineIndex) => (
-                        <p key={lineIndex} className="text-[13.5px] leading-relaxed text-slate-300">
+                  {skill.description.length > 0 && (
+                    <div className="mt-2.5 space-y-2">
+                      {skill.description.map((line, index) => (
+                        <p key={index} className="text-[13.5px] leading-relaxed text-inksoft">
                           {line}
                         </p>
                       ))}
                     </div>
+                  )}
 
-                    {skill.upgrades.length > 0 && (
-                      <div className="mt-4 rounded-2xl border border-white/[0.07] bg-slate-950/45 p-3.5">
-                        <div className="mb-2.5 flex items-center gap-2">
-                          <IconSparkles size={14} className="text-amber-300" />
-                          <span className="label-caps text-amber-200/90">{t.hero.upgrades}</span>
-                          <span className="text-[11px] text-slate-500">
-                            {interpolate(t.hero.upgradesCount, { count: skill.upgrades.length })}
-                          </span>
-                        </div>
-                        <ol className="space-y-2">
-                          {skill.upgrades.map((upgrade, upgradeIndex) => (
-                            <li key={upgradeIndex} className="flex gap-2.5 text-[13px] leading-relaxed text-slate-300">
-                              <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-amber-400/25 bg-amber-400/10 text-[10px] font-extrabold text-amber-200">
-                                {upgradeIndex + 1}
-                              </span>
-                              <span>{upgrade}</span>
-                            </li>
-                          ))}
-                        </ol>
+                  {skill.upgrades.length > 0 && (
+                    <div className="mt-3.5">
+                      <p className="mb-1.5 text-[11.5px] font-bold text-muted">
+                        {t.hero.upgrades} · {skill.upgrades.length}
+                      </p>
+                      <div className="space-y-1.5">
+                        {skill.upgrades.map((upgrade, index) => (
+                          <div key={index} className="upgrade-row">
+                            <span className="upgrade-chip">
+                              {interpolate(t.hero.upgradeChip, { n: index + 1 })}
+                            </span>
+                            <span className="min-w-0 text-[13px] leading-relaxed text-inksoft">{upgrade}</span>
+                          </div>
+                        ))}
                       </div>
-                    )}
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
-          {hero.awakening.length > 0 && (
-            <section className="panel p-4 sm:p-5">
-              <div className="mb-3 flex items-center gap-2">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15 text-violet-200">
-                  <IconSparkles size={16} />
-                </span>
-                <div>
-                  <h2 className="text-lg font-extrabold tracking-tight text-white">{t.hero.awakeningTitle}</h2>
-                  <p className="text-xs text-slate-400">{t.hero.awakeningSub}</p>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-white/[0.06] bg-slate-950/40 p-4">
-                <AwakeningList nodes={hero.awakening} />
-              </div>
-            </section>
-          )}
+      {/* O2 Stats & Gear */}
+      <section id="stats-gear" className="section-anchor space-y-3 pt-3">
+        <div>
+          <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.statsTitle}</h2>
+          <p className="mt-1 text-[13px] text-muted">{t.hero.statsSub}</p>
         </div>
 
-        {/* Right: O2 base stats + links */}
-        <aside className="space-y-4 lg:sticky lg:top-24">
-          <section className="panel p-4 sm:p-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="label-caps mb-1 text-amber-300/80">{t.common.o2Badge}</p>
-                <h2 className="text-lg font-extrabold tracking-tight text-white">{t.hero.statsTitle}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-slate-400">{t.hero.statsSub}</p>
-              </div>
-              <IconShield size={20} className="shrink-0 text-amber-300/80" />
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+          <div className="panel p-4 sm:p-5">
+            <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3">
               {STAT_KEYS.map((key) => {
                 const value = hero.baseStats[key];
                 const pending = value === null || value === undefined;
                 return (
                   <div
                     key={key}
-                    className={cx(
-                      'rounded-xl border px-3 py-2.5',
-                      pending ? 'border-dashed border-white/10 bg-white/[0.02]' : 'border-white/10 bg-white/[0.04]',
-                    )}
+                    className="flex items-center justify-between gap-2 border-b border-borderwarm/50 py-2 text-[13px] last:border-b-0"
                   >
-                    <p className="text-[11px] font-semibold text-slate-400">{t.hero.stat[key]}</p>
-                    <p
-                      className={cx(
-                        'mt-0.5 text-sm font-extrabold tabular-nums',
-                        pending ? 'text-slate-600' : 'text-white',
-                      )}
-                    >
+                    <span className="text-muted">{t.hero.stat[key]}</span>
+                    <span className={cx('font-bold tabular-nums', pending ? 'text-mutedsoft' : 'text-ink')}>
                       {pending ? '—' : formatNumber(value, lang)}
-                    </p>
+                    </span>
                   </div>
                 );
               })}
             </div>
-
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-amber-100/85">
-              <IconInfo size={15} className="mt-0.5 shrink-0 text-amber-300" />
-              <div>
-                <p className="font-bold text-amber-200">{hasStats ? t.common.o2Badge : t.hero.statsPending}</p>
-                <p className="mt-0.5 text-amber-100/70">{t.hero.statsPendingLong}</p>
-              </div>
-            </div>
-          </section>
-
-          {staff && (
-            <Link
-              to={`/equipment#staff-${staff.slug}`}
-              className="panel group block p-4 transition hover:-translate-y-0.5 hover:border-amber-400/40"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 text-amber-200">
-                  <IconStaff size={19} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-amber-300/80">{t.hero.linkedStaff}</p>
-                  <p className="truncate text-sm font-bold text-white">{staff.name}</p>
-                  <p className="mt-0.5 text-[11px] text-slate-400">{t.hero.linkedStaffDesc}</p>
+            {!hasStats && (
+              <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber/35 bg-amberwash/60 px-3 py-2 text-[12px] leading-relaxed text-[#6e4512]">
+                <IconInfo size={14} className="mt-0.5 shrink-0 text-amber" />
+                <div>
+                  <p className="font-bold">{t.hero.statsPending}</p>
+                  <p className="mt-0.5 text-[#7d5a2c]">{t.hero.statsPendingLong}</p>
                 </div>
-                <IconArrowRight size={16} className="text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-amber-200" />
               </div>
-            </Link>
-          )}
+            )}
+          </div>
 
-          {schedule && (
-            <Link
-              to={`/schedule?q=${encodeURIComponent(hero.name)}`}
-              className="panel group block p-4 transition hover:-translate-y-0.5 hover:border-emerald-400/40"
-            >
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/10 text-emerald-200">
-                  <IconCalendar size={19} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-300/80">{t.hero.inSchedule}</p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">
+          <div className="space-y-3">
+            <div className="panel p-4">
+              <h3 className="text-[15px] font-extrabold text-ink">{t.hero.gearTitle}</h3>
+              <p className="mt-0.5 text-[12px] text-muted">{t.hero.gearSub}</p>
+              {staff ? (
+                <Link
+                  to={`/staffs#staff-${staff.slug}`}
+                  className="group mt-3 flex items-center gap-3 rounded-lg border border-borderwarm/80 bg-paper/70 p-2.5 transition hover:border-teal/60 hover:bg-tealwash/30"
+                >
+                  <span className="h-[76px] w-[68px] shrink-0 overflow-hidden rounded-md border border-borderwarm bg-cream">
+                    <img
+                      src={assetUrl(staff.image)}
+                      alt={staff.name}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-bold text-[#8a5214]">{t.hero.linkedStaff}</span>
+                    <span className="block truncate text-sm font-bold text-ink">{staff.name}</span>
+                    <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{t.hero.linkedStaffDesc}</span>
+                  </span>
+                  <IconArrowRight size={15} className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-teal" />
+                </Link>
+              ) : (
+                <p className="mt-3 rounded-lg border border-dashed border-borderwarm bg-paper/50 px-3 py-2.5 text-[12.5px] text-muted">
+                  {t.hero.noStaff}
+                </p>
+              )}
+            </div>
+
+            <div className="panel p-4">
+              <h3 className="flex items-center gap-1.5 text-[15px] font-extrabold text-ink">
+                <IconCalendar size={15} className="text-teal" />
+                {t.hero.inSchedule}
+              </h3>
+              {schedule ? (
+                <div className="mt-2 space-y-2">
+                  <p className="text-[13px] font-semibold text-inksoft">
                     {interpolate(t.hero.inScheduleDesc, {
                       start: formatDate(schedule.limitedStart),
                       end: formatDate(schedule.limitedEnd),
                     })}
                   </p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                    <Pill>{scheduleStatusLabel(schedule, lang)}</Pill>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Pill className="border-teal/40 bg-tealwash text-tealdeep">
+                      <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+                      {scheduleStatusLabel(schedule, lang)}
+                    </Pill>
                     {schedule.soulChest3PredictedDate && (
-                      <Pill className="border-indigo-400/25 bg-indigo-500/10 text-indigo-200">
+                      <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">
                         <IconCheck size={12} />
-                        {interpolate(t.hero.predictedChest, { date: formatDate(schedule.soulChest3PredictedDate) })}
+                        {interpolate(t.hero.predictedChest, {
+                          date: formatDate(schedule.soulChest3PredictedDate),
+                        })}
                       </Pill>
                     )}
                   </div>
                 </div>
-              </div>
-            </Link>
-          )}
-
-          <div className="panel p-4">
-            <p className="label-caps mb-2">{t.hero.roleTags}</p>
-            <div className="flex flex-wrap gap-1.5">
-              <AttributeBadge attribute={hero.attribute} />
-              {hero.tags.map((tag) => (
-                <TagBadge key={tag} tag={tag} />
-              ))}
-              {hero.tags.length === 0 && <span className="text-xs text-slate-500">—</span>}
+              ) : (
+                <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t.hero.noSchedule}</p>
+              )}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-2 gap-2">
-            {prevHero && (
-              <Link to={`/heroes/${prevHero.slug}`} className="btn justify-start px-3 text-xs">
-                <IconArrowLeft size={15} />
-                <span className="truncate">{prevHero.name}</span>
-              </Link>
-            )}
-            {nextHero && (
-              <Link to={`/heroes/${nextHero.slug}`} className="btn justify-end px-3 text-xs">
-                <span className="truncate">{nextHero.name}</span>
-                <IconArrowRight size={15} />
-              </Link>
-            )}
+      {/* Boss Synergies */}
+      <section id="boss-synergies" className="section-anchor space-y-3 pt-3">
+        <div>
+          <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.bossTitle}</h2>
+          <p className="mt-1 text-[13px] text-muted">{t.hero.bossSub}</p>
+        </div>
+
+        <div className="panel p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-[14px] font-extrabold text-ink">{t.hero.bossSavedIn}</h3>
+            <Link to="/lab" className="inline-flex items-center gap-1 text-[12px] font-bold text-teal hover:text-tealdeep">
+              {t.nav.lab}
+              <IconArrowRight size={13} />
+            </Link>
           </div>
-        </aside>
-      </div>
+          {savedInBosses.length > 0 ? (
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {savedInBosses.map((boss) => {
+                const override = savedComps[boss.id];
+                const safe = override ? normalizeHeroSlots(override.safeComp).includes(hero.id) : false;
+                const high = override ? normalizeHeroSlots(override.highRollComp).includes(hero.id) : false;
+                return (
+                  <Link
+                    key={boss.id}
+                    to={`/lab?boss=${boss.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/60 px-2.5 py-1 text-[12px] font-semibold text-tealdeep transition hover:bg-tealwash"
+                  >
+                    {bossDisplayName(boss, lang)}
+                    {safe && <span className="rounded bg-teal px-1.5 py-0.5 text-[10px] font-bold text-ivory">{t.hero.bossSavedSafe}</span>}
+                    {high && <span className="rounded bg-amber px-1.5 py-0.5 text-[10px] font-bold text-[#2b1a0e]">{t.hero.bossSavedHigh}</span>}
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="mt-1.5 text-[12.5px] text-muted">{t.hero.bossEmptySaved}</p>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {bosses.map((boss) => (
+            <Link
+              key={boss.id}
+              to={`/lab?boss=${boss.id}&hero=${hero.slug}`}
+              data-boss={boss.id}
+              className="group flex items-center gap-3 rounded-lg border border-borderwarm/80 bg-paper/70 p-2.5 transition hover:border-teal/60 hover:bg-tealwash/35"
+            >
+              <span className="h-[70px] w-[44px] shrink-0 overflow-hidden rounded-md border border-amber/60 bg-[#2a1a0e]">
+                <img
+                  src={assetUrl(boss.image)}
+                  alt={bossDisplayName(boss, lang)}
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 block text-[13px] font-bold leading-snug text-ink">
+                  {bossDisplayName(boss, lang)}
+                </span>
+                <span className="mt-0.5 block text-[11.5px] text-muted">{damageTypeLabel(boss.damageType, lang)}</span>
+                <span className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-bold text-teal">
+                  <IconPlus size={12} />
+                  {t.hero.bossAdd}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <nav className="flex flex-wrap items-center justify-between gap-2 border-t border-borderwarm/60 pt-4 text-[12.5px]">
+        <Link to={`/heroes/${prevHero.slug}`} className="btn max-w-[48%] justify-start">
+          <IconArrowLeft size={14} />
+          <span className="truncate">{prevHero.name}</span>
+        </Link>
+        <Link to="/heroes" className="inline-flex items-center gap-1 font-semibold text-muted transition hover:text-ink">
+          {t.hero.back}
+        </Link>
+        <Link to={`/heroes/${nextHero.slug}`} className="btn max-w-[48%] justify-end">
+          <span className="truncate">{nextHero.name}</span>
+          <IconArrowRight size={14} />
+        </Link>
+      </nav>
     </div>
   );
 }

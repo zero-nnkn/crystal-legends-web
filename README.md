@@ -1,57 +1,94 @@
-# Crystal Legends Lab — Global O2 Database & Boss Lab (VN/EN)
+# Crystal Legends Global — O2 Wiki & Boss Lab (VN/EN)
 
-Bilingual (Vietnamese / English) data web and experiment lab for **Crystal Legends Global** (Farlight Games), standardized at **Orange+2 (O2) Full Gear**.
+Bilingual (Vietnamese / English) hero database, Mythic Gear reference, Divine Staff directory, release schedule and Eternal Dream Boss Lab for **Crystal Legends Global** (Farlight Games), standardized at **Orange+2 (O2) Full Gear** and cut off at the **Dome patch (2025-11-04)**.
 
-Built with **Vite + React + TypeScript + Tailwind CSS** as a static SPA that deploys unchanged to Cloudflare Pages, Vercel or GitHub Pages.
+Built with **Vite + React + TypeScript + Tailwind CSS v4** as a static SPA that deploys unchanged to GitHub Pages, Cloudflare Pages or Vercel.
 
-## What is inside
+## Design direction (v2 final)
+
+- **Sunlit Sanctuary palette** — ivory canvas `#FAF3DF` with a subtle amber/teal top warmth, cream sidebar/utility surfaces (`#F0E4C8` / `#F4EAD2`), warm borders (`#D4BE8E` / `#DFD0AC`) and burnished wood ink (`#3A2616` / `#4D3621`).
+- **Only two accents** — Autumn Gold `#D48622` for O2 card borders, the active sidebar rail and O2 badges; Portal Teal `#1A96AA` for the active breadcrumb, latest/next-patch badges, their card borders and the Boss Lab timeline.
+- **Prydwen-style desktop layout** — collapsible vertical left sidebar (collapse via the `←` button in the thin top utility bar), text-only brand header (`Crystal Legends` / `Global O2 Wiki`), compact `Bản Dome` + `O2` patch badge, clean sentence-case nav groups, thin utility bar with the `Tiếng Việt / EN` toggle and `Phòng Lab` button, and a mobile drawer.
+- **No bulky list-page banner** — list pages go straight from breadcrumb to title + count divider, search + quiet filter chips, then the card grid.
+- **Typography** — `Be Vietnam Pro` loaded from Google Fonts in `index.html` with the self-hosted `@fontsource/be-vietnam-pro` files as an offline-safe fallback.
+
+## Datasets (final Global cutoff)
 
 | Dataset | File | Count | Notes |
 | --- | --- | --- | --- |
-| Heroes + skills | `src/data/heroes.json` | 132 heroes | 528 skills, 1,584 upgrade tiers, 48 heroes with Awakening sections, derived tags |
-| Mythic Equipment | `src/data/equipment.json` | 21 items | 13 Tier 1 + 8 Tier 2, basic stats, skill / Rune details |
-| Divine Staffs | `src/data/staffs.json` | 14 staffs | Sigils I–VII per staff |
-| Release Schedule | `src/data/schedule.json` | 56 heroes | Limited window, days, Soul Chest 3 status, predicted date, notes |
-| Eternal Dream Bosses | `src/data/bosses.json` | 12 bosses | Bilingual notes, Safe Comp / High-Roll Comp slots, timeline checkpoints |
+| Heroes + skills | `src/data/heroes.json` | **115 heroes** | 460 skills, 1,380 upgrade tiers, all released on or before 2025-11-04 |
+| Mythic Gear | `src/data/equipment.json` | **7 items** | Only the first 7 Tier-1 items, ending at **Dagon (Thần Lực Dagon)** |
+| Divine Staffs | `src/data/staffs.json` | **14 staffs** | Sigils I–VII per staff, linked to the owning hero portrait |
+| Release Schedule | `src/data/schedule.json` | **39 heroes** | Limited window, day count, Soul Chest 3 status and predicted date |
+| Eternal Dream Bosses | `src/data/bosses.json` | **12 bosses** | Bilingual notes, Safe / High-Roll comps, timeline checkpoints |
 
-All data was pulled once from the owner's public Notion into static JSON files and cleaned of every Chinese / CJK character. After that, the JSON files under `src/data/` are the single source of truth and can be edited directly.
+### Strict Global cutoff rules (enforced by `npm run check:data`)
 
-### Pages
+- **Hero roster cutoff `2025-11-04`** — keep all launch heroes plus post-launch heroes up to **Dome** (`Mới nhất / Latest`) and **Morphling** (`Tuần sau / Next week`). The 17 CN-future heroes with a later window are removed from both `heroes.json` and `schedule.json`:
+  `Weaver`, `Abyss Lord`, `Swordmaster Kenshin`, `Chen`, `Earth Spirit`, `Puppet Butcher`, `Jim`, `Gyrocopter`, `Naix`, `Phantom Assassin Reverse Blade`, `Roshan`, `Visage`, `Legion Commander`, `Batrider`, `Flame Lizard`, `Lina Nirvana`, `Black Dragon`.
+- **Mythic Gear cutoff at Dagon** — keep only `Tim Rồng`, `Băng Giáp`, `Rìu Ảo Ảnh`, `Giáp Gai`, `Hào Quang`, `Vòng Xoáy`, `Thần Lực Dagon`. The 6 unreleased post-Dagon items (`Trượng U Hồn`, `Bóng Tối Hủy Diệt`, `Liềm Tà Ác`, `Lan Oán Hận`, `Cánh Bướm`, `Giáp Đỏ Thẫm`) and all Tier-2 items are excluded.
+- **Awakening cutoff** — only **Zeus** and **Doomsday Envoy** are tagged `next-patch-awakening` (`Thức tỉnh bản sau / Next patch awakening`) and carry a clearly labelled next-patch preview. Every other hero has its CN awakening preview removed and no active `awakening` tag.
 
-- **Home (`/`)** — hero search with live results, dataset counters (132 / 21 / 14 / 12), quick cards, attribute split, latest schedule entries, community links.
-- **Heroes (`/heroes`)** — search, Attribute filters (Strength / Agility / Intelligence), derived tag filters (Awakening / Divine Staff / Anniversary), sorting.
-- **Hero Detail (`/heroes/:slug`)** — O2 Full Gear badge, Skill 1–4 with full descriptions and numbered upgrades, Awakening section where available, O2 Base Stats panel (blank slots ready for in-game Wiki numbers), linked Divine Staff and schedule window.
-- **Equipment & Staffs (`/equipment`)** — searchable, expandable grid for 21 mythic items split by Tier 1 / Tier 2 plus 14 Divine Staffs. Deep links like `/equipment#staff-versatile-knight` open the matching staff.
-- **Release Schedule (`/schedule`)** — searchable, filterable, sortable table of 56 heroes with limited window, day count, Soul Chest 3 status and predicted date.
-- **O2 Boss Lab (`/lab`)** — pick one of 12 Eternal Dream bosses, build a 5-hero team from the 132-hero roster, store Safe / High-Roll comps, keep a daily experiment log (date, boss, team, total damage, timeline notes, RNG reset condition) in `localStorage`, and exchange everything with **Export JSON / Import JSON**.
+`scripts/global-cutoff.mjs` implements these rules and is applied automatically by `scripts/sync-notion.mjs` before any JSON is written, so a future sync cannot reintroduce excluded content.
 
-### Language behavior
+## Real artwork
 
-- One-click **VN / EN** toggle in the header, persisted in `localStorage` (`crystal-legends-lab:lang`).
-- UI chrome, navigation, filters, boss notes, checkpoints and lab labels are fully bilingual.
-- Hero names, skills and item descriptions inside the JSON files are kept in the source language from the owner's Notion (Vietnamese) and are labelled as such in English mode.
+Every hero, gear item, Divine Staff and Eternal Dream boss has local artwork under `public/images/`, referenced through `${import.meta.env.BASE_URL}images/...` so it works at `/` and at `/crystal-legends-web/`.
+
+| Folder | Files | Source |
+| --- | --- | --- |
+| `public/images/heroes/` | 115 `.jpg` (328×526) | Real portrait panel downloaded from each Global hero's Notion page (`type === "image"`), cropped from the 1123×609 hero screenshot to remove game UI labels |
+| `public/images/equipment/` | 7 `.jpg` (415×273) | Real item artwork downloaded from each Notion equipment page and cropped to the item plate |
+| `public/images/staffs/` | 14 `.jpg` | Real staff artwork downloaded from each Notion staff page; staff cards also show the linked owner portrait from `public/images/heroes/` |
+| `public/images/bosses/` | 9 `.jpg` + 3 `.svg` | 9 bosses mapped to real Notion hero portraits (Crimson Mars, Monkey King → Apespear, Prophet, Medusa for Naga Goddess, Queen of Pain for Seductive Queen, Doomsday Envoy for Fallen Angel, Lich Queen for Frozen Witch, Swordmaster for Torch Swordman, Demon Warlock for Frenzy Warlock); Fuzzy Behemoth, Gunboat Overlord and Wild Dragoness use bespoke palette-matched SVG illustrations |
+
+`scripts/fetch-images.mjs` downloads/crops the images and writes the `image` / `heroImage` pointers into `src/data/*.json`. `scripts/boss-art.mjs` holds the three bespoke boss illustrations and the boss → hero portrait map. Any equipment/staff item without a Notion image would fall back to the same bespoke artwork pattern.
+
+## Pages
+
+- **Home (`/`)** — masthead with live hero search, latest-patch hero spotlight (Dome, Morphling, Zeus, Doomsday Envoy), compact dataset counters, featured hero grid, shortcuts, latest schedule and community links.
+- **Heroes (`/heroes`)** — breadcrumb, title + count divider, search, quiet attribute chips (`Tất cả`, `Sức mạnh`, `Nhanh nhẹn`, `Trí tuệ`, `Đặt lại`) and a dense portrait-card grid (2 columns on phone, 6 on desktop, up to 8 on wide screens) with muted `STR/AGI/INT` tag, `O2` or portal badge and real portrait art.
+- **Hero Detail (`/heroes/:slug`)** — framed O2 portrait summary, attribute/tags, Lab and Divine Staff links, sticky jump tabs (`Kỹ năng / Skills`, `O2 Stats & Gear`, `Tương tác Boss / Boss Synergies`), skill cards with the Ultimate accented in amber and `Lv.1/2/3` upgrade chips, O2 base stats, linked staff art, schedule window and a 12-boss synergy grid that deep-links into the Lab with the hero pre-added.
+- **Mythic Gear (`/equipment`)** — 7 items up to Dagon, cropped Notion art, base stats preview and expandable full sections. Legacy `/equipment#staff-...` links redirect to `/staffs`.
+- **Divine Staffs (`/staffs`)** — 14 staffs with staff art, linked owner portrait, sigil preview, expandable sections and `#staff-<slug>` deep links from hero pages.
+- **Release Schedule (`/schedule`)** — 39 heroes up to 2025-11-04 in a sortable table with portrait thumbnails, Dome/Morphling badges, window, day count, Soul Chest 3 status and prediction.
+- **Tier List (`/tier-list`)** — local, honest tier-list builder: select or drag heroes into S/A/B/C rows, saved in `localStorage` (no fabricated community ratings).
+- **Boss Lab (`/lab`)** — 12-boss illustrated selector, selected-boss briefing, interactive 90-second countdown timeline (`1:30 → 0:00`) with clickable markers, interactive 5-slot formation bar with actual hero portraits, searchable portrait picker, saved Safe / High-Roll comps, daily experiment log in `localStorage` and Export / Import JSON.
+
+## Language behavior
+
+- Defaults to **Vietnamese**; the `Tiếng Việt / EN` toggle in the utility bar switches the full UI and persists in `localStorage` (`crystal-legends-lab:lang`).
+- Hero names, skill descriptions and item text come from the owner Notion in Vietnamese and are labelled as such in English mode.
+- Page `<html lang>` follows the selected language.
 
 ## Commands
 
 ```bash
-npm install            # install dependencies
-npm run dev            # local dev server (http://127.0.0.1:5173)
-npm run sync           # re-fetch Notion -> src/data/*.json (keeps existing bosses.json)
-npm run sync -- --reset-bosses   # also overwrite bosses.json with the 12-boss seed
-npm run fetch:initial  # alias wrapper around the same one-off fetch
-npm run check:cjk      # fail if any CJK character exists in data or source
-npm run build          # typecheck + production build -> dist/ (+ dist/404.html)
-npm run preview        # preview the production build (http://127.0.0.1:4173)
-npm run verify         # check:cjk + build
+npm install                # install dependencies
+npm run dev                # dev server (http://127.0.0.1:5173)
+npm run sync               # re-fetch Notion -> src/data/*.json with the Global cutoff applied
+npm run fetch:images       # download/crop Notion artwork + bespoke boss SVG + write image pointers
+npm run sync:all           # sync + fetch images (use --force on fetch:images to re-download)
+npm run check:cjk          # fail if any CJK character exists in data, source, index.html or README
+npm run check:data         # enforce cutoff counts, awakening tags, artwork files and zero CJK filenames
+npm run build              # typecheck + production build -> dist/ (+ dist/404.html)
+npm run preview            # preview the build (http://127.0.0.1:4173)
+npm run verify             # check:cjk + check:data + build
 ```
 
-`npm run sync` calls the public Notion endpoints through `curl` with `User-Agent: curl/8.0` (Cloudflare blocks plain Node fetch). Hero skill pages, equipment pages and staff pages are fetched with concurrency 5 and polite delays.
+For a GitHub Pages build use:
 
-## Zero-CJK policy
+```bash
+VITE_BASE=/crystal-legends-web/ npm run build
+```
 
-- `scripts/sync-notion.mjs` strips CJK ideographs, kana, hangul, CJK punctuation and full-width forms, removes leftover separators (`-`, `|`, `·` and their fullwidth variants) and empty parentheses, and asserts the result before writing.
-- `scripts/check-cjk.mjs` scans `src/data`, all UI source files, `index.html` and `README.md`; it exits non-zero on any hit.
-- `npm run verify` runs the guard before the production build.
+`scripts/sync-notion.mjs` calls the public Notion endpoints through `curl` with `User-Agent: curl/8.0` (Cloudflare blocks plain Node fetch). Image fetching uses the same transport and follows the Notion `/image/...` redirect with `curl -sSL`, then crops with macOS `sips`.
+
+## GitHub Pages deployment
+
+`.github/workflows/deploy-pages.yml` runs on every push to `main`: installs, runs `npm run check:cjk`, builds with `VITE_BASE=/crystal-legends-web/`, uploads `dist/` and deploys to GitHub Pages. `scripts/postbuild.mjs` writes `dist/404.html`, which encodes the requested path as `?redirect=...`; the inline script in `index.html` restores deep links before React Router mounts.
+
+Live site: <https://zero-nnkn.github.io/crystal-legends-web/>
 
 ## Lab data format & storage
 
@@ -61,9 +98,11 @@ Browser `localStorage` keys:
 | --- | --- |
 | `crystal-legends-lab:logs:v1` | Array of experiment logs |
 | `crystal-legends-lab:comps:v1` | Saved Safe / High-Roll comps keyed by boss id |
-| `crystal-legends-lab:team:v1` | Current 5-slot Team Builder state |
+| `crystal-legends-lab:team:v1` | Current 5-slot formation state |
 | `crystal-legends-lab:boss:v1` | Selected boss id |
 | `crystal-legends-lab:lang` | `vi` or `en` |
+| `crystal-legends-global:sidebar-collapsed` | Desktop sidebar collapse state |
+| `crystal-legends-global:tierlist:v1` | Local tier list assignments |
 
 Export bundle (`crystal-legends-lab-export-YYYY-MM-DD.json`):
 
@@ -78,17 +117,17 @@ Export bundle (`crystal-legends-lab-export-YYYY-MM-DD.json`):
       "date": "2026-12-28",
       "bossId": "fuzzy-behemoth",
       "bossName": "Fuzzy Behemoth",
-      "heroIds": ["3b319b6f-d193-800e-a947-deb75ef46659"],
-      "heroNames": ["Roshan"],
+      "heroIds": ["..."],
+      "heroNames": ["Dome", "Morphling", "Zeus", "Doomsday Envoy", "Crimson Mars"],
       "totalDamage": 48500000,
-      "timelineNotes": "1:15 Ult second cast · 1:40 reset RNG",
-      "rngResetCondition": "Reset if the boss dodges the first Ult",
+      "timelineNotes": "1:15 Ult lần 2 · 0:45 reset RNG",
+      "rngResetCondition": "reset nếu boss né Ult đầu",
       "note": "",
       "createdAt": "2026-12-28T01:00:00.000Z"
     }
   ],
   "comps": {
-    "monkey-king": {
+    "fuzzy-behemoth": {
       "safeComp": ["...", "...", "...", "...", "..."],
       "highRollComp": [null, null, null, null, null]
     }
@@ -96,30 +135,14 @@ Export bundle (`crystal-legends-lab-export-YYYY-MM-DD.json`):
 }
 ```
 
-Import accepts a full bundle, a bare array of logs, or an object with only `logs` / `comps`; valid entries are merged into existing local data (same log id is replaced, otherwise appended).
+Import accepts a full bundle, an array of logs, or an object with just `logs` and/or `comps`; entries are merged by log id and boss id and validated against the current 115-hero roster.
 
-## Data maintenance
+## Verification
 
-`src/data/` is plain JSON and can be maintained by hand after the initial fetch:
+`npm run verify` covers the CJK guard, the cutoff/data/artwork guard and the production build. The release smoke checklist additionally exercises:
 
-- `heroes.json` — `heroes[]` with `slug`, `name`, `attribute` (`strength` / `agility` / `intelligence`), `tags`, `skills[]` (`slot`, `tag`, `name`, `description[]`, `upgrades[]`), `awakening[]` nodes, and `baseStats` (currently `null` placeholders).
-- `equipment.json` — `items[]` with `tier` (`1` / `2`), `name`, `nameEn`, `slug`, `status`, `sections[]` (`title`, `items[]` of `{ kind, text, depth }`).
-- `staffs.json` — `staffs[]` with `slug` (matches the hero slug), `name`, `status`, `sections[]`.
-- `schedule.json` — `entries[]` with `name`, `attribute`, `limitedStart`, `limitedEnd`, `days`, `soulChest3StatusKey`, `soulChest3PredictedDate`, `note`, `heroSlug`.
-- `bosses.json` — `bosses[]` with bilingual `notes`, `safeComp`, `highRollComp` (5 slots of hero ids or `null`), and `timelineCheckpoints`.
-
-Running `npm run sync` again refreshes heroes, equipment, staffs and schedule from Notion and overwrites those four files; `bosses.json` is preserved unless `--reset-bosses` is passed.
-
-## Deploy
-
-- **Cloudflare Pages / Netlify** — build command `npm run build`, output directory `dist`. `public/_redirects` provides the SPA fallback.
-- **Vercel** — import the repo; `vercel.json` rewrites deep links to `index.html`; output `dist`.
-- **GitHub Pages** — set `VITE_BASE=/<repo-name>/` at build time (the workflow `.github/workflows/deploy-pages.yml` uses `/crystal-legends-web/`) and publish `dist/`. `scripts/postbuild.mjs` writes `dist/404.html` to redirect deep links such as `/heroes/roshan` to the app base with a `?redirect=` payload, and the inline restore script in `index.html` rewrites the URL before React Router (basename `import.meta.env.BASE_URL`) mounts.
-
-## Community links
-
-- YouTube — <https://www.youtube.com/@justplaygame96>
-- Zalo — <https://zalo.me/g/qpovzy102>
-- Facebook — <https://www.facebook.com/groups/dotatruyenkytq>
-
-Data source: owner's public Notion (`tungtt96.notion.site`). Reference standard: Crystal Legends Global, Orange+2 (O2) Full Gear.
+- real images load with `naturalWidth > 0` on Home, Heroes (all 115), Equipment (7), Staffs (14 + 14 owner portraits), Schedule (39) and Lab (12 bosses, formation, comps, log thumbnails);
+- desktop sidebar collapse/expand via `←` and `→`, mobile drawer open/navigate/close, 2-column mobile hero grid, no horizontal overflow from 360 px up;
+- Dome and Morphling present with the right badges, all 17 CN-future heroes absent, Dagon present and post-Dagon items absent, next-patch awakening only on Zeus and Doomsday Envoy;
+- Lab flow: add 5 heroes, save comp, insert timeline markers, save log, reload persistence, Export JSON, clear, Import JSON restore, `?boss=&hero=` deep links;
+- zero console errors and zero failed requests on desktop and mobile.
