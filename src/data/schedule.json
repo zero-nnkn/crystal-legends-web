@@ -4,7 +4,7 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T16:14:55.663Z",
+    "syncedAt": "2026-12-28T16:58:43.281Z",
     "collectionId": "44119b6f-d193-81ff-a93c-000ba8a94608",
     "viewId": "44119b6f-d193-8146-b251-000cfe27ac57",
     "count": 39,
@@ -16,14 +16,16 @@
       "latestHeroes": [
         "dome"
       ],
-      "nextWeekHeroes": [
+      "upcomingHeroes": [
         "morphling"
       ],
-      "nextPatchAwakening": [
+      "upcomingAwakening": [
         "zeus",
         "doomsday-envoy"
       ],
       "equipmentCutoff": "dagon",
+      "uniqueGear": 7,
+      "commonGear": 8,
       "removedCnHeroes": 17,
       "removedPostDagonItems": 6
     }

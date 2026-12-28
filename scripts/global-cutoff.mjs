@@ -1,18 +1,20 @@
 /**
- * Global server cutoff rules (owner-approved final spec, v2).
+ * Global server cutoff rules (owner-approved final spec, v2.1).
  *
  * Hero roster: keep base/launch heroes + post-launch heroes released on or
- * before 2025-11-04 (Dome & Morphling). Remove the 17 CN-future heroes whose
- * limited window starts after that date.
+ * before 2025-11-04 (up to Dome). The 17 CN-future heroes and the upcoming
+ * Morphling ("next week") are removed from the released heroes roster;
+ * upcoming content lives only in src/data/releases.json.
  *
- * Mythic equipment: keep only the first 7 Tier-1 items up to Dagon.
+ * Tags: no upcoming badges ("latest", "next-week", "next-patch-awakening")
+ * or pre-release awakening previews are kept on hero records. Upcoming
+ * awakenings (Zeus & Doomsday Envoy) are surfaced on the Releases page only.
  *
- * Awakening: only Zeus and Doomsday Envoy carry the next-patch awakening tag;
- * CN awakening previews are stripped from every other hero so they are never
- * presented as active Global content.
+ * Equipment: keep the 7 Unique Gear items (Tier 1 up to Dagon) plus all 8
+ * Common Gear items (Tier 2). Items after Dagon stay excluded.
  *
- * Divine Staffs are not released in Crystal Legends Global yet, so the
- * divine-staff tag is stripped and no staff dataset is produced.
+ * Divine Staffs are not released in Crystal Legends Global yet, so no staff
+ * dataset is produced.
  */
 
 export const HERO_CUTOFF_DATE = '2025-11-04';
@@ -20,6 +22,9 @@ export const HERO_CUTOFF_DATE = '2025-11-04';
 export const LATEST_HERO_SLUGS = ['dome'];
 export const NEXT_WEEK_HERO_SLUGS = ['morphling'];
 export const NEXT_PATCH_AWAKENING_SLUGS = ['zeus', 'doomsday-envoy'];
+
+/** Upcoming heroes shown on the Releases page only (not in released heroes). */
+export const UPCOMING_HERO_SLUGS = ['morphling'];
 
 // The 17 CN-future heroes whose schedule window starts after 2025-11-04.
 export const REMOVED_HERO_SLUGS = [
@@ -73,6 +78,18 @@ export const KEPT_EQUIPMENT_SLUGS = [
   'dagon',
 ];
 
+// The 8 Tier-2 items are Common Gear. They live alongside Unique Gear.
+export const COMMON_EQUIPMENT_SLUGS = [
+  'vanguard',
+  'veil-of-discord',
+  'oblivion-staff',
+  'falcon-blade',
+  'sange',
+  'faerie-fire',
+  'yasha',
+  'kaya',
+];
+
 // 6 unreleased CN items after Dagon (excluded together with every Tier-2 item
 // because the roster cutoff keeps ONLY the first 7 Tier-1 items).
 export const EXCLUDED_POST_DAGON_SLUGS = [
@@ -102,6 +119,7 @@ function isRemovedHero(hero) {
  */
 export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   const removedSlugs = new Set(REMOVED_HERO_SLUGS);
+  const upcomingSlugs = new Set(UPCOMING_HERO_SLUGS);
 
   const keptSchedule = schedule
     .filter((entry) => {
@@ -117,7 +135,7 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   );
 
   const keptHeroes = heroes
-    .filter((hero) => !isRemovedHero(hero))
+    .filter((hero) => !isRemovedHero(hero) && !upcomingSlugs.has(hero.slug))
     .map((hero) => {
       const entry = scheduleByHero.get(hero.slug) ?? null;
       const tags = (hero.tags || []).filter(
@@ -128,25 +146,29 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
           tag !== 'next-patch-awakening' &&
           tag !== 'divine-staff',
       );
-      if (LATEST_HERO_SLUGS.includes(hero.slug)) tags.push('latest');
-      if (NEXT_WEEK_HERO_SLUGS.includes(hero.slug)) tags.push('next-week');
-      const hasNextPatchAwakening = NEXT_PATCH_AWAKENING_SLUGS.includes(hero.slug);
-      if (hasNextPatchAwakening) tags.push('next-patch-awakening');
       tags.sort();
 
       return {
         ...hero,
         tags,
-        // Pre-release CN awakening previews are kept only for the two heroes
-        // confirmed for the next Global patch (Zeus & Doomsday Envoy).
-        awakening: hasNextPatchAwakening ? hero.awakening || [] : [],
+        // No upcoming awakening previews on hero records: they belong to the
+        // Releases page only.
+        awakening: [],
         startDate: entry?.limitedStart || null,
       };
     });
 
-  const orderedEquipment = KEPT_EQUIPMENT_SLUGS.map((slug) => equipment.find((item) => item.slug === slug)).filter(
-    Boolean,
-  );
+  const uniqueEquipment = KEPT_EQUIPMENT_SLUGS.map((slug) =>
+    equipment.find((item) => item.slug === slug),
+  )
+    .filter(Boolean)
+    .map((item) => ({ ...item, category: 'unique' }));
+  const commonEquipment = COMMON_EQUIPMENT_SLUGS.map((slug) =>
+    equipment.find((item) => item.slug === slug),
+  )
+    .filter(Boolean)
+    .map((item) => ({ ...item, category: 'common' }));
+  const orderedEquipment = [...uniqueEquipment, ...commonEquipment];
 
   return {
     heroes: keptHeroes,
@@ -154,6 +176,7 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
     equipment: orderedEquipment,
     summary: {
       removedHeroes: heroes.length - keptHeroes.length,
+      removedUpcomingHeroes: upcomingSlugs.size,
       removedSchedule: schedule.length - keptSchedule.length,
       removedEquipment: equipment.length - orderedEquipment.length,
     },
@@ -164,9 +187,11 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
 export const CUTOFF_META = {
   heroCutoffDate: HERO_CUTOFF_DATE,
   latestHeroes: LATEST_HERO_SLUGS,
-  nextWeekHeroes: NEXT_WEEK_HERO_SLUGS,
-  nextPatchAwakening: NEXT_PATCH_AWAKENING_SLUGS,
+  upcomingHeroes: UPCOMING_HERO_SLUGS,
+  upcomingAwakening: NEXT_PATCH_AWAKENING_SLUGS,
   equipmentCutoff: 'dagon',
+  uniqueGear: KEPT_EQUIPMENT_SLUGS.length,
+  commonGear: COMMON_EQUIPMENT_SLUGS.length,
   removedCnHeroes: REMOVED_HERO_NAMES.length,
   removedPostDagonItems: EXCLUDED_POST_DAGON_SLUGS.length,
 };

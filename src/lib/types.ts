@@ -76,10 +76,13 @@ export interface HeroesFile {
   heroes: Hero[];
 }
 
+export type EquipmentCategory = 'unique' | 'common';
+
 export interface EquipmentItem {
   id: string;
   slug: string;
   tier: 1 | 2;
+  category: EquipmentCategory;
   name: string;
   nameEn: string;
   status: string;
@@ -91,8 +94,64 @@ export interface EquipmentFile {
   meta: DataMeta & {
     tier1: number;
     tier2: number;
+    unique: number;
+    common: number;
   };
   items: EquipmentItem[];
+}
+
+export interface ReleaseText {
+  vi: string;
+  en: string;
+}
+
+export interface ReleaseFeatured {
+  type: 'hero';
+  slug: string;
+  name: string;
+  attribute?: AttributeKey;
+  image: string;
+  sourceId?: string;
+}
+
+export interface ReleaseEntry {
+  id: string;
+  kind: 'hero' | 'awakening';
+  status: 'live' | 'upcoming';
+  title: ReleaseText;
+  versionLabel: ReleaseText;
+  timing?: ReleaseText;
+  dateLabel?: string;
+  banner?: string;
+  summary: ReleaseText;
+  highlights?: ReleaseText[];
+  featured: ReleaseFeatured[];
+  gear: string[];
+}
+
+export interface PastRelease {
+  id: string;
+  slug: string;
+  name: string;
+  attribute: AttributeKey;
+  limitedStart: string;
+  limitedEnd: string;
+  dateLabel: string;
+  image: string;
+  heroSlug: string | null;
+}
+
+export interface ReleasesFile {
+  meta: DataMeta & {
+    currentVersion: string;
+    currentCount: number;
+    upcomingCount: number;
+    pastCount: number;
+    bannerNote: string;
+  };
+  current: ReleaseEntry[];
+  upcoming: ReleaseEntry[];
+  past: PastRelease[];
 }
 
 export interface ScheduleEntry {

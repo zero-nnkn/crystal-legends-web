@@ -1,15 +1,21 @@
 import bossesRaw from '../data/bosses.json';
 import equipmentRaw from '../data/equipment.json';
 import heroesRaw from '../data/heroes.json';
+import releasesRaw from '../data/releases.json';
 import scheduleRaw from '../data/schedule.json';
 import type {
   AttributeKey,
   Boss,
   BossesFile,
+  EquipmentCategory,
   EquipmentFile,
   EquipmentItem,
   Hero,
   HeroesFile,
+  PastRelease,
+  ReleaseEntry,
+  ReleaseText,
+  ReleasesFile,
   ScheduleEntry,
   ScheduleFile,
 } from './types';
@@ -20,17 +26,27 @@ export const heroesFile = heroesRaw as unknown as HeroesFile;
 export const equipmentFile = equipmentRaw as unknown as EquipmentFile;
 export const scheduleFile = scheduleRaw as unknown as ScheduleFile;
 export const bossesFile = bossesRaw as unknown as BossesFile;
+export const releasesFile = releasesRaw as unknown as ReleasesFile;
 
 export const heroes: Hero[] = heroesFile.heroes;
 export const equipmentItems: EquipmentItem[] = equipmentFile.items;
 export const scheduleEntries: ScheduleEntry[] = scheduleFile.entries;
 export const bosses: Boss[] = bossesFile.bosses;
+export const currentReleases: ReleaseEntry[] = releasesFile.current;
+export const upcomingReleases: ReleaseEntry[] = releasesFile.upcoming;
+export const pastReleases: PastRelease[] = releasesFile.past;
+
+export type { EquipmentCategory };
 
 export const heroesById = new Map(heroes.map((h) => [h.id, h]));
 export const heroesBySlug = new Map(heroes.map((h) => [h.slug, h]));
 export const equipmentByTier: Record<1 | 2, EquipmentItem[]> = {
   1: equipmentItems.filter((i) => i.tier === 1),
   2: equipmentItems.filter((i) => i.tier === 2),
+};
+export const equipmentByCategory: Record<EquipmentCategory, EquipmentItem[]> = {
+  unique: equipmentItems.filter((i) => i.category === 'unique'),
+  common: equipmentItems.filter((i) => i.category === 'common'),
 };
 export const scheduleByHeroSlug = new Map(
   scheduleEntries.filter((e) => e.heroSlug).map((e) => [e.heroSlug as string, e]),
@@ -47,9 +63,6 @@ export const ATTRIBUTE_META: Record<AttributeKey, { key: AttributeKey; label: Re
 };
 
 export const TAG_META: Record<string, { label: Record<Lang, string>; symbol: string }> = {
-  latest: { label: { vi: 'Mới nhất', en: 'Latest' }, symbol: '●' },
-  'next-week': { label: { vi: 'Tuần sau', en: 'Next week' }, symbol: '→' },
-  'next-patch-awakening': { label: { vi: 'Thức tỉnh bản sau', en: 'Next patch awakening' }, symbol: '✦' },
   anniversary: { label: { vi: 'Tướng kỷ niệm', en: 'Anniversary Hero' }, symbol: '★' },
 };
 
@@ -63,54 +76,17 @@ export const attributeCounts = ATTRIBUTE_KEYS.reduce<Record<AttributeKey, number
   { strength: 0, agility: 0, intelligence: 0, unknown: 0 },
 );
 
-export const communityLinks = [
-  { key: 'youtube', label: 'YouTube', handle: '@justplaygame96', href: 'https://www.youtube.com/@justplaygame96' },
-  { key: 'zalo', label: 'Zalo', handle: 'Crystal Legends VN', href: 'https://zalo.me/g/qpovzy102' },
-  { key: 'facebook', label: 'Facebook', handle: 'Dota Truyền Kỳ', href: 'https://www.facebook.com/dotatruyenkytq' },
-] as const;
-
-export type HeroBadgeKind = 'latest' | 'next-week' | 'next-patch-awakening' | 'o2';
-
-/** The single top-right badge shown on a portrait card. */
-export function heroBadgeKind(hero: Hero): HeroBadgeKind {
-  if (hero.tags.includes('latest')) return 'latest';
-  if (hero.tags.includes('next-week')) return 'next-week';
-  if (hero.tags.includes('next-patch-awakening')) return 'next-patch-awakening';
-  return 'o2';
-}
-
 /**
- * True for the marquee heroes that use the teal Portal accent on cards and
- * portraits: latest patch, next week and next-patch awakening.
- */
-export function isPortalHero(hero: Hero): boolean {
-  return (
-    hero.tags.includes('latest') ||
-    hero.tags.includes('next-week') ||
-    hero.tags.includes('next-patch-awakening')
-  );
-}
-
-/**
- * Default roster order: latest (Dome) → next week (Morphling) → next-patch
- * awakening (Zeus, Doomsday Envoy) → newest limited window → launch roster
- * alphabetically.
+ * Default roster order: newest released limited window first (Dome leads),
+ * then launch heroes alphabetically. Upcoming heroes are not part of the
+ * released roster anymore.
  */
 export const heroesOrdered: Hero[] = [...heroes].sort((a, b) => {
-  const priority = (hero: Hero): number => {
-    if (hero.tags.includes('latest')) return 0;
-    if (hero.tags.includes('next-week')) return 1;
-    if (hero.tags.includes('next-patch-awakening')) return 2;
-    if (hero.startDate) return 3;
-    return 4;
-  };
-  const pa = priority(a);
-  const pb = priority(b);
-  if (pa !== pb) return pa - pb;
-  if (pa === 3) {
-    const byDate = (b.startDate || '').localeCompare(a.startDate || '');
-    if (byDate !== 0) return byDate;
-  }
+  const aDate = a.startDate || '';
+  const bDate = b.startDate || '';
+  if (aDate && bDate && aDate !== bDate) return bDate.localeCompare(aDate);
+  if (aDate && !bDate) return -1;
+  if (!aDate && bDate) return 1;
   return a.name.localeCompare(b.name);
 });
 
@@ -141,6 +117,36 @@ export function heroMatchesQuery(hero: Hero, query: string): boolean {
     [hero.name, hero.slug, hero.attribute, attributeLabel(hero.attribute, 'vi'), attributeLabel(hero.attribute, 'en'), tagLabels],
     query,
   );
+}
+
+export function equipmentSectionsText(item: EquipmentItem): string {
+  return item.sections
+    .map((section) => [section.title, ...section.items.map((node) => node.text)].join(' '))
+    .join(' ');
+}
+
+export function equipmentCategoryLabel(category: EquipmentCategory, _lang: Lang): string {
+  return category === 'unique' ? 'Unique Gear' : 'Common Gear';
+}
+
+export function equipmentMatchesQuery(item: EquipmentItem, query: string): boolean {
+  return matchesSearch(
+    [
+      item.name,
+      item.nameEn,
+      item.slug,
+      item.status,
+      item.category === 'unique' ? 'Unique Gear' : 'Common Gear',
+      ...item.sections.map((section) => section.title),
+      equipmentSectionsText(item),
+    ],
+    query,
+  );
+}
+
+export function releaseText(text: ReleaseText | undefined, lang: Lang): string {
+  if (!text) return '';
+  return text[lang] || text.vi || text.en || '';
 }
 
 export function getAttributeMeta(attribute: AttributeKey | string | undefined) {

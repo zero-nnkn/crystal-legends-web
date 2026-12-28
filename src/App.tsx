@@ -1,12 +1,11 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { I18nProvider } from './lib/i18n';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 import { HeroesPage } from './pages/HeroesPage';
 import { HeroDetailPage } from './pages/HeroDetailPage';
-import { EquipmentPage } from './pages/EquipmentPage';
-import { SchedulePage } from './pages/SchedulePage';
-import { LabPage } from './pages/LabPage';
+import { GearPage } from './pages/GearPage';
+import { ReleasesPage } from './pages/ReleasesPage';
 import { TierListPage } from './pages/TierListPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
@@ -19,10 +18,12 @@ export default function App() {
             <Route index element={<HomePage />} />
             <Route path="heroes" element={<HeroesPage />} />
             <Route path="heroes/:slug" element={<HeroDetailPage />} />
-            <Route path="equipment" element={<EquipmentPage />} />
-            <Route path="schedule" element={<SchedulePage />} />
+            <Route path="gear" element={<GearPage />} />
+            <Route path="equipment" element={<Navigate to="/gear" replace />} />
+            <Route path="releases" element={<ReleasesPage />} />
+            <Route path="schedule" element={<Navigate to="/releases" replace />} />
             <Route path="tier-list" element={<TierListPage />} />
-            <Route path="lab" element={<LabPage />} />
+            <Route path="lab" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

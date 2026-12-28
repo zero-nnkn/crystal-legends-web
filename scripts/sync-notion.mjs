@@ -21,7 +21,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { BOSSES_SEED } from './bosses-seed.mjs';
-import { CUTOFF_META, applyGlobalCutoff } from './global-cutoff.mjs';
+import {
+  CUTOFF_META,
+  NEXT_PATCH_AWAKENING_SLUGS,
+  NEXT_WEEK_HERO_SLUGS,
+  applyGlobalCutoff,
+} from './global-cutoff.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -721,6 +726,7 @@ function buildEquipmentPageEntry(row, tier, rawPage) {
     id: row.id,
     slug: slugify(slugBase) || `item-${row.id.slice(0, 8)}`,
     tier,
+    category: tier === 1 ? 'unique' : 'common',
     name,
     nameEn,
     status,
@@ -853,6 +859,135 @@ function crossLink(heroes, scheduleEntries) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Releases page data (current / upcoming / past)
+// ---------------------------------------------------------------------------
+
+function formatDateLabel(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+  const [year, month, day] = iso.split('-');
+  return `${day}/${month}/${year}`;
+}
+
+function releaseHeroRef(hero) {
+  return {
+    type: 'hero',
+    slug: hero.slug,
+    name: hero.name,
+    attribute: hero.attribute,
+    image: `images/heroes/${hero.slug}.jpg`,
+    sourceId: hero.id,
+  };
+}
+
+function buildReleases({ rawHeroes, keptHeroes, schedule }) {
+  const rawBySlug = new Map(rawHeroes.map((hero) => [hero.slug, hero]));
+  const keptBySlug = new Map(keptHeroes.map((hero) => [hero.slug, hero]));
+  const scheduleBySlug = new Map(schedule.map((entry) => [entry.slug, entry]));
+
+  const dome = keptBySlug.get('dome') || rawBySlug.get('dome');
+  const domeSchedule = scheduleBySlug.get('dome');
+  const current = dome
+    ? [
+        {
+          id: 'dome',
+          kind: 'hero',
+          status: 'live',
+          title: { vi: 'Dome', en: 'Dome' },
+          versionLabel: { vi: 'Bản hiện tại', en: 'Current release' },
+          timing: { vi: 'Đang diễn ra', en: 'Live now' },
+          dateLabel: formatDateLabel(domeSchedule?.limitedStart),
+          banner: 'images/heroes/dome.jpg',
+          summary: {
+            vi: 'Dome — tướng Global mới nhất, khép lại mốc dữ liệu hiện tại với bộ kỹ năng chuẩn O2.',
+            en: 'Dome — the latest Global hero, closing out the current data cutoff with a full O2 skill kit.',
+          },
+          featured: [releaseHeroRef(dome)],
+          gear: ['dagon'],
+        },
+      ]
+    : [];
+
+  const upcoming = [];
+  if (NEXT_WEEK_HERO_SLUGS.length > 0) {
+    const morphling = rawBySlug.get('morphling') || keptBySlug.get('morphling');
+    if (morphling) {
+      upcoming.push({
+        id: 'morphling',
+        kind: 'hero',
+        status: 'upcoming',
+        title: { vi: 'Morphling', en: 'Morphling' },
+        versionLabel: { vi: 'Bản kế tiếp', en: 'Next release' },
+        timing: { vi: 'Tuần sau', en: 'Next week' },
+        dateLabel: '',
+        banner: 'images/heroes/morphling.jpg',
+        summary: {
+          vi: 'Morphling sẽ ra mắt Global trong tuần tới — chuẩn bị trước khi cửa sổ giới hạn mở.',
+          en: 'Morphling arrives on Global next week — get ready before the limited window opens.',
+        },
+        featured: [releaseHeroRef(morphling)],
+        gear: [],
+      });
+    }
+  }
+
+  const awakeningHeroes = NEXT_PATCH_AWAKENING_SLUGS.map((slug) => rawBySlug.get(slug) || keptBySlug.get(slug)).filter(
+    Boolean,
+  );
+  if (awakeningHeroes.length > 0) {
+    const [firstAwakening] = awakeningHeroes;
+    upcoming.push({
+      id: 'zeus-doomsday-awakening',
+      kind: 'awakening',
+      status: 'upcoming',
+      title: {
+        vi: 'Thức tỉnh Zeus & Doomsday Envoy',
+        en: 'Zeus & Doomsday Envoy Awakening',
+      },
+      versionLabel: { vi: 'Bản kế tiếp', en: 'Next patch' },
+      timing: { vi: 'Bản kế tiếp', en: 'Next patch' },
+      dateLabel: '',
+      banner: `images/heroes/${firstAwakening.slug}.jpg`,
+      summary: {
+        vi: 'Bản kế tiếp mang tới thức tỉnh cho Zeus và Doomsday Envoy. Xem trước tên thức tỉnh và hướng dẫn chờ bản cập nhật chính thức.',
+        en: 'The next patch brings awakenings for Zeus and Doomsday Envoy. Preview the awakening names while waiting for the official release.',
+      },
+      highlights: [
+        {
+          vi: 'Zeus: Thức Tỉnh - Quyền Năng Thần Sấm (Lv.25)',
+          en: 'Zeus: Awakening - Power of Thunder (Lv.25)',
+        },
+        {
+          vi: 'Doomsday Envoy: Kỹ năng Thức Tỉnh - Phán Quyết Hỏa Viêm',
+          en: 'Doomsday Envoy: Awakening Skill - Blazing Judgment',
+        },
+      ],
+      featured: awakeningHeroes.map(releaseHeroRef),
+      gear: [],
+    });
+  }
+
+  const past = schedule
+    .filter((entry) => entry.slug !== 'dome' && entry.slug !== 'morphling')
+    .map((entry) => ({
+      id: entry.id,
+      slug: entry.slug,
+      name: entry.name,
+      attribute: entry.attribute,
+      limitedStart: entry.limitedStart,
+      limitedEnd: entry.limitedEnd,
+      dateLabel: `${formatDateLabel(entry.limitedStart)} - ${formatDateLabel(entry.limitedEnd)}`,
+      image: entry.heroSlug ? `images/heroes/${entry.heroSlug}.jpg` : '',
+      heroSlug: entry.heroSlug,
+    }));
+
+  return {
+    current,
+    upcoming,
+    past,
+  };
+}
+
 async function writeJson(filename, data) {
   assertNoCjk(filename, data);
   const text = `${JSON.stringify(data, null, 2)}\n`;
@@ -897,6 +1032,11 @@ async function main() {
   const keptHeroes = cutoff.heroes;
   const keptEquipment = cutoff.equipment;
   const keptSchedule = cutoff.schedule;
+  const releases = buildReleases({
+    rawHeroes: heroesBuild.heroes,
+    keptHeroes,
+    schedule: keptSchedule,
+  });
 
   const syncedAt = new Date().toISOString();
 
@@ -921,6 +1061,8 @@ async function main() {
       count: keptEquipment.length,
       tier1: keptEquipment.filter((i) => i.tier === 1).length,
       tier2: keptEquipment.filter((i) => i.tier === 2).length,
+      unique: keptEquipment.filter((i) => i.category === 'unique').length,
+      common: keptEquipment.filter((i) => i.category === 'common').length,
       rawCount: equipment.length,
       cutoff: CUTOFF_META,
       ...extraIds.equipmentTier1,
@@ -930,6 +1072,21 @@ async function main() {
       tier2ViewId: extraIds.equipmentTier2.viewId,
     }),
     items: keptEquipment,
+  };
+
+  const releasesJson = {
+    meta: makeMeta({
+      syncedAt,
+      currentVersion: 'Dome',
+      currentCount: releases.current.length,
+      upcomingCount: releases.upcoming.length,
+      pastCount: releases.past.length,
+      bannerNote:
+        'Drop official banner images in public/images/releases/ and point the banner field in src/data/releases.json to that path.',
+    }),
+    current: releases.current,
+    upcoming: releases.upcoming,
+    past: releases.past,
   };
 
   const scheduleJson = {
@@ -950,6 +1107,7 @@ async function main() {
   await writeJson('heroes.json', heroesJson);
   await writeJson('equipment.json', equipmentJson);
   await writeJson('schedule.json', scheduleJson);
+  await writeJson('releases.json', releasesJson);
 
   const bossesPath = path.join(DATA_DIR, 'bosses.json');
   if (resetBosses || !(await fileExists(bossesPath))) {
@@ -968,7 +1126,7 @@ async function main() {
   }
 
   // Final guard + summary.
-  for (const file of ['heroes.json', 'equipment.json', 'schedule.json', 'bosses.json']) {
+  for (const file of ['heroes.json', 'equipment.json', 'schedule.json', 'releases.json', 'bosses.json']) {
     const content = await fs.readFile(path.join(DATA_DIR, file), 'utf8');
     assertNoCjk(file, content);
   }
@@ -985,6 +1143,7 @@ async function main() {
   console.log(`  Heroes:            ${heroesJson.heroes.length} (skills: ${skillCount}, upgrades: ${upgradeCount}, next-patch awakening: ${awakeningCount})`);
   if (missingSkills.length) console.log(`  Heroes w/o skills: ${missingSkills.join(', ')}`);
   console.log(`  Mythic Equipment:  ${keptEquipment.length} (Tier 1: ${equipmentJson.meta.tier1}, Tier 2: ${equipmentJson.meta.tier2})`);
+  console.log(`  Releases:          ${releasesJson.current.length} live, ${releasesJson.upcoming.length} upcoming, ${releasesJson.past.length} past`);
   console.log(`  Release Schedule:  ${keptSchedule.length} (upcoming: ${scheduleJson.meta.upcoming}, in chest: ${scheduleJson.meta.inChest})`);
   console.log(`  Cutoff removed:    ${cutoff.summary.removedHeroes} heroes, ${cutoff.summary.removedSchedule} schedule rows, ${cutoff.summary.removedEquipment} items`);
   console.log(`  Eternal Dream:     ${BOSSES_SEED.length} bosses (seed)`);

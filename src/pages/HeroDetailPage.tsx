@@ -1,31 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import {
-  bosses,
-  bossDisplayName,
-  damageTypeLabel,
-  getAttributeMeta,
-  heroesBySlug,
-  heroesOrdered,
-  scheduleByHeroSlug,
-  scheduleStatusLabel,
-  tagLabel,
-} from '../lib/data';
-import { loadComps, normalizeHeroSlots } from '../lib/labStorage';
+import { getAttributeMeta, heroesBySlug, heroesOrdered, tagLabel } from '../lib/data';
 import type { BaseStats } from '../lib/types';
-import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
-import { Breadcrumbs, DetailNodes, EmptyState, Pill } from '../components/ui';
+import { assetUrl, cx, formatNumber } from '../lib/utils';
+import { Breadcrumbs, EmptyState } from '../components/ui';
 import {
   IconArrowLeft,
   IconArrowRight,
-  IconCalendar,
-  IconCheck,
-  IconFlask,
   IconInfo,
-  IconPlus,
   IconShield,
-  IconSparkles,
   IconSwords,
 } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
@@ -44,7 +28,7 @@ const STAT_KEYS: Array<keyof BaseStats> = [
   'energy',
 ];
 
-const TAB_IDS = ['skills', 'stats-gear', 'boss-synergies'] as const;
+const TAB_IDS = ['skills', 'stats-gear'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 function skillTagLabel(tag: string, t: Copy): string {
@@ -54,12 +38,6 @@ function skillTagLabel(tag: string, t: Copy): string {
   if (norm === 'bị động' || norm === 'passive') return t.hero.passive;
   if (norm === 'aura' || norm === 'hào quang') return t.hero.aura;
   return tag;
-}
-
-function tagChipClass(tag: string): string {
-  if (tag === 'next-patch-awakening') return 'border-teal/60 bg-tealwash text-tealdeep';
-  if (tag === 'latest' || tag === 'next-week') return 'border-teal/50 bg-tealwash/70 text-tealdeep';
-  return 'border-borderwarm bg-cream/70 text-inksoft';
 }
 
 function HeroNotFound({ t }: { t: Copy }) {
@@ -93,7 +71,6 @@ export function HeroDetailPage() {
   const hero = slug ? heroesBySlug.get(slug) : undefined;
 
   const [activeTab, setActiveTab] = useState<TabId>('skills');
-  const savedComps = useMemo(() => loadComps(), []);
 
   useEffect(() => {
     setActiveTab('skills');
@@ -123,17 +100,8 @@ export function HeroDetailPage() {
   const heroIndex = heroesOrdered.findIndex((item) => item.id === hero.id);
   const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
-  const schedule = scheduleByHeroSlug.get(hero.slug);
   const meta = getAttributeMeta(hero.attribute);
-  const isPortal = hero.tags.some((tag) => ['latest', 'next-week', 'next-patch-awakening'].includes(tag));
   const hasStats = STAT_KEYS.some((key) => hero.baseStats[key] !== null && hero.baseStats[key] !== undefined);
-  const badgeLabel = hero.tags.includes('latest')
-    ? t.card.latest
-    : hero.tags.includes('next-week')
-      ? t.card.nextWeek
-      : hero.tags.includes('next-patch-awakening')
-        ? t.card.nextAwakening
-        : t.card.o2;
 
   const scrollToSection = (id: TabId) => {
     setActiveTab(id);
@@ -142,14 +110,6 @@ export function HeroDetailPage() {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     element.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   };
-
-  const savedInBosses = bosses.filter((boss) => {
-    const override = savedComps[boss.id];
-    if (!override) return false;
-    const safe = normalizeHeroSlots(override.safeComp);
-    const high = normalizeHeroSlots(override.highRollComp);
-    return safe.includes(hero.id) || high.includes(hero.id);
-  });
 
   return (
     <div className="space-y-4">
@@ -162,16 +122,10 @@ export function HeroDetailPage() {
       />
 
       <header className="panel relative overflow-hidden p-4 sm:p-6">
-        <span
-          className={cx('absolute inset-x-0 top-0 h-[3px]', isPortal ? 'bg-teal' : 'bg-amber')}
-          aria-hidden="true"
-        />
+        <span className="absolute inset-x-0 top-0 h-[3px] bg-amber" aria-hidden="true" />
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div
-            className={cx(
-              'relative w-[164px] shrink-0 overflow-hidden rounded-xl border-2 bg-[#2a1a0e] shadow-[0_14px_30px_-18px_rgba(21,13,7,0.8)] sm:w-[200px]',
-              isPortal ? 'border-teal' : 'border-amber',
-            )}
+            className="relative w-[164px] shrink-0 overflow-hidden rounded-xl border-2 border-amber bg-[#2a1a0e] shadow-[0_14px_30px_-18px_rgba(21,13,7,0.8)] sm:w-[200px]"
             style={{ aspectRatio: '328 / 526' }}
           >
             <img
@@ -184,9 +138,6 @@ export function HeroDetailPage() {
               data-testid="hero-detail-portrait"
             />
             <span className="portrait-badge portrait-badge--o2 left-2 right-auto top-2">{t.card.o2}</span>
-            {isPortal && (
-              <span className="portrait-badge portrait-badge--portal left-auto right-2 top-2">{badgeLabel}</span>
-            )}
           </div>
 
           <div className="min-w-0 flex-1">
@@ -199,17 +150,16 @@ export function HeroDetailPage() {
                 <IconShield size={12} />
                 {t.common.o2Badge}
               </span>
-              {hero.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className={cx(
-                    'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11.5px] font-semibold',
-                    tagChipClass(tag),
-                  )}
-                >
-                  {tagLabel(tag, lang)}
-                </span>
-              ))}
+              {hero.tags
+                .filter((tag) => tag === 'anniversary')
+                .map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1 rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11.5px] font-semibold text-inksoft"
+                  >
+                    {tagLabel(tag, lang)}
+                  </span>
+                ))}
             </div>
 
             <h1 className="mt-2 text-[28px] font-extrabold leading-tight tracking-tight text-ink sm:text-[36px]">
@@ -217,27 +167,15 @@ export function HeroDetailPage() {
             </h1>
             <p className="mt-1.5 text-[13px] text-muted">{t.hero.o2Sub}</p>
 
-            {hero.tags.includes('next-patch-awakening') && (
-              <div className="mt-3 flex items-start gap-2 rounded-lg border border-teal/40 bg-tealwash/60 px-3 py-2 text-[12.5px] leading-relaxed text-tealdeep">
-                <IconSparkles size={15} className="mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-bold">{t.hero.awakeningTitle}</p>
-                  <p className="mt-0.5 text-[12px] text-[#1a5c66]">{t.hero.awakeningNote}</p>
-                </div>
-              </div>
-            )}
-
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to={`/lab?hero=${hero.slug}`} className="btn btn-amber">
-                <IconFlask size={15} />
-                {t.hero.bossTry}
+              <Link to="/gear" className="btn btn-outline-teal">
+                <IconShield size={15} />
+                {t.hero.gearLink}
               </Link>
-              {schedule && (
-                <Link to={`/schedule?q=${encodeURIComponent(hero.name)}`} className="btn">
-                  <IconCalendar size={15} />
-                  {formatDate(schedule.limitedStart)} → {formatDate(schedule.limitedEnd)}
-                </Link>
-              )}
+              <Link to="/heroes" className="btn">
+                <IconArrowLeft size={14} />
+                {t.hero.back}
+              </Link>
             </div>
           </div>
         </div>
@@ -248,7 +186,6 @@ export function HeroDetailPage() {
           [
             ['skills', t.hero.tabs.skills],
             ['stats-gear', t.hero.tabs.statsGear],
-            ['boss-synergies', t.hero.tabs.bossSynergies],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -279,25 +216,6 @@ export function HeroDetailPage() {
             </span>
           )}
         </div>
-
-        {hero.awakening.length > 0 && hero.tags.includes('next-patch-awakening') && (
-          <article className="panel overflow-hidden border-teal/45 p-4 sm:p-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-teal/50 bg-tealwash text-tealdeep">
-                <IconSparkles size={16} />
-              </span>
-              <h3 className="text-base font-extrabold text-ink sm:text-lg">{t.hero.awakeningTitle}</h3>
-              <span className="inline-flex items-center rounded-md border border-teal/50 bg-tealwash px-2 py-0.5 text-[11px] font-bold text-tealdeep">
-                {t.hero.awakeningBadge}
-              </span>
-            </div>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t.hero.awakeningNote}</p>
-            <div className="mt-3 rounded-lg border border-borderwarm/70 bg-paper/70 p-3">
-              <p className="mb-2 text-[11.5px] font-bold text-tealdeep">{t.hero.awakeningPreviewTitle}</p>
-              <DetailNodes nodes={hero.awakening} />
-            </div>
-          </article>
-        )}
 
         {hero.skills.length === 0 ? (
           <div className="panel p-6 text-sm text-muted">{t.common.loading}</div>
@@ -418,116 +336,12 @@ export function HeroDetailPage() {
             <div className="panel p-4">
               <h3 className="text-[15px] font-extrabold text-ink">{t.hero.gearTitle}</h3>
               <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t.hero.gearSub}</p>
-              <Link to="/equipment" className="btn btn-outline-teal mt-3 w-full justify-between">
+              <Link to="/gear" className="btn btn-outline-teal mt-3 w-full justify-between">
                 {t.hero.gearLink}
                 <IconArrowRight size={15} />
               </Link>
             </div>
-
-            <div className="panel p-4">
-              <h3 className="flex items-center gap-1.5 text-[15px] font-extrabold text-ink">
-                <IconCalendar size={15} className="text-teal" />
-                {t.hero.inSchedule}
-              </h3>
-              {schedule ? (
-                <div className="mt-2 space-y-2">
-                  <p className="text-[13px] font-semibold text-inksoft">
-                    {interpolate(t.hero.inScheduleDesc, {
-                      start: formatDate(schedule.limitedStart),
-                      end: formatDate(schedule.limitedEnd),
-                    })}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Pill className="border-teal/40 bg-tealwash text-tealdeep">
-                      <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
-                      {scheduleStatusLabel(schedule, lang)}
-                    </Pill>
-                    {schedule.soulChest3PredictedDate && (
-                      <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">
-                        <IconCheck size={12} />
-                        {interpolate(t.hero.predictedChest, {
-                          date: formatDate(schedule.soulChest3PredictedDate),
-                        })}
-                      </Pill>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <p className="mt-2 text-[12.5px] leading-relaxed text-muted">{t.hero.noSchedule}</p>
-              )}
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Boss Synergies */}
-      <section id="boss-synergies" className="section-anchor space-y-3 pt-3">
-        <div>
-          <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.bossTitle}</h2>
-          <p className="mt-1 text-[13px] text-muted">{t.hero.bossSub}</p>
-        </div>
-
-        <div className="panel p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[14px] font-extrabold text-ink">{t.hero.bossSavedIn}</h3>
-            <Link to="/lab" className="inline-flex items-center gap-1 text-[12px] font-bold text-teal hover:text-tealdeep">
-              {t.nav.lab}
-              <IconArrowRight size={13} />
-            </Link>
-          </div>
-          {savedInBosses.length > 0 ? (
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {savedInBosses.map((boss) => {
-                const override = savedComps[boss.id];
-                const safe = override ? normalizeHeroSlots(override.safeComp).includes(hero.id) : false;
-                const high = override ? normalizeHeroSlots(override.highRollComp).includes(hero.id) : false;
-                return (
-                  <Link
-                    key={boss.id}
-                    to={`/lab?boss=${boss.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/60 px-2.5 py-1 text-[12px] font-semibold text-tealdeep transition hover:bg-tealwash"
-                  >
-                    {bossDisplayName(boss, lang)}
-                    {safe && <span className="rounded bg-teal px-1.5 py-0.5 text-[10px] font-bold text-ivory">{t.hero.bossSavedSafe}</span>}
-                    {high && <span className="rounded bg-amber px-1.5 py-0.5 text-[10px] font-bold text-[#2b1a0e]">{t.hero.bossSavedHigh}</span>}
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="mt-1.5 text-[12.5px] text-muted">{t.hero.bossEmptySaved}</p>
-          )}
-        </div>
-
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {bosses.map((boss) => (
-            <Link
-              key={boss.id}
-              to={`/lab?boss=${boss.id}&hero=${hero.slug}`}
-              data-boss={boss.id}
-              className="group flex items-center gap-3 rounded-lg border border-borderwarm/80 bg-paper/70 p-2.5 transition hover:border-teal/60 hover:bg-tealwash/35"
-            >
-              <span className="h-[70px] w-[44px] shrink-0 overflow-hidden rounded-md border border-amber/60 bg-[#2a1a0e]">
-                <img
-                  src={assetUrl(boss.image)}
-                  alt={bossDisplayName(boss, lang)}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="line-clamp-2 block text-[13px] font-bold leading-snug text-ink">
-                  {bossDisplayName(boss, lang)}
-                </span>
-                <span className="mt-0.5 block text-[11.5px] text-muted">{damageTypeLabel(boss.damageType, lang)}</span>
-                <span className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-bold text-teal">
-                  <IconPlus size={12} />
-                  {t.hero.bossAdd}
-                </span>
-              </span>
-            </Link>
-          ))}
         </div>
       </section>
 

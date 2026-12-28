@@ -4,31 +4,33 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T16:14:55.663Z",
+    "syncedAt": "2026-12-28T16:58:43.281Z",
     "collectionId": "37919b6f-d193-81e0-9987-000bb2d820e7",
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
-    "count": 115,
-    "withSkills": 115,
-    "withAwakening": 2,
-    "skillsTotal": 460,
+    "count": 114,
+    "withSkills": 114,
+    "withAwakening": 0,
+    "skillsTotal": 456,
     "rawCount": 132,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
       "latestHeroes": [
         "dome"
       ],
-      "nextWeekHeroes": [
+      "upcomingHeroes": [
         "morphling"
       ],
-      "nextPatchAwakening": [
+      "upcomingAwakening": [
         "zeus",
         "doomsday-envoy"
       ],
       "equipmentCutoff": "dagon",
+      "uniqueGear": 7,
+      "commonGear": 8,
       "removedCnHeroes": 17,
       "removedPostDagonItems": 6
     },
-    "withImages": 115
+    "withImages": 114
   },
   "heroes": [
     {
@@ -270,9 +272,7 @@
       "slug": "doomsday-envoy",
       "name": "Doomsday Envoy",
       "attribute": "strength",
-      "tags": [
-        "next-patch-awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -337,73 +337,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Kỹ năng Thức Tỉnh - Phán Quyết Hỏa Viêm",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Tên tiếng Anh: Blazing Judgment",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Thuộc tính (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 840",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 70",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 47",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng Thức Tỉnh",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Tiêu Thổ giảm thời gian hồi xuống còn 15 giây, đồng thời Doomsday Envoy sẽ hồi lại lượng Máu bằng 0.4 × sát thương do Tiêu Thổ gây ra.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Tử Vong sẽ Giải trừ kẻ địch, đồng thời khiến mục tiêu rơi vào trạng thái Choáng trong 2 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Nếu trên chiến trường không có đơn vị triệu hồi hoặc phân thân của phe địch, Nuốt Chửng sẽ được thi triển lên một Anh hùng địch ngẫu nhiên, gây 0.8 × Cường độ phép Sát thương chuẩn.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1120,96 +1054,6 @@
       },
       "startDate": null,
       "image": "images/heroes/thorn.jpg"
-    },
-    {
-      "id": "37919b6f-d193-80ae-af20-d1ff29a32fb4",
-      "slug": "morphling",
-      "name": "Morphling",
-      "attribute": "agility",
-      "tags": [
-        "next-week"
-      ],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "",
-          "name": "Xung Kích Sóng Nước",
-          "description": [
-            "Morphling hóa thành cơn sóng lao vào kẻ địch phía trước.",
-            "Morphling hệ Mẫn tiệp gây (3200 + 1.5 × Công vật lý) Sát thương vật lý.",
-            "Morphling hệ Sức Mạnh gây (1600 + 1 × Công vật lý) Sát thương vật lý và giảm 250 Giáp vật lý của mục tiêu trong 6 giây.",
-            "Khi bắt đầu thi triển, Morphling nhận Bất Tử và Không thể bị chọn làm mục tiêu cho đến khi kỹ năng kết thúc. Kỹ năng không thể bị né tránh."
-          ],
-          "upgrades": [
-            "Cấp 1: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.6 × Công vật lý",
-            "Cấp 2: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.8 × Công vật lý",
-            "Cấp 3: Sau khi kết thúc kỹ năng nhận 30% Miễn giảm sát thương vật lý cuối cùng và 30% Miễn giảm sát thương phép cuối cùng trong 4 giây"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Chuyển Đổi Thuộc Tính",
-          "description": [
-            "Morphling có thể chuyển đổi giữa thuộc tính Sức Mạnh và Mẫn tiệp.",
-            "Mặc định ở dạng Mẫn tiệp, chuyển đổi 50% Mẫn tiệp cơ bản thành thuộc tính tương ứng.",
-            "Dạng Mẫn tiệp: tăng 60 Tốc độ hành động và Tốc độ ra đòn, 120 Giáp vật lý và Kháng phép.",
-            "Dạng Sức Mạnh: mỗi giây hồi (2200 + 2% Máu tối đa cơ bản).",
-            "Khi Máu dưới 40%, tự động chuyển sang dạng Sức Mạnh. Khi Máu trên 90%, tự động chuyển sang dạng Mẫn tiệp.",
-            "Khi biến hình nhận Miễn khống chế trong 2 giây. Trong vòng 5 giây chỉ được chuyển đổi một lần."
-          ],
-          "upgrades": [
-            "Cấp 1: Dạng Mẫn tiệp tăng thêm (4 × cấp anh hùng) Sức Mạnh",
-            "Cấp 2: Dạng Sức Mạnh tăng thêm (4 × cấp anh hùng) Mẫn tiệp",
-            "Cấp 3: Khi biến hình nhận 50% Miễn giảm sát thương vật lý cuối cùng và 50% Miễn giảm sát thương phép cuối cùng trong 1 giây"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Đòn Đánh Biến Hình",
-          "description": [
-            "Morphling tung một đòn tấn công đặc biệt lên mục tiêu.",
-            "Dạng Mẫn tiệp gây (2800 + 1.5 × Công vật lý) Sát thương vật lý và 1 giây Choáng.",
-            "Dạng Sức Mạnh gây (1200 + 0.6 × Công vật lý) Sát thương vật lý, hất lùi mục tiêu và gây 3 giây Choáng.",
-            "Kỹ năng không thể bị né tránh. Tỷ lệ hiệu ứng tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Cấp 1: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.6 × Công vật lý",
-            "Cấp 2: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.8 × Công vật lý",
-            "Cấp 3: Thời gian Choáng của dạng Sức Mạnh tăng lên 4 giây"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Phân Thân Gương Ảnh",
-          "description": [
-            "Morphling có thể sao chép một kẻ địch để tạo ra phân thân chiến đấu. Phân thân kế thừa 90% thuộc tính cơ bản của mục tiêu, trong đó Máu tối đa không vượt quá 200.000. Phân thân tồn tại tối đa 12 giây."
-          ],
-          "upgrades": [
-            "Cấp 1: Phân thân kế thừa thêm 5% thuộc tính cơ bản",
-            "Cấp 2: Phân thân kế thừa thêm 5% thuộc tính cơ bản",
-            "Cấp 3: Khi Máu của Morphling thấp hơn 25%, nếu trên sân có phân thân, sẽ lập tức dịch chuyển đến vị trí phân thân và hủy phân thân. Trong lúc dịch chuyển nhận Bất Tử và Không thể bị chọn làm mục tiêu trong 2 giây."
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      },
-      "startDate": "2025-11-04",
-      "image": "images/heroes/morphling.jpg"
     },
     {
       "id": "37a19b6f-d193-8094-baca-fa8034cc7c36",
@@ -2248,9 +2092,7 @@
       "slug": "dome",
       "name": "Dome",
       "attribute": "intelligence",
-      "tags": [
-        "latest"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -2336,9 +2178,7 @@
       "slug": "zeus",
       "name": "Zeus",
       "attribute": "intelligence",
-      "tags": [
-        "next-patch-awakening"
-      ],
+      "tags": [],
       "skills": [
         {
           "slot": 1,
@@ -2393,68 +2233,7 @@
           ]
         }
       ],
-      "awakening": [
-        {
-          "kind": "heading",
-          "text": "Thức Tỉnh - Quyền Năng Thần Sấm (Lv.25)",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Chỉ số trang bị:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Sức mạnh: 20",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Trí lực: 27",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Mẫn tiệp: 15",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Máu tối đa: 570",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Công vật lý: 67",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Cường độ phép: 185",
-          "depth": 0
-        },
-        {
-          "kind": "text",
-          "text": "Hiệu ứng cộng thêm:",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Thời gian hồi chiêu của \"Chuỗi Sét\" giảm xuống còn 6 giây, thời gian hồi chiêu của \"Sét Đánh\" giảm xuống còn 9 giây.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "\"Sét Đánh\" biến thành kỹ năng phạm vi.",
-          "depth": 0
-        },
-        {
-          "kind": "bullet",
-          "text": "Nếu kỹ năng của Zeus gây sát thương lên kẻ địch, hiện tại sẽ gây thêm Sát thương phép bằng 7.5% Máu tối đa của kẻ địch, tối đa gây thêm 2 × Cường độ phép sát thương, đồng thời Zeus được Hồi máu bằng một nửa lượng sát thương tương ứng đó.",
-          "depth": 0
-        }
-      ],
+      "awakening": [],
       "baseStats": {
         "hp": null,
         "physicalAttack": null,

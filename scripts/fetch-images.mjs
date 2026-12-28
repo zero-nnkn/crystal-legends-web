@@ -46,6 +46,53 @@ const EQUIP_CROP = { w: 415, h: 273, x: 245, y: 95, srcW: 802, srcH: 656 };
 const GENERIC_IMAGE_TITLE = /^(?:image\.|img[_-]?\d)/i;
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+/** Bespoke Sunlit Sanctuary RPG illustration fallback for gear without Notion art. */
+function gearFallbackSvg(item) {
+  const name = escapeXml(item.name || item.nameEn || item.slug);
+  const nameEn = escapeXml(item.nameEn || '');
+  const isCommon = item.category === 'common';
+  const accent = isCommon ? '#1A96AA' : '#D48622';
+  const accentWash = isCommon ? '#DDEEF0' : '#F6E3C4';
+  const label = isCommon ? 'COMMON GEAR' : 'UNIQUE GEAR';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 273" width="415" height="273" role="img" aria-label="${name}">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="${accentWash}"/>
+      <stop offset="58%" stop-color="#F0E4C8"/>
+      <stop offset="100%" stop-color="#D4BE8E"/>
+    </radialGradient>
+    <linearGradient id="wedge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${accent}"/>
+      <stop offset="100%" stop-color="#3A2616"/>
+    </linearGradient>
+  </defs>
+  <rect width="415" height="273" fill="url(#bg)"/>
+  <circle cx="207" cy="108" r="78" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="207" cy="108" r="62" fill="none" stroke="#3A2616" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="6 7"/>
+  <g transform="translate(207 108) rotate(45)">
+    <rect x="-26" y="-68" width="52" height="136" rx="12" fill="url(#wedge)"/>
+    <rect x="-12" y="-58" width="24" height="112" rx="8" fill="#FAF3DF" fill-opacity="0.22"/>
+    <rect x="-46" y="-13" width="92" height="26" rx="10" fill="#3A2616"/>
+    <rect x="-8" y="68" width="16" height="42" rx="7" fill="#3A2616"/>
+  </g>
+  <path d="M24 24h34" stroke="${accent}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 36h18" stroke="#755E45" stroke-width="2" stroke-linecap="round"/>
+  <text x="24" y="202" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="13" font-weight="700" fill="#127A8C" letter-spacing="1.5">${escapeXml(label)}</text>
+  <text x="24" y="233" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="25" font-weight="800" fill="#3A2616">${name}</text>
+  ${nameEn ? `<text x="24" y="254" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="13" font-weight="500" fill="#755E45">${nameEn}</text>` : ''}
+</svg>
+`;
+}
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -272,6 +319,12 @@ async function main() {
     readJson('equipment.json'),
     readJson('bosses.json'),
   ]);
+  let releasesFile = null;
+  try {
+    releasesFile = await readJson('releases.json');
+  } catch {
+    // Releases data is optional for image fetching.
+  }
 
   for (const dir of ['heroes', 'equipment', 'bosses']) {
     await fs.mkdir(path.join(IMAGES_DIR, dir), { recursive: true });
@@ -288,6 +341,19 @@ async function main() {
       outFile: path.join(heroDir, `${hero.slug}.jpg`),
     })),
   );
+  if (releasesFile) {
+    const known = new Set(heroesFile.heroes.map((hero) => hero.slug));
+    const releaseRefs = [...(releasesFile.current || []), ...(releasesFile.upcoming || [])]
+      .flatMap((release) => release.featured || []);
+    for (const ref of releaseRefs) {
+      if (!ref.slug || !ref.sourceId || known.has(ref.slug)) continue;
+      known.add(ref.slug);
+      const outFile = path.join(heroDir, `${ref.slug}.jpg`);
+      if (FORCE || !(await exists(outFile))) {
+        heroJobs.push({ hero: { id: ref.sourceId, slug: ref.slug }, outFile });
+      }
+    }
+  }
 
   console.log(`Hero portraits: ${heroesFile.heroes.length} heroes, ${heroJobs.length} to download...`);
   let heroDone = 0;
@@ -322,6 +388,7 @@ async function main() {
   );
   console.log(`Mythic equipment art: ${equipmentFile.items.length} items, ${equipJobs.length} to download...`);
   const equipFailures = [];
+  const equipFallbacks = new Set();
   await mapWithConcurrency(equipJobs, CONCURRENCY, async (job) => {
     const page = await loadPageChunk(job.item.id);
     await sleep(REQUEST_GAP_MS);
@@ -333,13 +400,20 @@ async function main() {
         kind: 'equipment',
         tempDir,
       });
-      if (!result.ok) equipFailures.push({ slug: job.item.slug, reason: result.reason });
+      if (!result.ok) throw new Error(result.reason || 'no usable image');
     } catch (err) {
       equipFailures.push({ slug: job.item.slug, reason: err.message });
+      const svgFile = path.join(equipmentDir, `${job.item.slug}.svg`);
+      await fs.writeFile(svgFile, gearFallbackSvg(job.item), 'utf8');
+      equipFallbacks.add(job.item.slug);
     }
   });
-  if (equipFailures.length) {
-    throw new Error(`Equipment image failures: ${JSON.stringify(equipFailures)}`);
+  if (equipFailures.length > 0) {
+    console.warn(
+      `  ${equipFailures.length} gear item(s) used bespoke SVG fallback: ${equipFailures
+        .map((item) => item.slug)
+        .join(', ')}`,
+    );
   }
 
   // ---- Bosses -----------------------------------------------------------
@@ -373,7 +447,9 @@ async function main() {
   heroesFile.meta.withImages = heroesFile.heroes.length;
 
   for (const item of equipmentFile.items) {
-    item.image = `images/equipment/${item.slug}.jpg`;
+    item.image = equipFallbacks.has(item.slug)
+      ? `images/equipment/${item.slug}.svg`
+      : `images/equipment/${item.slug}.jpg`;
   }
   equipmentFile.meta.withImages = equipmentFile.items.length;
 
@@ -389,7 +465,7 @@ async function main() {
   await fs.rm(tempDir, { recursive: true, force: true });
 
   const heroFiles = (await fs.readdir(heroDir)).filter((f) => f.endsWith('.jpg')).length;
-  const equipFiles = (await fs.readdir(equipmentDir)).filter((f) => f.endsWith('.jpg')).length;
+  const equipFiles = (await fs.readdir(equipmentDir)).filter((f) => /\.(jpg|svg)$/.test(f)).length;
   const bossFiles = (await fs.readdir(bossDir)).filter((f) => /\.(jpg|svg)$/.test(f)).length;
 
   console.log('\nImage fetch summary:');

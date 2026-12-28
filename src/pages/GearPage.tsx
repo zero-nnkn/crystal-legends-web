@@ -2,22 +2,21 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
+  equipmentByCategory,
+  equipmentCategoryLabel,
   equipmentDisplayName,
+  equipmentItems,
+  equipmentMatchesQuery,
   equipmentOrdered,
   equipmentSecondaryName,
   localizedStatus,
-  matchesSearch,
 } from '../lib/data';
-import type { DetailSection, EquipmentItem } from '../lib/types';
+import type { EquipmentItem } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill, SearchInput } from '../components/ui';
 import { IconChevronDown, IconInfo, IconShield, IconX } from '../components/Icons';
 
-function sectionsToSearchText(sections: DetailSection[]): string {
-  return sections
-    .map((section) => [section.title, ...section.items.map((item) => item.text)].join(' '))
-    .join(' ');
-}
+type CategoryFilter = 'all' | 'unique' | 'common';
 
 function EquipmentCard({
   item,
@@ -34,22 +33,35 @@ function EquipmentCard({
   const statsSection =
     item.sections.find((section) => /thuộc tính cơ bản|basic stats/i.test(section.title)) ?? item.sections[0];
   const previewItems = statsSection ? statsSection.items.slice(0, 5) : [];
+  const categoryLabel = equipmentCategoryLabel(item.category, lang);
 
   return (
-    <article id={`item-${item.slug}`} data-item={item.slug} className="panel scroll-mt-24 flex flex-col overflow-hidden">
+    <article
+      id={`item-${item.slug}`}
+      data-item={item.slug}
+      data-category={item.category}
+      className="panel scroll-mt-24 flex flex-col overflow-hidden"
+    >
       <div className="relative aspect-[415/273] overflow-hidden border-b border-borderwarm/70 bg-[#2a1a0e]">
         <img
           src={assetUrl(item.image)}
-          alt={name}
+          alt={interpolate(t.equipment.altPrefix, { name })}
           className="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
         />
-        <span className="absolute left-2.5 top-2.5 rounded-md border border-amber/60 bg-[#2a1a0e]/80 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
-          Tier {item.tier}
+        <span
+          className={cx(
+            'absolute left-2.5 top-2.5 rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold backdrop-blur',
+            item.category === 'unique'
+              ? 'border-amber/60 bg-[#2a1a0e]/85 text-amber'
+              : 'border-teal/60 bg-[#2a1a0e]/85 text-[#8fe0ec]',
+          )}
+        >
+          {categoryLabel}
         </span>
         {item.status && (
-          <span className="absolute right-2.5 top-2.5 rounded-md bg-[#2a1a0e]/80 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
+          <span className="absolute right-2.5 top-2.5 rounded-md bg-[#2a1a0e]/85 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
             {localizedStatus(item.status, lang)}
           </span>
         )}
@@ -96,10 +108,11 @@ function EquipmentCard({
   );
 }
 
-export function EquipmentPage() {
+export function GearPage() {
   const { t, lang } = useI18n();
   const location = useLocation();
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<CategoryFilter>('all');
   const deferredQuery = useDeferredValue(query);
   const [expanded, setExpanded] = useState<Set<string>>(() => {
     const hash = window.location.hash;
@@ -120,21 +133,18 @@ export function EquipmentPage() {
 
   const filtered = useMemo(
     () =>
-      equipmentOrdered.filter((item) =>
-        matchesSearch(
-          [
-            item.name,
-            item.nameEn,
-            item.slug,
-            item.status,
-            ...item.sections.map((section) => section.title),
-            sectionsToSearchText(item.sections),
-          ],
-          deferredQuery,
-        ),
-      ),
-    [deferredQuery],
+      equipmentOrdered.filter((item) => {
+        if (category !== 'all' && item.category !== category) return false;
+        if (deferredQuery.trim() && !equipmentMatchesQuery(item, deferredQuery)) return false;
+        return true;
+      }),
+    [category, deferredQuery],
   );
+
+  const resetFilters = () => {
+    setQuery('');
+    setCategory('all');
+  };
 
   const toggle = (slug: string) => {
     setExpanded((prev) => {
@@ -144,6 +154,20 @@ export function EquipmentPage() {
       return next;
     });
   };
+
+  const filters: Array<{ key: CategoryFilter; label: string; count: number }> = [
+    { key: 'all', label: interpolate(t.equipment.filterAll, { count: equipmentItems.length }), count: equipmentItems.length },
+    {
+      key: 'unique',
+      label: interpolate(t.equipment.filterUnique, { count: equipmentByCategory.unique.length }),
+      count: equipmentByCategory.unique.length,
+    },
+    {
+      key: 'common',
+      label: interpolate(t.equipment.filterCommon, { count: equipmentByCategory.common.length }),
+      count: equipmentByCategory.common.length,
+    },
+  ];
 
   return (
     <div className="space-y-4">
@@ -157,26 +181,52 @@ export function EquipmentPage() {
         description={t.equipment.note}
       />
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder={t.equipment.searchPlaceholder}
-          ariaLabel={t.equipment.searchPlaceholder}
-          className="w-full sm:w-80"
-        />
-        <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">{t.equipment.cutoffChip}</Pill>
-        {query && (
-          <button type="button" onClick={() => setQuery('')} className="chip">
-            <IconX size={13} />
-            {t.common.reset}
-          </button>
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t.equipment.searchPlaceholder}
+            ariaLabel={t.equipment.searchPlaceholder}
+            className="w-full sm:w-80"
+          />
+          <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">{t.equipment.cutoffChip}</Pill>
+          {query && (
+            <button type="button" onClick={() => setQuery('')} className="chip">
+              <IconX size={13} />
+              {t.common.reset}
+            </button>
+          )}
+          {lang === 'en' && (
+            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
+              <IconInfo size={13} />
+              {t.common.sourceLanguageNote}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.equipment.title}>
+          {filters.map((filter) => {
+            const active = category === filter.key;
+            return (
+              <button
+                key={filter.key}
+                type="button"
+                data-filter={filter.key}
+                onClick={() => setCategory(filter.key)}
+                aria-pressed={active}
+                className={cx('chip', active && 'chip-active')}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+        {category === 'unique' && (
+          <p className="text-[12px] text-muted">{t.equipment.uniqueNote}</p>
         )}
-        {lang === 'en' && (
-          <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-            <IconInfo size={13} />
-            {t.common.sourceLanguageNote}
-          </span>
+        {category === 'common' && (
+          <p className="text-[12px] text-muted">{t.equipment.commonNote}</p>
         )}
       </div>
 
@@ -186,7 +236,7 @@ export function EquipmentPage() {
           title={t.equipment.empty}
           hint={t.equipment.emptyHint}
           action={
-            <button type="button" onClick={() => setQuery('')} className="btn btn-ink">
+            <button type="button" onClick={resetFilters} className="btn btn-ink">
               {t.common.reset}
             </button>
           }

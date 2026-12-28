@@ -1,14 +1,26 @@
 import { useEffect, useMemo, useState, type DragEvent } from 'react';
 import { interpolate, useI18n } from '../lib/i18n';
-import { heroesById, heroesOrdered, heroMatchesQuery } from '../lib/data';
-import type { Hero } from '../lib/types';
+import {
+  equipmentByCategory,
+  equipmentCategoryLabel,
+  equipmentDisplayName,
+  equipmentItems,
+  equipmentMatchesQuery,
+  equipmentOrdered,
+  heroesById,
+  heroesOrdered,
+  heroMatchesQuery,
+} from '../lib/data';
+import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, PageHeader, Pill, SearchInput } from '../components/ui';
-import { IconTrophy, IconTrash, IconX } from '../components/Icons';
+import { IconShield, IconSwords, IconTrash, IconTrophy, IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
-const STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
+const HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
+const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
+type Mode = 'heroes' | 'gear';
 type TierKey = 'S' | 'A' | 'B' | 'C';
 const TIER_KEYS: TierKey[] = ['S', 'A', 'B', 'C'];
 type Assignments = Partial<Record<TierKey, string[]>>;
@@ -27,7 +39,7 @@ function tierDesc(tier: TierKey, t: Copy): string {
   return t.tierList.tierCDesc;
 }
 
-function sanitize(input: unknown): Assignments {
+function sanitize(input: unknown, validIds: Set<string>): Assignments {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
   const out: Assignments = {};
   const seen = new Set<string>();
@@ -36,7 +48,7 @@ function sanitize(input: unknown): Assignments {
     if (!Array.isArray(raw)) continue;
     const list: string[] = [];
     for (const id of raw) {
-      if (typeof id === 'string' && heroesById.has(id) && !seen.has(id)) {
+      if (typeof id === 'string' && validIds.has(id) && !seen.has(id)) {
         seen.add(id);
         list.push(id);
       }
@@ -46,7 +58,7 @@ function sanitize(input: unknown): Assignments {
   return out;
 }
 
-function TierTile({
+function HeroTile({
   hero,
   selected,
   onSelect,
@@ -62,7 +74,7 @@ function TierTile({
   t: Copy;
 }) {
   return (
-    <div className="flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[64px]">
+    <div className="group flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[64px]">
       <button
         type="button"
         draggable
@@ -100,15 +112,113 @@ function TierTile({
   );
 }
 
+function GearTile({
+  item,
+  selected,
+  onSelect,
+  onRemove,
+  removable,
+  t,
+  lang,
+}: {
+  item: EquipmentItem;
+  selected?: boolean;
+  onSelect?: () => void;
+  onRemove?: () => void;
+  removable?: boolean;
+  t: Copy;
+  lang: 'vi' | 'en';
+}) {
+  const name = equipmentDisplayName(item, lang);
+  const isUnique = item.category === 'unique';
+  return (
+    <div className="group flex w-[92px] shrink-0 flex-col items-center gap-1 sm:w-[106px]">
+      <button
+        type="button"
+        draggable
+        onDragStart={(event: DragEvent<HTMLButtonElement>) => {
+          event.dataTransfer.setData('text/plain', item.id);
+          if (onSelect) onSelect();
+        }}
+        onClick={removable ? onRemove : onSelect}
+        aria-label={removable ? interpolate(t.tierList.removeFromTier, { name }) : name}
+        aria-pressed={selected}
+        title={`${name} · ${equipmentCategoryLabel(item.category, lang)}`}
+        className={cx(
+          'relative aspect-[415/273] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
+          selected
+            ? 'border-teal ring-2 ring-teal/30'
+            : isUnique
+              ? 'border-amber/70 hover:border-teal'
+              : 'border-teal/55 hover:border-amber',
+        )}
+      >
+        <img
+          src={assetUrl(item.image)}
+          alt={name}
+          className="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+        />
+        <span
+          className={cx(
+            'absolute left-0.5 top-0.5 rounded px-1 py-[1px] text-[8px] font-extrabold leading-tight shadow-sm',
+            isUnique ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
+          )}
+        >
+          {isUnique ? 'U' : 'C'}
+        </span>
+        {removable && (
+          <span className="absolute right-0.5 top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2a1a0e]/85 text-ivory opacity-0 transition group-hover:opacity-100">
+            <IconX size={10} />
+          </span>
+        )}
+      </button>
+      <span className="w-full truncate text-center text-[9.5px] font-semibold leading-tight text-inksoft">
+        {name}
+      </span>
+    </div>
+  );
+}
+
 export function TierListPage() {
   const { t, lang } = useI18n();
-  const [assignments, setAssignments] = useState<Assignments>(() => sanitize(readStorage<unknown>(STORAGE_KEY, {})));
+  const [mode, setMode] = useState<Mode>('heroes');
+  const [heroAssignments, setHeroAssignments] = useState<Assignments>(() =>
+    sanitize(readStorage<unknown>(HERO_STORAGE_KEY, {}), new Set(heroesById.keys())),
+  );
+  const [gearAssignments, setGearAssignments] = useState<Assignments>(() =>
+    sanitize(
+      readStorage<unknown>(GEAR_STORAGE_KEY, {}),
+      new Set(equipmentItems.map((item) => item.id)),
+    ),
+  );
   const [selectedHeroId, setSelectedHeroId] = useState<string | null>(null);
+  const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
+
+  const gearById = useMemo(() => new Map(equipmentItems.map((item) => [item.id, item])), []);
 
   useEffect(() => {
-    writeStorage(STORAGE_KEY, assignments);
-  }, [assignments]);
+    writeStorage(HERO_STORAGE_KEY, heroAssignments);
+  }, [heroAssignments]);
+
+  useEffect(() => {
+    writeStorage(GEAR_STORAGE_KEY, gearAssignments);
+  }, [gearAssignments]);
+
+  useEffect(() => {
+    setSelectedHeroId(null);
+    setSelectedGearId(null);
+    setQuery('');
+    setGearFilter('all');
+  }, [mode]);
+
+  const assignments = mode === 'heroes' ? heroAssignments : gearAssignments;
+  const setAssignments = mode === 'heroes' ? setHeroAssignments : setGearAssignments;
+  const selectedId = mode === 'heroes' ? selectedHeroId : selectedGearId;
+  const setSelectedId = mode === 'heroes' ? setSelectedHeroId : setSelectedGearId;
 
   const placedIds = useMemo(() => {
     const set = new Set<string>();
@@ -116,7 +226,7 @@ export function TierListPage() {
     return set;
   }, [assignments]);
 
-  const unranked = useMemo(
+  const unrankedHeroes = useMemo(
     () =>
       heroesOrdered.filter(
         (hero) => !placedIds.has(hero.id) && (!query.trim() || heroMatchesQuery(hero, query)),
@@ -124,27 +234,48 @@ export function TierListPage() {
     [placedIds, query],
   );
 
-  const selectedHero = selectedHeroId ? heroesById.get(selectedHeroId) : undefined;
+  const unrankedGear = useMemo(
+    () =>
+      equipmentOrdered.filter((item) => {
+        if (placedIds.has(item.id)) return false;
+        if (gearFilter !== 'all' && item.category !== gearFilter) return false;
+        if (query.trim() && !equipmentMatchesQuery(item, query)) return false;
+        return true;
+      }),
+    [placedIds, query, gearFilter],
+  );
 
-  const placeHero = (heroId: string, tier: TierKey) => {
-    if (!heroesById.has(heroId)) return;
+  const selectedHero = selectedHeroId ? heroesById.get(selectedHeroId) : undefined;
+  const selectedGear = selectedGearId ? gearById.get(selectedGearId) : undefined;
+  const selectedItem: { id: string; name: string } | undefined =
+    mode === 'heroes'
+      ? selectedHero
+        ? { id: selectedHero.id, name: selectedHero.name }
+        : undefined
+      : selectedGear
+        ? { id: selectedGear.id, name: equipmentDisplayName(selectedGear, lang) }
+        : undefined;
+
+  const placeItem = (id: string, tier: TierKey) => {
+    const valid = mode === 'heroes' ? heroesById.has(id) : gearById.has(id);
+    if (!valid) return;
     setAssignments((prev) => {
       const next: Assignments = {};
       for (const key of TIER_KEYS) {
-        const list = (prev[key] ?? []).filter((id) => id !== heroId);
+        const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
         if (list.length > 0) next[key] = list;
       }
-      next[tier] = [...(next[tier] ?? []), heroId];
+      next[tier] = [...(next[tier] ?? []), id];
       return next;
     });
-    setSelectedHeroId(null);
+    setSelectedId(null);
   };
 
-  const removeHero = (heroId: string) => {
+  const removeItem = (id: string) => {
     setAssignments((prev) => {
       const next: Assignments = {};
       for (const key of TIER_KEYS) {
-        const list = (prev[key] ?? []).filter((id) => id !== heroId);
+        const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
         if (list.length > 0) next[key] = list;
       }
       return next;
@@ -152,23 +283,32 @@ export function TierListPage() {
   };
 
   const handleTierClick = (tier: TierKey) => {
-    if (selectedHeroId) placeHero(selectedHeroId, tier);
+    if (selectedId) placeItem(selectedId, tier);
   };
 
   const handleDrop = (event: DragEvent<HTMLDivElement>, tier: TierKey) => {
     event.preventDefault();
-    const heroId = event.dataTransfer.getData('text/plain');
-    if (heroId) placeHero(heroId, tier);
+    const id = event.dataTransfer.getData('text/plain');
+    if (id) placeItem(id, tier);
   };
 
   const clearAll = () => {
     if (placedIds.size === 0) return;
     if (!window.confirm(t.tierList.clearConfirm)) return;
     setAssignments({});
-    setSelectedHeroId(null);
+    setSelectedId(null);
   };
 
   const total = placedIds.size;
+  const isHeroes = mode === 'heroes';
+  const unrankedCount = isHeroes ? unrankedHeroes.length : unrankedGear.length;
+  const totalItems = isHeroes ? heroesOrdered.length : equipmentItems.length;
+  const searchPlaceholder = isHeroes
+    ? t.tierList.searchPlaceholder
+    : t.tierList.searchGearPlaceholder;
+  const pickHint = selectedItem
+    ? interpolate(t.tierList.pickHint, { name: selectedItem.name })
+    : t.tierList.pickHintIdle;
 
   return (
     <div className="space-y-4">
@@ -177,19 +317,51 @@ export function TierListPage() {
       <PageHeader
         title={t.tierList.title}
         meta={interpolate(t.tierList.placed, { count: total })}
-        description={t.tierList.subtitle}
+        description={isHeroes ? t.tierList.heroesSubtitle : t.tierList.gearSubtitle}
       />
+
+      <div
+        role="tablist"
+        aria-label={t.tierList.title}
+        data-testid="tierlist-mode-tabs"
+        className="inline-flex gap-1 rounded-xl border border-borderwarm bg-cream/50 p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={isHeroes}
+          data-tier-mode="heroes"
+          onClick={() => setMode('heroes')}
+          className={cx(
+            'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold transition-colors',
+            isHeroes ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.14)]' : 'text-muted hover:text-ink',
+          )}
+        >
+          <IconSwords size={15} />
+          {t.tierList.tabHeroes}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={!isHeroes}
+          data-tier-mode="gear"
+          onClick={() => setMode('gear')}
+          className={cx(
+            'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold transition-colors',
+            !isHeroes ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.14)]' : 'text-muted hover:text-ink',
+          )}
+        >
+          <IconShield size={15} />
+          {t.tierList.tabGear}
+        </button>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5">
         <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
           <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
           <span>
             {t.tierList.note}{' '}
-            <span className="font-semibold text-ink">
-              {selectedHero
-                ? interpolate(t.tierList.pickHint, { name: selectedHero.name })
-                : t.tierList.pickHintIdle}
-            </span>
+            <span className="font-semibold text-ink">{pickHint}</span>
           </span>
         </p>
         <button type="button" onClick={clearAll} disabled={total === 0} className="btn px-2.5 py-1.5 text-[11.5px]">
@@ -198,11 +370,9 @@ export function TierListPage() {
         </button>
       </div>
 
-      <div className="space-y-2.5" data-testid="tier-rows">
+      <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {TIER_KEYS.map((tier) => {
-          const heroesInTier = (assignments[tier] ?? [])
-            .map((id) => heroesById.get(id))
-            .filter((hero): hero is Hero => Boolean(hero));
+          const ids = assignments[tier] ?? [];
           const style = TIER_STYLE[tier];
           return (
             <div
@@ -211,7 +381,7 @@ export function TierListPage() {
               className={cx(
                 'flex items-stretch gap-2.5 rounded-lg border p-2.5 transition-colors',
                 style.zone,
-                selectedHeroId && 'cursor-pointer hover:border-teal',
+                selectedId && 'cursor-pointer hover:border-teal',
               )}
               onClick={() => handleTierClick(tier)}
               onDragOver={(event) => event.preventDefault()}
@@ -231,27 +401,46 @@ export function TierListPage() {
                 </span>
               </div>
               <div className="flex min-h-[84px] flex-1 flex-wrap items-start gap-2">
-                {heroesInTier.length === 0 ? (
+                {ids.length === 0 ? (
                   <div className="flex min-h-[84px] w-full items-center justify-center rounded-md border border-dashed border-borderwarm/80 px-3 text-[12px] text-muted">
                     {t.tierList.emptyTier}
                   </div>
+                ) : isHeroes ? (
+                  ids
+                    .map((id) => heroesById.get(id))
+                    .filter((hero): hero is Hero => Boolean(hero))
+                    .map((hero) => (
+                      <div
+                        key={hero.id}
+                        className="group"
+                        onClick={(event) => {
+                          if (selectedId) event.stopPropagation();
+                        }}
+                      >
+                        <HeroTile hero={hero} t={t} removable onRemove={() => removeItem(hero.id)} />
+                      </div>
+                    ))
                 ) : (
-                  heroesInTier.map((hero) => (
-                    <div
-                      key={hero.id}
-                      className="group"
-                      onClick={(event) => {
-                        if (selectedHeroId) event.stopPropagation();
-                      }}
-                    >
-                      <TierTile
-                        hero={hero}
-                        t={t}
-                        removable
-                        onRemove={() => removeHero(hero.id)}
-                      />
-                    </div>
-                  ))
+                  ids
+                    .map((id) => gearById.get(id))
+                    .filter((item): item is EquipmentItem => Boolean(item))
+                    .map((item) => (
+                      <div
+                        key={item.id}
+                        className="group"
+                        onClick={(event) => {
+                          if (selectedId) event.stopPropagation();
+                        }}
+                      >
+                        <GearTile
+                          item={item}
+                          t={t}
+                          lang={lang}
+                          removable
+                          onRemove={() => removeItem(item.id)}
+                        />
+                      </div>
+                    ))
                 )}
               </div>
             </div>
@@ -264,39 +453,78 @@ export function TierListPage() {
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.tierList.unrankedTitle}</h2>
             <p className="mt-0.5 text-[12.5px] text-muted">
-              {interpolate(t.tierList.unrankedSub, { count: unranked.length })}
+              {interpolate(isHeroes ? t.tierList.unrankedSub : t.tierList.unrankedGearSub, {
+                count: unrankedCount,
+              })}
             </p>
           </div>
           <SearchInput
             value={query}
             onChange={setQuery}
-            placeholder={t.tierList.searchPlaceholder}
-            ariaLabel={t.tierList.searchPlaceholder}
+            placeholder={searchPlaceholder}
+            ariaLabel={searchPlaceholder}
             className="w-full sm:w-72"
           />
         </div>
 
-        {unranked.length === 0 ? (
+        {!isHeroes && (
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.tierList.tabGear}>
+            {(
+              [
+                ['all', t.tierList.filterAll, equipmentItems.length],
+                ['unique', t.tierList.filterUnique, equipmentByCategory.unique.length],
+                ['common', t.tierList.filterCommon, equipmentByCategory.common.length],
+              ] as const
+            ).map(([key, label, count]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setGearFilter(key)}
+                aria-pressed={gearFilter === key}
+                className={cx('chip', gearFilter === key && 'chip-active')}
+              >
+                {label} ({count})
+              </button>
+            ))}
+          </div>
+        )}
+
+        {unrankedCount === 0 ? (
           <div className="panel px-4 py-8 text-center text-[13px] text-muted">
-            {placedIds.size === heroesOrdered.length ? t.tierList.saved : t.heroes.empty}
+            {placedIds.size === totalItems ? t.tierList.emptyUnranked : t.heroes.empty}
           </div>
         ) : (
-          <div className="panel flex flex-wrap gap-2.5 p-3">
-            {unranked.map((hero) => (
-              <TierTile
-                key={hero.id}
-                hero={hero}
-                t={t}
-                selected={selectedHeroId === hero.id}
-                onSelect={() => setSelectedHeroId((prev) => (prev === hero.id ? null : hero.id))}
-              />
-            ))}
+          <div className="panel flex flex-wrap gap-2.5 p-3" data-testid="tierlist-unranked">
+            {isHeroes
+              ? unrankedHeroes.map((hero) => (
+                  <HeroTile
+                    key={hero.id}
+                    hero={hero}
+                    t={t}
+                    selected={selectedHeroId === hero.id}
+                    onSelect={() =>
+                      setSelectedHeroId((prev) => (prev === hero.id ? null : hero.id))
+                    }
+                  />
+                ))
+              : unrankedGear.map((item) => (
+                  <GearTile
+                    key={item.id}
+                    item={item}
+                    t={t}
+                    lang={lang}
+                    selected={selectedGearId === item.id}
+                    onSelect={() =>
+                      setSelectedGearId((prev) => (prev === item.id ? null : item.id))
+                    }
+                  />
+                ))}
           </div>
         )}
 
         <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-muted">
           <Pill className="border-teal/40 bg-tealwash/60 text-tealdeep">{t.tierList.saved}</Pill>
-          <span>{lang === 'vi' ? 'Kéo thả hoặc bấm chọn tướng rồi bấm vào tier.' : 'Drag and drop, or select a hero and click a tier.'}</span>
+          <span>{t.tierList.dragHint}</span>
         </div>
       </section>
     </div>

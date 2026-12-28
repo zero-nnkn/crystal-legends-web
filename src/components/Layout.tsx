@@ -1,56 +1,50 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { communityLinks, equipmentItems, heroesFile, scheduleEntries } from '../lib/data';
-import { cx, formatDate } from '../lib/utils';
+import { equipmentItems, heroesFile, releasesFile } from '../lib/data';
+import { cx } from '../lib/utils';
 import {
-  IconArrowRight,
   IconCalendar,
-  IconChat,
-  IconFacebook,
-  IconFlask,
+  IconChevronDown,
+  IconCheck,
   IconHome,
   IconList,
   IconMenu,
   IconShield,
   IconSwords,
   IconX,
-  IconYoutube,
 } from './Icons';
 
 const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'mythicGear' | 'schedule' | 'tierList' | 'lab';
+  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierList';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
 };
 
 type NavGroup = {
-  labelKey: 'groupLookup' | 'groupMeta' | 'groupTools';
+  labelKey: 'groupDatabase' | 'groupTimeline' | 'groupTierLists';
   items: NavItem[];
 };
 
 const NAV_GROUPS: NavGroup[] = [
   {
-    labelKey: 'groupLookup',
+    labelKey: 'groupDatabase',
     items: [
       { to: '/', key: 'home', icon: IconHome, end: true },
       { to: '/heroes', key: 'heroes', icon: IconSwords },
-      { to: '/equipment', key: 'mythicGear', icon: IconShield },
+      { to: '/gear', key: 'gear', icon: IconShield },
     ],
   },
   {
-    labelKey: 'groupMeta',
-    items: [
-      { to: '/schedule', key: 'schedule', icon: IconCalendar },
-      { to: '/tier-list', key: 'tierList', icon: IconList },
-    ],
+    labelKey: 'groupTimeline',
+    items: [{ to: '/releases', key: 'releases', icon: IconCalendar }],
   },
   {
-    labelKey: 'groupTools',
-    items: [{ to: '/lab', key: 'lab', icon: IconFlask }],
+    labelKey: 'groupTierLists',
+    items: [{ to: '/tier-list', key: 'tierList', icon: IconList }],
   },
 ];
 
@@ -65,7 +59,6 @@ function readCollapsed(): boolean {
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useI18n();
-  const syncedDate = formatDate(heroesFile.meta.syncedAt.slice(0, 10));
 
   return (
     <div className="flex h-full flex-col">
@@ -84,10 +77,12 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         </span>
       </div>
 
-      <nav aria-label={t.nav.groupLookup} className="scroll-slim flex-1 space-y-4 overflow-y-auto px-3 pb-4">
+      <nav aria-label={t.nav.groupDatabase} className="scroll-slim flex-1 space-y-4 overflow-y-auto px-3 pb-4">
         {NAV_GROUPS.map((group) => (
-          <div key={group.labelKey}>
-            <p className="px-3 pb-1.5 text-[11.5px] font-semibold text-muted">{t.nav[group.labelKey]}</p>
+          <div key={group.labelKey} data-nav-group={group.labelKey}>
+            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+              {t.nav[group.labelKey]}
+            </p>
             <div className="space-y-0.5">
               {group.items.map((item) => {
                 const Icon = item.icon;
@@ -118,69 +113,106 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-borderwarm/70 px-5 py-4 text-[11px] leading-relaxed text-muted">
         <p>{t.footer.standardNote}</p>
-        <p className="mt-1">
-          {t.common.updated}: {syncedDate}
-        </p>
       </div>
     </div>
   );
 }
 
-function LanguageToggle() {
+function LanguageDropdown() {
   const { lang, setLang, t } = useI18n();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const options = [
+    { code: 'vi' as const, label: t.common.vi },
+    { code: 'en' as const, label: t.common.en },
+  ];
+  const currentLabel = options.find((option) => option.code === lang)?.label ?? t.common.vi;
+
   return (
-    <div role="group" aria-label={t.common.language} className="flex items-center gap-1.5 text-[12.5px]">
-      {(
-        [
-          ['vi', t.common.vi],
-          ['en', t.common.en],
-        ] as const
-      ).map(([code, label], index) => {
-        const active = lang === code;
-        return (
-          <span key={code} className="inline-flex items-center gap-1.5">
-            {index > 0 && (
-              <span className="text-borderwarm" aria-hidden="true">
-                /
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => setLang(code)}
-              aria-pressed={active}
-              className={cx(
-                'border-b-2 pb-0.5 transition-colors',
-                active
-                  ? 'border-amber font-bold text-ink'
-                  : 'border-transparent font-medium text-muted hover:text-ink',
-              )}
-            >
-              {label}
-            </button>
-          </span>
-        );
-      })}
+    <div ref={wrapRef} className="relative" data-testid="language-dropdown">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${t.common.language}: ${currentLabel}`}
+        data-testid="language-trigger"
+        className="inline-flex h-8 items-center gap-2 rounded-lg border border-borderwarm bg-paper/90 px-2.5 text-[12.5px] font-semibold text-ink shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-ivory sm:px-3"
+      >
+        <span className="whitespace-nowrap">{currentLabel}</span>
+        <IconChevronDown
+          size={14}
+          className={cx('text-muted transition-transform', open && 'rotate-180')}
+        />
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          aria-label={t.common.language}
+          data-testid="language-menu"
+          className="absolute right-0 top-[calc(100%+0.4rem)] z-50 min-w-[158px] overflow-hidden rounded-xl border border-borderwarm bg-paper p-1 shadow-[0_18px_38px_-18px_rgba(58,38,22,0.55)]"
+        >
+          {options.map((option) => {
+            const active = option.code === lang;
+            return (
+              <li key={option.code} role="option" aria-selected={active}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLang(option.code);
+                    setOpen(false);
+                  }}
+                  data-lang-option={option.code}
+                  className={cx(
+                    'flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left text-[12.5px] transition-colors',
+                    active
+                      ? 'bg-cream font-bold text-ink'
+                      : 'font-medium text-inksoft hover:bg-cream/70 hover:text-ink',
+                  )}
+                >
+                  <span>{option.label}</span>
+                  {active && <IconCheck size={14} className="text-amber" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
 
 function Footer() {
   const { t } = useI18n();
-  const syncedDate = formatDate(heroesFile.meta.syncedAt.slice(0, 10));
+  const releasesCount = releasesFile.current.length + releasesFile.upcoming.length + releasesFile.past.length;
   const dataNote = interpolate(t.footer.dataNote, {
     heroes: heroesFile.heroes.length,
     gear: equipmentItems.length,
-    schedule: scheduleEntries.length,
+    releases: releasesCount,
   });
-  const communityIcons: Record<string, ReactNode> = {
-    youtube: <IconYoutube size={15} />,
-    zalo: <IconChat size={15} />,
-    facebook: <IconFacebook size={15} />,
-  };
 
   return (
     <footer className="mt-12 border-t border-borderwarm/70 bg-creamlight/70">
-      <div className="mx-auto grid max-w-[1560px] gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[1.5fr_1fr_1fr] lg:px-8">
+      <div className="mx-auto grid max-w-[1560px] gap-7 px-4 py-8 sm:px-6 lg:grid-cols-[1.5fr_1fr] lg:px-8">
         <div>
           <p className="text-[15px] font-extrabold tracking-tight text-ink">{t.brand}</p>
           <p className="text-[12px] font-medium text-muted">{t.brandSub}</p>
@@ -198,29 +230,6 @@ function Footer() {
               </li>
             ))}
           </ul>
-        </div>
-        <div>
-          <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.community}</p>
-          <ul className="space-y-2 text-[13px]">
-            {communityLinks.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-inksoft transition-colors hover:text-teal"
-                >
-                  {communityIcons[link.key]}
-                  <span>{link.label}</span>
-                  <span className="text-[11.5px] text-muted">{link.handle}</span>
-                  <IconArrowRight size={12} className="text-muted" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-[11.5px] text-muted">
-            {t.common.source} · {t.common.updated}: {syncedDate}
-          </p>
         </div>
       </div>
       <div className="border-t border-borderwarm/50">
@@ -317,15 +326,8 @@ export function Layout() {
             {t.brand}
           </Link>
 
-          <div className="ml-auto flex items-center gap-2 sm:gap-4">
-            <LanguageToggle />
-            <Link
-              to="/lab"
-              className="btn btn-ink h-8 px-2.5 text-[12px] sm:px-3 sm:text-xs"
-              aria-current={location.pathname.startsWith('/lab') ? 'page' : undefined}
-            >
-              {t.nav.labCta}
-            </Link>
+          <div className="ml-auto flex items-center gap-2">
+            <LanguageDropdown />
           </div>
         </header>
 

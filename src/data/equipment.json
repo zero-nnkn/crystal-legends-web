@@ -4,24 +4,28 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T16:14:55.663Z",
-    "count": 7,
+    "syncedAt": "2026-12-28T16:58:43.281Z",
+    "count": 15,
     "tier1": 7,
-    "tier2": 0,
+    "tier2": 8,
+    "unique": 7,
+    "common": 8,
     "rawCount": 21,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
       "latestHeroes": [
         "dome"
       ],
-      "nextWeekHeroes": [
+      "upcomingHeroes": [
         "morphling"
       ],
-      "nextPatchAwakening": [
+      "upcomingAwakening": [
         "zeus",
         "doomsday-envoy"
       ],
       "equipmentCutoff": "dagon",
+      "uniqueGear": 7,
+      "commonGear": 8,
       "removedCnHeroes": 17,
       "removedPostDagonItems": 6
     },
@@ -31,13 +35,14 @@
     "tier1ViewId": "39d19b6f-d193-800e-b622-000c8653223d",
     "tier2CollectionId": "dd119b6f-d193-83aa-8df1-87a2d8561b76",
     "tier2ViewId": "22f19b6f-d193-821a-8f56-88e1a9474092",
-    "withImages": 7
+    "withImages": 15
   },
   "items": [
     {
       "id": "39d19b6f-d193-8027-8f07-c2416c453984",
       "slug": "heart-of-tarrasque",
       "tier": 1,
+      "category": "unique",
       "name": "Tim Rồng",
       "nameEn": "Heart of Tarrasque",
       "status": "",
@@ -108,6 +113,7 @@
       "id": "39d19b6f-d193-806c-8e46-e16449ccec92",
       "slug": "shiva-s-guard",
       "tier": 1,
+      "category": "unique",
       "name": "Băng Giáp",
       "nameEn": "Shiva's Guard",
       "status": "",
@@ -193,6 +199,7 @@
       "id": "39d19b6f-d193-80ba-b7a3-e931eef95ae6",
       "slug": "manta-style",
       "tier": 1,
+      "category": "unique",
       "name": "Rìu Ảo Ảnh",
       "nameEn": "Manta Style",
       "status": "",
@@ -288,6 +295,7 @@
       "id": "39d19b6f-d193-8079-b6f2-fb89f53ac620",
       "slug": "blade-mail",
       "tier": 1,
+      "category": "unique",
       "name": "Giáp Gai",
       "nameEn": "Blade Mail",
       "status": "",
@@ -363,6 +371,7 @@
       "id": "39d19b6f-d193-80c5-897d-d41ebddec043",
       "slug": "radiance",
       "tier": 1,
+      "category": "unique",
       "name": "Hào Quang",
       "nameEn": "Radiance",
       "status": "Đang thực hiện",
@@ -438,6 +447,7 @@
       "id": "39d19b6f-d193-8051-b2fc-f9144852f658",
       "slug": "maelstrom",
       "tier": 1,
+      "category": "unique",
       "name": "Vòng Xoáy",
       "nameEn": "Maelstrom",
       "status": "",
@@ -508,6 +518,7 @@
       "id": "3a419b6f-d193-8039-ba99-fb8b495ae40e",
       "slug": "dagon",
       "tier": 1,
+      "category": "unique",
       "name": "Thần Lực Dagon",
       "nameEn": "Dagon",
       "status": "",
@@ -578,6 +589,534 @@
         }
       ],
       "image": "images/equipment/dagon.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-8029-b6cd-cca290fe3fd9",
+      "slug": "vanguard",
+      "tier": 2,
+      "category": "common",
+      "name": "Khiên Tiên Phong",
+      "nameEn": "Vanguard",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 2000",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Sức mạnh: 5%",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Đỡ Đòn",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi chịu sát thương vật lý, có 60% tỷ lệ đỡ 500 sát thương.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Hồi Phục",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Cường Hóa Đỡ Đòn",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Lượng sát thương đỡ được tăng lên 625.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/vanguard.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-80ee-9540-eeae55332b26",
+      "slug": "veil-of-discord",
+      "tier": 2,
+      "category": "common",
+      "name": "Khăn Che Mặt Bất Hòa",
+      "nameEn": "Veil of Discord",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1000",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Sức mạnh: 1%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Trí lực: 2%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Nhanh nhẹn: 1%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Sức mạnh phép thuật: 100",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Tiên Tri",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Lần đầu tung Chiêu cuối, nhận 35 điểm Xuyên kháng phép trong 6 giây.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Hồi Phục",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Cường Hóa Tiên Tri",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Xuyên kháng phép kéo dài thành 10 giây.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/veil-of-discord.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-8010-85b4-c08301a8cb8b",
+      "slug": "oblivion-staff",
+      "tier": 2,
+      "category": "common",
+      "name": "Trượng Trong Sáng",
+      "nameEn": "Oblivion Staff",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1000",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Trí lực: 3%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Sức mạnh phép thuật: 100",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Ma Lực",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận 350 Sức mạnh phép thuật trong 15 giây.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Khéo Léo",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận 15 điểm Né tránh vật lý đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Tích Năng Lượng",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 6 Năng lượng trong 10 giây.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/oblivion-staff.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-8058-9b58-c149cf3e6768",
+      "slug": "falcon-blade",
+      "tier": 2,
+      "category": "common",
+      "name": "Đao Chim Ưng",
+      "nameEn": "Falcon Blade",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1200",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Sức mạnh: 2%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Nhanh nhẹn: 4%",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Sắc Bén",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận 275 Công vật lý trong 15 giây.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Tập Trung",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận 15 điểm Chính xác vật lý đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Tích Năng Lượng",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây nhận 6 Năng lượng trong 10 giây.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/falcon-blade.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-8077-9269-f36393cdeeb0",
+      "slug": "sange",
+      "tier": 2,
+      "category": "common",
+      "name": "Kiếm Rải Hoa",
+      "nameEn": "Sange",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1200",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Sức mạnh: 6%",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Khắc Chế Ngắt Chiêu",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Nội tại: ngưỡng bị ngắt chiêu tăng 10%.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Hồi Phục",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận, mỗi giây hồi 225 máu đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Gạt Đòn",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Có 10% tỷ lệ tránh được sát thương vật lý từ phía trước người đeo, tối đa 1 lần mỗi 2 giây.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/sange.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-806a-bad4-cf9c3e70f7f6",
+      "slug": "faerie-fire",
+      "tier": 2,
+      "category": "common",
+      "name": "Lửa Tiên Linh",
+      "nameEn": "Faerie Fire",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1200",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Sức mạnh: 2%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Trí lực: 2%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Nhanh nhẹn: 2%",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Nuốt Lửa",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Lần đầu máu dưới 40%, nuốt Lửa Tiên Linh, hồi ngay 2500 + 12% Máu tối đa của người đeo.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Hỏa Lực Mạnh",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Sau khi nuốt, nhận 200 Công vật lý trong 6 giây.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Nuốt Lần Hai",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Nuốt được 2 lần, có 10 giây hồi chiêu.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/faerie-fire.jpg"
+    },
+    {
+      "id": "3a419b6f-d193-80ce-a41b-de8f91ac2d46",
+      "slug": "yasha",
+      "tier": 2,
+      "category": "common",
+      "name": "Dạ Xoa",
+      "nameEn": "Yasha",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1200",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Nhanh nhẹn: 6%",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Chạy Nhanh",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận 6 điểm Tốc độ hành động và Tốc độ ra đòn đến hết trận.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Nhanh Nhẹn",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Nội tại: tăng 3% Tăng trưởng Nhanh nhẹn.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Cường Hóa Chạy Nhanh",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Sau 25 giây vào trận, hiệu quả Chạy Nhanh tăng thêm 50%.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/yasha.jpg"
+    },
+    {
+      "id": "42319b6f-d193-8143-9a79-eb795b5dd972",
+      "slug": "kaya",
+      "tier": 2,
+      "category": "common",
+      "name": "Ánh Sáng Trí Tuệ",
+      "nameEn": "Kaya",
+      "status": "",
+      "sections": [
+        {
+          "title": "Thuộc tính cơ bản",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Máu tối đa: 1500",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Tăng trưởng Trí lực: 3%",
+              "depth": 0
+            },
+            {
+              "kind": "bullet",
+              "text": "Sức mạnh phép thuật: 100",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "Kỹ năng & Rune",
+          "items": []
+        },
+        {
+          "title": "3★ Kỹ năng: Tăng Sức Mạnh Phép",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Khi vào trận nhận Sức mạnh phép thuật bằng 20% Trí lực của mình trong 12 giây.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "4★ Rune - Phép Bạo Kích",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Nội tại: tăng 8% sát thương bạo kích phép.",
+              "depth": 0
+            }
+          ]
+        },
+        {
+          "title": "5★ Rune - Hồi Năng Lượng",
+          "items": [
+            {
+              "kind": "bullet",
+              "text": "Hiệu ứng: Mỗi lần tung Chiêu cuối, mỗi giây nhận 8 Năng lượng trong 10 giây.",
+              "depth": 0
+            }
+          ]
+        }
+      ],
+      "image": "images/equipment/kaya.jpg"
     }
   ]
 }

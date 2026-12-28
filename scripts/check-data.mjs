@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * Global cutoff + artwork guard.
- * Enforces the owner-approved final spec on src/data/*.json and public/images:
- *  - 115 Global heroes up to 2025-11-04 (Dome & Morphling)
- *  - the 17 CN-future heroes are absent from heroes.json and schedule.json
- *  - 7 Tier-1 Mythic items ending at Dagon; no post-Dagon / Tier-2 items
- *  - next-patch awakening tag + preview only on Zeus and Doomsday Envoy
+ * Global cutoff + artwork guard (v2.1 owner feedback spec).
+ *
+ * Enforces:
+ *  - 114 released Global heroes up to Dome (2025-11-04); Morphling and the 17
+ *    CN-future heroes stay out of heroes.json
+ *  - no upcoming badges or awakening previews on hero records
+ *  - 7 Unique Gear items up to Dagon + 8 Common Gear items = 15 total
+ *  - releases.json has 1 LIVE current (Dome), 2 UPCOMING (Morphling +
+ *    Zeus & Doomsday Envoy Awakening) and the 37 earlier releases
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
- *  - every hero, equipment item and boss has a local image file
+ *  - every hero, equipment item, release hero and boss has a local image file
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -39,9 +42,6 @@ const REMOVED_HERO_SLUGS = [
   'lina-nirvana',
   'black-dragon',
 ];
-// Name patterns for the 17 removed CN-future heroes. The base Phantom
-// Assassin, Lina and Swordmaster heroes are part of the Global roster, so only
-// their removed variants are matched here.
 const REMOVED_NAME_PATTERNS = [
   /^Weaver$/i,
   /^Abyss Lord$/i,
@@ -61,7 +61,7 @@ const REMOVED_NAME_PATTERNS = [
   /^Lina.*Nirvana/i,
   /^Black Dragon$/i,
 ];
-const KEPT_EQUIPMENT = [
+const UNIQUE_EQUIPMENT = [
   'heart-of-tarrasque',
   'shiva-s-guard',
   'manta-style',
@@ -70,13 +70,7 @@ const KEPT_EQUIPMENT = [
   'maelstrom',
   'dagon',
 ];
-const EXCLUDED_EQUIPMENT = [
-  'ghost-scepter',
-  'desolator',
-  'scythe-of-vyse',
-  'orchid-malevolence',
-  'butterfly',
-  'crimson-guard',
+const COMMON_EQUIPMENT = [
   'vanguard',
   'veil-of-discord',
   'oblivion-staff',
@@ -86,6 +80,16 @@ const EXCLUDED_EQUIPMENT = [
   'yasha',
   'kaya',
 ];
+const EXCLUDED_EQUIPMENT = [
+  'ghost-scepter',
+  'desolator',
+  'scythe-of-vyse',
+  'orchid-malevolence',
+  'butterfly',
+  'crimson-guard',
+];
+const UPCOMING_HERO_SLUGS = ['morphling'];
+const FORBIDDEN_HERO_TAGS = ['latest', 'next-week', 'next-patch-awakening', 'awakening', 'divine-staff'];
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 
 const failures = [];
@@ -112,20 +116,28 @@ const heroesFile = await readJson('heroes.json');
 const scheduleFile = await readJson('schedule.json');
 const equipmentFile = await readJson('equipment.json');
 const bossesFile = await readJson('bosses.json');
+const releasesFile = await readJson('releases.json');
 
 const heroes = heroesFile.heroes;
 const schedule = scheduleFile.entries;
 const equipment = equipmentFile.items;
 const bosses = bossesFile.bosses;
+const currentReleases = releasesFile.current || [];
+const upcomingReleases = releasesFile.upcoming || [];
+const pastReleases = releasesFile.past || [];
 
 // ---- Counts ---------------------------------------------------------------
-check(heroes.length === 115, `expected 115 heroes, found ${heroes.length}`);
-check(schedule.length === 39, `expected 39 schedule rows, found ${schedule.length}`);
-check(equipment.length === 7, `expected 7 equipment items, found ${equipment.length}`);
+check(heroes.length === 114, `expected 114 released heroes, found ${heroes.length}`);
+check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
+check(equipment.length === 15, `expected 15 gear items (7 Unique + 8 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
 check(heroesFile.meta.count === heroes.length, 'heroes.json meta.count is stale');
 check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is stale');
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
+check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 8, 'equipment.json meta unique/common counts are stale');
+check(currentReleases.length === 1, `expected 1 LIVE release, found ${currentReleases.length}`);
+check(upcomingReleases.length === 2, `expected 2 upcoming releases, found ${upcomingReleases.length}`);
+check(pastReleases.length === 37, `expected 37 past releases, found ${pastReleases.length}`);
 
 // ---- Hero cutoff ----------------------------------------------------------
 const heroSlugs = new Set(heroes.map((hero) => hero.slug));
@@ -136,40 +148,85 @@ for (const slug of REMOVED_HERO_SLUGS) {
     `CN-future hero still present in schedule.json: ${slug}`,
   );
 }
+for (const slug of UPCOMING_HERO_SLUGS) {
+  check(!heroSlugs.has(slug), `upcoming hero must not be in released heroes.json: ${slug}`);
+}
 for (const hero of heroes) {
   check(
     !REMOVED_NAME_PATTERNS.some((pattern) => pattern.test(hero.name)),
     `CN-future hero name still present: ${hero.name}`,
   );
-}
-for (const entry of schedule) check(entry.limitedStart <= HERO_CUTOFF_DATE, `schedule entry after cutoff: ${entry.name} (${entry.limitedStart})`);
-for (const hero of heroes) {
   check(!hero.startDate || hero.startDate <= HERO_CUTOFF_DATE, `hero startDate after cutoff: ${hero.name} (${hero.startDate})`);
 }
-
-// ---- Release badges -------------------------------------------------------
-const dome = heroes.find((hero) => hero.slug === 'dome');
-const morphling = heroes.find((hero) => hero.slug === 'morphling');
-check(Boolean(dome?.tags.includes('latest')), 'Dome must be tagged latest');
-check(Boolean(morphling?.tags.includes('next-week')), 'Morphling must be tagged next-week');
-
-// ---- Awakening cutoff -----------------------------------------------------
-const awakeningTagged = heroes.filter((hero) => hero.tags.includes('next-patch-awakening')).map((hero) => hero.slug).sort();
-check(
-  JSON.stringify(awakeningTagged) === JSON.stringify(['doomsday-envoy', 'zeus']),
-  `next-patch-awakening must be only on Zeus + Doomsday Envoy, found ${awakeningTagged.join(', ')}`,
-);
-const withAwakeningData = heroes.filter((hero) => hero.awakening.length > 0).map((hero) => hero.slug).sort();
-check(
-  JSON.stringify(withAwakeningData) === JSON.stringify(['doomsday-envoy', 'zeus']),
-  `awakening preview data must exist only for Zeus + Doomsday Envoy, found ${withAwakeningData.join(', ')}`,
-);
-for (const hero of heroes) {
-  check(!hero.tags.includes('awakening'), `hero still carries the old active awakening tag: ${hero.name}`);
-  check(!hero.tags.includes('divine-staff'), `hero still carries the unreleased divine-staff tag: ${hero.name}`);
+for (const entry of schedule) {
+  check(entry.limitedStart <= HERO_CUTOFF_DATE, `schedule entry after cutoff: ${entry.name} (${entry.limitedStart})`);
 }
-// Divine Staffs are not released in the Global build yet: no dataset, folder or
-// route should ship them.
+check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
+check(heroSlugs.has('zeus') && heroSlugs.has('doomsday-envoy'), 'Zeus and Doomsday Envoy must stay in the released roster');
+
+// ---- No upcoming badges / awakening previews on heroes --------------------
+for (const hero of heroes) {
+  for (const tag of FORBIDDEN_HERO_TAGS) {
+    check(!hero.tags.includes(tag), `hero still carries forbidden badge tag "${tag}": ${hero.name}`);
+  }
+  const allowedTags = hero.tags.filter((tag) => tag === 'anniversary');
+  check(allowedTags.length === hero.tags.length, `unexpected hero tags on ${hero.name}: ${hero.tags.join(', ')}`);
+  check(Array.isArray(hero.awakening) && hero.awakening.length === 0, `awakening preview must be empty on hero: ${hero.name}`);
+}
+
+// ---- Releases -------------------------------------------------------------
+const domeRelease = currentReleases[0];
+check(domeRelease?.id === 'dome', 'current release must be Dome');
+check(domeRelease?.status === 'live', 'current release must be LIVE');
+check(domeRelease?.featured?.some((ref) => ref.slug === 'dome'), 'current release must feature Dome artwork');
+check(
+  upcomingReleases.some((release) => release.id === 'morphling' && release.featured?.some((ref) => ref.slug === 'morphling')),
+  'upcoming releases must include Morphling',
+);
+const awakeningRelease = upcomingReleases.find((release) => release.id === 'zeus-doomsday-awakening');
+check(Boolean(awakeningRelease), 'upcoming releases must include Zeus & Doomsday Envoy Awakening');
+check(
+  awakeningRelease?.featured?.some((ref) => ref.slug === 'zeus') &&
+    awakeningRelease?.featured?.some((ref) => ref.slug === 'doomsday-envoy'),
+  'awakening release must feature Zeus and Doomsday Envoy artwork',
+);
+for (const release of [...currentReleases, ...upcomingReleases]) {
+  check(release.status === 'live' || release.status === 'upcoming', `release ${release.id} has invalid status`);
+  check(Boolean(release.title?.vi && release.title?.en), `release ${release.id} title is not bilingual`);
+  check(Boolean(release.summary?.vi && release.summary?.en), `release ${release.id} summary is not bilingual`);
+  check(await fileOk(release.banner), `release ${release.id} banner image missing: ${release.banner}`);
+  for (const featured of release.featured || []) {
+    check(await fileOk(featured.image), `release ${release.id} featured image missing: ${featured.slug}`);
+  }
+}
+for (const past of pastReleases) {
+  check(Boolean(past.name && past.dateLabel), `past release ${past.slug} is missing name/date`);
+  check(await fileOk(past.image), `past release image missing: ${past.slug} (${past.image})`);
+}
+
+// ---- Equipment cutoff -----------------------------------------------------
+const uniqueSlugs = equipment.filter((item) => item.category === 'unique').map((item) => item.slug);
+const commonSlugs = equipment.filter((item) => item.category === 'common').map((item) => item.slug);
+check(
+  JSON.stringify(uniqueSlugs) === JSON.stringify(UNIQUE_EQUIPMENT),
+  `Unique Gear must be the 7 items ending at Dagon, found ${uniqueSlugs.join(', ')}`,
+);
+check(
+  JSON.stringify(commonSlugs) === JSON.stringify(COMMON_EQUIPMENT),
+  `Common Gear must be the 8 Tier-2 items, found ${commonSlugs.join(', ')}`,
+);
+for (const item of equipment) {
+  check(item.tier === 1 || item.tier === 2, `equipment item has invalid tier: ${item.slug}`);
+  check(
+    (item.category === 'unique' && item.tier === 1) || (item.category === 'common' && item.tier === 2),
+    `equipment category/tier mismatch: ${item.slug}`,
+  );
+}
+for (const slug of EXCLUDED_EQUIPMENT) {
+  check(!equipment.some((item) => item.slug === slug), `excluded / post-Dagon item present: ${slug}`);
+}
+
+// ---- Divine Staffs --------------------------------------------------------
 check(
   !(await fs
     .access(path.join(DATA_DIR, 'staffs.json'))
@@ -184,16 +241,6 @@ check(
     .catch(() => false)),
   'public/images/staffs must not exist (Divine Staffs are not released Global)',
 );
-
-// ---- Equipment cutoff -----------------------------------------------------
-check(
-  JSON.stringify(equipment.map((item) => item.slug)) === JSON.stringify(KEPT_EQUIPMENT),
-  `equipment must be the 7 kept Tier-1 items ending at Dagon, found ${equipment.map((item) => item.slug).join(', ')}`,
-);
-for (const slug of EXCLUDED_EQUIPMENT) {
-  check(!equipment.some((item) => item.slug === slug), `excluded / post-Dagon item present: ${slug}`);
-}
-check(equipment.every((item) => item.tier === 1), 'equipment must only contain Tier-1 items');
 
 // ---- Artwork --------------------------------------------------------------
 for (const hero of heroes) {
@@ -210,7 +257,10 @@ for (const boss of bosses) {
 }
 
 // ---- Zero CJK in data + filenames ----------------------------------------
-check(!CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile])), 'CJK characters found in src/data/*.json');
+check(
+  !CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile, releasesFile])),
+  'CJK characters found in src/data/*.json',
+);
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -230,7 +280,9 @@ if (failures.length > 0) {
 const bossJpg = bosses.filter((boss) => boss.image.endsWith('.jpg')).length;
 const bossSvg = bosses.filter((boss) => boss.image.endsWith('.svg')).length;
 console.log(
-  `Data check passed: ${heroes.length} Global heroes (cutoff ${HERO_CUTOFF_DATE}), ${schedule.length} schedule rows, ` +
-    `${equipment.length} Tier-1 items ending at Dagon, ${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
+  `Data check passed: ${heroes.length} released Global heroes (up to Dome, cutoff ${HERO_CUTOFF_DATE}); ` +
+    `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
+    `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases; ` +
+    `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `no Divine Staff data; all local artwork present; 0 CJK.`,
 );

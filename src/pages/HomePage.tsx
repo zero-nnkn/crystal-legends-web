@@ -2,38 +2,131 @@ import { useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
-  bosses,
-  communityLinks,
+  currentReleases,
+  equipmentByCategory,
+  equipmentCategoryLabel,
+  equipmentDisplayName,
   equipmentItems,
+  equipmentMatchesQuery,
+  equipmentSecondaryName,
   heroes,
-  heroesBySlug,
   heroesOrdered,
   heroMatchesQuery,
-  scheduleEntries,
-  scheduleStatusLabel,
+  pastReleases,
+  releaseText,
+  upcomingReleases,
 } from '../lib/data';
-import { assetUrl, cx, formatDate } from '../lib/utils';
+import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
+import { assetUrl, cx } from '../lib/utils';
 import { AttributeBadge, SearchInput } from '../components/ui';
 import { HeroCard } from '../components/HeroCard';
 import {
   IconArrowRight,
   IconCalendar,
-  IconChat,
-  IconFacebook,
-  IconFlask,
   IconList,
   IconSearch,
   IconShield,
   IconSwords,
-  IconYoutube,
 } from '../components/Icons';
 
-const QUICK_SEARCHES = ['Dome', 'Morphling', 'Zeus', 'Medusa', 'Crimson Mars', 'Doomsday Envoy'];
+const QUICK_SEARCHES = ['Dome', 'Crimson Mars', 'Dagon', 'Khiên Tiên Phong', 'Zeus', 'Medusa'];
 
-function CommunityIcon({ name }: { name: string }): ReactNode {
-  if (name === 'youtube') return <IconYoutube size={16} />;
-  if (name === 'zalo') return <IconChat size={16} />;
-  return <IconFacebook size={16} />;
+type GearResult = {
+  item: EquipmentItem;
+  category: EquipmentCategory;
+};
+
+function SearchResultGroup({
+  title,
+  count,
+  children,
+  testId,
+}: {
+  title: string;
+  count: number;
+  children: ReactNode;
+  testId: string;
+}) {
+  if (count === 0) return null;
+  return (
+    <div data-testid={testId} className="border-b border-borderwarm/50 last:border-b-0">
+      <div className="flex items-center justify-between bg-cream/45 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-muted">
+        <span>{title}</span>
+        <span className="tabular-nums">{count}</span>
+      </div>
+      <ul className="divide-y divide-borderwarm/35">{children}</ul>
+    </div>
+  );
+}
+
+function HeroResultRow({ hero }: { hero: Hero }) {
+  const { t } = useI18n();
+  return (
+    <li>
+      <Link
+        to={`/heroes/${hero.slug}`}
+        data-result-type="hero"
+        className="flex items-center gap-2.5 px-3.5 py-2 transition-colors hover:bg-cream/60"
+      >
+        <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
+          <img
+            src={assetUrl(hero.image)}
+            alt={hero.name}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">{hero.name}</span>
+        <span className="rounded border border-borderwarm bg-cream/70 px-1.5 py-0.5 text-[10px] font-bold text-inksoft">
+          {t.common.heroBadge}
+        </span>
+        <AttributeBadge attribute={hero.attribute} />
+        <IconArrowRight size={14} className="text-muted" />
+      </Link>
+    </li>
+  );
+}
+
+function GearResultRow({ item, category }: GearResult) {
+  const { lang } = useI18n();
+  const name = equipmentDisplayName(item, lang);
+  const secondary = equipmentSecondaryName(item, lang);
+  const isUnique = category === 'unique';
+  return (
+    <li>
+      <Link
+        to={`/gear#item-${item.slug}`}
+        data-result-type={isUnique ? 'unique-gear' : 'common-gear'}
+        className="flex items-center gap-2.5 px-3.5 py-2 transition-colors hover:bg-cream/60"
+      >
+        <span className="h-9 w-[54px] shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
+          <img
+            src={assetUrl(item.image)}
+            alt={name}
+            className="h-full w-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13.5px] font-bold text-ink">{name}</span>
+          {secondary && <span className="block truncate text-[11px] text-muted">{secondary}</span>}
+        </span>
+        <span
+          className={cx(
+            'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
+            isUnique
+              ? 'border-amber/50 bg-amberwash text-[#8a5214]'
+              : 'border-teal/45 bg-tealwash text-tealdeep',
+          )}
+        >
+          {equipmentCategoryLabel(category, lang)}
+        </span>
+        <IconArrowRight size={14} className="text-muted" />
+      </Link>
+    </li>
+  );
 }
 
 export function HomePage() {
@@ -41,66 +134,66 @@ export function HomePage() {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
-  const spotlights = useMemo(
-    () =>
-      ['dome', 'morphling', 'zeus', 'doomsday-envoy']
-        .map((slug) => heroesBySlug.get(slug))
-        .filter((hero): hero is NonNullable<typeof hero> => Boolean(hero)),
-    [],
-  );
+  const latestRelease = currentReleases[0];
+  const featured = useMemo(() => heroesOrdered.slice(0, 12), []);
 
-  const featured = useMemo(() => {
-    const list: typeof heroes = [];
-    const seen = new Set<string>();
-    const push = (hero: (typeof heroes)[number]) => {
-      if (seen.has(hero.id) || list.length >= 12) return;
-      seen.add(hero.id);
-      list.push(hero);
+  const trimmedQuery = query.trim();
+
+  const search = useMemo(() => {
+    if (!trimmedQuery) {
+      return {
+        heroes: [] as Hero[],
+        unique: [] as EquipmentItem[],
+        common: [] as EquipmentItem[],
+        heroTotal: 0,
+        uniqueTotal: 0,
+        commonTotal: 0,
+        total: 0,
+      };
+    }
+    const heroMatches = heroesOrdered.filter((hero) => heroMatchesQuery(hero, trimmedQuery));
+    const uniqueMatches = equipmentByCategory.unique.filter((item) =>
+      equipmentMatchesQuery(item, trimmedQuery),
+    );
+    const commonMatches = equipmentByCategory.common.filter((item) =>
+      equipmentMatchesQuery(item, trimmedQuery),
+    );
+    return {
+      heroes: heroMatches.slice(0, 5),
+      unique: uniqueMatches.slice(0, 4),
+      common: commonMatches.slice(0, 4),
+      heroTotal: heroMatches.length,
+      uniqueTotal: uniqueMatches.length,
+      commonTotal: commonMatches.length,
+      total: heroMatches.length + uniqueMatches.length + commonMatches.length,
     };
-    spotlights.forEach(push);
-    heroesOrdered.filter((hero) => hero.startDate).slice(0, 6).forEach(push);
-    heroesOrdered.forEach(push);
-    return list.slice(0, 12);
-  }, [spotlights]);
-
-  const results = useMemo(() => {
-    const q = query.trim();
-    if (!q) return [];
-    return heroesOrdered.filter((hero) => heroMatchesQuery(hero, q)).slice(0, 6);
-  }, [query]);
-
-  const totalMatches = useMemo(() => {
-    const q = query.trim();
-    if (!q) return 0;
-    return heroesOrdered.filter((hero) => heroMatchesQuery(hero, q)).length;
-  }, [query]);
-
-  const latestSchedule = scheduleEntries.slice(0, 5);
+  }, [trimmedQuery]);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const q = query.trim();
-    if (q) navigate(`/heroes?q=${encodeURIComponent(q)}`);
+    if (trimmedQuery) navigate(`/heroes?q=${encodeURIComponent(trimmedQuery)}`);
   };
+
+  const releasesCount = currentReleases.length + upcomingReleases.length + pastReleases.length;
 
   const stats = [
     { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },
-    { to: '/equipment', value: equipmentItems.length, label: t.home.statGear, sub: t.home.statGearSub },
-    { to: '/lab', value: bosses.length, label: t.home.statBosses, sub: t.home.statBossesSub },
+    { to: '/gear', value: equipmentItems.length, label: t.home.statGear, sub: t.home.statGearSub },
+    { to: '/releases', value: releasesCount, label: t.home.statReleases, sub: t.home.statReleasesSub },
+    { to: '/tier-list', value: 2, label: t.home.statTier, sub: t.home.statTierSub },
   ];
 
   const shortcuts = [
     { to: '/heroes', icon: <IconSwords size={17} />, title: t.home.browseHeroesTitle, desc: t.home.browseHeroesDesc },
-    { to: '/equipment', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
-    { to: '/schedule', icon: <IconCalendar size={17} />, title: t.home.browseScheduleTitle, desc: t.home.browseScheduleDesc },
-    { to: '/lab', icon: <IconFlask size={17} />, title: t.home.browseLabTitle, desc: t.home.browseLabDesc },
+    { to: '/gear', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
+    { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
     { to: '/tier-list', icon: <IconList size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
   ];
 
   return (
     <div className="space-y-9">
       {/* Masthead */}
-      <section className="grid gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
+      <section className="grid gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
         <div>
           <p className="text-[12.5px] font-semibold text-tealdeep">
             {t.patch.current} · {t.patch.dome} · {t.common.o2Long}
@@ -135,41 +228,47 @@ export function HomePage() {
             </div>
           </form>
 
-          {query.trim() && (
+          {trimmedQuery && (
             <div className="panel mt-3 max-w-xl overflow-hidden" data-testid="home-search-results">
               <div className="flex items-center justify-between border-b border-borderwarm/60 px-3.5 py-2 text-[11.5px] font-semibold text-muted">
-                <span>{t.home.searchResults}</span>
-                <span>{totalMatches}</span>
+                <span>{t.common.search}</span>
+                <span data-testid="home-search-total">{search.total}</span>
               </div>
-              {results.length === 0 ? (
+              {search.total === 0 ? (
                 <p className="px-3.5 py-3 text-[13px] text-muted">{t.home.searchEmpty}</p>
               ) : (
-                <ul className="divide-y divide-borderwarm/40">
-                  {results.map((hero) => (
-                    <li key={hero.id}>
-                      <Link
-                        to={`/heroes/${hero.slug}`}
-                        className="flex items-center gap-2.5 px-3.5 py-2 transition-colors hover:bg-cream/60"
-                      >
-                        <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
-                          <img
-                            src={assetUrl(hero.image)}
-                            alt={hero.name}
-                            className="h-full w-full object-cover"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </span>
-                        <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">{hero.name}</span>
-                        <AttributeBadge attribute={hero.attribute} />
-                        <IconArrowRight size={14} className="text-muted" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+                <>
+                  <SearchResultGroup
+                    title={t.home.searchHeroes}
+                    count={search.heroTotal}
+                    testId="home-search-heroes"
+                  >
+                    {search.heroes.map((hero) => (
+                      <HeroResultRow key={hero.id} hero={hero} />
+                    ))}
+                  </SearchResultGroup>
+                  <SearchResultGroup
+                    title={t.home.searchUniqueGear}
+                    count={search.uniqueTotal}
+                    testId="home-search-unique-gear"
+                  >
+                    {search.unique.map((item) => (
+                      <GearResultRow key={item.id} item={item} category="unique" />
+                    ))}
+                  </SearchResultGroup>
+                  <SearchResultGroup
+                    title={t.home.searchCommonGear}
+                    count={search.commonTotal}
+                    testId="home-search-common-gear"
+                  >
+                    {search.common.map((item) => (
+                      <GearResultRow key={item.id} item={item} category="common" />
+                    ))}
+                  </SearchResultGroup>
+                </>
               )}
               <Link
-                to={`/heroes?q=${encodeURIComponent(query.trim())}`}
+                to={`/heroes?q=${encodeURIComponent(trimmedQuery)}`}
                 className="flex items-center justify-between border-t border-borderwarm/60 px-3.5 py-2 text-[12px] font-bold text-teal transition-colors hover:bg-tealwash/40"
               >
                 {t.home.searchGo}
@@ -179,22 +278,69 @@ export function HomePage() {
           )}
         </div>
 
+        {/* Compact latest release highlight */}
         <div>
-          <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-            {spotlights.map((hero) => (
-              <HeroCard key={hero.id} hero={hero} eager />
-            ))}
+          <div className="mb-2 flex items-end justify-between gap-2">
+            <div>
+              <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-tealdeep">
+                {t.home.latestTitle}
+              </p>
+              <p className="mt-0.5 text-[12px] text-muted">{t.home.latestSub}</p>
+            </div>
+            <Link
+              to="/releases"
+              className="inline-flex items-center gap-1 text-[12px] font-bold text-teal transition-colors hover:text-tealdeep"
+            >
+              {t.home.latestCta}
+              <IconArrowRight size={13} />
+            </Link>
           </div>
-          <p className="mt-2.5 text-right text-[11.5px] text-muted">
-            {t.home.latestSub}
-          </p>
+          {latestRelease && (
+            <article className="panel overflow-hidden" data-testid="home-latest-release">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#20140b]">
+                <img
+                  src={assetUrl(latestRelease.banner || latestRelease.featured[0]?.image)}
+                  alt={releaseText(latestRelease.title, lang)}
+                  className="h-full w-full object-cover object-[center_22%]"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span
+                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(21,13,7,0.94)_0%,rgba(21,13,7,0.62)_28%,rgba(21,13,7,0.12)_58%,rgba(21,13,7,0.02)_78%)]"
+                  aria-hidden="true"
+                />
+                <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-amber px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-[#2b1a0e] shadow-[0_2px_8px_rgba(0,0,0,0.35)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2b1a0e]" aria-hidden="true" />
+                  {t.releases.live}
+                </span>
+                <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
+                  <p className="text-[11.5px] font-semibold text-ivory/85">
+                    {releaseText(latestRelease.versionLabel, lang)}
+                    {latestRelease.dateLabel ? ` · ${latestRelease.dateLabel}` : ''}
+                  </p>
+                  <h2 className="mt-0.5 text-[26px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">
+                    {releaseText(latestRelease.title, lang)}
+                  </h2>
+                </div>
+              </div>
+              <div className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+                <p className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-inksoft">
+                  {releaseText(latestRelease.summary, lang)}
+                </p>
+                <Link to="/releases" className="btn btn-ink w-full shrink-0 sm:w-auto">
+                  {t.home.latestCta}
+                  <IconArrowRight size={14} />
+                </Link>
+              </div>
+            </article>
+          )}
         </div>
       </section>
 
-      {/* Compact dataset counters */}
+      {/* Dataset counters */}
       <section
         aria-label={t.home.title}
-        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 sm:grid-cols-3"
+        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 lg:grid-cols-4"
       >
         {stats.map((stat) => (
           <Link
@@ -222,7 +368,7 @@ export function HomePage() {
             to="/heroes"
             className="inline-flex items-center gap-1 text-[12.5px] font-bold text-teal transition-colors hover:text-tealdeep"
           >
-            {t.home.latestCta}
+            {t.home.featuredCta}
             <IconArrowRight size={13} />
           </Link>
         </div>
@@ -238,7 +384,7 @@ export function HomePage() {
         <h2 id="home-shortcuts" className="mb-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
           {t.home.browseTitle}
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {shortcuts.map((item) => (
             <Link
               key={item.to}
@@ -260,107 +406,14 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Latest schedule + community */}
-      <section className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="panel p-4 sm:p-5">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.home.browseScheduleTitle}</h2>
-              <p className="mt-0.5 text-[12.5px] text-muted">{t.home.browseScheduleDesc}</p>
-            </div>
-            <Link
-              to="/schedule"
-              className="inline-flex items-center gap-1 text-[12px] font-bold text-teal hover:text-tealdeep"
-            >
-              {t.home.viewAll}
-              <IconArrowRight size={13} />
-            </Link>
-          </div>
-          <ul className="divide-y divide-borderwarm/50">
-            {latestSchedule.map((entry) => {
-              const hero = entry.heroSlug ? heroesBySlug.get(entry.heroSlug) : undefined;
-              return (
-                <li key={entry.id} className="flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2.5">
-                  {hero?.image && (
-                    <Link
-                      to={`/heroes/${hero.slug}`}
-                      className="h-[46px] w-[30px] shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]"
-                      aria-label={hero.name}
-                    >
-                      <img
-                        src={assetUrl(hero.image)}
-                        alt={hero.name}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </Link>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[13.5px] font-bold text-ink">
-                      {hero ? (
-                        <Link to={`/heroes/${hero.slug}`} className="transition-colors hover:text-teal">
-                          {entry.name}
-                        </Link>
-                      ) : (
-                        entry.name
-                      )}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] text-muted">
-                      {formatDate(entry.limitedStart)} → {formatDate(entry.limitedEnd)} · {entry.days ?? '—'} {t.schedule.days}
-                    </p>
-                  </div>
-                  <AttributeBadge attribute={entry.attribute} />
-                  <span
-                    className={cx(
-                      'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-semibold',
-                      entry.soulChest3StatusKey === 'upcoming'
-                        ? 'border-amber/50 bg-amberwash text-[#8a5214]'
-                        : 'border-teal/45 bg-tealwash text-tealdeep',
-                    )}
-                  >
-                    {scheduleStatusLabel(entry, lang)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-
-        <div className="panel p-4 sm:p-5">
-          <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.home.communityTitle}</h2>
-          <p className="mt-0.5 text-[12.5px] text-muted">{t.home.communitySub}</p>
-          <ul className="mt-3 space-y-2">
-            {communityLinks.map((link) => (
-              <li key={link.key}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-2.5 rounded-lg border border-borderwarm/70 bg-paper/70 px-3 py-2.5 transition-colors hover:border-teal/55 hover:bg-tealwash/30"
-                >
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-borderwarm bg-cream/70 text-inksoft transition-colors group-hover:bg-tealwash group-hover:text-tealdeep">
-                    <CommunityIcon name={link.key} />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[13px] font-bold text-ink">{link.label}</span>
-                    <span className="block truncate text-[11.5px] text-muted">{link.handle}</span>
-                  </span>
-                  <IconArrowRight size={14} className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 text-[11.5px] leading-relaxed text-muted">
-            {t.common.gameStandard} ·{' '}
-            {interpolate(t.footer.dataNote, {
-              heroes: heroes.length,
-              gear: equipmentItems.length,
-              schedule: scheduleEntries.length,
-            })}
-          </p>
-        </div>
-      </section>
+      <p className="text-[11.5px] leading-relaxed text-muted">
+        {t.common.gameStandard} ·{' '}
+        {interpolate(t.footer.dataNote, {
+          heroes: heroes.length,
+          gear: equipmentItems.length,
+          releases: releasesCount,
+        })}
+      </p>
     </div>
   );
 }
