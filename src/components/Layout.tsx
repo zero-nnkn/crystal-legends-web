@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { communityLinks, equipmentItems, heroesFile, scheduleEntries, staffs } from '../lib/data';
+import { communityLinks, equipmentItems, heroesFile, scheduleEntries } from '../lib/data';
 import { cx, formatDate } from '../lib/utils';
 import {
   IconArrowRight,
@@ -13,7 +13,6 @@ import {
   IconList,
   IconMenu,
   IconShield,
-  IconStaff,
   IconSwords,
   IconX,
   IconYoutube,
@@ -23,7 +22,7 @@ const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'mythicGear' | 'divineStaffs' | 'schedule' | 'tierList' | 'lab';
+  key: 'home' | 'heroes' | 'mythicGear' | 'schedule' | 'tierList' | 'lab';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
 };
@@ -40,7 +39,6 @@ const NAV_GROUPS: NavGroup[] = [
       { to: '/', key: 'home', icon: IconHome, end: true },
       { to: '/heroes', key: 'heroes', icon: IconSwords },
       { to: '/equipment', key: 'mythicGear', icon: IconShield },
-      { to: '/staffs', key: 'divineStaffs', icon: IconStaff },
     ],
   },
   {
@@ -172,7 +170,6 @@ function Footer() {
   const dataNote = interpolate(t.footer.dataNote, {
     heroes: heroesFile.heroes.length,
     gear: equipmentItems.length,
-    staffs: staffs.length,
     schedule: scheduleEntries.length,
   });
   const communityIcons: Record<string, ReactNode> = {

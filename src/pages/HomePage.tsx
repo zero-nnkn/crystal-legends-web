@@ -11,7 +11,6 @@ import {
   heroMatchesQuery,
   scheduleEntries,
   scheduleStatusLabel,
-  staffs,
 } from '../lib/data';
 import { assetUrl, cx, formatDate } from '../lib/utils';
 import { AttributeBadge, SearchInput } from '../components/ui';
@@ -25,7 +24,6 @@ import {
   IconList,
   IconSearch,
   IconShield,
-  IconStaff,
   IconSwords,
   IconYoutube,
 } from '../components/Icons';
@@ -61,7 +59,6 @@ export function HomePage() {
     };
     spotlights.forEach(push);
     heroesOrdered.filter((hero) => hero.startDate).slice(0, 6).forEach(push);
-    heroesOrdered.filter((hero) => hero.tags.includes('divine-staff')).forEach(push);
     heroesOrdered.forEach(push);
     return list.slice(0, 12);
   }, [spotlights]);
@@ -89,14 +86,12 @@ export function HomePage() {
   const stats = [
     { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },
     { to: '/equipment', value: equipmentItems.length, label: t.home.statGear, sub: t.home.statGearSub },
-    { to: '/staffs', value: staffs.length, label: t.home.statStaffs, sub: t.home.statStaffsSub },
     { to: '/lab', value: bosses.length, label: t.home.statBosses, sub: t.home.statBossesSub },
   ];
 
   const shortcuts = [
     { to: '/heroes', icon: <IconSwords size={17} />, title: t.home.browseHeroesTitle, desc: t.home.browseHeroesDesc },
     { to: '/equipment', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
-    { to: '/staffs', icon: <IconStaff size={17} />, title: t.home.browseStaffsTitle, desc: t.home.browseStaffsDesc },
     { to: '/schedule', icon: <IconCalendar size={17} />, title: t.home.browseScheduleTitle, desc: t.home.browseScheduleDesc },
     { to: '/lab', icon: <IconFlask size={17} />, title: t.home.browseLabTitle, desc: t.home.browseLabDesc },
     { to: '/tier-list', icon: <IconList size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
@@ -199,7 +194,7 @@ export function HomePage() {
       {/* Compact dataset counters */}
       <section
         aria-label={t.home.title}
-        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 sm:grid-cols-4"
+        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 sm:grid-cols-3"
       >
         {stats.map((stat) => (
           <Link
@@ -361,7 +356,6 @@ export function HomePage() {
             {interpolate(t.footer.dataNote, {
               heroes: heroes.length,
               gear: equipmentItems.length,
-              staffs: staffs.length,
               schedule: scheduleEntries.length,
             })}
           </p>

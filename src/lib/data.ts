@@ -2,7 +2,6 @@ import bossesRaw from '../data/bosses.json';
 import equipmentRaw from '../data/equipment.json';
 import heroesRaw from '../data/heroes.json';
 import scheduleRaw from '../data/schedule.json';
-import staffsRaw from '../data/staffs.json';
 import type {
   AttributeKey,
   Boss,
@@ -13,21 +12,17 @@ import type {
   HeroesFile,
   ScheduleEntry,
   ScheduleFile,
-  Staff,
-  StaffsFile,
 } from './types';
 import { normalizeText } from './utils';
 import type { Lang } from './i18n';
 
 export const heroesFile = heroesRaw as unknown as HeroesFile;
 export const equipmentFile = equipmentRaw as unknown as EquipmentFile;
-export const staffsFile = staffsRaw as unknown as StaffsFile;
 export const scheduleFile = scheduleRaw as unknown as ScheduleFile;
 export const bossesFile = bossesRaw as unknown as BossesFile;
 
 export const heroes: Hero[] = heroesFile.heroes;
 export const equipmentItems: EquipmentItem[] = equipmentFile.items;
-export const staffs: Staff[] = staffsFile.staffs;
 export const scheduleEntries: ScheduleEntry[] = scheduleFile.entries;
 export const bosses: Boss[] = bossesFile.bosses;
 
@@ -37,9 +32,6 @@ export const equipmentByTier: Record<1 | 2, EquipmentItem[]> = {
   1: equipmentItems.filter((i) => i.tier === 1),
   2: equipmentItems.filter((i) => i.tier === 2),
 };
-export const staffByHeroSlug = new Map(
-  staffs.filter((s) => s.heroSlug).map((s) => [s.heroSlug as string, s]),
-);
 export const scheduleByHeroSlug = new Map(
   scheduleEntries.filter((e) => e.heroSlug).map((e) => [e.heroSlug as string, e]),
 );
@@ -58,7 +50,6 @@ export const TAG_META: Record<string, { label: Record<Lang, string>; symbol: str
   latest: { label: { vi: 'Mới nhất', en: 'Latest' }, symbol: '●' },
   'next-week': { label: { vi: 'Tuần sau', en: 'Next week' }, symbol: '→' },
   'next-patch-awakening': { label: { vi: 'Thức tỉnh bản sau', en: 'Next patch awakening' }, symbol: '✦' },
-  'divine-staff': { label: { vi: 'Trượng Thần', en: 'Divine Staff' }, symbol: '⚜' },
   anniversary: { label: { vi: 'Tướng kỷ niệm', en: 'Anniversary Hero' }, symbol: '★' },
 };
 
@@ -177,10 +168,6 @@ export function equipmentSecondaryName(item: EquipmentItem, lang: Lang): string 
   if (lang === 'vi' && item.nameEn) return item.nameEn;
   if (lang === 'en' && item.nameEn && item.nameEn !== item.name) return item.name;
   return '';
-}
-
-export function staffDisplayName(staff: Staff): string {
-  return staff.name;
 }
 
 export function bossDisplayName(boss: Boss, lang: Lang): string {

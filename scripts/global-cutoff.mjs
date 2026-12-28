@@ -10,6 +10,9 @@
  * Awakening: only Zeus and Doomsday Envoy carry the next-patch awakening tag;
  * CN awakening previews are stripped from every other hero so they are never
  * presented as active Global content.
+ *
+ * Divine Staffs are not released in Crystal Legends Global yet, so the
+ * divine-staff tag is stripped and no staff dataset is produced.
  */
 
 export const HERO_CUTOFF_DATE = '2025-11-04';
@@ -97,7 +100,7 @@ function isRemovedHero(hero) {
  * Apply every Global cutoff rule to raw Notion-synced collections.
  * Returns brand-new arrays; the inputs are not mutated.
  */
-export function applyGlobalCutoff({ heroes, schedule, equipment, staffs }) {
+export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   const removedSlugs = new Set(REMOVED_HERO_SLUGS);
 
   const keptSchedule = schedule
@@ -118,7 +121,12 @@ export function applyGlobalCutoff({ heroes, schedule, equipment, staffs }) {
     .map((hero) => {
       const entry = scheduleByHero.get(hero.slug) ?? null;
       const tags = (hero.tags || []).filter(
-        (tag) => tag !== 'awakening' && tag !== 'latest' && tag !== 'next-week' && tag !== 'next-patch-awakening',
+        (tag) =>
+          tag !== 'awakening' &&
+          tag !== 'latest' &&
+          tag !== 'next-week' &&
+          tag !== 'next-patch-awakening' &&
+          tag !== 'divine-staff',
       );
       if (LATEST_HERO_SLUGS.includes(hero.slug)) tags.push('latest');
       if (NEXT_WEEK_HERO_SLUGS.includes(hero.slug)) tags.push('next-week');
@@ -136,22 +144,14 @@ export function applyGlobalCutoff({ heroes, schedule, equipment, staffs }) {
       };
     });
 
-  const keptSlugs = new Set(keptHeroes.map((hero) => hero.slug));
-
   const orderedEquipment = KEPT_EQUIPMENT_SLUGS.map((slug) => equipment.find((item) => item.slug === slug)).filter(
     Boolean,
   );
-
-  const keptStaffs = staffs.map((staff) => ({
-    ...staff,
-    heroSlug: staff.heroSlug && keptSlugs.has(staff.heroSlug) ? staff.heroSlug : null,
-  }));
 
   return {
     heroes: keptHeroes,
     schedule: keptSchedule,
     equipment: orderedEquipment,
-    staffs: keptStaffs,
     summary: {
       removedHeroes: heroes.length - keptHeroes.length,
       removedSchedule: schedule.length - keptSchedule.length,

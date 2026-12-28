@@ -95,23 +95,6 @@ export interface EquipmentFile {
   items: EquipmentItem[];
 }
 
-export interface Staff {
-  id: string;
-  slug: string;
-  name: string;
-  nameEn: string;
-  status: string;
-  heroSlug: string | null;
-  sections: DetailSection[];
-  image?: string;
-  heroImage?: string | null;
-}
-
-export interface StaffsFile {
-  meta: DataMeta;
-  staffs: Staff[];
-}
-
 export interface ScheduleEntry {
   id: string;
   slug: string;

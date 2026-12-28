@@ -3,8 +3,9 @@
  * Crystal Legends Global - one-off Notion snapshot sync.
  *
  * Pulls the owner's public Notion collections (heroes + skills, mythic
- * equipment, divine staffs, release schedule), strips every CJK character
- * and writes static JSON files into src/data/.
+ * equipment, release schedule), strips every CJK character and writes static
+ * JSON files into src/data/. Divine Staffs are not released in the Global
+ * build yet, so no staff dataset is fetched or written.
  *
  * Usage:
  *   npm run sync                 # full fresh fetch
@@ -48,10 +49,6 @@ const COLLECTIONS = {
     collectionId: 'dd119b6f-d193-83aa-8df1-87a2d8561b76',
     viewId: '22f19b6f-d193-821a-8f56-88e1a9474092',
   },
-  staffs: {
-    collectionId: 'a1919b6f-d193-8277-8f90-87c5aa59acac',
-    viewId: '79819b6f-d193-83fe-8b64-884809d94f7d',
-  },
   schedule: {
     collectionId: '44119b6f-d193-81ff-a93c-000ba8a94608',
     viewId: '44119b6f-d193-8146-b251-000cfe27ac57',
@@ -62,7 +59,6 @@ const EXPECTED_COUNTS = {
   heroes: 132,
   equipmentTier1: 13,
   equipmentTier2: 8,
-  staffs: 14,
   schedule: 56,
 };
 
@@ -706,7 +702,7 @@ async function buildHeroes() {
     };
   });
 
-  // Cross-link derived tags: divine staff owners + anniversary heroes.
+  // Derived tags (anniversary heroes) are added in crossLink() below.
   return { collectionId, viewId, heroes };
 }
 
@@ -732,7 +728,7 @@ function buildEquipmentPageEntry(row, tier, rawPage) {
   };
 }
 
-async function buildEquipmentAndStaffs() {
+async function buildEquipment() {
   const tierConfigs = [
     { key: 'equipmentTier1', tier: 1, expected: EXPECTED_COUNTS.equipmentTier1 },
     { key: 'equipmentTier2', tier: 2, expected: EXPECTED_COUNTS.equipmentTier2 },
@@ -750,7 +746,7 @@ async function buildEquipmentAndStaffs() {
     equipmentRows.push(...rows.map((row) => ({ row, tier: cfg.tier })));
   }
 
-  console.log(`Fetching detail pages for ${equipmentRows.length} equipment items + staffs...`);
+  console.log(`Fetching detail pages for ${equipmentRows.length} equipment items...`);
   const equipPages = await mapWithConcurrency(equipmentRows, CONCURRENCY, async ({ row }) => {
     const page = await loadPageChunk(row.id);
     await sleep(REQUEST_GAP_MS);
@@ -765,41 +761,8 @@ async function buildEquipmentAndStaffs() {
     return item;
   });
 
-  const staffCfg = COLLECTIONS.staffs;
-  console.log('Fetching divine staffs collection...');
-  const rawStaffs = await queryCollection(staffCfg.collectionId, staffCfg.viewId);
-  const staffParsed = parseCollectionResponse(rawStaffs);
-  if (staffParsed.hasMore) throw new Error('Staffs collection hasMore=true');
-  if (staffParsed.rows.length !== EXPECTED_COUNTS.staffs) {
-    throw new Error(`Expected ${EXPECTED_COUNTS.staffs} staffs, got ${staffParsed.rows.length}`);
-  }
-  const staffPages = await mapWithConcurrency(staffParsed.rows, CONCURRENCY, async (row) => {
-    const page = await loadPageChunk(row.id);
-    await sleep(REQUEST_GAP_MS);
-    return page;
-  });
-
-  const usedStaffSlugs = new Set();
-  const staffs = staffParsed.rows.map((row, index) => {
-    const name = stripCjk(rowTitle(row)) || `Staff ${index + 1}`;
-    let slug = slugify(name) || `staff-${index + 1}`;
-    if (usedStaffSlugs.has(slug)) slug = `${slug}-${row.id.slice(0, 6)}`;
-    usedStaffSlugs.add(slug);
-    const rawPage = staffPages[index];
-    const sections = rawPage ? parseDetailSections(rawPage.recordMap, row.id) : [];
-    return {
-      id: row.id,
-      slug,
-      name,
-      nameEn: name,
-      status: stripCjk(richTextToPlain(row.properties['^hL{'])),
-      sections,
-    };
-  });
-
   return {
     equipment,
-    staffs,
     ids: {
       equipmentTier1: {
         collectionId: COLLECTIONS.equipmentTier1.collectionId,
@@ -809,7 +772,6 @@ async function buildEquipmentAndStaffs() {
         collectionId: COLLECTIONS.equipmentTier2.collectionId,
         viewId: COLLECTIONS.equipmentTier2.viewId,
       },
-      staffs: { collectionId: staffCfg.collectionId, viewId: staffCfg.viewId },
     },
   };
 }
@@ -881,19 +843,13 @@ async function buildSchedule(heroes) {
 // Cross-linking + writing
 // ---------------------------------------------------------------------------
 
-function crossLink(heroes, staffs, scheduleEntries) {
-  const staffHeroSlugs = new Set(staffs.map((s) => s.slug));
+function crossLink(heroes, scheduleEntries) {
   const anniversarySlugs = new Set();
   for (const entry of scheduleEntries) {
     if (/kỷ niệm/i.test(entry.note) && entry.heroSlug) anniversarySlugs.add(entry.heroSlug);
   }
   for (const hero of heroes) {
-    if (staffHeroSlugs.has(hero.slug) && !hero.tags.includes('divine-staff')) hero.tags.push('divine-staff');
     if (anniversarySlugs.has(hero.slug) && !hero.tags.includes('anniversary')) hero.tags.push('anniversary');
-  }
-  for (const staff of staffs) {
-    const hero = heroes.find((h) => h.slug === staff.slug);
-    staff.heroSlug = hero ? hero.slug : null;
   }
 }
 
@@ -921,27 +877,25 @@ async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
 
   const heroesBuild = await buildHeroes();
-  const { equipment, staffs, ids: extraIds } = await buildEquipmentAndStaffs();
+  const { equipment, ids: extraIds } = await buildEquipment();
   const scheduleBuild = await buildSchedule(heroesBuild.heroes);
 
-  crossLink(heroesBuild.heroes, staffs, scheduleBuild.entries);
+  crossLink(heroesBuild.heroes, scheduleBuild.entries);
 
   // Sort tags deterministically.
   for (const hero of heroesBuild.heroes) hero.tags.sort();
 
   // Enforce the owner-approved Global cutoff before writing any JSON:
   // 115 Global heroes up to Dome/Morphling (2025-11-04), 39 schedule rows,
-  // 7 Tier-1 mythic items up to Dagon, and next-patch awakening tags only on
-  // Zeus and Doomsday Envoy.
+  // 7 Tier-1 mythic items up to Dagon, next-patch awakening tags only on
+  // Zeus and Doomsday Envoy, and no Divine Staff data (not released Global).
   const cutoff = applyGlobalCutoff({
     heroes: heroesBuild.heroes,
     schedule: scheduleBuild.entries,
     equipment,
-    staffs,
   });
   const keptHeroes = cutoff.heroes;
   const keptEquipment = cutoff.equipment;
-  const keptStaffs = cutoff.staffs;
   const keptSchedule = cutoff.schedule;
 
   const syncedAt = new Date().toISOString();
@@ -978,16 +932,6 @@ async function main() {
     items: keptEquipment,
   };
 
-  const staffsJson = {
-    meta: makeMeta({
-      syncedAt,
-      count: keptStaffs.length,
-      collectionId: extraIds.staffs.collectionId,
-      viewId: extraIds.staffs.viewId,
-    }),
-    staffs: keptStaffs,
-  };
-
   const scheduleJson = {
     meta: makeMeta({
       syncedAt,
@@ -1005,7 +949,6 @@ async function main() {
   console.log('\nWriting JSON files:');
   await writeJson('heroes.json', heroesJson);
   await writeJson('equipment.json', equipmentJson);
-  await writeJson('staffs.json', staffsJson);
   await writeJson('schedule.json', scheduleJson);
 
   const bossesPath = path.join(DATA_DIR, 'bosses.json');
@@ -1025,7 +968,7 @@ async function main() {
   }
 
   // Final guard + summary.
-  for (const file of ['heroes.json', 'equipment.json', 'staffs.json', 'schedule.json', 'bosses.json']) {
+  for (const file of ['heroes.json', 'equipment.json', 'schedule.json', 'bosses.json']) {
     const content = await fs.readFile(path.join(DATA_DIR, file), 'utf8');
     assertNoCjk(file, content);
   }
@@ -1042,7 +985,6 @@ async function main() {
   console.log(`  Heroes:            ${heroesJson.heroes.length} (skills: ${skillCount}, upgrades: ${upgradeCount}, next-patch awakening: ${awakeningCount})`);
   if (missingSkills.length) console.log(`  Heroes w/o skills: ${missingSkills.join(', ')}`);
   console.log(`  Mythic Equipment:  ${keptEquipment.length} (Tier 1: ${equipmentJson.meta.tier1}, Tier 2: ${equipmentJson.meta.tier2})`);
-  console.log(`  Divine Staffs:     ${keptStaffs.length}`);
   console.log(`  Release Schedule:  ${keptSchedule.length} (upcoming: ${scheduleJson.meta.upcoming}, in chest: ${scheduleJson.meta.inChest})`);
   console.log(`  Cutoff removed:    ${cutoff.summary.removedHeroes} heroes, ${cutoff.summary.removedSchedule} schedule rows, ${cutoff.summary.removedEquipment} items`);
   console.log(`  Eternal Dream:     ${BOSSES_SEED.length} bosses (seed)`);

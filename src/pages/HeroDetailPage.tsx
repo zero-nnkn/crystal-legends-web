@@ -10,7 +10,6 @@ import {
   heroesOrdered,
   scheduleByHeroSlug,
   scheduleStatusLabel,
-  staffByHeroSlug,
   tagLabel,
 } from '../lib/data';
 import { loadComps, normalizeHeroSlots } from '../lib/labStorage';
@@ -27,7 +26,6 @@ import {
   IconPlus,
   IconShield,
   IconSparkles,
-  IconStaff,
   IconSwords,
 } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
@@ -61,7 +59,6 @@ function skillTagLabel(tag: string, t: Copy): string {
 function tagChipClass(tag: string): string {
   if (tag === 'next-patch-awakening') return 'border-teal/60 bg-tealwash text-tealdeep';
   if (tag === 'latest' || tag === 'next-week') return 'border-teal/50 bg-tealwash/70 text-tealdeep';
-  if (tag === 'divine-staff') return 'border-amber/50 bg-amberwash text-[#8a5214]';
   return 'border-borderwarm bg-cream/70 text-inksoft';
 }
 
@@ -126,7 +123,6 @@ export function HeroDetailPage() {
   const heroIndex = heroesOrdered.findIndex((item) => item.id === hero.id);
   const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
-  const staff = staffByHeroSlug.get(hero.slug);
   const schedule = scheduleByHeroSlug.get(hero.slug);
   const meta = getAttributeMeta(hero.attribute);
   const isPortal = hero.tags.some((tag) => ['latest', 'next-week', 'next-patch-awakening'].includes(tag));
@@ -236,12 +232,6 @@ export function HeroDetailPage() {
                 <IconFlask size={15} />
                 {t.hero.bossTry}
               </Link>
-              {staff && (
-                <Link to={`/staffs#staff-${staff.slug}`} className="btn btn-outline-teal">
-                  <IconStaff size={15} />
-                  {t.hero.openStaff}: {staff.name}
-                </Link>
-              )}
               {schedule && (
                 <Link to={`/schedule?q=${encodeURIComponent(hero.name)}`} className="btn">
                   <IconCalendar size={15} />
@@ -427,33 +417,11 @@ export function HeroDetailPage() {
           <div className="space-y-3">
             <div className="panel p-4">
               <h3 className="text-[15px] font-extrabold text-ink">{t.hero.gearTitle}</h3>
-              <p className="mt-0.5 text-[12px] text-muted">{t.hero.gearSub}</p>
-              {staff ? (
-                <Link
-                  to={`/staffs#staff-${staff.slug}`}
-                  className="group mt-3 flex items-center gap-3 rounded-lg border border-borderwarm/80 bg-paper/70 p-2.5 transition hover:border-teal/60 hover:bg-tealwash/30"
-                >
-                  <span className="h-[76px] w-[68px] shrink-0 overflow-hidden rounded-md border border-borderwarm bg-cream">
-                    <img
-                      src={assetUrl(staff.image)}
-                      alt={staff.name}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-bold text-[#8a5214]">{t.hero.linkedStaff}</span>
-                    <span className="block truncate text-sm font-bold text-ink">{staff.name}</span>
-                    <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{t.hero.linkedStaffDesc}</span>
-                  </span>
-                  <IconArrowRight size={15} className="shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-teal" />
-                </Link>
-              ) : (
-                <p className="mt-3 rounded-lg border border-dashed border-borderwarm bg-paper/50 px-3 py-2.5 text-[12.5px] text-muted">
-                  {t.hero.noStaff}
-                </p>
-              )}
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t.hero.gearSub}</p>
+              <Link to="/equipment" className="btn btn-outline-teal mt-3 w-full justify-between">
+                {t.hero.gearLink}
+                <IconArrowRight size={15} />
+              </Link>
             </div>
 
             <div className="panel p-4">

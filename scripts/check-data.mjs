@@ -6,7 +6,8 @@
  *  - the 17 CN-future heroes are absent from heroes.json and schedule.json
  *  - 7 Tier-1 Mythic items ending at Dagon; no post-Dagon / Tier-2 items
  *  - next-patch awakening tag + preview only on Zeus and Doomsday Envoy
- *  - every hero, equipment, staff and boss has a local image file
+ *  - Divine Staffs are not released Global, so no staff data/tags/images ship
+ *  - every hero, equipment item and boss has a local image file
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -110,25 +111,21 @@ async function fileOk(relPath) {
 const heroesFile = await readJson('heroes.json');
 const scheduleFile = await readJson('schedule.json');
 const equipmentFile = await readJson('equipment.json');
-const staffsFile = await readJson('staffs.json');
 const bossesFile = await readJson('bosses.json');
 
 const heroes = heroesFile.heroes;
 const schedule = scheduleFile.entries;
 const equipment = equipmentFile.items;
-const staffs = staffsFile.staffs;
 const bosses = bossesFile.bosses;
 
 // ---- Counts ---------------------------------------------------------------
 check(heroes.length === 115, `expected 115 heroes, found ${heroes.length}`);
 check(schedule.length === 39, `expected 39 schedule rows, found ${schedule.length}`);
 check(equipment.length === 7, `expected 7 equipment items, found ${equipment.length}`);
-check(staffs.length === 14, `expected 14 Divine Staffs, found ${staffs.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
 check(heroesFile.meta.count === heroes.length, 'heroes.json meta.count is stale');
 check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is stale');
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
-check(staffsFile.meta.count === staffs.length, 'staffs.json meta.count is stale');
 
 // ---- Hero cutoff ----------------------------------------------------------
 const heroSlugs = new Set(heroes.map((hero) => hero.slug));
@@ -169,7 +166,24 @@ check(
 );
 for (const hero of heroes) {
   check(!hero.tags.includes('awakening'), `hero still carries the old active awakening tag: ${hero.name}`);
+  check(!hero.tags.includes('divine-staff'), `hero still carries the unreleased divine-staff tag: ${hero.name}`);
 }
+// Divine Staffs are not released in the Global build yet: no dataset, folder or
+// route should ship them.
+check(
+  !(await fs
+    .access(path.join(DATA_DIR, 'staffs.json'))
+    .then(() => true)
+    .catch(() => false)),
+  'src/data/staffs.json must not exist (Divine Staffs are not released Global)',
+);
+check(
+  !(await fs
+    .stat(path.join(IMAGES_DIR, 'staffs'))
+    .then(() => true)
+    .catch(() => false)),
+  'public/images/staffs must not exist (Divine Staffs are not released Global)',
+);
 
 // ---- Equipment cutoff -----------------------------------------------------
 check(
@@ -190,20 +204,13 @@ for (const item of equipment) {
   check(Boolean(item.image) && item.image.startsWith('images/equipment/'), `equipment image path missing: ${item.slug}`);
   check(await fileOk(item.image), `equipment image file missing: ${item.slug} (${item.image})`);
 }
-for (const staff of staffs) {
-  check(Boolean(staff.image) && staff.image.startsWith('images/staffs/'), `staff image path missing: ${staff.slug}`);
-  check(await fileOk(staff.image), `staff image file missing: ${staff.slug} (${staff.image})`);
-  check(Boolean(staff.heroImage) && staff.heroImage.startsWith('images/heroes/'), `staff hero portrait path missing: ${staff.slug}`);
-  check(await fileOk(staff.heroImage), `staff hero portrait file missing: ${staff.slug} (${staff.heroImage})`);
-  check(Boolean(staff.heroSlug && heroSlugs.has(staff.heroSlug)), `staff owner is not in the Global roster: ${staff.slug}`);
-}
 for (const boss of bosses) {
   check(Boolean(boss.image) && boss.image.startsWith('images/bosses/'), `boss image path missing: ${boss.slug}`);
   check(await fileOk(boss.image), `boss image file missing: ${boss.slug} (${boss.image})`);
 }
 
 // ---- Zero CJK in data + filenames ----------------------------------------
-check(!CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, staffsFile, bossesFile])), 'CJK characters found in src/data/*.json');
+check(!CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile])), 'CJK characters found in src/data/*.json');
 async function walk(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -224,6 +231,6 @@ const bossJpg = bosses.filter((boss) => boss.image.endsWith('.jpg')).length;
 const bossSvg = bosses.filter((boss) => boss.image.endsWith('.svg')).length;
 console.log(
   `Data check passed: ${heroes.length} Global heroes (cutoff ${HERO_CUTOFF_DATE}), ${schedule.length} schedule rows, ` +
-    `${equipment.length} Tier-1 items ending at Dagon, ${staffs.length} Divine Staffs, ${bosses.length} bosses ` +
-    `(${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); all local artwork present; 0 CJK.`,
+    `${equipment.length} Tier-1 items ending at Dagon, ${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
+    `no Divine Staff data; all local artwork present; 0 CJK.`,
 );

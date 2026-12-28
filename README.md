@@ -1,6 +1,6 @@
 # Crystal Legends Global — O2 Wiki & Boss Lab (VN/EN)
 
-Bilingual (Vietnamese / English) hero database, Mythic Gear reference, Divine Staff directory, release schedule and Eternal Dream Boss Lab for **Crystal Legends Global** (Farlight Games), standardized at **Orange+2 (O2) Full Gear** and cut off at the **Dome patch (2025-11-04)**.
+Bilingual (Vietnamese / English) hero database, Mythic Gear reference, release schedule and Eternal Dream Boss Lab for **Crystal Legends Global** (Farlight Games), standardized at **Orange+2 (O2) Full Gear** and cut off at the **Dome patch (2025-11-04)**.
 
 Built with **Vite + React + TypeScript + Tailwind CSS v4** as a static SPA that deploys unchanged to GitHub Pages, Cloudflare Pages or Vercel.
 
@@ -18,7 +18,6 @@ Built with **Vite + React + TypeScript + Tailwind CSS v4** as a static SPA that 
 | --- | --- | --- | --- |
 | Heroes + skills | `src/data/heroes.json` | **115 heroes** | 460 skills, 1,380 upgrade tiers, all released on or before 2025-11-04 |
 | Mythic Gear | `src/data/equipment.json` | **7 items** | Only the first 7 Tier-1 items, ending at **Dagon (Thần Lực Dagon)** |
-| Divine Staffs | `src/data/staffs.json` | **14 staffs** | Sigils I–VII per staff, linked to the owning hero portrait |
 | Release Schedule | `src/data/schedule.json` | **39 heroes** | Limited window, day count, Soul Chest 3 status and predicted date |
 | Eternal Dream Bosses | `src/data/bosses.json` | **12 bosses** | Bilingual notes, Safe / High-Roll comps, timeline checkpoints |
 
@@ -28,29 +27,28 @@ Built with **Vite + React + TypeScript + Tailwind CSS v4** as a static SPA that 
   `Weaver`, `Abyss Lord`, `Swordmaster Kenshin`, `Chen`, `Earth Spirit`, `Puppet Butcher`, `Jim`, `Gyrocopter`, `Naix`, `Phantom Assassin Reverse Blade`, `Roshan`, `Visage`, `Legion Commander`, `Batrider`, `Flame Lizard`, `Lina Nirvana`, `Black Dragon`.
 - **Mythic Gear cutoff at Dagon** — keep only `Tim Rồng`, `Băng Giáp`, `Rìu Ảo Ảnh`, `Giáp Gai`, `Hào Quang`, `Vòng Xoáy`, `Thần Lực Dagon`. The 6 unreleased post-Dagon items (`Trượng U Hồn`, `Bóng Tối Hủy Diệt`, `Liềm Tà Ác`, `Lan Oán Hận`, `Cánh Bướm`, `Giáp Đỏ Thẫm`) and all Tier-2 items are excluded.
 - **Awakening cutoff** — only **Zeus** and **Doomsday Envoy** are tagged `next-patch-awakening` (`Thức tỉnh bản sau / Next patch awakening`) and carry a clearly labelled next-patch preview. Every other hero has its CN awakening preview removed and no active `awakening` tag.
+- **Divine Staffs not released** — the owner confirmed Crystal Legends Global does not have Divine Staffs (`Trượng Thần`) yet, so they are completely hidden/removed: no sidebar nav entry, no Home counter or shortcut, no `/staffs` route/page, no `src/data/staffs.json`, no `public/images/staffs/`, and no `divine-staff` hero tags. `/staffs` falls through to the not-found page and `check:data` asserts none of these ship.
 
 `scripts/global-cutoff.mjs` implements these rules and is applied automatically by `scripts/sync-notion.mjs` before any JSON is written, so a future sync cannot reintroduce excluded content.
 
 ## Real artwork
 
-Every hero, gear item, Divine Staff and Eternal Dream boss has local artwork under `public/images/`, referenced through `${import.meta.env.BASE_URL}images/...` so it works at `/` and at `/crystal-legends-web/`.
+Every hero, gear item and Eternal Dream boss has local artwork under `public/images/`, referenced through `${import.meta.env.BASE_URL}images/...` so it works at `/` and at `/crystal-legends-web/`.
 
 | Folder | Files | Source |
 | --- | --- | --- |
 | `public/images/heroes/` | 115 `.jpg` (328×526) | Real portrait panel downloaded from each Global hero's Notion page (`type === "image"`), cropped from the 1123×609 hero screenshot to remove game UI labels |
 | `public/images/equipment/` | 7 `.jpg` (415×273) | Real item artwork downloaded from each Notion equipment page and cropped to the item plate |
-| `public/images/staffs/` | 14 `.jpg` | Real staff artwork downloaded from each Notion staff page; staff cards also show the linked owner portrait from `public/images/heroes/` |
 | `public/images/bosses/` | 9 `.jpg` + 3 `.svg` | 9 bosses mapped to real Notion hero portraits (Crimson Mars, Monkey King → Apespear, Prophet, Medusa for Naga Goddess, Queen of Pain for Seductive Queen, Doomsday Envoy for Fallen Angel, Lich Queen for Frozen Witch, Swordmaster for Torch Swordman, Demon Warlock for Frenzy Warlock); Fuzzy Behemoth, Gunboat Overlord and Wild Dragoness use bespoke palette-matched SVG illustrations |
 
-`scripts/fetch-images.mjs` downloads/crops the images and writes the `image` / `heroImage` pointers into `src/data/*.json`. `scripts/boss-art.mjs` holds the three bespoke boss illustrations and the boss → hero portrait map. Any equipment/staff item without a Notion image would fall back to the same bespoke artwork pattern.
+`scripts/fetch-images.mjs` downloads/crops the images and writes the `image` pointers into `src/data/*.json`. `scripts/boss-art.mjs` holds the three bespoke boss illustrations and the boss → hero portrait map. Any equipment item without a Notion image would fall back to the same bespoke artwork pattern.
 
 ## Pages
 
-- **Home (`/`)** — masthead with live hero search, latest-patch hero spotlight (Dome, Morphling, Zeus, Doomsday Envoy), compact dataset counters, featured hero grid, shortcuts, latest schedule and community links.
+- **Home (`/`)** — masthead with live hero search, latest-patch hero spotlight (Dome, Morphling, Zeus, Doomsday Envoy), three compact dataset counters (115 heroes, 7 Mythic Gear items, 12 bosses), featured hero grid, shortcuts, latest schedule and community links.
 - **Heroes (`/heroes`)** — breadcrumb, title + count divider, search, quiet attribute chips (`Tất cả`, `Sức mạnh`, `Nhanh nhẹn`, `Trí tuệ`, `Đặt lại`) and a dense portrait-card grid (2 columns on phone, 6 on desktop, up to 8 on wide screens) with muted `STR/AGI/INT` tag, `O2` or portal badge and real portrait art.
-- **Hero Detail (`/heroes/:slug`)** — framed O2 portrait summary, attribute/tags, Lab and Divine Staff links, sticky jump tabs (`Kỹ năng / Skills`, `O2 Stats & Gear`, `Tương tác Boss / Boss Synergies`), skill cards with the Ultimate accented in amber and `Lv.1/2/3` upgrade chips, O2 base stats, linked staff art, schedule window and a 12-boss synergy grid that deep-links into the Lab with the hero pre-added.
-- **Mythic Gear (`/equipment`)** — 7 items up to Dagon, cropped Notion art, base stats preview and expandable full sections. Legacy `/equipment#staff-...` links redirect to `/staffs`.
-- **Divine Staffs (`/staffs`)** — 14 staffs with staff art, linked owner portrait, sigil preview, expandable sections and `#staff-<slug>` deep links from hero pages.
+- **Hero Detail (`/heroes/:slug`)** — framed O2 portrait summary, attribute/tags, Lab link, sticky jump tabs (`Kỹ năng / Skills`, `O2 Stats & Gear`, `Tương tác Boss / Boss Synergies`), skill cards with the Ultimate accented in amber and `Lv.1/2/3` upgrade chips, O2 base stats, Mythic Gear shortcut, schedule window and a 12-boss synergy grid that deep-links into the Lab with the hero pre-added.
+- **Mythic Gear (`/equipment`)** — 7 items up to Dagon, cropped Notion art, base stats preview and expandable full sections.
 - **Release Schedule (`/schedule`)** — 39 heroes up to 2025-11-04 in a sortable table with portrait thumbnails, Dome/Morphling badges, window, day count, Soul Chest 3 status and prediction.
 - **Tier List (`/tier-list`)** — local, honest tier-list builder: select or drag heroes into S/A/B/C rows, saved in `localStorage` (no fabricated community ratings).
 - **Boss Lab (`/lab`)** — 12-boss illustrated selector, selected-boss briefing, interactive 90-second countdown timeline (`1:30 → 0:00`) with clickable markers, interactive 5-slot formation bar with actual hero portraits, searchable portrait picker, saved Safe / High-Roll comps, daily experiment log in `localStorage` and Export / Import JSON.
@@ -141,8 +139,9 @@ Import accepts a full bundle, an array of logs, or an object with just `logs` an
 
 `npm run verify` covers the CJK guard, the cutoff/data/artwork guard and the production build. The release smoke checklist additionally exercises:
 
-- real images load with `naturalWidth > 0` on Home, Heroes (all 115), Equipment (7), Staffs (14 + 14 owner portraits), Schedule (39) and Lab (12 bosses, formation, comps, log thumbnails);
+- real images load with `naturalWidth > 0` on Home, Heroes (all 115), Equipment (7), Schedule (39) and Lab (12 bosses, formation, comps, log thumbnails);
 - desktop sidebar collapse/expand via `←` and `→`, mobile drawer open/navigate/close, 2-column mobile hero grid, no horizontal overflow from 360 px up;
 - Dome and Morphling present with the right badges, all 17 CN-future heroes absent, Dagon present and post-Dagon items absent, next-patch awakening only on Zeus and Doomsday Envoy;
+- no Divine Staffs anywhere: sidebar nav and Home counters shortcuts omit it, `/staffs` resolves to the not-found page, no hero carries a `divine-staff` tag, and no staff data or images exist;
 - Lab flow: add 5 heroes, save comp, insert timeline markers, save log, reload persistence, Export JSON, clear, Import JSON restore, `?boss=&hero=` deep links;
 - zero console errors and zero failed requests on desktop and mobile.

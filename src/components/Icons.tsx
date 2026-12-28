@@ -207,16 +207,6 @@ export function IconSparkles(props: IconProps) {
   );
 }
 
-export function IconStaff(props: IconProps) {
-  return (
-    <svg {...base(props)}>
-      <path d="M13.5 4.5c1.8-1.3 4.3-1 4.8.8.5 1.7-1.2 3.1-2.7 2.8" />
-      <path d="M15 8 6.5 19.5 4.5 17.5 15.5 9" />
-      <circle cx="16.6" cy="5" r="2.8" />
-    </svg>
-  );
-}
-
 export function IconClock(props: IconProps) {
   return (
     <svg {...base(props)}>

@@ -2,18 +2,19 @@
 /**
  * Crystal Legends Global — real artwork fetcher.
  *
- * Downloads real hero portraits, mythic equipment art and divine staff art
- * from the owner's public Notion pages and crops each screenshot down to the
+ * Downloads real hero portraits, mythic equipment art and boss portraits from
+ * the owner's public Notion pages and crops each screenshot down to the
  * artwork plate so cards never show text-only placeholders or game UI labels.
+ * Divine Staffs are not released in the Global build, so no staff art is
+ * downloaded or shipped.
  *
  *   public/images/heroes/<slug>.jpg      328x526 portrait from each hero page
  *   public/images/equipment/<slug>.jpg   415x273 item art from each item page
- *   public/images/staffs/<slug>.jpg      368x416/458 staff art from each staff page
  *   public/images/bosses/<slug>.jpg      9 Eternal Dream bosses mapped to real
  *                                        Notion hero portraits
  *   public/images/bosses/<slug>.svg      3 bespoke boss illustrations
  *
- * It also writes the `image` / `heroImage` fields into src/data/*.json.
+ * It also writes the `image` fields into src/data/*.json.
  *
  * Usage:
  *   node scripts/fetch-images.mjs            # fetch missing files, update JSON
@@ -42,21 +43,6 @@ const FORCE = new Set(process.argv.slice(2)).has('--force');
 // Crops applied to the original Notion screenshots (all sizes verified).
 const HERO_CROP = { w: 328, h: 526, x: 10, y: 6, srcW: 1123, srcH: 609 };
 const EQUIP_CROP = { w: 415, h: 273, x: 245, y: 95, srcW: 802, srcH: 656 };
-const STAFF_OPEN_CROP = { w: 368, h: 458, x: 322, y: 58, srcW: 1000, srcH: 527 };
-const STAFF_LOCKED_CROP = { w: 368, h: 416, x: 322, y: 100, srcW: 1000, srcH: 527 };
-
-// Staff screenshots whose top strip carries the "(unsealed)" overlay. Cropping
-// slightly lower removes that overlay while keeping the full staff artwork.
-const LOCKED_STAFF_SLUGS = new Set([
-  'divine-bull',
-  'dragon-knight',
-  'electric-soul',
-  'necromancer',
-  'shadow-fiend',
-  'sniper',
-  'venom-dragon',
-]);
-
 const GENERIC_IMAGE_TITLE = /^(?:image\.|img[_-]?\d)/i;
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 
@@ -177,13 +163,6 @@ function chooseHeroImage(images) {
   return images.find((img) => !GENERIC_IMAGE_TITLE.test(img.title || '')) || images[0];
 }
 
-function chooseStaffImage(images) {
-  if (images.length === 0) return null;
-  const byName = images.find((img) => /staff/i.test(img.title || '') || /staff/i.test(img.src || ''));
-  if (byName) return byName;
-  return images[images.length - 1];
-}
-
 async function downloadToFile(url, outPath) {
   await withRetry(`download ${path.basename(outPath)}`, async () => {
     await execFileAsync('curl', ['-sSL', '--fail', '-m', '90', '-A', USER_AGENT, '-o', outPath, url], {
@@ -229,10 +208,7 @@ async function fetchPageArt({ page, pageId, outFile, kind, tempDir }) {
   const images = extractImageBlocks(recordMap, pageId);
   if (images.length === 0) return { ok: false, reason: 'no image block' };
 
-  let chosen;
-  if (kind === 'hero') chosen = chooseHeroImage(images);
-  else if (kind === 'staff') chosen = chooseStaffImage(images);
-  else chosen = images[0];
+  const chosen = kind === 'hero' ? chooseHeroImage(images) : images[0];
   if (!chosen) return { ok: false, reason: 'no usable image' };
 
   const rawFile = path.join(tempDir, `${path.basename(outFile)}.raw`);
@@ -257,15 +233,6 @@ async function fetchPageArt({ page, pageId, outFile, kind, tempDir }) {
       const cw = Math.round((w * EQUIP_CROP.w) / EQUIP_CROP.srcW);
       const ch = Math.round((h * EQUIP_CROP.h) / EQUIP_CROP.srcH);
       crop = { w: cw, h: ch, x: Math.round((w * EQUIP_CROP.x) / EQUIP_CROP.srcW), y: Math.round((h * EQUIP_CROP.y) / EQUIP_CROP.srcH) };
-    }
-  } else if (kind === 'staff') {
-    const base = LOCKED_STAFF_SLUGS.has(path.basename(outFile, '.jpg')) ? STAFF_LOCKED_CROP : STAFF_OPEN_CROP;
-    if (w === base.srcW && h === base.srcH) {
-      crop = base;
-    } else if (w / h > 1.2) {
-      const cw = Math.round((w * base.w) / base.srcW);
-      const ch = Math.round((h * base.h) / base.srcH);
-      crop = { w: cw, h: ch, x: Math.round((w * base.x) / base.srcW), y: Math.round((h * base.y) / base.srcH) };
     }
   }
 
@@ -300,20 +267,18 @@ async function writeJson(name, data) {
 async function main() {
   const startedAt = Date.now();
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'crystal-legends-images-'));
-  const [heroesFile, equipmentFile, staffsFile, bossesFile] = await Promise.all([
+  const [heroesFile, equipmentFile, bossesFile] = await Promise.all([
     readJson('heroes.json'),
     readJson('equipment.json'),
-    readJson('staffs.json'),
     readJson('bosses.json'),
   ]);
 
-  for (const dir of ['heroes', 'equipment', 'staffs', 'bosses']) {
+  for (const dir of ['heroes', 'equipment', 'bosses']) {
     await fs.mkdir(path.join(IMAGES_DIR, dir), { recursive: true });
   }
 
   const heroDir = path.join(IMAGES_DIR, 'heroes');
   const equipmentDir = path.join(IMAGES_DIR, 'equipment');
-  const staffDir = path.join(IMAGES_DIR, 'staffs');
   const bossDir = path.join(IMAGES_DIR, 'bosses');
 
   // ---- Heroes -----------------------------------------------------------
@@ -377,32 +342,6 @@ async function main() {
     throw new Error(`Equipment image failures: ${JSON.stringify(equipFailures)}`);
   }
 
-  // ---- Divine Staffs ----------------------------------------------------
-  const staffJobs = await filterMissing(
-    staffsFile.staffs.map((staff) => ({ staff, outFile: path.join(staffDir, `${staff.slug}.jpg`) })),
-  );
-  console.log(`Divine Staff art: ${staffsFile.staffs.length} staffs, ${staffJobs.length} to download...`);
-  const staffFailures = [];
-  await mapWithConcurrency(staffJobs, CONCURRENCY, async (job) => {
-    const page = await loadPageChunk(job.staff.id);
-    await sleep(REQUEST_GAP_MS);
-    try {
-      const result = await fetchPageArt({
-        page,
-        pageId: job.staff.id,
-        outFile: job.outFile,
-        kind: 'staff',
-        tempDir,
-      });
-      if (!result.ok) staffFailures.push({ slug: job.staff.slug, reason: result.reason });
-    } catch (err) {
-      staffFailures.push({ slug: job.staff.slug, reason: err.message });
-    }
-  });
-  if (staffFailures.length) {
-    throw new Error(`Staff image failures: ${JSON.stringify(staffFailures)}`);
-  }
-
   // ---- Bosses -----------------------------------------------------------
   let bossNotionCount = 0;
   let bossBespokeCount = 0;
@@ -438,19 +377,12 @@ async function main() {
   }
   equipmentFile.meta.withImages = equipmentFile.items.length;
 
-  for (const staff of staffsFile.staffs) {
-    staff.image = `images/staffs/${staff.slug}.jpg`;
-    staff.heroImage = staff.heroSlug ? `images/heroes/${staff.heroSlug}.jpg` : null;
-  }
-  staffsFile.meta.withImages = staffsFile.staffs.length;
-
   bossesFile.meta.withImages = bossesFile.bosses.length;
   bossesFile.meta.imageSources = { notionPortrait: bossNotionCount, bespokeSvg: bossBespokeCount };
 
   await Promise.all([
     writeJson('heroes.json', heroesFile),
     writeJson('equipment.json', equipmentFile),
-    writeJson('staffs.json', staffsFile),
     writeJson('bosses.json', bossesFile),
   ]);
 
@@ -458,13 +390,11 @@ async function main() {
 
   const heroFiles = (await fs.readdir(heroDir)).filter((f) => f.endsWith('.jpg')).length;
   const equipFiles = (await fs.readdir(equipmentDir)).filter((f) => f.endsWith('.jpg')).length;
-  const staffFiles = (await fs.readdir(staffDir)).filter((f) => f.endsWith('.jpg')).length;
   const bossFiles = (await fs.readdir(bossDir)).filter((f) => /\.(jpg|svg)$/.test(f)).length;
 
   console.log('\nImage fetch summary:');
   console.log(`  Heroes downloaded:    ${heroFiles} / ${heroesFile.heroes.length} (${HERO_CROP.w}x${HERO_CROP.h} portraits)`);
   console.log(`  Equipment downloaded: ${equipFiles} / ${equipmentFile.items.length} (${EQUIP_CROP.w}x${EQUIP_CROP.h} item art)`);
-  console.log(`  Staffs downloaded:    ${staffFiles} / ${staffsFile.staffs.length} (cropped staff art)`);
   console.log(`  Bosses:               ${bossFiles} / ${bossesFile.bosses.length} (${bossNotionCount} jpg + ${bossBespokeCount} svg)`);
   console.log(`  Elapsed:              ${((Date.now() - startedAt) / 1000).toFixed(1)}s`);
 }
