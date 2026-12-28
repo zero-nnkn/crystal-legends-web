@@ -1,0 +1,33 @@
+{
+  "name": "crystal-legends-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Crystal Legends Global — bilingual hero database, equipment, release schedule and O2 Eternal Dream Lab",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "sync": "node scripts/sync-notion.mjs",
+    "fetch:initial": "node scripts/fetch-initial-data.mjs",
+    "check:cjk": "node scripts/check-cjk.mjs",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run check:cjk && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^5.2.7",
+    "react": "^19.1.10",
+    "react-dom": "^19.1.10",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}
