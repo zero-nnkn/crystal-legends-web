@@ -114,7 +114,7 @@ Running `npm run sync` again refreshes heroes, equipment, staffs and schedule fr
 
 - **Cloudflare Pages / Netlify** — build command `npm run build`, output directory `dist`. `public/_redirects` provides the SPA fallback.
 - **Vercel** — import the repo; `vercel.json` rewrites deep links to `index.html`; output `dist`.
-- **GitHub Pages** — set `VITE_BASE_PATH=/<repo-name>/` at build time and publish `dist/`. `scripts/postbuild.mjs` copies `dist/index.html` to `dist/404.html` so deep links such as `/heroes/roshan` resolve on Pages; the router reads Vite's `BASE_URL` as its basename.
+- **GitHub Pages** — set `VITE_BASE=/<repo-name>/` at build time (the workflow `.github/workflows/deploy-pages.yml` uses `/crystal-legends-web/`) and publish `dist/`. `scripts/postbuild.mjs` writes `dist/404.html` to redirect deep links such as `/heroes/roshan` to the app base with a `?redirect=` payload, and the inline restore script in `index.html` rewrites the URL before React Router (basename `import.meta.env.BASE_URL`) mounts.
 
 ## Community links
 

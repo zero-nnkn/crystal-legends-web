@@ -10,6 +10,19 @@
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Crystal Legends Lab — Global O2 Database &amp; Boss Lab</title>
+    <script>
+      // Restore the original deep link after GitHub Pages' 404.html redirect.
+      // Runs before the app bundle so React Router sees the real pathname.
+      (function () {
+        var search = window.location.search;
+        var prefix = '?redirect=';
+        if (search.indexOf(prefix) !== 0) return;
+        var target = decodeURIComponent(search.slice(prefix.length));
+        if (!target || target.charAt(0) !== '/' || target.charAt(1) === '/') return;
+        var base = window.location.pathname.replace(/\/$/, '');
+        window.history.replaceState(null, '', base + target);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
