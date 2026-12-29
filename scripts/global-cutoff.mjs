@@ -2,9 +2,10 @@
  * Global server cutoff rules (owner-approved final spec, v2.1).
  *
  * Hero roster: keep base/launch heroes + post-launch heroes released on or
- * before 2025-11-04 (up to Dome). The 17 CN-future heroes and the upcoming
- * Morphling ("next week") are removed from the released heroes roster;
- * upcoming content lives only in src/data/releases.json.
+ * before 2025-11-04 (up to Dome). The 17 CN-future heroes, the 3 unreleased
+ * heroes (Eye of Watcher, Golem, Thorn) and the upcoming Morphling ("next
+ * week") are removed from the released heroes roster; upcoming content lives
+ * only in src/data/releases.json.
  *
  * Tags: no upcoming badges ("latest", "next-week", "next-patch-awakening")
  * or pre-release awakening previews are kept on hero records. Upcoming
@@ -17,6 +18,7 @@
  * Divine Staffs are not released in Crystal Legends Global yet, so no staff
  * dataset is produced.
  */
+import { HERO_INITIAL_STARS, HERO_POSITIONS } from './hero-meta.mjs';
 
 export const HERO_CUTOFF_DATE = '2025-11-04';
 
@@ -68,6 +70,17 @@ export const REMOVED_HERO_NAMES = [
   'Black Dragon',
 ];
 
+// Owner spot-check: 3 unreleased heroes are excluded from Global data, images
+// and UI entirely (not part of the released 111-hero roster).
+export const UNRELEASED_HERO_SLUGS = ['eye-of-watcher', 'golem', 'thorn'];
+export const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn'];
+
+// Owner spot-check star corrections that always win over the base hero map
+// (scripts/hero-meta.mjs) when syncing: Bone Archer starts at 3 stars.
+export const HERO_STAR_OVERRIDES = {
+  'bone-archer': 3,
+};
+
 // First 7 Tier-1 mythic items, ending at Dagon (Thần Lực Dagon).
 export const KEPT_EQUIPMENT_SLUGS = [
   'heart-of-tarrasque',
@@ -118,6 +131,13 @@ function isRemovedHero(hero) {
   return REMOVED_HERO_NAMES.some((removed) => removed.toLowerCase() === name);
 }
 
+/** Exact/loose match for the 3 unreleased heroes removed by owner review. */
+function isUnreleasedHero(hero) {
+  if (UNRELEASED_HERO_SLUGS.includes(hero.slug)) return true;
+  const name = String(hero.name || '').trim().toLowerCase();
+  return UNRELEASED_HERO_NAMES.some((unreleased) => unreleased.toLowerCase() === name);
+}
+
 /**
  * Apply every Global cutoff rule to raw Notion-synced collections.
  * Returns brand-new arrays; the inputs are not mutated.
@@ -125,6 +145,7 @@ function isRemovedHero(hero) {
 export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   const removedSlugs = new Set(REMOVED_HERO_SLUGS);
   const upcomingSlugs = new Set(UPCOMING_HERO_SLUGS);
+  const unreleasedSlugs = new Set(UNRELEASED_HERO_SLUGS);
   const unreleasedEquipmentSlugs = new Set(UNRELEASED_EQUIPMENT_SLUGS);
 
   const keptSchedule = schedule
@@ -132,6 +153,7 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
       if (!entry.limitedStart) return true;
       if (entry.limitedStart > HERO_CUTOFF_DATE) return false;
       if (entry.heroSlug && removedSlugs.has(entry.heroSlug)) return false;
+      if (entry.heroSlug && unreleasedSlugs.has(entry.heroSlug)) return false;
       return true;
     })
     .map((entry) => ({ ...entry }));
@@ -141,7 +163,13 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   );
 
   const keptHeroes = heroes
-    .filter((hero) => !isRemovedHero(hero) && !upcomingSlugs.has(hero.slug))
+    .filter(
+      (hero) =>
+        !isRemovedHero(hero) &&
+        !isUnreleasedHero(hero) &&
+        !upcomingSlugs.has(hero.slug) &&
+        !unreleasedSlugs.has(hero.slug),
+    )
     .map((hero) => {
       const entry = scheduleByHero.get(hero.slug) ?? null;
       const tags = (hero.tags || []).filter(
@@ -157,6 +185,12 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
       return {
         ...hero,
         tags,
+        position: HERO_POSITIONS[hero.slug] ?? hero.position ?? null,
+        initialStars:
+          HERO_STAR_OVERRIDES[hero.slug] ??
+          HERO_INITIAL_STARS[hero.slug] ??
+          hero.initialStars ??
+          null,
         // No upcoming awakening previews on hero records: they belong to the
         // Releases page only.
         awakening: [],
@@ -200,5 +234,6 @@ export const CUTOFF_META = {
   commonGear: COMMON_EQUIPMENT_SLUGS.length,
   unreleasedCommonGear: UNRELEASED_EQUIPMENT_SLUGS.length,
   removedCnHeroes: REMOVED_HERO_NAMES.length,
+  removedUnreleasedHeroes: UNRELEASED_HERO_SLUGS.length,
   removedPostDagonItems: EXCLUDED_POST_DAGON_SLUGS.length,
 };

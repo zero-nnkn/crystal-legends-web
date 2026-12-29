@@ -7,10 +7,10 @@
     "syncedAt": "2026-12-28T16:58:43.281Z",
     "collectionId": "37919b6f-d193-81e0-9987-000bb2d820e7",
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
-    "count": 114,
-    "withSkills": 114,
+    "count": 111,
+    "withSkills": 111,
     "withAwakening": 0,
-    "skillsTotal": 456,
+    "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
@@ -29,9 +29,10 @@
       "commonGear": 5,
       "removedCnHeroes": 17,
       "removedPostDagonItems": 6,
-      "unreleasedCommonGear": 3
+      "unreleasedCommonGear": 3,
+      "removedUnreleasedHeroes": 3
     },
-    "withImages": 114
+    "withImages": 111
   },
   "heroes": [
     {
@@ -1453,121 +1454,6 @@
       },
       "startDate": null,
       "image": "images/heroes/divine-bull.jpg"
-    },
-    {
-      "id": "3de19b6f-d193-8126-ba58-f3bca4d1fd9d",
-      "slug": "thorn",
-      "name": "Thorn",
-      "attribute": "strength",
-      "position": "front",
-      "initialStars": 2,
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Cố Thủ",
-          "description": [
-            "Hóa thân thành tường đồng vách sắt, giúp bản thân tăng 10% công vật lý và máu tối đa, tăng 240 điểm giáp vật lý và 80 điểm né tránh vật lý, kéo dài 22 giây và không thể bị Giải trừ. Trong thời gian kỹ năng, nếu tử trận sẽ kích hoạt \"Hoàng Hôn Của Chư Thần\" (- Ragnarök), tiếp tục sống sót trên chiến trường thêm 10 giây rồi mới chết. Trong thời gian này, Thorn nhận được Bất Tử, Không thể bị chọn làm mục tiêu và Miễn khống chế, nhưng không thể nhận hồi máu (trị liệu)."
-          ],
-          "upgrades": [
-            "Công vật lý và máu tối đa tăng thêm 20%",
-            "Trong thời gian chiêu cuối nhận thêm 40% giảm sát thương vật lý cuối cùng",
-            "Trong thời gian chiêu cuối, nếu đồng đội phải chịu một đòn sát thương chí mạng, Thorn sẽ chuyển hóa đòn đó thành sát thương vật lý và gánh chịu sát thương này thay cho đồng đội"
-          ],
-          "nameEn": "Fortify",
-          "descriptionEn": [
-            "Transform into a bronze wall and an iron wall, helping yourself increase Physical Attack and Max HP by 10%, increase Physical Armor by 240 points and Physical Dodge by 80 points, lasting 22 seconds and Unpurgeable. During skill, if you die in battle, you will activate \"Dusk of the Gods\" (- Ragnarök), continue to survive on the battlefield for another 10 seconds before dying. During this time, Thorn gains Immortal, Untargetable and Control Immunity, but cannot receive healing (healing)."
-          ],
-          "upgradesEn": [
-            "Physical Attack and Max HP increase by 20%",
-            "During Ultimate receive 40% more Final Physical Damage Reduction",
-            "During Ultimate, if an ally suffers a critical damage, Thorn will convert that attack into Physical Damage and take the damage for the ally."
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Đập Vỡ Mặt Đất",
-          "description": [
-            "Vung búa lớn, gây (1640+0.8*Công vật lý) sát thương vật lý lên kẻ địch ở gần mục tiêu, đồng thời giảm 30 điểm tốc độ ra đòn và tốc độ hành động của chúng, kéo dài 3 giây. Cấp chính xác của hiệu ứng giảm tốc tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1*Công vật lý",
-            "Giảm thêm 30 điểm tốc độ ra đòn và tốc độ hành động của mục tiêu",
-            "Hệ số sát thương tăng lên 1.2*Công vật lý"
-          ],
-          "nameEn": "Breaking the Ground",
-          "descriptionEn": [
-            "Swings the great hammer, dealing (1640+0.8*Physical Attack) Physical Damage to enemies near the target, while reducing their Attack Speed and Action Speed by 30 points, lasting 3 seconds. The accuracy level of the deceleration effect increases by skill level."
-          ],
-          "upgradesEn": [
-            "Damage coefficient increased to 1*Physical Attack",
-            "Reduce target's Attack Speed and Action Speed points by 30 more",
-            "Damage coefficient increased to 1.2*Physical Attack"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Búa Rơi",
-          "description": [
-            "Triệu hồi búa khổng lồ tấn công một kẻ địch, gây (1270+0.9*Công vật lý) sát thương vật lý, đồng thời gây Choáng mục tiêu trong 3 giây. Cấp chính xác của hiệu ứng Choáng tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1*Công vật lý",
-            "Hệ số sát thương tăng lên 1.2*Công vật lý",
-            "Hệ số sát thương tăng lên 1.4*Công vật lý"
-          ],
-          "nameEn": "Falling Hammer",
-          "descriptionEn": [
-            "Summon a giant hammer to attack one enemy, dealing (1270+0.9*Physical Attack) Physical Damage, and also dealing Stun to the target for 3 seconds. The accuracy level of Stun effect increases with skill level."
-          ],
-          "upgradesEn": [
-            "Damage coefficient increased to 1*Physical Attack",
-            "Damage coefficient increased to 1.2*Physical Attack",
-            "Damage coefficient increased to 1.4*Physical Attack"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "Aura",
-          "name": "Tường Thành",
-          "description": [
-            "Tăng cho toàn đội lượng giáp vật lý bằng (12%*Giáp vật lý của bản thân), giúp đồng đội cảm thấy vô cùng an toàn."
-          ],
-          "upgrades": [
-            "Hệ số tăng giáp vật lý tăng thêm 2%",
-            "Hệ số tăng giáp vật lý tăng thêm 2%",
-            "Hệ số tăng giáp vật lý tăng thêm 4%"
-          ],
-          "nameEn": "Citadel Wall",
-          "descriptionEn": [
-            "Increases your entire team's Physical Armor by (12%*Physical Armor of yourself), helping teammates feel extremely safe."
-          ],
-          "upgradesEn": [
-            "Increase factor Physical Armor increased by 2%",
-            "Increase factor Physical Armor increased by 2%",
-            "Increase factor Physical Armor increased by 4%"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      },
-      "startDate": null,
-      "image": "images/heroes/thorn.jpg"
     },
     {
       "id": "37a19b6f-d193-8094-baca-fa8034cc7c36",
@@ -4226,121 +4112,6 @@
       "image": "images/heroes/fantasy-venerable.jpg"
     },
     {
-      "id": "3c019b6f-d193-804b-bd25-d3d4f87920f3",
-      "slug": "eye-of-watcher",
-      "name": "Eye of Watcher",
-      "attribute": "intelligence",
-      "position": "back",
-      "initialStars": 3,
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Đạn Tụ Lực",
-          "description": [
-            "Lựa chọn tướng địch khó bị chọn làm mục tiêu nhất, triệu hồi 5 viên đạn ma pháp, lần lượt tấn công mục tiêu, gây (1700 + 0.9 × Cường độ phép) Sát thương phép và [Choáng]. Nếu trong quá trình tấn công mục tiêu biến mất, đạn sẽ đợi tại chỗ và bắt đầu tụ lực. Khi mục tiêu xuất hiện trở lại, Đạn Tụ Lực sẽ tấn công hắn gây (2600 + 1.2 × Cường độ phép) Sát thương phép và [Choáng]. Tụ lực càng lâu, sát thương gây ra càng nhiều, thời gian [Choáng] càng dài. Hiệu ứng [Choáng] có cấp độ trúng mục tiêu tăng theo cấp kỹ năng. Trong thời gian thi triển kỹ năng, ở trạng thái [Miễn khống chế]."
-          ],
-          "upgrades": [
-            "Tỷ lệ cộng thêm sát thương đạn ma pháp tăng lên 1 × Cường độ phép.",
-            "Tỷ lệ cộng thêm sát thương đạn ma pháp tăng lên 1.1 × Cường độ phép.",
-            "Tỷ lệ cộng thêm sát thương đạn ma pháp tụ lực tăng lên 1.4 × Cường độ phép."
-          ],
-          "nameEn": "Charged Shot",
-          "descriptionEn": [
-            "Select the enemy champion that is hardest to target, summon 5 magic bullets, attack the target in turn, dealing (1700 + 0.9 × Magic Power) Magic Damage and [Stun]. If during the attack the target disappears, the bullets will wait in place and begin to gather force. When the target reappears, Charged Shot will attack him dealing (2600 + 1.2 × Magic Power) Magic Damage and [Stun]. The longer the force is gathered, the more damage is caused, the longer the [Stun] time. The [Stun] effect has a hit level that increases with skill level. During skill cast, in [Control Immunity] state."
-          ],
-          "upgradesEn": [
-            "Magic bullet damage bonus rate increased to 1 × Magic Power.",
-            "Magic bullet damage bonus rate increased to 1.1 × Magic Power.",
-            "Concentrated magic bullet damage bonus rate increased to 1.4 × Magic Power."
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Tia Laser Quét",
-          "description": [
-            "Dùng mắt quét một tướng địch. Khi bắt đầu sẽ gây cho kẻ địch 1 lần (1700 + 1.1 × Cường độ phép) Sát thương phép và 1 giây [Choáng], hiệu ứng [Choáng] có cấp độ trúng mục tiêu tăng theo cấp kỹ năng. Trong quá trình quét sẽ loại bỏ khiên của kẻ địch, gây cho kẻ địch 4 lần (1700 + 0.35 × Cường độ phép) Sát thương chuẩn và xóa bỏ 1700 điểm khiên. Trong thời gian thi triển kỹ năng, ở trạng thái [Miễn khống chế]."
-          ],
-          "upgrades": [
-            "Tỷ lệ cộng thêm sát thương tăng lên 1.2 × Cường độ phép.",
-            "Tỷ lệ cộng thêm sát thương tăng lên 1.3 × Cường độ phép.",
-            "Thời gian [Choáng] tăng lên 3 giây."
-          ],
-          "nameEn": "Scanning Laser",
-          "descriptionEn": [
-            "Use your eyes to scan an enemy champion. When starting, it will cause the enemy 1 time (1700 + 1.1 × Magic Power) Magic Damage and 1 second [Stun], the [Stun] effect has a hit level increasing by skill level. During the scan, the enemy's shield will be removed, dealing 4 times (1700 + 0.35 × Magic Power) True Damage to the enemy and removing 1700 shield points. During skill cast, in [Control Immunity] state."
-          ],
-          "upgradesEn": [
-            "Damage bonus ratio increased to 1.2 × Magic Power.",
-            "Damage bonus ratio increased to 1.3 × Magic Power.",
-            "[Stun] duration increased to 3 seconds."
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Tia Hành Hạ",
-          "description": [
-            "Phóng tia sáng tấn công tướng địch có sát thương cao, gây 3 lần (1260 + 0.7 × Cường độ phép) Sát thương phép, giảm của mục tiêu 30 điểm tốc độ hành động và 30 điểm Tốc độ ra đòn, duy trì trong 4 giây, lần sát thương thứ 1 còn gây hiệu ứng đẩy lùi."
-          ],
-          "upgrades": [
-            "Tỷ lệ cộng thêm sát thương tăng lên 0.8 × Cường độ phép.",
-            "Tỷ lệ cộng thêm sát thương tăng lên 0.85 × Cường độ phép.",
-            "Thời gian giảm tốc tăng lên 6 giây."
-          ],
-          "nameEn": "Torture Ray",
-          "descriptionEn": [
-            "Launches a ray of light to attack enemy champions with high damage, dealing 3 times (1260 + 0.7 × Magic Power) Magic Damage, reducing the target's 30 points of Action Speed and 30 points of Attack Speed, lasting for 4 seconds, the 1st damage also causes a knockback effect."
-          ],
-          "upgradesEn": [
-            "Damage bonus ratio increased to 0.8 × Magic Power.",
-            "Damage bonus ratio increased to 0.85 × Magic Power.",
-            "Deceleration time increased to 6 seconds."
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Hải Đăng Ma Lực",
-          "description": [
-            "Hóa thân thành một ngọn hải đăng, buff cho đồng đội xung quanh hiệu ứng tăng ích 100 điểm Chính xác vật lý và 100 điểm Xuyên giáp vật lý, duy trì trong 5 giây. Đồng thời khiến kẻ địch đến gần mình bị mù, giảm 300 điểm Chính xác vật lý và bị [Phản ẩn]."
-          ],
-          "upgrades": [
-            "Thời gian hiệu ứng tăng ích tăng lên 6 giây.",
-            "Hiệu ứng tăng ích tăng thêm 20 điểm Chính xác vật lý và 20 điểm Xuyên giáp vật lý.",
-            "Hồi máu cho đồng đội lân cận bằng 12% Máu tối đa."
-          ],
-          "nameEn": "Magic Beacon",
-          "descriptionEn": [
-            "Transforms into a lighthouse, buffing nearby allies with a buff effect of 100 points Physical Accuracy and 100 points of Penetration Physical Armor, lasting for 5 seconds. At the same time, blinds enemies approaching you, reduces Physical Accuracy by 300 points and gets [Reveal]."
-          ],
-          "upgradesEn": [
-            "Buff effect duration increased to 6 seconds.",
-            "The bonus effect increases by 20 points Physical Accuracy and 20 points of Penetration Physical Armor.",
-            "Heals nearby allies by 12% Max HP."
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      },
-      "startDate": null,
-      "image": "images/heroes/eye-of-watcher.jpg"
-    },
-    {
       "id": "37f19b6f-d193-80e0-9e47-d75ca57e9d48",
       "slug": "dark-savant",
       "name": "Dark Savant",
@@ -6355,7 +6126,7 @@
       "name": "Bone Archer",
       "attribute": "agility",
       "position": "back",
-      "initialStars": 2,
+      "initialStars": 3,
       "tags": [],
       "skills": [
         {
@@ -7958,121 +7729,6 @@
       },
       "startDate": null,
       "image": "images/heroes/alice.jpg"
-    },
-    {
-      "id": "44119b6f-d193-8115-a1b3-ca86455fcf4e",
-      "slug": "golem",
-      "name": "Golem",
-      "attribute": "strength",
-      "position": "front",
-      "initialStars": 3,
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Thăng Long Quyền",
-          "description": [
-            "Lao đến kẻ địch có nhiều Năng lượng nhất, đánh hất tung, gây 7 đoạn sát thương, mỗi đoạn (2400+1*Cường độ phép) sát thương phép và Choáng 1 giây, đồng thời phá 90 Năng lượng. Cấp chính xác của Choáng tăng theo cấp kỹ năng. Khi thi triển nhận Miễn khống chế đến khi kết thúc."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.1*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.2*Cường độ phép",
-            "Lượng Năng lượng phá hủy tăng thêm 25"
-          ],
-          "nameEn": "Ascending Dragon Fist",
-          "descriptionEn": [
-            "Rush to the enemy with the most Energy, knocking it up, dealing 7 damage, each (2400+1*Magic Power) Magic Damage and Stun for 1 second, and destroying 90 Energy. The accuracy level of Stun increases with skill level. When cast, receive Control Immunity until the end."
-          ],
-          "upgradesEn": [
-            "Damage coefficient increased to 1.1*Magic Power",
-            "Damage coefficient increased to 1.2*Magic Power",
-            "Energy destruction amount increased by 25"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Thạch Quyền",
-          "description": [
-            "Làm Choáng kẻ địch phía trước 2 giây, gây (2400+1*Cường độ phép) sát thương phép và phá 180 Năng lượng. Cấp chính xác của Choáng tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1.1*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.2*Cường độ phép",
-            "Mỗi lần phá thêm 10 Năng lượng"
-          ],
-          "nameEn": "Stone Fist",
-          "descriptionEn": [
-            "Deals Stun to enemies in front for 2 seconds, dealing (2400+1*Magic Power) Magic Damage and destroying 180 Energy. The accuracy level of Stun increases with skill level."
-          ],
-          "upgradesEn": [
-            "Damage coefficient increased to 1.1*Magic Power",
-            "Damage coefficient increased to 1.2*Magic Power",
-            "Each time you destroy an additional 10 Energy"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Thân Đá Kiên Cố",
-          "description": [
-            "Co mình phòng thủ, tăng 35% giảm sát thương phép cuối và 35% giảm sát thương vật lý cuối trong 5 giây, không thể bị Giải trừ. Kẻ địch đánh trúng bị trừ 30 Năng lượng."
-          ],
-          "upgrades": [
-            "Giảm sát thương phép và vật lý cuối tăng thêm 5%",
-            "Giảm sát thương phép và vật lý cuối tăng thêm 5%",
-            "Giảm sát thương phép và vật lý cuối tăng thêm 5%"
-          ],
-          "nameEn": "Solid Stone Body",
-          "descriptionEn": [
-            "Shrink your defense, increase last Magic Damage reduction by 35% and last Physical Damage reduction by 35% for 5 seconds, Unpurgeable. Enemies hit are reduced by 30 Energy."
-          ],
-          "upgradesEn": [
-            "Magic Damage reduced and final physics increased by 5%",
-            "Magic Damage reduced and final physics increased by 5%",
-            "Magic Damage reduced and final physics increased by 5%"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Đại Địa Hộ Vệ",
-          "description": [
-            "Tạo khiên cho đồng đội đang yếu, hấp thụ tối đa 16200 sát thương trong 10 giây, không thể bị Giải trừ; đồng đội bị tấn công hồi 30 Năng lượng."
-          ],
-          "upgrades": [
-            "Lượng sát thương khiên chặn tăng thêm 3000",
-            "Lượng sát thương khiên chặn tăng thêm 4000",
-            "Khi chết, thi triển Đại Địa Hộ Vệ một lần"
-          ],
-          "nameEn": "Earth Guardian",
-          "descriptionEn": [
-            "Creates a shield for weak allies, absorbing up to 16200 damage in 10 seconds, Unpurgeable; ally is attacked at 30 Energy."
-          ],
-          "upgradesEn": [
-            "Shield damage increased by 3000",
-            "Shield damage increased by 4000",
-            "Upon death, cast Earth Guardian once"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      },
-      "startDate": null,
-      "image": "images/heroes/golem.jpg"
     },
     {
       "id": "44119b6f-d193-8163-8a42-dd597ae98aa6",

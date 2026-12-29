@@ -3,8 +3,9 @@
  * Global cutoff + artwork guard (v2.1 owner feedback spec).
  *
  * Enforces:
- *  - 114 released Global heroes up to Dome (2025-11-04); Morphling and the 17
- *    CN-future heroes stay out of heroes.json
+ *  - 111 released Global heroes up to Dome (2025-11-04); Morphling, the 17
+ *    CN-future heroes and the 3 unreleased heroes (Eye of Watcher, Golem,
+ *    Thorn) stay out of heroes.json, artwork and UI data
  *  - no upcoming badges or awakening previews on hero records
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
@@ -28,6 +29,14 @@ const DATA_DIR = path.join(ROOT, 'src', 'data');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 
 const HERO_CUTOFF_DATE = '2025-11-04';
+const UNRELEASED_HERO_SLUGS = [
+  'eye-of-watcher',
+  'golem',
+  'thorn',
+];
+const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn'];
+const BONE_ARCHER_SLUG = 'bone-archer';
+const BONE_ARCHER_STARS = 3;
 const REMOVED_HERO_SLUGS = [
   'weaver',
   'abyss-lord',
@@ -158,11 +167,13 @@ const upcomingReleases = releasesFile.upcoming || [];
 const pastReleases = releasesFile.past || [];
 
 // ---- Counts ---------------------------------------------------------------
-check(heroes.length === 114, `expected 114 released heroes, found ${heroes.length}`);
+check(heroes.length === 111, `expected 111 released heroes, found ${heroes.length}`);
 check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
 check(equipment.length === 12, `expected 12 gear items (7 Unique + 5 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
 check(heroesFile.meta.count === heroes.length, 'heroes.json meta.count is stale');
+check(heroesFile.meta.withImages === heroes.length, 'heroes.json meta.withImages is stale');
+check(heroesFile.meta.cutoff?.removedUnreleasedHeroes === UNRELEASED_HERO_SLUGS.length, 'heroes.json meta.cutoff.removedUnreleasedHeroes is stale');
 check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is stale');
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
 check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 5, 'equipment.json meta unique/common counts are stale');
@@ -183,6 +194,25 @@ for (const slug of REMOVED_HERO_SLUGS) {
 for (const slug of UPCOMING_HERO_SLUGS) {
   check(!heroSlugs.has(slug), `upcoming hero must not be in released heroes.json: ${slug}`);
 }
+for (const slug of UNRELEASED_HERO_SLUGS) {
+  check(!heroSlugs.has(slug), `unreleased hero still present in heroes.json: ${slug}`);
+  check(
+    !schedule.some((entry) => entry.heroSlug === slug || entry.slug === slug),
+    `unreleased hero still present in schedule.json: ${slug}`,
+  );
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'svg']) {
+    check(
+      !(await fileExists(path.join(IMAGES_DIR, 'heroes', `${slug}.${ext}`))),
+      `unreleased hero image still present: ${slug}.${ext}`,
+    );
+  }
+}
+for (const hero of heroes) {
+  check(
+    !UNRELEASED_HERO_NAMES.some((name) => name.toLowerCase() === String(hero.name || '').trim().toLowerCase()),
+    `unreleased hero name still present: ${hero.name}`,
+  );
+}
 for (const hero of heroes) {
   check(
     !REMOVED_NAME_PATTERNS.some((pattern) => pattern.test(hero.name)),
@@ -194,6 +224,12 @@ for (const entry of schedule) {
   check(entry.limitedStart <= HERO_CUTOFF_DATE, `schedule entry after cutoff: ${entry.name} (${entry.limitedStart})`);
 }
 check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
+const boneArcher = heroes.find((hero) => hero.slug === BONE_ARCHER_SLUG);
+check(Boolean(boneArcher), 'Bone Archer must be in the released heroes roster');
+check(
+  boneArcher?.initialStars === BONE_ARCHER_STARS,
+  `Bone Archer must start at ${BONE_ARCHER_STARS} stars (found ${boneArcher?.initialStars})`,
+);
 check(heroSlugs.has('zeus') && heroSlugs.has('doomsday-envoy'), 'Zeus and Doomsday Envoy must stay in the released roster');
 
 // ---- No upcoming badges / awakening previews on heroes --------------------
