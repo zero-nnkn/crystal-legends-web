@@ -35,6 +35,10 @@
  *    Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
+ *  - Giftcodes are limited to the 4 active Global codes (randomdraft,
+ *    showmethemoney, greedisgood, whosyourdaddy), all marked active; /codes
+ *    renders clean code rows with no status badges, status legend, subtitle or
+ *    Notion/owner mentions
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -225,18 +229,11 @@ const EXPECTED_GUIDE_BLOCKS = {
 };
 const CODE_BLOCK_ID = '44119b6f-d193-819b-af95-e122b6c6adba';
 const EXPECTED_CODES = [
-  'pis666',
-  'sppa',
-  'sf666',
-  'xbbdqq',
-  'xbbcq99',
-  'greedisgood',
   'randomdraft',
-  'whosyourdaddy',
   'showmethemoney',
-  'lilith13th',
+  'greedisgood',
+  'whosyourdaddy',
 ];
-const CODE_STATUSES = ['active', 'check-in-game'];
 const FORBIDDEN_GLOBAL_TERMS = ['Bàn Cờ Ác Ma', 'Thần Vực Mê Cung', 'Gói nạp'];
 const FORBIDDEN_GLOBAL_TERMS_EN = [
   'Demon Board',
@@ -1398,6 +1395,10 @@ check(Array.isArray(codesFile.codes), 'codes.json must expose a codes array');
 check(codes.length === EXPECTED_CODES.length, `expected ${EXPECTED_CODES.length} giftcodes, found ${codes.length}`);
 check(codesFile.meta?.count === codes.length, 'codes.json meta.count is stale');
 check(codesFile.meta?.notionBlockId === CODE_BLOCK_ID, 'codes.json meta.notionBlockId mismatch');
+check(
+  codes.every((entry) => entry.status === 'active'),
+  'every published giftcode must be marked active',
+);
 
 const seenCodes = new Set();
 for (const entry of codes) {
@@ -1406,7 +1407,7 @@ for (const entry of codes) {
   check(!seenCodes.has(entry.code), `${label}: duplicate code`);
   seenCodes.add(entry.code);
   check(EXPECTED_CODES.includes(entry.code), `${label}: unexpected code`);
-  check(CODE_STATUSES.includes(entry.status), `${label}: invalid status ${entry.status}`);
+  check(entry.status === 'active', `${label}: status must be active, found ${entry.status}`);
   validateLocalized(entry.note, `${label}.note`);
 }
 check(EXPECTED_CODES.every((code) => seenCodes.has(code)), 'codes.json is missing expected giftcodes');
@@ -1418,6 +1419,42 @@ for (const [index, step] of (codesFile.redeemSteps ?? []).entries()) {
   validateLocalized(step?.title, `codes.redeemSteps[${index}].title`);
   validateLocalized(step?.text, `codes.redeemSteps[${index}].text`);
 }
+const codesPageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'CodesPage.tsx'), 'utf8');
+check(
+  !/code-status|data-code-status|statusActive|statusCheck|statusLabel|legendTitle|legendActive|legendCheck|codes-legend|sourceNote/.test(
+    codesPageSource,
+  ),
+  'CodesPage must not render status badges, status legend, status labels or source note',
+);
+check(
+  !/Notion|owner/i.test(codesPageSource),
+  'CodesPage must not mention Notion or owner',
+);
+const i18nSource = await fs.readFile(path.join(ROOT, 'src', 'lib', 'i18n.tsx'), 'utf8');
+const i18nCodesBlocks = [...i18nSource.matchAll(/  codes: \{[\s\S]*?\n  \},/g)].map((match) => match[0]);
+check(i18nCodesBlocks.length === 2, 'i18n.tsx must define VI and EN codes copy');
+for (const block of i18nCodesBlocks) {
+  check(
+    !/subtitle:|statusActive|statusCheck|statusLabel|legendTitle|legendActive|legendCheck|sourceNote|Notion|owner|Code tân thủ|Newbie Codes|Beginner Codes|Đang hiệu lực|Kiểm tra trong game|Check in-game/i.test(
+      block,
+    ),
+    'i18n codes copy must not include subtitle, status labels/legend, Notion/owner or old title text',
+  );
+}
+check(
+  i18nCodesBlocks[0]?.includes("title: 'Giftcode'") &&
+    i18nCodesBlocks[1]?.includes("title: 'Giftcodes'"),
+  'i18n codes page titles must be Giftcode (VI) and Giftcodes (EN)',
+);
+check(
+  !readmeText.includes('**10 codes**') &&
+    !readmeText.includes('10 codes') &&
+    !readmeText.includes('Active / Check in-game') &&
+    !readmeText.includes('Check in-game') &&
+    !readmeText.includes('status legend and source note'),
+  'README.md must reflect 4 active giftcodes without status badges',
+);
+check(readmeText.includes('**4 codes**'), 'README.md must document 4 active giftcodes');
 
 const guidesCorpus = foldText(JSON.stringify([guidesFile, codesFile]));
 for (const term of [...FORBIDDEN_GLOBAL_TERMS, ...FORBIDDEN_GLOBAL_TERMS_EN]) {
@@ -1471,5 +1508,5 @@ console.log(
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
     `${awakeningHeroes.length} verified Awakenings (Doomsday Envoy & Zeus upcoming, Little live); 2 official 16:9 JPG release banners; ` +
-    `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
+    `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
 );

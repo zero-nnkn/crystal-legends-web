@@ -74,7 +74,6 @@ export function CodesPage() {
       <PageHeader
         title={t.codes.title}
         meta={interpolate(t.codes.count, { count: giftcodes.length })}
-        description={t.codes.subtitle}
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start">
@@ -82,36 +81,19 @@ export function CodesPage() {
           <ul className="grid gap-2" data-testid="codes-list">
             {giftcodes.map((entry) => {
               const copied = copiedCode === entry.code;
-              const active = entry.status === 'active';
               return (
                 <li
                   key={entry.code}
                   data-testid={`code-row-${entry.code}`}
-                  data-code-status={entry.status}
                   className="panel flex flex-col gap-3 p-3.5 transition-colors hover:border-amber/55 sm:flex-row sm:items-center"
                 >
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-2">
                     <code
                       data-testid={`code-value-${entry.code}`}
                       className="select-all rounded-lg border border-amber/50 bg-amberwash/65 px-3 py-1.5 font-mono text-[14px] font-bold tracking-tight text-ink"
                     >
                       {entry.code}
                     </code>
-                    <span
-                      data-testid="code-status"
-                      className={cx(
-                        'inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10.5px] font-bold leading-tight',
-                        active
-                          ? 'border-teal/45 bg-tealwash text-tealdeep'
-                          : 'border-amber/50 bg-amberwash/75 text-[#8a5214]',
-                      )}
-                    >
-                      <span
-                        className={cx('h-1.5 w-1.5 rounded-full', active ? 'bg-teal' : 'bg-amber')}
-                        aria-hidden="true"
-                      />
-                      {active ? t.codes.statusActive : t.codes.statusCheck}
-                    </span>
                   </div>
                   <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-inksoft sm:px-1.5">
                     {entry.note[lang]}
@@ -131,10 +113,6 @@ export function CodesPage() {
               );
             })}
           </ul>
-          <p className="mt-3 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-muted">
-            <IconTicket size={13} className="mt-0.5 shrink-0 text-amber" />
-            <span>{t.codes.sourceNote}</span>
-          </p>
         </section>
 
         <aside className="space-y-3">
@@ -159,26 +137,6 @@ export function CodesPage() {
                 </li>
               ))}
             </ol>
-          </section>
-
-          <section className="panel p-3.5" data-testid="codes-legend">
-            <h2 className="text-[12px] font-bold uppercase tracking-[0.06em] text-muted">
-              {t.codes.legendTitle}
-            </h2>
-            <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-inksoft">
-              <li className="flex items-start gap-2">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                <span>
-                  <span className="font-bold text-ink">{t.codes.statusActive}</span> · {t.codes.legendActive}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-amber" aria-hidden="true" />
-                <span>
-                  <span className="font-bold text-ink">{t.codes.statusCheck}</span> · {t.codes.legendCheck}
-                </span>
-              </li>
-            </ul>
           </section>
 
           <section className="rounded-xl border border-amber/50 bg-amberwash/60 p-3.5">

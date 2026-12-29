@@ -5,87 +5,39 @@
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
     "notionBlockId": "44119b6f-d193-819b-af95-e122b6c6adba",
     "updatedAt": "2026-12-29T11:20:00.000Z",
-    "count": 10
+    "count": 4
   },
   "codes": [
     {
-      "code": "pis666",
-      "status": "active",
-      "note": {
-        "vi": "Mã quà tân thủ — nhận hòm quà khởi đầu qua thư trong game.",
-        "en": "Beginner gift code — claim the starter pack from your in-game mail."
-      }
-    },
-    {
-      "code": "sppa",
-      "status": "active",
-      "note": {
-        "vi": "Mã ưu đãi cộng đồng — phần thưởng gửi qua thư trong game.",
-        "en": "Community promo code — rewards delivered to your in-game mail."
-      }
-    },
-    {
-      "code": "sf666",
-      "status": "active",
-      "note": {
-        "vi": "Mã ưu đãi phiên bản — dành cho tài khoản mới.",
-        "en": "Version promo code — aimed at new accounts."
-      }
-    },
-    {
-      "code": "xbbdqq",
-      "status": "active",
-      "note": {
-        "vi": "Mã quà sự kiện — kiểm tra hộp thư sau khi nhập.",
-        "en": "Event gift code — check your mailbox after redeeming."
-      }
-    },
-    {
-      "code": "xbbcq99",
-      "status": "active",
-      "note": {
-        "vi": "Mã quà sự kiện — kiểm tra hộp thư sau khi nhập.",
-        "en": "Event gift code — check your mailbox after redeeming."
-      }
-    },
-    {
-      "code": "greedisgood",
-      "status": "check-in-game",
-      "note": {
-        "vi": "Mã cộng đồng cổ điển — có thể vẫn dùng được trên một số máy chủ.",
-        "en": "Classic community code — may still work on some servers."
-      }
-    },
-    {
       "code": "randomdraft",
-      "status": "check-in-game",
+      "status": "active",
       "note": {
         "vi": "Mã chế độ chơi — phần thưởng gửi qua thư trong game.",
         "en": "Game-mode code — rewards delivered to your in-game mail."
       }
     },
     {
-      "code": "whosyourdaddy",
-      "status": "check-in-game",
-      "note": {
-        "vi": "Mã cộng đồng cổ điển — nên thử trước khi hết hạn.",
-        "en": "Classic community code — try it before it expires."
-      }
-    },
-    {
       "code": "showmethemoney",
-      "status": "check-in-game",
+      "status": "active",
       "note": {
         "vi": "Mã cộng đồng cổ điển — nhập thử để nhận quà qua thư.",
         "en": "Classic community code — redeem to see what lands in your mailbox."
       }
     },
     {
-      "code": "lilith13th",
-      "status": "check-in-game",
+      "code": "greedisgood",
+      "status": "active",
       "note": {
-        "vi": "Mã kỷ niệm — kiểm tra hộp thư sau khi nhập.",
-        "en": "Anniversary code — check your mailbox after redeeming."
+        "vi": "Mã cộng đồng cổ điển — có thể vẫn dùng được trên một số máy chủ.",
+        "en": "Classic community code — may still work on some servers."
+      }
+    },
+    {
+      "code": "whosyourdaddy",
+      "status": "active",
+      "note": {
+        "vi": "Mã cộng đồng cổ điển — nên thử trước khi hết hạn.",
+        "en": "Classic community code — try it before it expires."
       }
     }
   ],

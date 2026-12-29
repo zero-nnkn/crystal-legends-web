@@ -444,7 +444,7 @@ export interface GuidesFile {
   guides: Guide[];
 }
 
-export type GiftcodeStatus = 'active' | 'check-in-game';
+export type GiftcodeStatus = 'active';
 
 export interface Giftcode {
   code: string;

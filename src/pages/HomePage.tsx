@@ -8,6 +8,7 @@ import {
   equipmentDisplayName,
   equipmentItems,
   equipmentMatchesQuery,
+  giftcodes,
   heroes,
   heroesOrdered,
   heroMatchesQuery,
@@ -183,7 +184,12 @@ export function HomePage() {
     { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
     { to: '/schedule', icon: <IconClock size={17} />, title: t.home.browseScheduleTitle, desc: t.home.browseScheduleDesc },
     { to: '/tier-list/heroes', icon: <IconPodium size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
-    { to: '/codes', icon: <IconTicket size={17} />, title: t.home.browseCodesTitle, desc: t.home.browseCodesDesc },
+    {
+      to: '/codes',
+      icon: <IconTicket size={17} />,
+      title: t.home.browseCodesTitle,
+      desc: interpolate(t.home.browseCodesDesc, { count: giftcodes.length }),
+    },
   ];
 
   const morphlingAwakenings =
