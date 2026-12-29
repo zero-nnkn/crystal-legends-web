@@ -8,8 +8,8 @@
     "collectionId": "44119b6f-d193-81ff-a93c-000ba8a94608",
     "viewId": "44119b6f-d193-8146-b251-000cfe27ac57",
     "count": 39,
-    "upcoming": 11,
-    "inChest": 28,
+    "upcoming": 10,
+    "inChest": 29,
     "rawCount": 56,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
@@ -56,7 +56,7 @@
       "globalStartConfirmed": true,
       "globalEndConfirmed": true,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-07-03",
+      "globalChest3Date": "2027-06-21",
       "globalChest3DateConfirmed": false
     },
     {
@@ -79,7 +79,7 @@
       "globalStartConfirmed": true,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-07-25",
+      "globalChest3Date": "2027-07-12",
       "globalChest3DateConfirmed": false
     },
     {
@@ -102,7 +102,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-06-14",
+      "globalChest3Date": "2027-05-31",
       "globalChest3DateConfirmed": false
     },
     {
@@ -125,7 +125,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-05-25",
+      "globalChest3Date": "2027-05-10",
       "globalChest3DateConfirmed": false
     },
     {
@@ -148,7 +148,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-05-06",
+      "globalChest3Date": "2027-04-19",
       "globalChest3DateConfirmed": false
     },
     {
@@ -171,7 +171,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-04-16",
+      "globalChest3Date": "2027-03-29",
       "globalChest3DateConfirmed": false
     },
     {
@@ -194,7 +194,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-03-27",
+      "globalChest3Date": "2027-03-08",
       "globalChest3DateConfirmed": false
     },
     {
@@ -217,7 +217,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-03-06",
+      "globalChest3Date": "2027-02-15",
       "globalChest3DateConfirmed": false
     },
     {
@@ -240,7 +240,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-02-16",
+      "globalChest3Date": "2027-01-25",
       "globalChest3DateConfirmed": false
     },
     {
@@ -263,7 +263,7 @@
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-01-28",
+      "globalChest3Date": "2027-01-04",
       "globalChest3DateConfirmed": false
     },
     {
@@ -280,13 +280,13 @@
       "note": "",
       "icon": "g28.png",
       "heroSlug": "bugsy",
-      "globalOrder": 29,
-      "globalStart": "2026-06-20",
-      "globalEnd": "2026-07-09",
+      "globalOrder": 28,
+      "globalStart": "2026-05-31",
+      "globalEnd": "2026-06-19",
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
-      "globalChest3Status": "upcoming",
-      "globalChest3Date": "2027-01-09",
+      "globalChest3Status": "in",
+      "globalChest3Date": "2026-11-23",
       "globalChest3DateConfirmed": false
     },
     {
@@ -303,9 +303,9 @@
       "note": "App ghi 20 ngày, tính theo ngày là 19",
       "icon": "g29.png",
       "heroSlug": "beast-king",
-      "globalOrder": 28,
-      "globalStart": "2026-05-31",
-      "globalEnd": "2026-06-19",
+      "globalOrder": 29,
+      "globalStart": "2026-06-20",
+      "globalEnd": "2026-07-09",
       "globalStartConfirmed": false,
       "globalEndConfirmed": false,
       "globalChest3Status": "in",

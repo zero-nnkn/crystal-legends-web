@@ -20,7 +20,6 @@ import { AttributeBadge, SearchInput } from '../components/ui';
 import { HeroCard } from '../components/HeroCard';
 import {
   IconArrowRight,
-  IconBook,
   IconCalendar,
   IconList,
   IconSearch,
@@ -188,7 +187,6 @@ export function HomePage() {
     { to: '/gear', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
     { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
     { to: '/tier-list', icon: <IconList size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
-    { to: '/guides', icon: <IconBook size={17} />, title: t.home.browseGuidesTitle, desc: t.home.browseGuidesDesc },
     { to: '/codes', icon: <IconTicket size={17} />, title: t.home.browseCodesTitle, desc: t.home.browseCodesDesc },
   ];
 

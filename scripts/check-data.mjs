@@ -11,8 +11,9 @@
  *  - no pre-release badge tags on hero records; only the two verified
  *    Morphling-patch awakenings (Doomsday Envoy, Little) carry awakening data
  *  - schedule.json publishes Global-only order/window/Soul Chest III fields
- *    (+6 months rule, Beast King confirmed Dec 14 2026); SchedulePage never
- *    reads raw CN schedule dates
+ *    (Bugsy released before Beast King; both already in Soul Chest III with
+ *    Beast King confirmed Dec 14 2026, later entries on a 1-hero-per-release
+ *    / 3-week cadence); SchedulePage never reads raw CN schedule dates
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
@@ -158,10 +159,14 @@ const RELEASE_BANNER_IMAGES = {
   dome: 'images/releases/dome-banner.jpg',
 };
 const GLOBAL_SCHEDULE_COUNT = 39;
-const GLOBAL_CHEST3_UPCOMING = 11;
-const GLOBAL_CHEST3_IN = 28;
+const GLOBAL_CHEST3_UPCOMING = 10;
+const GLOBAL_CHEST3_IN = 29;
 const GLOBAL_SCHEDULE_AS_OF = '2026-12-29';
 const BEAST_KING_CHEST3_DATE = '2026-12-14';
+const BUGSY_CHEST3_DATE = '2026-11-23';
+const BUGSY_ORDER = 28;
+const BEAST_KING_ORDER = 29;
+const CHEST3_CADENCE_DAYS = 21;
 const F2P_GUIDE_SLUG = 'f2p-lv1-80-roadmap';
 const EXPECTED_GUIDE_BLOCKS = {
   'summon-rules': '44119b6f-d193-81c8-97f9-cbd03b19184d',
@@ -224,10 +229,10 @@ async function fileExists(fullPath) {
   }
 }
 
-function addCalendarMonths(iso, months) {
+function addDays(iso, days) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
   if (!match) return '';
-  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1 + months, Number(match[3])));
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]) + days));
   const y = date.getUTCFullYear();
   const m = String(date.getUTCMonth() + 1).padStart(2, '0');
   const d = String(date.getUTCDate()).padStart(2, '0');
@@ -436,9 +441,13 @@ for (const entry of schedule) {
       `schedule ${entry.slug}: upcoming Soul Chest III date must be after as-of date`,
     );
     if (!entry.globalChest3DateConfirmed) {
+      const expectedDate = addDays(
+        BEAST_KING_CHEST3_DATE,
+        (entry.globalOrder - BEAST_KING_ORDER) * CHEST3_CADENCE_DAYS,
+      );
       check(
-        entry.globalChest3Date === addCalendarMonths(entry.globalEnd, 6),
-        `schedule ${entry.slug}: unconfirmed Soul Chest III date must equal globalEnd + 6 months`,
+        entry.globalChest3Date === expectedDate,
+        `schedule ${entry.slug}: unconfirmed Soul Chest III date must follow the 3-week cadence after Beast King (${expectedDate})`,
       );
     }
   } else if (entry.globalChest3Date) {
@@ -456,10 +465,30 @@ for (const entry of schedule) {
 }
 const beastKingEntry = schedule.find((entry) => entry.slug === 'beast-king');
 check(
-  beastKingEntry?.globalChest3Status === 'in' &&
+  beastKingEntry?.globalOrder === BEAST_KING_ORDER &&
+    beastKingEntry?.globalStart === '2026-06-20' &&
+    beastKingEntry?.globalEnd === '2026-07-09' &&
+    beastKingEntry?.globalChest3Status === 'in' &&
     beastKingEntry?.globalChest3Date === BEAST_KING_CHEST3_DATE &&
     beastKingEntry?.globalChest3DateConfirmed === true,
-  'Beast King must be confirmed in Soul Chest III on Dec 14, 2026',
+  'Beast King must follow Bugsy at Global order #29 and be confirmed in Soul Chest III on Dec 14, 2026',
+);
+const bugsyEntry = schedule.find((entry) => entry.slug === 'bugsy');
+check(
+  bugsyEntry?.globalOrder === BUGSY_ORDER &&
+    bugsyEntry?.globalStart === '2026-05-31' &&
+    bugsyEntry?.globalEnd === '2026-06-19' &&
+    bugsyEntry?.globalChest3Status === 'in' &&
+    bugsyEntry?.globalChest3Date === BUGSY_CHEST3_DATE &&
+    bugsyEntry.globalChest3Date < BEAST_KING_CHEST3_DATE,
+  'Bugsy must be released before Beast King (Global order #28) and already be in Soul Chest III',
+);
+const sanguineEntry = schedule.find((entry) => entry.slug === 'sanguine');
+check(
+  sanguineEntry?.globalOrder === BEAST_KING_ORDER + 1 &&
+    sanguineEntry?.globalChest3Status === 'upcoming' &&
+    sanguineEntry?.globalChest3Date === addDays(BEAST_KING_CHEST3_DATE, CHEST3_CADENCE_DAYS),
+  'Sanguine must be the next hero estimated to enter Soul Chest III (3 weeks after Beast King)',
 );
 const scheduleMorphling = schedule.find((entry) => entry.slug === 'morphling');
 check(
@@ -480,6 +509,17 @@ check(
 check(
   /globalChest3Status/.test(schedulePageSource) && /globalChest3Date/.test(schedulePageSource),
   'SchedulePage must render Global Soul Chest III fields',
+);
+const layoutSource = await fs.readFile(path.join(ROOT, 'src', 'components', 'Layout.tsx'), 'utf8');
+const homePageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
+check(
+  !/['"]\/guides['"]/.test(layoutSource) && !/['"]\/guides['"]/.test(homePageSource),
+  'Guides must stay hidden from the sidebar, footer and Home shortcuts',
+);
+check(
+  (await fileExists(path.join(ROOT, 'src', 'pages', 'GuidesPage.tsx'))) &&
+    (await fileExists(path.join(ROOT, 'src', 'pages', 'GuideDetailPage.tsx'))),
+  'Guides pages must remain in the repo for future re-enablement',
 );
 check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
 const boneArcher = heroes.find((hero) => hero.slug === BONE_ARCHER_SLUG);
@@ -1326,7 +1366,7 @@ console.log(
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
-    `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
+    `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
     `${awakeningHeroes.length} verified Morphling-patch awakenings; 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
 );

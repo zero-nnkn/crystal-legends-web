@@ -4,7 +4,6 @@ import { interpolate, useI18n } from '../lib/i18n';
 import { equipmentItems, heroesFile, releasesFile } from '../lib/data';
 import { cx } from '../lib/utils';
 import {
-  IconBook,
   IconCalendar,
   IconChevronDown,
   IconClock,
@@ -69,7 +68,6 @@ const NAV_GROUPS: NavGroup[] = [
   {
     labelKey: 'groupGuides',
     items: [
-      { to: '/guides', key: 'guides', icon: IconBook },
       { to: '/codes', key: 'codes', icon: IconTicket },
     ],
   },
