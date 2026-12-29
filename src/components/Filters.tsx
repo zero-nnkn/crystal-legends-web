@@ -112,9 +112,9 @@ export function FilterResetButton({
       title={t.common.reset}
       aria-label={t.common.reset}
       data-testid={testId}
-      className="btn h-9 px-2.5 text-[12px]"
+      className="btn h-9 px-2.5 text-[12px] text-[#3A2616]"
     >
-      <IconX size={13} />
+      <IconX size={14} strokeWidth={2} className="shrink-0 text-[#3A2616]" />
       {t.common.reset}
     </button>
   );
@@ -287,32 +287,40 @@ export function GearFilterBar({
       />
 
       <FilterGroup group="gear-category" label={t.equipment.categoryFilterLabel}>
-        <IconFilterButton
-          active={category === 'all'}
-          onClick={() => onCategoryChange('all')}
-          label={t.equipment.allCategories}
-          dataFilter="all"
-        >
-          <IconAsterisk size={16} />
-        </IconFilterButton>
-        <IconFilterButton
-          active={category === 'unique'}
+        <button
+          type="button"
           onClick={() => onCategoryChange(category === 'unique' ? 'all' : 'unique')}
-          label={t.equipment.categoryUnique}
-          tint="unique"
-          dataFilter="unique"
+          aria-pressed={category === 'unique'}
+          aria-label={t.equipment.categoryUnique}
+          title={t.equipment.categoryUnique}
+          data-filter="unique"
+          className={cx(
+            'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
+            category === 'unique'
+              ? 'border-[#D48622] bg-[#D48622] text-[#2b1a0e] ring-2 ring-amber/30 shadow-[inset_0_1px_0_rgba(245,216,150,0.6)]'
+              : 'border-[#D4BE8E] bg-[#F5D896]/45 text-[#8a5214] hover:border-[#D48622] hover:bg-[#F5D896]/75',
+          )}
         >
-          <IconCrown size={16} />
-        </IconFilterButton>
-        <IconFilterButton
-          active={category === 'common'}
+          <IconCrown size={15} />
+          {t.equipment.categoryUniquePill}
+        </button>
+        <button
+          type="button"
           onClick={() => onCategoryChange(category === 'common' ? 'all' : 'common')}
-          label={t.equipment.categoryCommon}
-          tint="common"
-          dataFilter="common"
+          aria-pressed={category === 'common'}
+          aria-label={t.equipment.categoryCommon}
+          title={t.equipment.categoryCommon}
+          data-filter="common"
+          className={cx(
+            'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
+            category === 'common'
+              ? 'border-[#D4BE8E] bg-[#FFFFFF] text-[#3A2616] ring-2 ring-[#D4BE8E]/50 shadow-[0_2px_8px_-4px_rgba(58,38,22,0.4)]'
+              : 'border-[#D4BE8E]/70 bg-transparent text-[#755E45] hover:border-[#D4BE8E] hover:bg-[#FFFDF7]',
+          )}
         >
-          <IconGem size={16} />
-        </IconFilterButton>
+          <IconGem size={15} />
+          {t.equipment.categoryCommonPill}
+        </button>
       </FilterGroup>
 
       <FilterResetButton onClick={onReset} disabled={!hasActiveFilters} />
