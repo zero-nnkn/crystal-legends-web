@@ -6,14 +6,72 @@
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
     "syncedAt": "2026-12-29T07:23:17.071Z",
     "currentVersion": "Dome",
+    "upcomingVersion": "Morphling",
     "currentCount": 1,
-    "upcomingCount": 0,
+    "upcomingCount": 1,
     "pastCount": 37,
     "bannerNote": "Each release carries a localized 3-week hub: stages, New Hero banner, Hero Balance, System Updates, Events and Bug Fixes.",
     "schema": "release-hub-v2",
     "cycle": "3-week release cycle"
   },
   "releases": [
+    {
+      "id": "morphling",
+      "slug": "morphling",
+      "status": "upcoming",
+      "title": {
+        "vi": "Bản cập nhật Morphling (04/01/2027)",
+        "en": "Morphling Update (Jan 4, 2027)"
+      },
+      "releaseDate": "2027-01-04",
+      "maintenanceWindow": {
+        "vi": "Dự kiến bảo trì Thứ 2, 04/01/2027 · Tướng mới ra mắt Thứ 3, 05/01/2027",
+        "en": "Expected maintenance Mon, Jan 4, 2027 · New hero banner Tue, Jan 5, 2027"
+      },
+      "stages": {
+        "heroTeaser": true,
+        "awakeningTeaser": true,
+        "patchNotes": false
+      },
+      "heroBanner": {
+        "heroName": "Morphling",
+        "image": "images/releases/morphling.jpg",
+        "window": {
+          "vi": "Dự kiến mở quay: Thứ 3, 05/01/2027",
+          "en": "Expected banner: Tue, Jan 5, 2027"
+        },
+        "summary": {
+          "vi": "Tướng 3★ chuyển đổi linh hoạt 2 dạng Mẫn/Lực: dạng Nhanh nhẹn tăng tốc độ và hai loại kháng; dạng Sức mạnh hồi máu liên tục.",
+          "en": "Initial 3★ dual-form Agility/Strength switcher: Agility form boosts speed and dual resistance; Strength form continuously regenerates HP."
+        }
+      },
+      "awakenings": [
+        {
+          "id": "zeus",
+          "heroSlug": "zeus",
+          "heroName": "Zeus",
+          "image": "images/heroes/zeus.jpg",
+          "note": {
+            "vi": "Thức tỉnh đợt tới",
+            "en": "Upcoming Awakening"
+          }
+        },
+        {
+          "id": "doomsday-envoy",
+          "heroSlug": "doomsday-envoy",
+          "heroName": "Doomsday Envoy",
+          "image": "images/heroes/doomsday-envoy.jpg",
+          "note": {
+            "vi": "Thức tỉnh đợt tới",
+            "en": "Upcoming Awakening"
+          }
+        }
+      ],
+      "balanceChanges": [],
+      "updates": [],
+      "events": [],
+      "bugFixes": []
+    },
     {
       "id": "dome",
       "slug": "dome",

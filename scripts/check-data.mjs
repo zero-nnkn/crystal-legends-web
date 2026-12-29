@@ -13,11 +13,12 @@
  *  - Hero and Gear proper names stay in their original English form
  *  - Every Hero skill and every Gear section/text has clean English text with
  *    zero Vietnamese diacritics
- *  - releases.json is a 3-week Release Hub: 1 LIVE release (Dome,
- *    Dec 14 2026), 0 upcoming placeholders (Morphling removed for now) and
- *    the 37 earlier releases. The Dome release carries valid stages,
- *    New Hero banner, Hero Balance, System Updates, Events and Bug Fixes in
- *    both Vietnamese and English, with zero Vietnamese diacritics in EN.
+ *  - releases.json is a 3-week Release Hub: 1 upcoming release (Morphling,
+ *    Jan 4 2027 at index 0), 1 LIVE release (Dome, Dec 14 2026) and the 37
+ *    earlier releases. Morphling is teaser-only (hero banner + Zeus /
+ *    Doomsday Envoy awakenings + empty patch-note lists); Dome carries valid
+ *    stages, New Hero banner, Hero Balance, System Updates, Events and Bug
+ *    Fixes in both Vietnamese and English, with zero Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
  *  - zero CJK characters in data or image filenames
@@ -184,12 +185,14 @@ check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count 
 check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 5, 'equipment.json meta unique/common counts are stale');
 check(equipmentFile.meta.cutoff?.commonGear === 5, 'equipment.json meta.cutoff.commonGear is stale');
 check(Array.isArray(releasesFile.releases), 'releases.json must expose a releases array');
-check(releases.length === 1, `expected 1 release hub entry, found ${releases.length}`);
+check(releases.length === 2, `expected 2 release hub entries, found ${releases.length}`);
 check(currentReleases.length === 1, `expected 1 LIVE release, found ${currentReleases.length}`);
-check(upcomingReleases.length === 0, `expected 0 upcoming placeholder releases, found ${upcomingReleases.length}`);
+check(upcomingReleases.length === 1, `expected 1 upcoming release, found ${upcomingReleases.length}`);
 check(pastReleases.length === 37, `expected 37 past releases, found ${pastReleases.length}`);
+check(releases[0]?.status === 'upcoming', 'releases[0] must be the upcoming Morphling release');
 check(releasesFile.meta.currentCount === currentReleases.length, 'releases.json meta.currentCount is stale');
 check(releasesFile.meta.upcomingCount === upcomingReleases.length, 'releases.json meta.upcomingCount is stale');
+check(releasesFile.meta.upcomingVersion === 'Morphling', 'releases.json meta.upcomingVersion must be Morphling');
 check(releasesFile.meta.pastCount === pastReleases.length, 'releases.json meta.pastCount is stale');
 
 // ---- Hero cutoff ----------------------------------------------------------
@@ -393,11 +396,99 @@ check(
   !domeRelease?.newServer || domeRelease.newServer.active === false,
   'Dome release must not render a New Server Alert',
 );
-check(
-  !JSON.stringify(releasesFile.releases).toLowerCase().includes('morphling'),
-  'placeholder upcoming Morphling release must be removed from releases.json',
-);
 check((domeRelease?.awakenings || []).length === 0, 'Dome release has no Awakening wave');
+
+const upcomingRelease = upcomingReleases[0];
+check(upcomingRelease?.id === 'morphling', 'upcoming release must be Morphling');
+check(upcomingRelease?.slug === 'morphling', 'upcoming Morphling release slug must be morphling');
+check(upcomingRelease?.status === 'upcoming', 'Morphling release must be upcoming');
+check(
+  upcomingRelease?.title?.vi === 'Bản cập nhật Morphling (04/01/2027)',
+  `Morphling vi title mismatch: ${upcomingRelease?.title?.vi}`,
+);
+check(
+  upcomingRelease?.title?.en === 'Morphling Update (Jan 4, 2027)',
+  `Morphling en title mismatch: ${upcomingRelease?.title?.en}`,
+);
+check(upcomingRelease?.releaseDate === '2027-01-04', `Morphling releaseDate mismatch: ${upcomingRelease?.releaseDate}`);
+check(
+  upcomingRelease?.maintenanceWindow?.vi ===
+    'Dự kiến bảo trì Thứ 2, 04/01/2027 · Tướng mới ra mắt Thứ 3, 05/01/2027',
+  `Morphling vi maintenanceWindow mismatch: ${upcomingRelease?.maintenanceWindow?.vi}`,
+);
+check(
+  upcomingRelease?.maintenanceWindow?.en ===
+    'Expected maintenance Mon, Jan 4, 2027 · New hero banner Tue, Jan 5, 2027',
+  `Morphling en maintenanceWindow mismatch: ${upcomingRelease?.maintenanceWindow?.en}`,
+);
+check(
+  upcomingRelease?.stages?.heroTeaser === true &&
+    upcomingRelease?.stages?.awakeningTeaser === true &&
+    upcomingRelease?.stages?.patchNotes === false,
+  'Morphling stages must be { heroTeaser: true, awakeningTeaser: true, patchNotes: false }',
+);
+
+const morphlingBanner = upcomingRelease?.heroBanner;
+check(Boolean(morphlingBanner), 'Morphling release is missing heroBanner');
+if (morphlingBanner) {
+  check(
+    !morphlingBanner.heroSlug,
+    'Morphling banner must not link to an unreleased hero slug',
+  );
+  check(morphlingBanner.heroName === 'Morphling', `Morphling banner heroName mismatch: ${morphlingBanner.heroName}`);
+  check(
+    morphlingBanner.image === 'images/releases/morphling.jpg',
+    `Morphling banner image mismatch: ${morphlingBanner.image}`,
+  );
+  check(await fileOk(morphlingBanner.image), `Morphling banner image missing: ${morphlingBanner.image}`);
+  check(
+    morphlingBanner.window?.vi === 'Dự kiến mở quay: Thứ 3, 05/01/2027',
+    `Morphling banner vi window mismatch: ${morphlingBanner.window?.vi}`,
+  );
+  check(
+    morphlingBanner.window?.en === 'Expected banner: Tue, Jan 5, 2027',
+    `Morphling banner en window mismatch: ${morphlingBanner.window?.en}`,
+  );
+  check(
+    morphlingBanner.summary?.vi ===
+      'Tướng 3★ chuyển đổi linh hoạt 2 dạng Mẫn/Lực: dạng Nhanh nhẹn tăng tốc độ và hai loại kháng; dạng Sức mạnh hồi máu liên tục.',
+    `Morphling banner vi summary mismatch: ${morphlingBanner.summary?.vi}`,
+  );
+  check(
+    morphlingBanner.summary?.en ===
+      'Initial 3★ dual-form Agility/Strength switcher: Agility form boosts speed and dual resistance; Strength form continuously regenerates HP.',
+    `Morphling banner en summary mismatch: ${morphlingBanner.summary?.en}`,
+  );
+}
+
+const morphlingAwakenings = upcomingRelease?.awakenings || [];
+check(morphlingAwakenings.length === 2, `Morphling release must list 2 awakenings, found ${morphlingAwakenings.length}`);
+for (const [slug, name] of [
+  ['zeus', 'Zeus'],
+  ['doomsday-envoy', 'Doomsday Envoy'],
+]) {
+  const awakening = morphlingAwakenings.find((item) => item.heroSlug === slug);
+  check(Boolean(awakening), `Morphling awakenings must include ${name}`);
+  if (awakening) {
+    check(awakening.heroName === name, `Morphling awakening heroName mismatch: ${awakening.heroName}`);
+    check(heroSlugs.has(slug), `Morphling awakening links to missing hero: ${slug}`);
+    check(
+      awakening.image === `images/heroes/${slug}.jpg`,
+      `Morphling awakening image mismatch for ${slug}: ${awakening.image}`,
+    );
+    check(await fileOk(awakening.image), `Morphling awakening image missing: ${awakening.image}`);
+    check(
+      awakening.note?.vi?.trim() && awakening.note?.en?.trim(),
+      `Morphling awakening note is not bilingual: ${slug}`,
+    );
+  }
+}
+for (const key of ['balanceChanges', 'updates', 'events', 'bugFixes']) {
+  check(
+    Array.isArray(upcomingRelease?.[key]) && upcomingRelease[key].length === 0,
+    `Morphling upcoming release ${key} must be empty (pending official patch notes)`,
+  );
+}
 
 const domeBanner = domeRelease?.heroBanner;
 check(Boolean(domeBanner), 'Dome release is missing heroBanner');
@@ -632,7 +723,7 @@ console.log(
   `Data check passed: ${heroes.length} released Global heroes (up to Dome, cutoff ${HERO_CUTOFF_DATE}); ` +
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
     `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases ` +
-    '(3-week Release Hub, Dome Dec 14 2026); ' +
+    '(3-week Release Hub: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ' +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `no Divine Staff data; all local artwork present; 0 CJK.`,
 );

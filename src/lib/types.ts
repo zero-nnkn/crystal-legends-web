@@ -159,22 +159,23 @@ export interface ReleaseHeroPreview {
 }
 
 export interface ReleaseHeroBanner {
-  heroSlug: string;
+  /** Present only when the banner hero is already in the released roster. */
+  heroSlug?: string;
   heroName: string;
   image: string;
-  badge: string;
+  badge?: string;
   window: ReleaseText;
   summary: ReleaseText;
-  rules: ReleaseHeroRule[];
-  preview: ReleaseHeroPreview;
+  rules?: ReleaseHeroRule[];
+  preview?: ReleaseHeroPreview;
 }
 
 export interface ReleaseAwakening {
   id: string;
   heroSlug?: string;
   heroName: string;
-  name: ReleaseText;
-  description: ReleaseText;
+  image?: string;
+  note?: ReleaseText;
 }
 
 export interface ReleaseBalanceChange {
@@ -241,6 +242,7 @@ export interface PastRelease {
 export interface ReleasesFile {
   meta: DataMeta & {
     currentVersion: string;
+    upcomingVersion?: string;
     currentCount: number;
     upcomingCount: number;
     pastCount: number;
