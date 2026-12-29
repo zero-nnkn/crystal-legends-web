@@ -9,15 +9,15 @@ import {
 import type { AttributeKey, EquipmentCategory, HeroPosition } from '../lib/types';
 import { cx } from '../lib/utils';
 import {
-  IconArcaneOrb,
+  IconAgility,
   IconCrown,
-  IconFist,
   IconFormationBack,
   IconFormationFront,
   IconFormationMid,
   IconGem,
+  IconIntelligence,
   IconStar,
-  IconWingedFoot,
+  IconStrength,
   IconX,
 } from './Icons';
 import { SearchInput } from './ui';
@@ -164,9 +164,9 @@ export function HeroFilterBar({
     (heroInitialStarOptions.length > 0 && stars !== 'all');
 
   const attributeIcons: Record<string, ReactNode> = {
-    strength: <IconFist size={16} className="text-[#C23B2B]" />,
-    agility: <IconWingedFoot size={16} className="text-[#3E8E41]" />,
-    intelligence: <IconArcaneOrb size={16} className="text-[#2484C6]" />,
+    strength: <IconStrength size={22} className="shrink-0" />,
+    agility: <IconAgility size={22} className="shrink-0" />,
+    intelligence: <IconIntelligence size={22} className="shrink-0" />,
   };
   const attributeTints: Record<string, FilterTint> = {
     strength: 'strength',

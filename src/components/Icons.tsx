@@ -1,4 +1,4 @@
-import type { SVGProps } from 'react';
+import type { ReactNode, SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement> & { size?: number };
 
@@ -313,36 +313,82 @@ export function IconBow(props: IconProps) {
   );
 }
 
-export function IconFist(props: IconProps) {
+const ATTRIBUTE_HEX_PATH = 'M12 1.75 20.6 6.63v10.74L12 22.25 3.4 17.37V6.63L12 1.75Z';
+const ATTRIBUTE_HEX_BEVEL_PATH = 'M12 3.35 19.15 7.53v8.94L12 20.65 4.85 16.47V7.53L12 3.35Z';
+
+function AttributeEmblem({
+  fill,
+  children,
+  size = 22,
+  ...props
+}: IconProps & { fill: string; children: ReactNode }) {
   return (
-    <svg {...base(props)} data-icon="fist">
-      <path d="M7 12.2V8.8a1.5 1.5 0 0 1 3 0v1.4" />
-      <path d="M10 10.2V7.2a1.5 1.5 0 0 1 3 0v3" />
-      <path d="M13 10.2V7.7a1.5 1.5 0 0 1 3 0v2.5" />
-      <path d="M16 10.2V9a1.5 1.5 0 0 1 3 0v6.1c0 3.2-2.3 5.7-5.6 5.7h-.9c-1.6 0-3.1-.6-4.2-1.8l-3.3-3.6a1.6 1.6 0 0 1 2.3-2.2L7 13.5" />
-      <path d="M10 13.5v2M13 13.5v2M16 13.5v2" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path
+        d={ATTRIBUTE_HEX_PATH}
+        fill={fill}
+        stroke="#D9C7A3"
+        strokeWidth={1.2}
+        strokeLinejoin="round"
+      />
+      <path
+        d={ATTRIBUTE_HEX_BEVEL_PATH}
+        fill="none"
+        stroke="#FFFFFF"
+        strokeOpacity={0.18}
+        strokeWidth={0.6}
+      />
+      {children}
     </svg>
   );
 }
 
-export function IconWingedFoot(props: IconProps) {
+export function IconStrength(props: IconProps) {
   return (
-    <svg {...base(props)} data-icon="winged-foot">
-      <path d="M6.5 14.5h8.2c1.1 0 2.2-.4 3-1.2l3-3c.9-.9.3-2.4-1-2.4h-4.1l-1.9-2.2a2 2 0 0 0-1.5-.7H7.6A2.1 2.1 0 0 0 5.5 7.1v7.4" />
-      <path d="M5.5 17.5h11" />
-      <path d="M5.2 8.4C3.9 7.6 2.5 7.5 1.4 8c1 .2 1.8.6 2.5 1.2M5.2 10.8c-1.3-.6-2.6-.5-3.6 0 1 .2 1.8.6 2.4 1.1" />
-    </svg>
+    <AttributeEmblem {...props} fill="#9C2A24" data-icon="attribute-strength">
+      <g transform="translate(12 12) rotate(45) scale(0.9) translate(-12 -12)" fill="#FFFFFF">
+        <rect x="11.1" y="4.0" width="1.8" height="15.4" rx="0.9" />
+        <path d="M12.6 4.4C15.6 4.0 18.4 5.7 19.4 8.8 19.6 9.4 19.5 10.0 19.2 10.5 17.0 9.2 14.7 8.9 12.6 9.5Z" />
+        <path d="M11.3 5.6C9.9 5.8 8.7 6.7 8.0 8.1 9.2 7.8 10.3 7.9 11.3 8.4Z" />
+      </g>
+    </AttributeEmblem>
   );
 }
 
-export function IconArcaneOrb(props: IconProps) {
+export function IconAgility(props: IconProps) {
   return (
-    <svg {...base(props)} data-icon="arcane-orb">
-      <circle cx="12" cy="13" r="5.3" />
-      <path d="M9.6 13c.8-.7 1.6-.7 2.4 0s1.6.7 2.4 0" />
-      <path d="M12 3v2.2M5.8 5.2 7.3 6.7M18.2 5.2l-1.5 1.5M3 12.5h2.1M18.9 12.5H21" />
-      <path d="M12 18.6v1.9M9.7 20h4.6" />
-    </svg>
+    <AttributeEmblem {...props} fill="#3A7D38" data-icon="attribute-agility">
+      <g fill="#FFFFFF">
+        <path d="M9.8 4.9H12.4C12.8 4.9 13.0 5.2 13.0 5.5V10.8C13.0 12.0 13.5 13.0 14.4 13.6L17.3 14.8C18.2 15.1 18.7 15.9 18.7 16.8V17.5C18.7 17.8 18.5 18.0 18.2 18.0H8.9C8.5 18.0 8.2 17.7 8.2 17.3V11.9C8.2 11.4 8.4 10.9 8.8 10.5L9.3 10.0V5.4C9.3 5.1 9.5 4.9 9.8 4.9Z" />
+        <rect x="4.8" y="7.9" width="2.2" height="1.2" rx="0.6" />
+        <rect x="4.5" y="11.0" width="2.6" height="1.2" rx="0.6" />
+        <rect x="4.8" y="14.1" width="2.1" height="1.2" rx="0.6" />
+      </g>
+    </AttributeEmblem>
+  );
+}
+
+export function IconIntelligence(props: IconProps) {
+  return (
+    <AttributeEmblem {...props} fill="#264E86" data-icon="attribute-intelligence">
+      <g
+        transform="translate(12 12) rotate(45) scale(0.88) translate(-12 -12)"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M11.2 20.0V12.2C11.2 10.4 12.9 9.8 14.1 8.6 15.6 7.2 15.5 4.6 13.7 3.7 11.7 2.7 9.2 3.7 8.4 5.8 8.1 6.6 8.1 7.4 8.4 8.1" />
+      </g>
+    </AttributeEmblem>
   );
 }
 
