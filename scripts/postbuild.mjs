@@ -49,6 +49,23 @@ const notFoundPage = `<!doctype html>
 
 await fs.writeFile(notFoundHtml, notFoundPage, 'utf8');
 
+// GitHub Pages serves static files with a real 200 for directory index pages.
+// Copy the SPA shell into each top-level app route so deep links such as
+// /releases return HTTP 200 directly instead of going through 404.html.
+const STATIC_ROUTES = [
+  'releases',
+  'heroes',
+  'gear',
+  'tier-list',
+  'tier-list/heroes',
+  'tier-list/gear',
+];
+for (const route of STATIC_ROUTES) {
+  const routeDir = path.join(dist, route);
+  await fs.mkdir(routeDir, { recursive: true });
+  await fs.copyFile(indexHtml, path.join(routeDir, 'index.html'));
+}
+
 console.log(
-  `postbuild: wrote dist/404.html (base ${normalizedBase}) for SPA deep-link redirect`,
+  `postbuild: wrote dist/404.html (base ${normalizedBase}) + ${STATIC_ROUTES.length} static route shells for SPA deep links`,
 );

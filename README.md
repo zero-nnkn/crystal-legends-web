@@ -68,4 +68,4 @@ npm run build         # tsc --noEmit + vite build + SPA 404 fallback
 npm run verify        # check:cjk + check:data + build
 ```
 
-GitHub Pages deploy: `.github/workflows/deploy.yml` runs on every push to `main` with `VITE_BASE=/crystal-legends-web/`, runs the CJK guard, builds and deploys the Pages artifact.
+GitHub Pages deploy: `.github/workflows/deploy.yml` runs on every push to `main` with `VITE_BASE=/crystal-legends-web/`, runs the CJK guard, builds and deploys the Pages artifact. `scripts/postbuild.mjs` writes `404.html` for unknown deep links plus static route shells (`/releases`, `/heroes`, `/gear`, `/tier-list/...`) so those URLs return HTTP 200 directly.
