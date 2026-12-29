@@ -70,11 +70,34 @@ export const heroInitialStarOptions: Array<1 | 2 | 3> = ([3, 2, 1] as const).fil
   heroes.some((hero) => hero.initialStars === stars),
 );
 
-export const ATTRIBUTE_META: Record<AttributeKey, { key: AttributeKey; label: Record<Lang, string>; short: string }> = {
-  strength: { key: 'strength', label: { vi: 'Sức mạnh', en: 'Strength' }, short: 'STR' },
-  agility: { key: 'agility', label: { vi: 'Nhanh nhẹn', en: 'Agility' }, short: 'AGI' },
-  intelligence: { key: 'intelligence', label: { vi: 'Trí tuệ', en: 'Intelligence' }, short: 'INT' },
-  unknown: { key: 'unknown', label: { vi: 'Chưa rõ', en: 'Unknown' }, short: '—' },
+export const ATTRIBUTE_META: Record<
+  AttributeKey,
+  { key: AttributeKey; label: Record<Lang, string>; filterLabel: Record<Lang, string>; short: string }
+> = {
+  strength: {
+    key: 'strength',
+    label: { vi: 'Sức mạnh', en: 'Strength' },
+    filterLabel: { vi: 'Lực', en: 'Strength' },
+    short: 'STR',
+  },
+  agility: {
+    key: 'agility',
+    label: { vi: 'Nhanh nhẹn', en: 'Agility' },
+    filterLabel: { vi: 'Mẫn', en: 'Agility' },
+    short: 'AGI',
+  },
+  intelligence: {
+    key: 'intelligence',
+    label: { vi: 'Trí tuệ', en: 'Intelligence' },
+    filterLabel: { vi: 'Trí', en: 'Intelligence' },
+    short: 'INT',
+  },
+  unknown: {
+    key: 'unknown',
+    label: { vi: 'Chưa rõ', en: 'Unknown' },
+    filterLabel: { vi: 'Chưa rõ', en: 'Unknown' },
+    short: '—',
+  },
 };
 
 export const TAG_META: Record<string, { label: Record<Lang, string>; symbol: string }> = {
@@ -129,7 +152,16 @@ export function heroMatchesQuery(hero: Hero, query: string): boolean {
     .flatMap((tag) => [TAG_META[tag]?.label.vi ?? tag, TAG_META[tag]?.label.en ?? tag])
     .join(' ');
   return matchesSearch(
-    [hero.name, hero.slug, hero.attribute, attributeLabel(hero.attribute, 'vi'), attributeLabel(hero.attribute, 'en'), tagLabels],
+    [
+      hero.name,
+      hero.slug,
+      hero.attribute,
+      attributeLabel(hero.attribute, 'vi'),
+      attributeLabel(hero.attribute, 'en'),
+      getAttributeMeta(hero.attribute).filterLabel.vi,
+      getAttributeMeta(hero.attribute).filterLabel.en,
+      tagLabels,
+    ],
     query,
   );
 }

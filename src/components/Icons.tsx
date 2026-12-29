@@ -313,6 +313,18 @@ export function IconBow(props: IconProps) {
   );
 }
 
+export function IconStar(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="star">
+      <path
+        d="M12 2.6l2.86 5.8 6.4.93-4.63 4.51 1.09 6.37L12 17.2l-5.72 3.01 1.09-6.37L2.74 9.33l6.4-.93L12 2.6Z"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
 export function IconPodium(props: IconProps) {
   return (
     <svg {...base(props)} data-icon="podium">

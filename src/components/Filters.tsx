@@ -8,7 +8,7 @@ import {
 } from '../lib/data';
 import type { AttributeKey, EquipmentCategory, HeroPosition } from '../lib/types';
 import { cx } from '../lib/utils';
-import { IconAsterisk, IconBow, IconCrystal, IconCrown, IconDagger, IconGem, IconShield, IconSword, IconSwords, IconX } from './Icons';
+import { IconAsterisk, IconBow, IconCrystal, IconCrown, IconDagger, IconGem, IconShield, IconStar, IconSword, IconSwords, IconX } from './Icons';
 import { SearchInput } from './ui';
 
 type FilterTint = 'neutral' | 'strength' | 'agility' | 'intelligence' | 'unique' | 'common';
@@ -193,7 +193,7 @@ export function HeroFilterBar({
             key={key}
             active={attribute === key}
             onClick={() => onAttributeChange(attribute === key ? 'all' : key)}
-            label={ATTRIBUTE_META[key].label[lang]}
+            label={ATTRIBUTE_META[key].filterLabel[lang]}
             tint={attributeTints[key]}
             dataFilter={key}
           >
@@ -244,7 +244,10 @@ export function HeroFilterBar({
               label={`${t.heroes.starsFilterLabel}: ${star}★`}
               dataFilter={String(star)}
             >
-              <span className="text-[11px] font-extrabold leading-none tracking-tight">{star}★</span>
+              <span className="inline-flex items-center gap-0.5 text-[12px] font-extrabold leading-none tracking-tight">
+                {star}
+                <IconStar size={10} />
+              </span>
             </IconFilterButton>
           ))}
         </FilterGroup>

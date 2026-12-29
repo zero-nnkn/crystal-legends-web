@@ -13,7 +13,15 @@ import {
 import type { BaseStats } from '../lib/types';
 import { assetUrl, cx, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
-import { IconArrowLeft, IconArrowRight, IconInfo, IconShield, IconSwords } from '../components/Icons';
+import {
+  IconArrowLeft,
+  IconArrowRight,
+  IconBow,
+  IconInfo,
+  IconShield,
+  IconStar,
+  IconSwords,
+} from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 const STAT_KEYS: Array<keyof BaseStats> = [
@@ -104,6 +112,26 @@ export function HeroDetailPage() {
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
   const meta = getAttributeMeta(hero.attribute);
   const hasStats = STAT_KEYS.some((key) => hero.baseStats[key] !== null && hero.baseStats[key] !== undefined);
+  const positionText =
+    hero.position === 'front'
+      ? t.hero.positionFront
+      : hero.position === 'mid'
+        ? t.hero.positionMid
+        : hero.position === 'back'
+          ? t.hero.positionBack
+          : '';
+  const positionIcon =
+    hero.position === 'front' ? (
+      <IconShield size={12} />
+    ) : hero.position === 'mid' ? (
+      <IconSwords size={12} />
+    ) : hero.position === 'back' ? (
+      <IconBow size={12} />
+    ) : null;
+  const starsText =
+    hero.initialStars !== null && hero.initialStars !== undefined
+      ? interpolate(t.hero.initialStarsValue, { n: hero.initialStars })
+      : '';
 
   const scrollToSection = (id: TabId) => {
     setActiveTab(id);
@@ -152,6 +180,28 @@ export function HeroDetailPage() {
                 <IconShield size={12} />
                 {t.common.o2Badge}
               </span>
+              {positionText && (
+                <span
+                  data-testid="hero-position-pill"
+                  title={`${t.hero.positionLabel}: ${positionText}`}
+                  aria-label={`${t.hero.positionLabel}: ${positionText}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[11.5px] font-semibold text-tealdeep"
+                >
+                  {positionIcon}
+                  {positionText}
+                </span>
+              )}
+              {starsText && (
+                <span
+                  data-testid="hero-stars-pill"
+                  title={`${t.hero.initialStarsLabel}: ${starsText}`}
+                  aria-label={`${t.hero.initialStarsLabel}: ${starsText}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/80 px-2 py-0.5 text-[11.5px] font-semibold text-[#8a5214]"
+                >
+                  <IconStar size={11} className="text-amber" />
+                  {starsText}
+                </span>
+              )}
               {hero.tags
                 .filter((tag) => tag === 'anniversary')
                 .map((tag) => (

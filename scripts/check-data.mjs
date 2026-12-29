@@ -225,6 +225,36 @@ for (const hero of heroes) {
   }
 }
 
+// ---- Hero position & initial stars ---------------------------------------
+const VALID_POSITIONS = ['front', 'mid', 'back'];
+const VALID_STARS = [1, 2, 3];
+const limitedHeroSlugs = new Set(schedule.map((entry) => entry.heroSlug || entry.slug));
+const positionCounts = { front: 0, mid: 0, back: 0 };
+const starCounts = { 1: 0, 2: 0, 3: 0 };
+for (const hero of heroes) {
+  check(
+    VALID_POSITIONS.includes(hero.position),
+    `invalid or missing position on hero: ${hero.name} (${hero.position})`,
+  );
+  check(
+    Number.isInteger(hero.initialStars) && VALID_STARS.includes(hero.initialStars),
+    `invalid or missing initialStars on hero: ${hero.name} (${hero.initialStars})`,
+  );
+  if (hero.position in positionCounts) positionCounts[hero.position] += 1;
+  if (hero.initialStars in starCounts) starCounts[hero.initialStars] += 1;
+  if (limitedHeroSlugs.has(hero.slug)) {
+    check(hero.initialStars === 3, `post-launch limited hero must start at 3 stars: ${hero.name} (${hero.initialStars})`);
+  }
+}
+check(
+  positionCounts.front + positionCounts.mid + positionCounts.back === heroes.length,
+  'every hero must have a valid position',
+);
+check(
+  starCounts[1] + starCounts[2] + starCounts[3] === heroes.length,
+  'every hero must have a valid initial star tier',
+);
+
 // ---- Releases -------------------------------------------------------------
 const domeRelease = currentReleases[0];
 check(domeRelease?.id === 'dome', 'current release must be Dome');
