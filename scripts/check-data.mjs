@@ -8,8 +8,11 @@
  *    attribute agility, position mid, 3 initial stars and `awakening: null`;
  *    the 17 CN-future heroes and the 4 unreleased heroes (Eye of Watcher,
  *    Golem, Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
- *  - no pre-release badge tags on hero records; only the two verified
- *    Morphling-patch awakenings (Doomsday Envoy, Little) carry awakening data
+ *  - no pre-release badge tags on hero records; only the three verified
+ *    Awakenings (Doomsday Envoy, Zeus, Little) carry awakening data:
+ *    Doomsday Envoy and Zeus are the two upcoming Morphling-patch awakenings
+ *    (`upcoming: true`, `releaseDate: 2027-01-04`) while Little's Echo Staff
+ *    Awakening is already live (`upcoming: false`, no `releaseDate`)
  *  - schedule.json publishes Global-only order/window/Soul Chest III fields
  *    (Bugsy released before Beast King; both already in Soul Chest III with
  *    Beast King confirmed Dec 14 2026, later entries on a 1-hero-per-release
@@ -25,7 +28,8 @@
  *    (Dome, Dec 14 2026); the 37 older pre-Dome schedule entries are not
  *    exposed as releases. Morphling is a hero teaser with its official 16:9
  *    banner linking to /heroes/morphling, pending official Patch Notes and
- *    the verified Doomsday Envoy / Little Lv.25 Awakenings; Dome carries valid
+ *    the verified Doomsday Envoy / Zeus Lv.25 Awakenings (Little is live, not
+ *    an upcoming Morphling awakening); Dome carries valid
  *    stages, its official 16:9 LIVE banner, Hero Balance, System Updates,
  *    Events and Bug Fixes in both Vietnamese and English, with zero
  *    Vietnamese diacritics in EN.
@@ -150,8 +154,50 @@ const EXPECTED_GUIDES = {
 };
 const EXPECTED_GUIDE_CATEGORIES = ['newbie', 'modes', 'achievements', 'progression'];
 const EXPECTED_AWAKENING_HEROES = {
-  'doomsday-envoy': { vi: 'Phán Quyết Hỏa Viêm', en: 'Blazing Judgment' },
-  little: { vi: 'Gậy Hồi Âm', en: 'Echo Staff' },
+  'doomsday-envoy': {
+    vi: 'Phán Quyết Hỏa Viêm',
+    en: 'Blazing Judgment',
+    upcoming: true,
+    releaseDate: '2027-01-04',
+  },
+  zeus: {
+    vi: 'Quyền Năng Thần Sấm',
+    en: 'Power of Thunder',
+    upcoming: true,
+    releaseDate: '2027-01-04',
+  },
+  little: {
+    vi: 'Gậy Hồi Âm',
+    en: 'Echo Staff',
+    upcoming: false,
+  },
+};
+const EXPECTED_UPCOMING_AWAKENING_SLUGS = ['doomsday-envoy', 'zeus'];
+const EXPECTED_AWAKENING_STATS = {
+  'doomsday-envoy': {
+    strength: 27,
+    agility: 15,
+    intelligence: 20,
+    hp: 840,
+    physicalAttack: 70,
+    magicPower: 47,
+  },
+  zeus: {
+    strength: 20,
+    agility: 15,
+    intelligence: 27,
+    hp: 570,
+    physicalAttack: 67,
+    magicPower: 185,
+  },
+  little: {
+    strength: 27,
+    agility: 15,
+    intelligence: 20,
+    hp: 840,
+    physicalAttack: 70,
+    magicPower: 47,
+  },
 };
 const AWAKENING_STAT_KEYS = ['strength', 'agility', 'intelligence', 'hp', 'physicalAttack', 'magicPower'];
 const RELEASE_BANNER_IMAGES = {
@@ -383,18 +429,15 @@ check(
 );
 check(
   Array.isArray(heroesFile.meta.cutoff?.upcomingAwakening) &&
-    heroesFile.meta.cutoff.upcomingAwakening.length === Object.keys(EXPECTED_AWAKENING_HEROES).length &&
-    Object.keys(EXPECTED_AWAKENING_HEROES).every((slug) =>
-      heroesFile.meta.cutoff.upcomingAwakening.includes(slug),
-    ),
-  'heroes.json meta.cutoff.upcomingAwakening must list doomsday-envoy and little',
+    JSON.stringify(heroesFile.meta.cutoff.upcomingAwakening) ===
+      JSON.stringify(EXPECTED_UPCOMING_AWAKENING_SLUGS),
+  `heroes.json meta.cutoff.upcomingAwakening must be ${JSON.stringify(EXPECTED_UPCOMING_AWAKENING_SLUGS)}`,
 );
 check(
   Array.isArray(scheduleFile.meta.cutoff?.upcomingAwakening) &&
-    Object.keys(EXPECTED_AWAKENING_HEROES).every((slug) =>
-      scheduleFile.meta.cutoff.upcomingAwakening.includes(slug),
-    ),
-  'schedule.json meta.cutoff.upcomingAwakening must list doomsday-envoy and little',
+    JSON.stringify(scheduleFile.meta.cutoff.upcomingAwakening) ===
+      JSON.stringify(EXPECTED_UPCOMING_AWAKENING_SLUGS),
+  `schedule.json meta.cutoff.upcomingAwakening must be ${JSON.stringify(EXPECTED_UPCOMING_AWAKENING_SLUGS)}`,
 );
 const globalOrders = schedule.map((entry) => entry.globalOrder).sort((a, b) => a - b);
 check(
@@ -627,11 +670,21 @@ for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
   check(awakening.name?.vi === expected.vi, `heroes/${slug}: Awakening VI name mismatch: ${awakening.name?.vi}`);
   check(awakening.name?.en === expected.en, `heroes/${slug}: Awakening EN name mismatch: ${awakening.name?.en}`);
   check(awakening.level === 25, `heroes/${slug}: Awakening level must be 25, found ${awakening.level}`);
-  check(awakening.upcoming === true, `heroes/${slug}: Awakening must carry upcoming: true`);
   check(
-    awakening.releaseDate === '2027-01-04',
-    `heroes/${slug}: Awakening releaseDate must be 2027-01-04, found ${awakening.releaseDate}`,
+    awakening.upcoming === expected.upcoming,
+    `heroes/${slug}: Awakening upcoming must be ${expected.upcoming}, found ${awakening.upcoming}`,
   );
+  if (expected.upcoming) {
+    check(
+      awakening.releaseDate === expected.releaseDate,
+      `heroes/${slug}: Awakening releaseDate must be ${expected.releaseDate}, found ${awakening.releaseDate}`,
+    );
+  } else {
+    check(
+      awakening.releaseDate === undefined,
+      `heroes/${slug}: live Awakening must not carry releaseDate, found ${awakening.releaseDate}`,
+    );
+  }
   const statKeys = Object.keys(awakening.stats || {});
   check(
     AWAKENING_STAT_KEYS.every((key) => statKeys.includes(key)),
@@ -639,8 +692,8 @@ for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
   );
   for (const key of AWAKENING_STAT_KEYS) {
     check(
-      typeof awakening.stats?.[key] === 'number' && awakening.stats[key] > 0,
-      `heroes/${slug}: Awakening stat ${key} must be a positive number`,
+      awakening.stats?.[key] === EXPECTED_AWAKENING_STATS[slug][key],
+      `heroes/${slug}: Awakening stat ${key} must be ${EXPECTED_AWAKENING_STATS[slug][key]}, found ${awakening.stats?.[key]}`,
     );
   }
   check(
@@ -649,6 +702,24 @@ for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
   );
   for (const [index, effect] of (awakening.effects || []).entries()) {
     validateLocalized(effect, `heroes/${slug}.awakening.effects[${index}]`);
+  }
+  if (slug === 'zeus') {
+    const viEffects = (awakening.effects || []).map((effect) => effect.vi).join(' ');
+    const enEffects = (awakening.effects || []).map((effect) => effect.en).join(' ');
+    check(
+      viEffects.includes('6 giây') &&
+        viEffects.includes('9 giây') &&
+        viEffects.includes('7.5%') &&
+        viEffects.includes('2 ×'),
+      'heroes/zeus: Awakening VI effects must include the verified Notion values',
+    );
+    check(
+      enEffects.includes('6s') &&
+        enEffects.includes('9s') &&
+        enEffects.includes('7.5%') &&
+        enEffects.includes('2 ×'),
+      'heroes/zeus: Awakening EN effects must include the verified Notion values',
+    );
   }
 }
 
@@ -842,14 +913,20 @@ if (morphlingBanner) {
 
 const morphlingAwakenings = upcomingRelease?.awakenings || [];
 check(
-  morphlingAwakenings.length === Object.keys(EXPECTED_AWAKENING_HEROES).length,
-  `Morphling release must list both verified awakenings, found ${morphlingAwakenings.length}`,
+  morphlingAwakenings.length === EXPECTED_UPCOMING_AWAKENING_SLUGS.length,
+  `Morphling release must list both upcoming awakenings (Doomsday Envoy, Zeus), found ${morphlingAwakenings.length}`,
+);
+check(
+  JSON.stringify(morphlingAwakenings.map((item) => item.id)) ===
+    JSON.stringify(EXPECTED_UPCOMING_AWAKENING_SLUGS),
+  `Morphling release awakenings must be ${EXPECTED_UPCOMING_AWAKENING_SLUGS.join(', ')} in order`,
 );
 check(
   upcomingRelease?.stages?.awakeningTeaser === true,
   'Morphling release must set awakeningTeaser=true',
 );
-for (const [id, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
+for (const id of EXPECTED_UPCOMING_AWAKENING_SLUGS) {
+  const expected = EXPECTED_AWAKENING_HEROES[id];
   const awakening = morphlingAwakenings.find((item) => item.heroSlug === id);
   check(Boolean(awakening), `Morphling release missing awakening entry for ${id}`);
   if (!awakening) continue;
@@ -875,9 +952,35 @@ for (const [id, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
   );
   validateLocalized(awakening.note, `releases/morphling.awakenings/${id}.note`);
 }
+const morphlingReleaseJson = JSON.stringify(upcomingRelease || {});
 check(
-  !JSON.stringify(upcomingRelease || {}).includes('Zeus'),
-  'Morphling release must not mention Zeus Awakening (not confirmed)',
+  morphlingReleaseJson.includes('Zeus') && morphlingReleaseJson.includes('Power of Thunder'),
+  'Morphling release must list the verified Zeus Awakening',
+);
+check(
+  !morphlingReleaseJson.includes('Little') &&
+    !morphlingReleaseJson.includes('Gậy Hồi Âm') &&
+    !morphlingReleaseJson.includes('Echo Staff'),
+  'Morphling release must not claim Little is an upcoming awakening',
+);
+check(
+  !homePageSource.includes('Little'),
+  'HomePage must not reference Little as a Morphling-patch upcoming awakening',
+);
+const guidesJsonText = JSON.stringify(guidesFile);
+check(
+  !guidesJsonText.includes('Doomsday Envoy và Little') &&
+    !guidesJsonText.includes('Doomsday Envoy and Little') &&
+    !guidesJsonText.includes('Little also receives the Echo Staff Awakening in the Morphling update') &&
+    !guidesJsonText.includes('Little còn có Thức tỉnh Gậy Hồi Âm sắp mở'),
+  'guides.json must not claim Little is an upcoming Morphling awakening',
+);
+const readmeText = await fs.readFile(path.join(ROOT, 'README.md'), 'utf8');
+check(
+  !readmeText.includes('Doomsday Envoy and Little') &&
+    !readmeText.includes('Doomsday Envoy / Little') &&
+    !readmeText.includes('Little — Echo Staff Lv.25'),
+  'README.md must not claim Little is an upcoming Morphling awakening',
 );
 for (const key of ['balanceChanges', 'updates', 'events', 'bugFixes']) {
   check(
@@ -1367,6 +1470,6 @@ console.log(
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
-    `${awakeningHeroes.length} verified Morphling-patch awakenings; 2 official 16:9 JPG release banners; ` +
+    `${awakeningHeroes.length} verified Awakenings (Doomsday Envoy & Zeus upcoming, Little live); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
 );

@@ -9,7 +9,7 @@
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
     "count": 111,
     "withSkills": 111,
-    "withAwakening": 2,
+    "withAwakening": 3,
     "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
@@ -22,7 +22,7 @@
       ],
       "upcomingAwakening": [
         "doomsday-envoy",
-        "little"
+        "zeus"
       ],
       "equipmentCutoff": "dagon",
       "uniqueGear": 7,
@@ -784,8 +784,7 @@
           "en": "Echo Staff"
         },
         "level": 25,
-        "upcoming": true,
-        "releaseDate": "2027-01-04",
+        "upcoming": false,
         "stats": {
           "strength": 27,
           "agility": 15,
@@ -3301,7 +3300,37 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Quyền Năng Thần Sấm",
+          "en": "Power of Thunder"
+        },
+        "level": 25,
+        "upcoming": true,
+        "releaseDate": "2027-01-04",
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Thời gian hồi chiêu của \"Chuỗi Sét\" giảm xuống còn 6 giây, thời gian hồi chiêu của \"Sét Đánh\" giảm xuống còn 9 giây.",
+            "en": "Lightning Chain cooldown is reduced to 6s, and Lightning Strike cooldown is reduced to 9s."
+          },
+          {
+            "vi": "\"Sét Đánh\" biến thành kỹ năng phạm vi.",
+            "en": "Lightning Strike becomes an area skill."
+          },
+          {
+            "vi": "Nếu kỹ năng của Zeus gây sát thương lên kẻ địch, hiện tại sẽ gây thêm Sát thương phép bằng 7.5% Máu tối đa của kẻ địch, tối đa gây thêm 2 × Sức mạnh phép thuật sát thương, đồng thời Zeus được Hồi máu bằng một nửa lượng sát thương tương ứng đó.",
+            "en": "When Zeus's skill damages an enemy, it now deals additional Magic Damage equal to 7.5% of the enemy's Max HP, up to a maximum of 2 × Magic Power additional damage, and Zeus heals for half of that damage dealt."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,

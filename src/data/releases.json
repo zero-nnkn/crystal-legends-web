@@ -63,18 +63,18 @@
           }
         },
         {
-          "id": "little",
-          "heroSlug": "little",
-          "heroName": "Little",
-          "image": "images/heroes/little.jpg",
+          "id": "zeus",
+          "heroSlug": "zeus",
+          "heroName": "Zeus",
+          "image": "images/heroes/zeus.jpg",
           "awakeningName": {
-            "vi": "Gậy Hồi Âm",
-            "en": "Echo Staff"
+            "vi": "Quyền Năng Thần Sấm",
+            "en": "Power of Thunder"
           },
           "level": 25,
           "note": {
-            "vi": "Thức tỉnh Lv.25 — Gậy Hồi Âm: Núi Lở giảm hồi chiêu, nhận 120 năng lượng và gây 3 đợt sát thương (+0.1x Công vật lý); Little miễn nhiễm Choáng, Đóng băng, Sợ hãi và tăng +10% ngưỡng kháng gián đoạn.",
-            "en": "Lv.25 Awakening — Echo Staff: Avalanche has a shorter cooldown, gains 120 energy and deals 3 damage waves (+0.1x Physical ATK); Little becomes immune to Stun, Freeze and Fear and gains +10% interruption resistance threshold."
+            "vi": "Thức tỉnh Lv.25 — Quyền Năng Thần Sấm: Chuỗi Sét hồi chiêu còn 6 giây, Sét Đánh còn 9 giây và trở thành kỹ năng phạm vi; khi kỹ năng của Zeus gây sát thương, gây thêm Sát thương phép bằng 7.5% Máu tối đa của kẻ địch (tối đa 2 × Cường độ phép) và hồi máu bằng một nửa lượng sát thương đó.",
+            "en": "Lv.25 Awakening — Power of Thunder: Lightning Chain cooldown drops to 6s and Lightning Strike to 9s while becoming an area skill; when Zeus's skill damages an enemy, it deals an extra 7.5% of the target's Max HP as Magic Damage (up to 2 × Magic Power) and heals Zeus for half that damage."
           }
         }
       ],

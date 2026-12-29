@@ -188,7 +188,7 @@ export function HomePage() {
 
   const morphlingAwakenings =
     upcomingRelease?.awakenings.map((awakening) => awakening.heroName).join(' & ') ||
-    'Doomsday Envoy & Little';
+    'Doomsday Envoy & Zeus';
   const morphlingMeta = interpolate(t.home.releaseMorphlingMeta, {
     date: t.home.morphlingBannerDate,
     awakenings: morphlingAwakenings,
