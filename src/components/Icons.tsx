@@ -249,3 +249,81 @@ export function IconTrophy(props: IconProps) {
     </svg>
   );
 }
+
+export function IconAsterisk(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 4v16M5.2 8l13.6 8M18.8 8 5.2 16" />
+    </svg>
+  );
+}
+
+export function IconSword(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M21 3 15 5 7.5 12.5l4 4L19 9l2-6Z" />
+      <path d="m7.5 12.5-3 3 4 4 3-3M5 19l-2 2M9 11l4 4" />
+    </svg>
+  );
+}
+
+export function IconDagger(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M20.5 3.5 18 9.5l-6.5 6.5-3.5-3.5L14.5 6l6-2.5Z" />
+      <path d="m8 16-3 3M6 13l5 5" />
+    </svg>
+  );
+}
+
+export function IconCrystal(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M12 2.5 18.5 9 12 21.5 5.5 9 12 2.5Z" />
+      <path d="M5.5 9h13M12 2.5 9 9l3 12.5L15 9l-3-6.5Z" />
+    </svg>
+  );
+}
+
+export function IconCrown(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M4 18h16M4 18l-1.2-9 5.2 4L12 5l4 8 5.2-4L20 18" />
+    </svg>
+  );
+}
+
+export function IconGem(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M7 4h10l4 6-9 10L3 10l4-6Z" />
+      <path d="M3 10h18M9 4l3 16M15 4l-3 16" />
+    </svg>
+  );
+}
+
+export function IconBow(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="M5 4c7 3 11 7 14 14" />
+      <path d="M5 4 19 18" />
+      <path d="M3 20 20 4" />
+      <path d="M14 4h6v6" />
+    </svg>
+  );
+}
+
+export function IconPodium(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="podium">
+      <path
+        d="M12 2.4l.85 1.72 1.9.28-1.37 1.34.32 1.9L12 6.72l-1.7.92.32-1.9-1.37-1.34 1.9-.28L12 2.4Z"
+        fill="currentColor"
+        stroke="none"
+      />
+      <rect x="3.4" y="11" width="4.6" height="9.8" rx="1.25" />
+      <rect x="9.7" y="8" width="4.6" height="12.8" rx="1.25" />
+      <rect x="16" y="14" width="4.6" height="6.8" rx="1.25" />
+    </svg>
+  );
+}

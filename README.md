@@ -9,7 +9,7 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 - **Sidebar groups**
   - **Tra cứu / DATABASE** — Home (`Trang chủ`), Heroes (`Tướng`), Gear (`Trang bị`)
   - **Lịch phát hành / TIMELINE** — Releases (`Bản phát hành`)
-  - **Bảng xếp hạng / TIER LISTS** — Hero Tier List (`Tướng` / `Heroes`) → `/tier-list/heroes`, Gear Tier List (`Trang bị` / `Gear`) → `/tier-list/gear`
+  - **Bảng xếp hạng / TIER LISTS** — Hero Tier List (`Tướng` / `Heroes`) → `/tier-list/heroes`, Gear Tier List (`Trang bị` / `Gear`) → `/tier-list/gear`, both marked with the classic 3-step podium + star icon
 - **Restraint** — no long reading-mode backgrounds; subtle amber/teal washes, clean panels, warm data tables and compact cards.
 
 ## Data snapshots
@@ -48,11 +48,11 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 ## Pages
 
 - **Home (`/`)** — hero/gear masthead, unified search across Heroes + Unique Gear + Common Gear (grouped results with thumbnails and direct click-through), compact current-release highlight card (Dome `LIVE` + link to Releases), four dataset counters (Heroes 114, Gear 12 = 7 Unique + 5 Common, Releases 40, Tier List), featured hero grid and four shortcuts.
-- **Heroes (`/heroes`)** — released Global roster only (114, up to Dome), attribute filters, search, portrait cards with only the O2 badge and no dates.
+- **Heroes (`/heroes`)** — released Global roster only (114, up to Dome), search with inline clear and compact Prydwen-style icon filter buttons for Attribute (`* | STR | AGI | INT`) plus a compact Reset, optional Position / Initial Stars icon groups only when verified data exists, portrait cards with only the O2 badge and no dates.
 - **Hero Detail (`/heroes/:slug`)** — O2 portrait header, `Kỹ năng / Skills` and `O2 Stats & Gear` tabs, bilingual skill cards with Ultimate accent and upgrade chips (`Cấp 1–3` in VI, `Lv 1–3` in EN), O2 base stats, Gear shortcut, previous/next hero. No awakening preview, no dates and no Boss Lab links.
-- **Gear (`/gear`, also reachable via `/equipment` redirect)** — filter tabs `Tất cả (12)` / `Unique Gear (7)` / `Common Gear (5)`, category badges, illustrations, English proper names with bilingual summaries and expandable VI/EN stat, skill and rune sections.
+- **Gear (`/gear`, also reachable via `/equipment` redirect)** — search with inline clear plus compact icon category filters (`* | Unique Gear crown | Common Gear gem`) and compact Reset, category badges, illustrations, English proper names with bilingual summaries and expandable VI/EN stat, skill and rune sections.
 - **Releases (`/releases`, also reachable via `/schedule` redirect)** — two-column desktop layout with visual 16:9 release banner cards (status pill `LIVE` / `UPCOMING`, version/date labels, featured hero portraits and gear chips, bilingual summaries) and a sticky right-hand table of contents (`Current Release`, `Upcoming Release`, `Past Releases`). The past archive is compact/collapsible and searchable.
-- **Tier List (`/tier-list/heroes`, `/tier-list/gear`; `/tier-list` redirects to `/tier-list/heroes`)** — route-synced `Tướng / Heroes` and `Trang bị / Gear` tabs; Heroes ranks the 114 released heroes, Gear ranks all 12 Unique + Common items with real item illustrations (plus All / Unique / Common filters). Boards persist in `localStorage`.
+- **Tier List (`/tier-list/heroes`, `/tier-list/gear`; `/tier-list` redirects to `/tier-list/heroes`)** — no redundant in-page Heroes/Gear pill toggle (the sidebar owns those routes). Hero Tier List opens with two wide Prydwen-style visual banner tabs (`PvP` / `Eternal Dream`, separate persisted boards, no boss sub-banner), followed directly by the search + Attribute icon filter bar and tier rows. Gear Tier List uses the same search + icon category filter bar (`* | Unique Gear | Common Gear`) + Reset above the tier rows and ranks all 12 items with real illustrations.
 - **404** — `/lab` and unknown routes render the not-found page.
 
 ## Scripts

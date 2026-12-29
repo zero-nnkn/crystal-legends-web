@@ -1,9 +1,6 @@
-import { useEffect, useMemo, useState, type DragEvent } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useMemo, useState, type DragEvent, type SetStateAction } from 'react';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
-  equipmentByCategory,
-  equipmentCategoryLabel,
   equipmentDisplayName,
   equipmentItems,
   equipmentMatchesQuery,
@@ -12,16 +9,28 @@ import {
   heroesOrdered,
   heroMatchesQuery,
 } from '../lib/data';
-import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
+import type {
+  AttributeKey,
+  EquipmentCategory,
+  EquipmentItem,
+  Hero,
+  HeroPosition,
+} from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
 import { assetUrl, cx } from '../lib/utils';
-import { Breadcrumbs, PageHeader, Pill, SearchInput } from '../components/ui';
-import { IconShield, IconSwords, IconTrash, IconTrophy, IconX } from '../components/Icons';
+import { Breadcrumbs, PageHeader, Pill } from '../components/ui';
+import { GearFilterBar, HeroFilterBar } from '../components/Filters';
+import { IconTrash, IconTrophy, IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
-const HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
-const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 type Mode = 'heroes' | 'gear';
+type HeroBanner = 'pvp' | 'eternal-dream';
+const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
+const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
+  pvp: 'crystal-legends-global:tierlist:pvp:v1',
+  'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
+};
+const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 type TierKey = 'S' | 'A' | 'B' | 'C';
 const TIER_KEYS: TierKey[] = ['S', 'A', 'B', 'C'];
 type Assignments = Partial<Record<TierKey, string[]>>;
@@ -32,6 +41,11 @@ const TIER_STYLE: Record<TierKey, { tile: string; zone: string }> = {
   B: { tile: 'border-ink bg-ink text-ivory', zone: 'border-borderwarm bg-cream/45' },
   C: { tile: 'border-borderwarm bg-cream text-inksoft', zone: 'border-borderwarm bg-paper/60' },
 };
+
+const HERO_BANNERS: Array<{ key: HeroBanner; labelKey: 'bannerPvp' | 'bannerEternalDream'; image: string }> = [
+  { key: 'pvp', labelKey: 'bannerPvp', image: 'images/heroes/zeus.jpg' },
+  { key: 'eternal-dream', labelKey: 'bannerEternalDream', image: 'images/bosses/frenzy-warlock.jpg' },
+];
 
 function tierDesc(tier: TierKey, t: Copy): string {
   if (tier === 'S') return t.tierList.tierSDesc;
@@ -57,6 +71,66 @@ function sanitize(input: unknown, validIds: Set<string>): Assignments {
     if (list.length > 0) out[tier] = list;
   }
   return out;
+}
+
+function HeroBannerTabs({
+  value,
+  onChange,
+}: {
+  value: HeroBanner;
+  onChange: (next: HeroBanner) => void;
+}) {
+  const { t } = useI18n();
+  return (
+    <div
+      role="tablist"
+      aria-label={t.tierList.bannerTabsLabel}
+      data-testid="hero-banner-tabs"
+      className="grid w-full grid-cols-2 gap-3"
+    >
+      {HERO_BANNERS.map((banner) => {
+        const active = value === banner.key;
+        return (
+          <button
+            key={banner.key}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            data-hero-banner={banner.key}
+            onClick={() => onChange(banner.key)}
+            className={cx(
+              'group relative flex h-[84px] items-center justify-center overflow-hidden rounded-xl border-2 px-3 text-center transition-all sm:h-[104px]',
+              active
+                ? 'border-amber shadow-[0_0_0_2px_rgba(212,134,34,0.22),0_10px_22px_-16px_rgba(58,38,22,0.75)]'
+                : 'border-borderwarm/80 hover:border-amber/60',
+            )}
+          >
+            <img
+              src={assetUrl(banner.image)}
+              alt=""
+              aria-hidden="true"
+              className={cx(
+                'pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.03]',
+                active ? 'opacity-70' : 'opacity-45 group-hover:opacity-55',
+              )}
+              loading="eager"
+              decoding="async"
+            />
+            <span
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(21,13,7,0.55)_0%,rgba(21,13,7,0.74)_100%)]"
+              aria-hidden="true"
+            />
+            <span className="relative z-10 text-[17px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:text-[23px]">
+              {t.tierList[banner.labelKey]}
+            </span>
+            {active && (
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-amber" aria-hidden="true" />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 function HeroTile({
@@ -144,7 +218,7 @@ function GearTile({
         onClick={removable ? onRemove : onSelect}
         aria-label={removable ? interpolate(t.tierList.removeFromTier, { name }) : name}
         aria-pressed={selected}
-        title={`${name} · ${equipmentCategoryLabel(item.category, lang)}`}
+        title={`${name} · ${isUnique ? t.equipment.categoryUnique : t.equipment.categoryCommon}`}
         className={cx(
           'relative aspect-[415/273] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
           selected
@@ -184,29 +258,36 @@ function GearTile({
 
 export function TierListPage({ mode }: { mode: Mode }) {
   const { t, lang } = useI18n();
-  const navigate = useNavigate();
-  const [heroAssignments, setHeroAssignments] = useState<Assignments>(() =>
-    sanitize(readStorage<unknown>(HERO_STORAGE_KEY, {}), new Set(heroesById.keys())),
-  );
+  const [heroBoards, setHeroBoards] = useState<Record<HeroBanner, Assignments>>(() => {
+    const validIds = new Set(heroesById.keys());
+    const legacy = readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
+    return {
+      pvp: sanitize(readStorage<unknown>(HERO_STORAGE_KEYS.pvp, legacy ?? {}), validIds),
+      'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
+    };
+  });
   const [gearAssignments, setGearAssignments] = useState<Assignments>(() =>
     sanitize(
       readStorage<unknown>(GEAR_STORAGE_KEY, {}),
       new Set(equipmentItems.map((item) => item.id)),
     ),
   );
+  const [heroBanner, setHeroBanner] = useState<HeroBanner>('pvp');
   const [selectedHeroId, setSelectedHeroId] = useState<string | null>(null);
   const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [heroAttribute, setHeroAttribute] = useState<AttributeKey | 'all'>('all');
+  const [heroPosition, setHeroPosition] = useState<HeroPosition | 'all'>('all');
+  const [heroStars, setHeroStars] = useState<1 | 2 | 3 | 'all'>('all');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
-  const setMode = (nextMode: Mode) => {
-    if (nextMode !== mode) navigate(`/tier-list/${nextMode}`);
-  };
 
+  const isHeroes = mode === 'heroes';
   const gearById = useMemo(() => new Map(equipmentItems.map((item) => [item.id, item])), []);
 
   useEffect(() => {
-    writeStorage(HERO_STORAGE_KEY, heroAssignments);
-  }, [heroAssignments]);
+    writeStorage(HERO_STORAGE_KEYS.pvp, heroBoards.pvp);
+    writeStorage(HERO_STORAGE_KEYS['eternal-dream'], heroBoards['eternal-dream']);
+  }, [heroBoards]);
 
   useEffect(() => {
     writeStorage(GEAR_STORAGE_KEY, gearAssignments);
@@ -216,13 +297,28 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setSelectedHeroId(null);
     setSelectedGearId(null);
     setQuery('');
+    setHeroAttribute('all');
+    setHeroPosition('all');
+    setHeroStars('all');
     setGearFilter('all');
-  }, [mode]);
+  }, [mode, heroBanner]);
 
-  const assignments = mode === 'heroes' ? heroAssignments : gearAssignments;
-  const setAssignments = mode === 'heroes' ? setHeroAssignments : setGearAssignments;
-  const selectedId = mode === 'heroes' ? selectedHeroId : selectedGearId;
-  const setSelectedId = mode === 'heroes' ? setSelectedHeroId : setSelectedGearId;
+  const assignments = isHeroes ? heroBoards[heroBanner] : gearAssignments;
+  const setAssignments = (updater: SetStateAction<Assignments>) => {
+    if (isHeroes) {
+      setHeroBoards((prev) => ({
+        ...prev,
+        [heroBanner]:
+          typeof updater === 'function'
+            ? (updater as (current: Assignments) => Assignments)(prev[heroBanner])
+            : updater,
+      }));
+    } else {
+      setGearAssignments(updater);
+    }
+  };
+  const selectedId = isHeroes ? selectedHeroId : selectedGearId;
+  const setSelectedId = isHeroes ? setSelectedHeroId : setSelectedGearId;
 
   const placedIds = useMemo(() => {
     const set = new Set<string>();
@@ -232,10 +328,15 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const unrankedHeroes = useMemo(
     () =>
-      heroesOrdered.filter(
-        (hero) => !placedIds.has(hero.id) && (!query.trim() || heroMatchesQuery(hero, query)),
-      ),
-    [placedIds, query],
+      heroesOrdered.filter((hero) => {
+        if (placedIds.has(hero.id)) return false;
+        if (heroAttribute !== 'all' && hero.attribute !== heroAttribute) return false;
+        if (heroPosition !== 'all' && hero.position !== heroPosition) return false;
+        if (heroStars !== 'all' && hero.initialStars !== heroStars) return false;
+        if (query.trim() && !heroMatchesQuery(hero, query)) return false;
+        return true;
+      }),
+    [placedIds, query, heroAttribute, heroPosition, heroStars],
   );
 
   const unrankedGear = useMemo(
@@ -303,13 +404,20 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setSelectedId(null);
   };
 
+  const resetFilters = () => {
+    setQuery('');
+    if (isHeroes) {
+      setHeroAttribute('all');
+      setHeroPosition('all');
+      setHeroStars('all');
+    } else {
+      setGearFilter('all');
+    }
+  };
+
   const total = placedIds.size;
-  const isHeroes = mode === 'heroes';
   const unrankedCount = isHeroes ? unrankedHeroes.length : unrankedGear.length;
   const totalItems = isHeroes ? heroesOrdered.length : equipmentItems.length;
-  const searchPlaceholder = isHeroes
-    ? t.tierList.searchPlaceholder
-    : t.tierList.searchGearPlaceholder;
   const pickHint = selectedItem
     ? interpolate(t.tierList.pickHint, { name: selectedItem.name })
     : t.tierList.pickHintIdle;
@@ -324,55 +432,32 @@ export function TierListPage({ mode }: { mode: Mode }) {
         description={isHeroes ? t.tierList.heroesSubtitle : t.tierList.gearSubtitle}
       />
 
-      <div
-        role="tablist"
-        aria-label={t.tierList.title}
-        data-testid="tierlist-mode-tabs"
-        className="inline-flex gap-1 rounded-xl border border-borderwarm bg-cream/50 p-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isHeroes}
-          data-tier-mode="heroes"
-          onClick={() => setMode('heroes')}
-          className={cx(
-            'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold transition-colors',
-            isHeroes ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.14)]' : 'text-muted hover:text-ink',
-          )}
-        >
-          <IconSwords size={15} />
-          {t.tierList.tabHeroes}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={!isHeroes}
-          data-tier-mode="gear"
-          onClick={() => setMode('gear')}
-          className={cx(
-            'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-bold transition-colors',
-            !isHeroes ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.14)]' : 'text-muted hover:text-ink',
-          )}
-        >
-          <IconShield size={15} />
-          {t.tierList.tabGear}
-        </button>
-      </div>
+      {isHeroes && <HeroBannerTabs value={heroBanner} onChange={setHeroBanner} />}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5">
-        <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
-          <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
-          <span>
-            {t.tierList.note}{' '}
-            <span className="font-semibold text-ink">{pickHint}</span>
-          </span>
-        </p>
-        <button type="button" onClick={clearAll} disabled={total === 0} className="btn px-2.5 py-1.5 text-[11.5px]">
-          <IconTrash size={13} />
-          {t.tierList.clearAll}
-        </button>
-      </div>
+      {isHeroes ? (
+        <HeroFilterBar
+          query={query}
+          onQueryChange={setQuery}
+          attribute={heroAttribute}
+          onAttributeChange={setHeroAttribute}
+          position={heroPosition}
+          onPositionChange={setHeroPosition}
+          stars={heroStars}
+          onStarsChange={setHeroStars}
+          onReset={resetFilters}
+          searchPlaceholder={t.tierList.searchPlaceholder}
+          testId="tierlist-hero-filter-bar"
+        />
+      ) : (
+        <GearFilterBar
+          query={query}
+          onQueryChange={setQuery}
+          category={gearFilter}
+          onCategoryChange={setGearFilter}
+          onReset={resetFilters}
+          testId="tierlist-gear-filter-bar"
+        />
+      )}
 
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {TIER_KEYS.map((tier) => {
@@ -453,45 +538,28 @@ export function TierListPage({ mode }: { mode: Mode }) {
       </div>
 
       <section className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.tierList.unrankedTitle}</h2>
-            <p className="mt-0.5 text-[12.5px] text-muted">
-              {interpolate(isHeroes ? t.tierList.unrankedSub : t.tierList.unrankedGearSub, {
-                count: unrankedCount,
-              })}
-            </p>
-          </div>
-          <SearchInput
-            value={query}
-            onChange={setQuery}
-            placeholder={searchPlaceholder}
-            ariaLabel={searchPlaceholder}
-            className="w-full sm:w-72"
-          />
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5">
+          <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
+            <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
+            <span>
+              {t.tierList.note}{' '}
+              <span className="font-semibold text-ink">{pickHint}</span>
+            </span>
+          </p>
+          <button type="button" onClick={clearAll} disabled={total === 0} className="btn px-2.5 py-1.5 text-[11.5px]">
+            <IconTrash size={13} />
+            {t.tierList.clearAll}
+          </button>
         </div>
 
-        {!isHeroes && (
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.tierList.tabGear}>
-            {(
-              [
-                ['all', t.tierList.filterAll, equipmentItems.length],
-                ['unique', t.tierList.filterUnique, equipmentByCategory.unique.length],
-                ['common', t.tierList.filterCommon, equipmentByCategory.common.length],
-              ] as const
-            ).map(([key, label, count]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setGearFilter(key)}
-                aria-pressed={gearFilter === key}
-                className={cx('chip', gearFilter === key && 'chip-active')}
-              >
-                {label} ({count})
-              </button>
-            ))}
-          </div>
-        )}
+        <div>
+          <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.tierList.unrankedTitle}</h2>
+          <p className="mt-0.5 text-[12.5px] text-muted">
+            {interpolate(isHeroes ? t.tierList.unrankedSub : t.tierList.unrankedGearSub, {
+              count: unrankedCount,
+            })}
+          </p>
+        </div>
 
         {unrankedCount === 0 ? (
           <div className="panel px-4 py-8 text-center text-[13px] text-muted">

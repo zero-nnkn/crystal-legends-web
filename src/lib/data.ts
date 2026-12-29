@@ -14,6 +14,7 @@ import type {
   EquipmentSection,
   Hero,
   HeroesFile,
+  HeroPosition,
   PastRelease,
   ReleaseEntry,
   ReleaseText,
@@ -57,6 +58,17 @@ export const scheduleByHeroSlug = new Map(
 export const bossesById = new Map(bosses.map((b) => [b.id, b]));
 
 export const ATTRIBUTE_KEYS: AttributeKey[] = ['strength', 'agility', 'intelligence'];
+
+export const HERO_POSITIONS: HeroPosition[] = ['front', 'mid', 'back'];
+
+/** Only surface position / initial-star filters when real data exists. */
+export const heroPositionOptions: HeroPosition[] = HERO_POSITIONS.filter((position) =>
+  heroes.some((hero) => hero.position === position),
+);
+
+export const heroInitialStarOptions: Array<1 | 2 | 3> = ([3, 2, 1] as const).filter((stars) =>
+  heroes.some((hero) => hero.initialStars === stars),
+);
 
 export const ATTRIBUTE_META: Record<AttributeKey, { key: AttributeKey; label: Record<Lang, string>; short: string }> = {
   strength: { key: 'strength', label: { vi: 'Sức mạnh', en: 'Strength' }, short: 'STR' },

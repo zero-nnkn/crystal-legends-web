@@ -1,6 +1,7 @@
 import type { Lang } from './i18n';
 
 export type AttributeKey = 'strength' | 'agility' | 'intelligence' | 'unknown';
+export type HeroPosition = 'front' | 'mid' | 'back';
 
 export type DetailKind = 'heading' | 'text' | 'bullet' | 'numbered';
 
@@ -50,6 +51,10 @@ export interface Hero {
   slug: string;
   name: string;
   attribute: AttributeKey;
+  /** Optional owner-verified placement (not fabricated when absent). */
+  position?: HeroPosition | null;
+  /** Optional owner-verified initial star tier (1-3). */
+  initialStars?: 1 | 2 | 3 | null;
   tags: string[];
   skills: Skill[];
   awakening: DetailNode[];

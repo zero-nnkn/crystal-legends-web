@@ -2,10 +2,8 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
-  equipmentByCategory,
   equipmentCategoryLabel,
   equipmentDisplayName,
-  equipmentItems,
   equipmentMatchesQuery,
   equipmentNodeText,
   equipmentOrdered,
@@ -15,8 +13,9 @@ import {
 } from '../lib/data';
 import type { EquipmentItem } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
-import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill, SearchInput } from '../components/ui';
-import { IconChevronDown, IconShield, IconX } from '../components/Icons';
+import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill } from '../components/ui';
+import { GearFilterBar } from '../components/Filters';
+import { IconChevronDown, IconShield } from '../components/Icons';
 
 type CategoryFilter = 'all' | 'unique' | 'common';
 
@@ -170,20 +169,6 @@ export function GearPage() {
     });
   };
 
-  const filters: Array<{ key: CategoryFilter; label: string; count: number }> = [
-    { key: 'all', label: interpolate(t.equipment.filterAll, { count: equipmentItems.length }), count: equipmentItems.length },
-    {
-      key: 'unique',
-      label: interpolate(t.equipment.filterUnique, { count: equipmentByCategory.unique.length }),
-      count: equipmentByCategory.unique.length,
-    },
-    {
-      key: 'common',
-      label: interpolate(t.equipment.filterCommon, { count: equipmentByCategory.common.length }),
-      count: equipmentByCategory.common.length,
-    },
-  ];
-
   return (
     <div className="space-y-4">
       <Breadcrumbs
@@ -198,38 +183,15 @@ export function GearPage() {
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <SearchInput
-            value={query}
-            onChange={setQuery}
-            placeholder={t.equipment.searchPlaceholder}
-            ariaLabel={t.equipment.searchPlaceholder}
-            className="w-full sm:w-80"
+          <GearFilterBar
+            query={query}
+            onQueryChange={setQuery}
+            category={category}
+            onCategoryChange={setCategory}
+            onReset={resetFilters}
+            testId="gear-filter-bar"
           />
           <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">{t.equipment.cutoffChip}</Pill>
-          {query && (
-            <button type="button" onClick={() => setQuery('')} className="chip">
-              <IconX size={13} />
-              {t.common.reset}
-            </button>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.equipment.title}>
-          {filters.map((filter) => {
-            const active = category === filter.key;
-            return (
-              <button
-                key={filter.key}
-                type="button"
-                data-filter={filter.key}
-                onClick={() => setCategory(filter.key)}
-                aria-pressed={active}
-                className={cx('chip', active && 'chip-active')}
-              >
-                {filter.label}
-              </button>
-            );
-          })}
         </div>
         {category === 'unique' && (
           <p className="text-[12px] text-muted">{t.equipment.uniqueNote}</p>

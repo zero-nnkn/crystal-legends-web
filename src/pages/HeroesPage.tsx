@@ -1,23 +1,33 @@
 import { useDeferredValue, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { ATTRIBUTE_KEYS, ATTRIBUTE_META, heroesOrdered, heroMatchesQuery } from '../lib/data';
-import type { AttributeKey } from '../lib/types';
-import { cx } from '../lib/utils';
-import { Breadcrumbs, EmptyState, PageHeader, SearchInput } from '../components/ui';
+import { HERO_POSITIONS, heroesOrdered, heroMatchesQuery } from '../lib/data';
+import type { AttributeKey, HeroPosition } from '../lib/types';
+import { Breadcrumbs, EmptyState, PageHeader } from '../components/ui';
+import { HeroFilterBar } from '../components/Filters';
 import { HeroCard } from '../components/HeroCard';
 import { IconSwords } from '../components/Icons';
 
-const VALID_ATTRIBUTES = new Set<string>(ATTRIBUTE_KEYS);
+const VALID_ATTRIBUTES = new Set<string>(['strength', 'agility', 'intelligence']);
+const VALID_POSITIONS = new Set<string>(HERO_POSITIONS);
+const VALID_STARS = new Set<string>(['1', '2', '3']);
 
 export function HeroesPage() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const query = searchParams.get('q') ?? '';
   const attributeParam = searchParams.get('attribute') ?? '';
   const attributeFilter: AttributeKey | 'all' = VALID_ATTRIBUTES.has(attributeParam)
     ? (attributeParam as AttributeKey)
+    : 'all';
+  const positionParam = searchParams.get('position') ?? '';
+  const positionFilter: HeroPosition | 'all' = VALID_POSITIONS.has(positionParam)
+    ? (positionParam as HeroPosition)
+    : 'all';
+  const starsParam = searchParams.get('stars') ?? '';
+  const starsFilter: 1 | 2 | 3 | 'all' = VALID_STARS.has(starsParam)
+    ? (Number(starsParam) as 1 | 2 | 3)
     : 'all';
   const deferredQuery = useDeferredValue(query);
 
@@ -39,6 +49,8 @@ export function HeroesPage() {
         const next = new URLSearchParams(prev);
         next.delete('q');
         next.delete('attribute');
+        next.delete('position');
+        next.delete('stars');
         return next;
       },
       { replace: true },
@@ -49,13 +61,13 @@ export function HeroesPage() {
     () =>
       heroesOrdered.filter((hero) => {
         if (attributeFilter !== 'all' && hero.attribute !== attributeFilter) return false;
+        if (positionFilter !== 'all' && hero.position !== positionFilter) return false;
+        if (starsFilter !== 'all' && hero.initialStars !== starsFilter) return false;
         if (deferredQuery.trim() && !heroMatchesQuery(hero, deferredQuery)) return false;
         return true;
       }),
-    [attributeFilter, deferredQuery],
+    [attributeFilter, positionFilter, starsFilter, deferredQuery],
   );
-
-  const hasActiveFilters = Boolean(query.trim()) || attributeFilter !== 'all';
 
   return (
     <div className="space-y-4">
@@ -68,46 +80,20 @@ export function HeroesPage() {
         meta={interpolate(t.heroes.count, { count: filtered.length })}
       />
 
-      <div className="space-y-3 pb-1">
-        <SearchInput
-          value={query}
-          onChange={(value) => updateParam('q', value)}
-          placeholder={t.heroes.searchPlaceholder}
-          ariaLabel={t.heroes.searchPlaceholder}
-          className="max-w-md"
+      <div className="pb-1">
+        <HeroFilterBar
+          query={query}
+          onQueryChange={(value) => updateParam('q', value)}
+          attribute={attributeFilter}
+          onAttributeChange={(value) => updateParam('attribute', value)}
+          position={positionFilter}
+          onPositionChange={(value) => updateParam('position', value)}
+          stars={starsFilter}
+          onStarsChange={(value) => updateParam('stars', value === 'all' ? '' : String(value))}
+          onReset={resetFilters}
+          searchPlaceholder={t.heroes.searchPlaceholder}
+          testId="heroes-filter-bar"
         />
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.heroes.title}>
-          <button
-            type="button"
-            onClick={() => updateParam('attribute', 'all')}
-            className={cx('chip', attributeFilter === 'all' && 'chip-active')}
-            aria-pressed={attributeFilter === 'all'}
-          >
-            {t.common.all}
-          </button>
-          {ATTRIBUTE_KEYS.map((key) => {
-            const active = attributeFilter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => updateParam('attribute', active ? 'all' : key)}
-                className={cx('chip', active && 'chip-active')}
-                aria-pressed={active}
-              >
-                {ATTRIBUTE_META[key].label[lang]}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={resetFilters}
-            disabled={!hasActiveFilters}
-            className="chip"
-          >
-            {t.heroes.reset}
-          </button>
-        </div>
       </div>
 
       {filtered.length === 0 ? (
