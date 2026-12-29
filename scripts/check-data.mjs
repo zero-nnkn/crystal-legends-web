@@ -8,7 +8,11 @@
  *    attribute agility, position mid, 3 initial stars and `awakening: null`;
  *    the 17 CN-future heroes and the 4 unreleased heroes (Eye of Watcher,
  *    Golem, Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
- *  - no pre-release badge tags or awakening previews on hero records
+ *  - no pre-release badge tags on hero records; only the two verified
+ *    Morphling-patch awakenings (Doomsday Envoy, Little) carry awakening data
+ *  - schedule.json publishes Global-only order/window/Soul Chest III fields
+ *    (+6 months rule, Beast King confirmed Dec 14 2026); SchedulePage never
+ *    reads raw CN schedule dates
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
@@ -18,11 +22,12 @@
  *  - releases.json is a curated 3-week Release Hub with only 2 releases:
  *    1 upcoming release (Morphling, Jan 4 2027 at index 0) and 1 LIVE release
  *    (Dome, Dec 14 2026); the 37 older pre-Dome schedule entries are not
- *    exposed as releases. Morphling is a hero teaser with a banner linking to
- *    /heroes/morphling and pending official Patch Notes — no unconfirmed
- *    Zeus / Doomsday Envoy awakenings; Dome carries valid stages, New Hero
- *    banner, Hero Balance, System Updates, Events and Bug Fixes in both
- *    Vietnamese and English, with zero Vietnamese diacritics in EN.
+ *    exposed as releases. Morphling is a hero teaser with its official 16:9
+ *    banner linking to /heroes/morphling, pending official Patch Notes and
+ *    the verified Doomsday Envoy / Little Lv.25 Awakenings; Dome carries valid
+ *    stages, its official 16:9 LIVE banner, Hero Balance, System Updates,
+ *    Events and Bug Fixes in both Vietnamese and English, with zero
+ *    Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
  *  - zero CJK characters in data or image filenames
@@ -140,7 +145,24 @@ const EXPECTED_GUIDES = {
   newbie: ['summon-rules', 'wish-goddess'],
   modes: ['eternal-dream', 'super-arena', 'underground-expedition', 'tower-of-mirage', 'ancient-forge'],
   achievements: ['hidden-achievements'],
+  progression: ['f2p-lv1-80-roadmap'],
 };
+const EXPECTED_GUIDE_CATEGORIES = ['newbie', 'modes', 'achievements', 'progression'];
+const EXPECTED_AWAKENING_HEROES = {
+  'doomsday-envoy': { vi: 'Phán Quyết Hỏa Viêm', en: 'Blazing Judgment' },
+  little: { vi: 'Gậy Hồi Âm', en: 'Echo Staff' },
+};
+const AWAKENING_STAT_KEYS = ['strength', 'agility', 'intelligence', 'hp', 'physicalAttack', 'magicPower'];
+const RELEASE_BANNER_IMAGES = {
+  morphling: 'images/releases/morphling-banner.jpg',
+  dome: 'images/releases/dome-banner.jpg',
+};
+const GLOBAL_SCHEDULE_COUNT = 39;
+const GLOBAL_CHEST3_UPCOMING = 11;
+const GLOBAL_CHEST3_IN = 28;
+const GLOBAL_SCHEDULE_AS_OF = '2026-12-29';
+const BEAST_KING_CHEST3_DATE = '2026-12-14';
+const F2P_GUIDE_SLUG = 'f2p-lv1-80-roadmap';
 const EXPECTED_GUIDE_BLOCKS = {
   'summon-rules': '44119b6f-d193-81c8-97f9-cbd03b19184d',
   'wish-goddess': '44119b6f-d193-81ca-a45d-cccf2359916b',
@@ -202,6 +224,48 @@ async function fileExists(fullPath) {
   }
 }
 
+function addCalendarMonths(iso, months) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!match) return '';
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1 + months, Number(match[3])));
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(date.getUTCDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+async function jpegDimensions(relPath) {
+  const full = path.join(ROOT, 'public', relPath);
+  try {
+    const buf = await fs.readFile(full);
+    if (buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+    let offset = 2;
+    while (offset + 9 < buf.length) {
+      if (buf[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buf[offset + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      if (marker === 0xd9 || marker === 0xda) break;
+      const length = buf.readUInt16BE(offset + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) {
+        return {
+          height: buf.readUInt16BE(offset + 5),
+          width: buf.readUInt16BE(offset + 7),
+        };
+      }
+      offset += 2 + length;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 const heroesFile = await readJson('heroes.json');
 const scheduleFile = await readJson('schedule.json');
 const equipmentFile = await readJson('equipment.json');
@@ -224,13 +288,20 @@ check(
   heroes.length === TOTAL_HERO_COUNT,
   `expected ${TOTAL_HERO_COUNT} Global heroes (110 released + upcoming Morphling), found ${heroes.length}`,
 );
-check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
+check(schedule.length === GLOBAL_SCHEDULE_COUNT, `expected ${GLOBAL_SCHEDULE_COUNT} Global schedule rows, found ${schedule.length}`);
 check(equipment.length === 12, `expected 12 gear items (7 Unique + 5 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
 check(heroesFile.meta.count === heroes.length, 'heroes.json meta.count is stale');
 check(heroesFile.meta.withImages === heroes.length, 'heroes.json meta.withImages is stale');
 check(heroesFile.meta.cutoff?.removedUnreleasedHeroes === UNRELEASED_HERO_SLUGS.length, 'heroes.json meta.cutoff.removedUnreleasedHeroes is stale');
 check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is stale');
+check(scheduleFile.meta.upcoming === GLOBAL_CHEST3_UPCOMING, `schedule.json meta.upcoming must be ${GLOBAL_CHEST3_UPCOMING}, found ${scheduleFile.meta.upcoming}`);
+check(scheduleFile.meta.inChest === GLOBAL_CHEST3_IN, `schedule.json meta.inChest must be ${GLOBAL_CHEST3_IN}, found ${scheduleFile.meta.inChest}`);
+check(
+  scheduleFile.meta.upcoming + scheduleFile.meta.inChest === schedule.length,
+  'schedule.json meta Soul Chest III counts must sum to entry count',
+);
+check(heroesFile.meta.withAwakening === Object.keys(EXPECTED_AWAKENING_HEROES).length, 'heroes.json meta.withAwakening is stale');
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
 check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 5, 'equipment.json meta unique/common counts are stale');
 check(equipmentFile.meta.cutoff?.commonGear === 5, 'equipment.json meta.cutoff.commonGear is stale');
@@ -294,6 +365,122 @@ for (const hero of heroes) {
 for (const entry of schedule) {
   check(entry.limitedStart <= HERO_CUTOFF_DATE, `schedule entry after cutoff: ${entry.name} (${entry.limitedStart})`);
 }
+
+// ---- Global schedule (raw CN dates are never rendered) --------------------
+check(scheduleFile.meta.globalAsOf === GLOBAL_SCHEDULE_AS_OF, `schedule.json meta.globalAsOf must be ${GLOBAL_SCHEDULE_AS_OF}`);
+check(
+  scheduleFile.meta.globalLastEntered === 'beast-king',
+  `schedule.json meta.globalLastEntered must be beast-king, found ${scheduleFile.meta.globalLastEntered}`,
+);
+check(
+  scheduleFile.meta.globalLastEnteredDate === BEAST_KING_CHEST3_DATE,
+  `schedule.json meta.globalLastEnteredDate must be ${BEAST_KING_CHEST3_DATE}`,
+);
+check(
+  Array.isArray(heroesFile.meta.cutoff?.upcomingAwakening) &&
+    heroesFile.meta.cutoff.upcomingAwakening.length === Object.keys(EXPECTED_AWAKENING_HEROES).length &&
+    Object.keys(EXPECTED_AWAKENING_HEROES).every((slug) =>
+      heroesFile.meta.cutoff.upcomingAwakening.includes(slug),
+    ),
+  'heroes.json meta.cutoff.upcomingAwakening must list doomsday-envoy and little',
+);
+check(
+  Array.isArray(scheduleFile.meta.cutoff?.upcomingAwakening) &&
+    Object.keys(EXPECTED_AWAKENING_HEROES).every((slug) =>
+      scheduleFile.meta.cutoff.upcomingAwakening.includes(slug),
+    ),
+  'schedule.json meta.cutoff.upcomingAwakening must list doomsday-envoy and little',
+);
+const globalOrders = schedule.map((entry) => entry.globalOrder).sort((a, b) => a - b);
+check(
+  globalOrders.every((order, index) => order === index + 1),
+  `schedule.globalOrder must cover 1..${GLOBAL_SCHEDULE_COUNT} uniquely`,
+);
+check(
+  schedule.filter((entry) => entry.globalChest3Status === 'in').length === GLOBAL_CHEST3_IN,
+  'schedule Global Soul Chest III in-chest count mismatch',
+);
+check(
+  schedule.filter((entry) => entry.globalChest3Status === 'upcoming').length === GLOBAL_CHEST3_UPCOMING,
+  'schedule Global Soul Chest III upcoming count mismatch',
+);
+for (const entry of schedule) {
+  check(Boolean(entry.heroSlug && heroSlugs.has(entry.heroSlug)), `schedule entry hero missing from heroes.json: ${entry.slug}`);
+  check(
+    /^\d{4}-\d{2}-\d{2}$/.test(entry.globalStart || '') && /^\d{4}-\d{2}-\d{2}$/.test(entry.globalEnd || ''),
+    `schedule ${entry.slug}: Global banner window must be ISO dates`,
+  );
+  check(entry.globalStart <= entry.globalEnd, `schedule ${entry.slug}: globalStart must be <= globalEnd`);
+  check(
+    entry.globalStart >= '2024-12-06' && entry.globalEnd <= '2027-01-25',
+    `schedule ${entry.slug}: Global window out of range (${entry.globalStart}..${entry.globalEnd})`,
+  );
+  check(
+    entry.globalStart !== entry.limitedStart && entry.globalEnd !== entry.limitedEnd,
+    `schedule ${entry.slug}: Global dates must not copy raw CN dates`,
+  );
+  check(typeof entry.globalStartConfirmed === 'boolean', `schedule ${entry.slug}: globalStartConfirmed must be boolean`);
+  check(typeof entry.globalEndConfirmed === 'boolean', `schedule ${entry.slug}: globalEndConfirmed must be boolean`);
+  check(
+    entry.globalChest3Status === 'in' || entry.globalChest3Status === 'upcoming',
+    `schedule ${entry.slug}: invalid globalChest3Status ${entry.globalChest3Status}`,
+  );
+  check(
+    typeof entry.globalChest3DateConfirmed === 'boolean',
+    `schedule ${entry.slug}: globalChest3DateConfirmed must be boolean`,
+  );
+  if (entry.globalChest3Status === 'upcoming') {
+    check(Boolean(entry.globalChest3Date), `schedule ${entry.slug}: upcoming Soul Chest III date missing`);
+    check(
+      entry.globalChest3Date > GLOBAL_SCHEDULE_AS_OF,
+      `schedule ${entry.slug}: upcoming Soul Chest III date must be after as-of date`,
+    );
+    if (!entry.globalChest3DateConfirmed) {
+      check(
+        entry.globalChest3Date === addCalendarMonths(entry.globalEnd, 6),
+        `schedule ${entry.slug}: unconfirmed Soul Chest III date must equal globalEnd + 6 months`,
+      );
+    }
+  } else if (entry.globalChest3Date) {
+    check(
+      entry.globalChest3Date <= GLOBAL_SCHEDULE_AS_OF,
+      `schedule ${entry.slug}: in-chest date must not be after as-of date`,
+    );
+  }
+  if (entry.globalChest3DateConfirmed) {
+    check(
+      entry.slug === 'beast-king' && entry.globalChest3Date === BEAST_KING_CHEST3_DATE,
+      `only Beast King may carry a confirmed Soul Chest III date (${BEAST_KING_CHEST3_DATE})`,
+    );
+  }
+}
+const beastKingEntry = schedule.find((entry) => entry.slug === 'beast-king');
+check(
+  beastKingEntry?.globalChest3Status === 'in' &&
+    beastKingEntry?.globalChest3Date === BEAST_KING_CHEST3_DATE &&
+    beastKingEntry?.globalChest3DateConfirmed === true,
+  'Beast King must be confirmed in Soul Chest III on Dec 14, 2026',
+);
+const scheduleMorphling = schedule.find((entry) => entry.slug === 'morphling');
+check(
+  scheduleMorphling?.globalOrder === 39 &&
+    scheduleMorphling?.globalStart === '2027-01-05' &&
+    scheduleMorphling?.globalChest3Status === 'upcoming',
+  'Morphling must be Global order #39 with an upcoming Soul Chest III date',
+);
+check(
+  schedule.find((entry) => entry.slug === 'dome')?.globalStart === '2026-12-15',
+  'Dome Global banner must start Dec 15, 2026',
+);
+const schedulePageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'SchedulePage.tsx'), 'utf8');
+check(
+  !/\b(?:limitedStart|limitedEnd|soulChest3Status|soulChest3PredictedDate)\b/.test(schedulePageSource),
+  'SchedulePage must never reference raw CN schedule dates',
+);
+check(
+  /globalChest3Status/.test(schedulePageSource) && /globalChest3Date/.test(schedulePageSource),
+  'SchedulePage must render Global Soul Chest III fields',
+);
 check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
 const boneArcher = heroes.find((hero) => hero.slug === BONE_ARCHER_SLUG);
 check(Boolean(boneArcher), 'Bone Archer must be in the released heroes roster');
@@ -352,12 +539,10 @@ for (const hero of heroes) {
   }
   const allowedTags = hero.tags.filter((tag) => tag === 'anniversary');
   check(allowedTags.length === hero.tags.length, `unexpected hero tags on ${hero.name}: ${hero.tags.join(', ')}`);
-  if (hero.upcoming) {
-    check(hero.awakening === null, `upcoming hero awakening must be null: ${hero.name}`);
-  } else {
+  if (!(hero.slug in EXPECTED_AWAKENING_HEROES)) {
     check(
-      Array.isArray(hero.awakening) && hero.awakening.length === 0,
-      `awakening preview must be empty on hero: ${hero.name}`,
+      hero.awakening === null,
+      `awakening must be null on heroes without a verified Morphling-patch awakening: ${hero.name}`,
     );
   }
   check(!VI_DIACRITIC_RE.test(hero.name), `hero proper name must stay English: ${hero.name}`);
@@ -378,6 +563,52 @@ for (const hero of heroes) {
         `Vietnamese text leaked into English skill on ${hero.name}: ${line}`,
       );
     }
+  }
+}
+
+// ---- Verified Morphling-patch hero awakenings ------------------------------
+const awakeningHeroes = heroes.filter(
+  (hero) => hero.awakening !== null && hero.awakening !== undefined,
+);
+check(
+  awakeningHeroes.length === Object.keys(EXPECTED_AWAKENING_HEROES).length,
+  `expected ${Object.keys(EXPECTED_AWAKENING_HEROES).length} heroes with Awakening data, found ${awakeningHeroes.length}`,
+);
+for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
+  const hero = heroes.find((item) => item.slug === slug);
+  const awakening = hero?.awakening;
+  check(Boolean(hero), `${slug}: awakening hero missing from heroes.json`);
+  check(
+    Boolean(awakening) && typeof awakening === 'object' && !Array.isArray(awakening),
+    `${slug}: missing verified Awakening object`,
+  );
+  if (!awakening || typeof awakening !== 'object' || Array.isArray(awakening)) continue;
+  validateLocalized(awakening.name, `heroes/${slug}.awakening.name`);
+  check(awakening.name?.vi === expected.vi, `heroes/${slug}: Awakening VI name mismatch: ${awakening.name?.vi}`);
+  check(awakening.name?.en === expected.en, `heroes/${slug}: Awakening EN name mismatch: ${awakening.name?.en}`);
+  check(awakening.level === 25, `heroes/${slug}: Awakening level must be 25, found ${awakening.level}`);
+  check(awakening.upcoming === true, `heroes/${slug}: Awakening must carry upcoming: true`);
+  check(
+    awakening.releaseDate === '2027-01-04',
+    `heroes/${slug}: Awakening releaseDate must be 2027-01-04, found ${awakening.releaseDate}`,
+  );
+  const statKeys = Object.keys(awakening.stats || {});
+  check(
+    AWAKENING_STAT_KEYS.every((key) => statKeys.includes(key)),
+    `heroes/${slug}: Awakening stats must include ${AWAKENING_STAT_KEYS.join(', ')}`,
+  );
+  for (const key of AWAKENING_STAT_KEYS) {
+    check(
+      typeof awakening.stats?.[key] === 'number' && awakening.stats[key] > 0,
+      `heroes/${slug}: Awakening stat ${key} must be a positive number`,
+    );
+  }
+  check(
+    Array.isArray(awakening.effects) && awakening.effects.length === 3,
+    `heroes/${slug}: Awakening must list 3 bilingual effects, found ${awakening.effects?.length}`,
+  );
+  for (const [index, effect] of (awakening.effects || []).entries()) {
+    validateLocalized(effect, `heroes/${slug}.awakening.effects[${index}]`);
   }
 }
 
@@ -530,9 +761,9 @@ check(
 );
 check(
   upcomingRelease?.stages?.heroTeaser === true &&
-    upcomingRelease?.stages?.awakeningTeaser === false &&
+    upcomingRelease?.stages?.awakeningTeaser === true &&
     upcomingRelease?.stages?.patchNotes === false,
-  'Morphling stages must be { heroTeaser: true, awakeningTeaser: false, patchNotes: false }',
+  'Morphling stages must be { heroTeaser: true, awakeningTeaser: true, patchNotes: false }',
 );
 
 const morphlingBanner = upcomingRelease?.heroBanner;
@@ -545,7 +776,7 @@ if (morphlingBanner) {
   check(heroSlugs.has('morphling'), 'Morphling banner must link to the published hero: morphling');
   check(morphlingBanner.heroName === 'Morphling', `Morphling banner heroName mismatch: ${morphlingBanner.heroName}`);
   check(
-    morphlingBanner.image === 'images/releases/morphling.jpg',
+    morphlingBanner.image === RELEASE_BANNER_IMAGES.morphling,
     `Morphling banner image mismatch: ${morphlingBanner.image}`,
   );
   check(await fileOk(morphlingBanner.image), `Morphling banner image missing: ${morphlingBanner.image}`);
@@ -571,20 +802,43 @@ if (morphlingBanner) {
 
 const morphlingAwakenings = upcomingRelease?.awakenings || [];
 check(
-  morphlingAwakenings.length === 0,
-  `Morphling release must not list unconfirmed awakenings, found ${morphlingAwakenings.length}`,
+  morphlingAwakenings.length === Object.keys(EXPECTED_AWAKENING_HEROES).length,
+  `Morphling release must list both verified awakenings, found ${morphlingAwakenings.length}`,
 );
 check(
-  upcomingRelease?.stages?.awakeningTeaser === false,
-  'Morphling release must not tease unconfirmed awakenings',
+  upcomingRelease?.stages?.awakeningTeaser === true,
+  'Morphling release must set awakeningTeaser=true',
 );
-const upcomingReleaseText = JSON.stringify(upcomingRelease || {});
-for (const unconfirmedName of ['Zeus', 'Doomsday Envoy']) {
+for (const [id, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
+  const awakening = morphlingAwakenings.find((item) => item.heroSlug === id);
+  check(Boolean(awakening), `Morphling release missing awakening entry for ${id}`);
+  if (!awakening) continue;
+  check(awakening.id === id, `Morphling awakening id mismatch for ${id}: ${awakening.id}`);
+  const hero = heroes.find((item) => item.slug === id);
   check(
-    !upcomingReleaseText.includes(unconfirmedName),
-    `Morphling release must not mention unconfirmed awakening hero: ${unconfirmedName}`,
+    awakening.heroName === hero?.name,
+    `Morphling awakening heroName mismatch for ${id}: ${awakening.heroName}`,
   );
+  check(heroSlugs.has(id), `Morphling awakening links to missing hero: ${id}`);
+  check(
+    awakening.image === hero?.image,
+    `Morphling awakening image mismatch for ${id}: ${awakening.image}`,
+  );
+  if (awakening.image) {
+    check(await fileOk(awakening.image), `Morphling awakening image missing: ${awakening.image}`);
+  }
+  check(awakening.level === 25, `Morphling awakening level must be 25 for ${id}, found ${awakening.level}`);
+  validateLocalized(awakening.awakeningName, `releases/morphling.awakenings/${id}.awakeningName`);
+  check(
+    awakening.awakeningName?.vi === expected.vi && awakening.awakeningName?.en === expected.en,
+    `Morphling awakening name mismatch for ${id}`,
+  );
+  validateLocalized(awakening.note, `releases/morphling.awakenings/${id}.note`);
 }
+check(
+  !JSON.stringify(upcomingRelease || {}).includes('Zeus'),
+  'Morphling release must not mention Zeus Awakening (not confirmed)',
+);
 for (const key of ['balanceChanges', 'updates', 'events', 'bugFixes']) {
   check(
     Array.isArray(upcomingRelease?.[key]) && upcomingRelease[key].length === 0,
@@ -597,7 +851,7 @@ check(Boolean(domeBanner), 'Dome release is missing heroBanner');
 if (domeBanner) {
   check(domeBanner.heroSlug === 'dome', `Dome banner heroSlug mismatch: ${domeBanner.heroSlug}`);
   check(domeBanner.heroName === 'Dome', `Dome banner heroName mismatch: ${domeBanner.heroName}`);
-  check(domeBanner.image === 'images/heroes/dome.jpg', `Dome banner image mismatch: ${domeBanner.image}`);
+  check(domeBanner.image === RELEASE_BANNER_IMAGES.dome, `Dome banner image mismatch: ${domeBanner.image}`);
   check(await fileOk(domeBanner.image), `Dome banner image missing: ${domeBanner.image}`);
   check(domeBanner.badge === 'LIVE', `Dome banner badge must be LIVE: ${domeBanner.badge}`);
   check(
@@ -718,6 +972,28 @@ for (const release of releases) {
   }
 }
 
+// ---- Official 16:9 release banners ----------------------------------------
+for (const [slug, image] of Object.entries(RELEASE_BANNER_IMAGES)) {
+  const release = releases.find((item) => item.slug === slug);
+  check(
+    release?.heroBanner?.image === image,
+    `release ${slug} must use official 16:9 banner ${image}`,
+  );
+  check(await fileOk(image), `official release banner missing: ${image}`);
+  const size = await jpegDimensions(image);
+  check(Boolean(size), `official release banner is not a readable JPG: ${image}`);
+  if (size) {
+    check(
+      size.width >= 1600 && Math.abs(size.width / size.height - 16 / 9) < 0.02,
+      `official release banner must be 16:9 JPG: ${image} (${size.width}x${size.height})`,
+    );
+  }
+}
+check(
+  releases.every((release) => String(release.heroBanner?.image || '').startsWith('images/releases/')),
+  'every release hero banner must use an official banner under images/releases/',
+);
+
 // ---- Equipment cutoff -----------------------------------------------------
 const uniqueSlugs = equipment.filter((item) => item.category === 'unique').map((item) => item.slug);
 const commonSlugs = equipment.filter((item) => item.category === 'common').map((item) => item.slug);
@@ -826,15 +1102,15 @@ const codes = Array.isArray(codesFile.codes) ? codesFile.codes : [];
 const expectedGuideSlugs = Object.values(EXPECTED_GUIDES).flat();
 
 check(Array.isArray(guidesFile.guides), 'guides.json must expose a guides array');
-check(guides.length === 8, `expected 8 guides, found ${guides.length}`);
+check(guides.length === 9, `expected 9 guides, found ${guides.length}`);
 check(guidesFile.meta?.guideCount === guides.length, 'guides.json meta.guideCount is stale');
 check(
   Array.isArray(guidesFile.meta?.categories) &&
-    guidesFile.meta.categories.length === 3 &&
-    Object.keys(EXPECTED_GUIDES).every((id) =>
+    guidesFile.meta.categories.length === EXPECTED_GUIDE_CATEGORIES.length &&
+    EXPECTED_GUIDE_CATEGORIES.every((id) =>
       guidesFile.meta.categories.some((category) => category.id === id),
     ),
-  'guides.json meta.categories must list newbie, modes and achievements',
+  'guides.json meta.categories must list newbie, modes, achievements and progression',
 );
 for (const category of guidesFile.meta?.categories ?? []) {
   check(Object.keys(EXPECTED_GUIDES).includes(category.id), `guides.meta.category: unexpected id ${category.id}`);
@@ -861,10 +1137,36 @@ for (const guide of guides) {
   } else {
     check(!guide.notionBlockId, `${label}: unexpected notionBlockId`);
   }
+  if (guide.meta !== undefined) {
+    validateLocalized(guide.meta?.credit, `${label}.meta.credit`);
+    validateLocalized(guide.meta?.patch, `${label}.meta.patch`);
+    validateLocalized(guide.meta?.audience, `${label}.meta.audience`);
+  }
+  if (guide.slug === F2P_GUIDE_SLUG) {
+    check(guide.category === 'progression', `${label}: must be in the progression category`);
+    check(Boolean(guide.meta), `${label}: metadata badges are required`);
+    check(
+      guide.meta?.credit?.vi === 'Tác giả: Nguyễn Tuấn Phong' &&
+        guide.meta?.credit?.en === 'Author: Nguyen Tuan Phong',
+      `${label}: author credit badge mismatch`,
+    );
+    check(
+      guide.meta?.patch?.vi === 'Patch 12/2026 · Patch Dome (O2)' &&
+        guide.meta?.patch?.en === 'Patch 12/2026 · Patch Dome (O2)',
+      `${label}: patch badge mismatch`,
+    );
+    check(
+      guide.meta?.audience?.vi === 'F2P & Thẻ Tháng' &&
+        guide.meta?.audience?.en === 'F2P & Monthly Pass',
+      `${label}: audience badge mismatch`,
+    );
+  }
   check(Array.isArray(guide.sections) && guide.sections.length > 0, `${label}: must have sections`);
 
   const seenSectionIds = new Set();
   let hasBossRoster = false;
+  let hasHeroChips = false;
+  const heroChipSlugs = [];
   for (const section of guide.sections ?? []) {
     const sLabel = `${label}#${section?.id || '?'}`;
     check(typeof section?.id === 'string' && /^[a-z0-9-]+$/.test(section.id), `${sLabel}: invalid section id`);
@@ -904,6 +1206,22 @@ for (const guide of guides) {
           validateLocalized(item?.title, `${bLabel}.items[${i}].title`);
           validateLocalized(item?.text, `${bLabel}.items[${i}].text`);
         }
+      } else if (block.kind === 'hero-chips') {
+        if (block.label !== undefined) validateLocalized(block.label, `${bLabel}.label`);
+        check(Array.isArray(block.items) && block.items.length > 0, `${bLabel}: items required`);
+        hasHeroChips = true;
+        for (const [i, item] of (block.items ?? []).entries()) {
+          check(
+            typeof item?.name === 'string' && item.name.trim().length > 0,
+            `${bLabel}.items[${i}]: hero name required`,
+          );
+          check(!VI_DIACRITIC_RE.test(item?.name || ''), `${bLabel}.items[${i}]: hero name must stay English`);
+          check(
+            typeof item?.slug === 'string' && heroSlugs.has(item.slug),
+            `${bLabel}.items[${i}]: unknown hero slug ${item?.slug}`,
+          );
+          heroChipSlugs.push(item?.slug);
+        }
       } else if (block.kind === 'boss-roster') {
         hasBossRoster = true;
       } else {
@@ -917,6 +1235,15 @@ for (const guide of guides) {
     check(bosses.length === 12, 'guides/eternal-dream: bosses.json must expose 12 bosses');
   } else {
     check(!hasBossRoster, `${label}: boss-roster block is only allowed in eternal-dream`);
+  }
+  if (guide.slug === F2P_GUIDE_SLUG) {
+    check(hasHeroChips && heroChipSlugs.length >= 4, `${label}: must render clickable hero-chips`);
+    check(
+      ['bone-archer', 'crimson-mars', 'medusa', 'beast-king', 'dome', 'little'].every((slug) =>
+        heroChipSlugs.includes(slug),
+      ),
+      `${label}: hero-chips must include the F2P core heroes`,
+    );
   }
 }
 check(
@@ -999,5 +1326,7 @@ console.log(
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
-    `no Divine Staff data; ${guides.length} bilingual guides (3 categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
+    `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
+    `${awakeningHeroes.length} verified Morphling-patch awakenings; 2 official 16:9 JPG release banners; ` +
+    `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
 );

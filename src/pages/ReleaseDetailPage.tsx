@@ -463,35 +463,21 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                 <div className="mt-4 space-y-4">
                   <div
                     data-testid="release-banner-frame"
-                    className="relative aspect-[16/9] overflow-hidden rounded-xl border border-amber/50 bg-[#20140b] shadow-[0_12px_28px_-20px_rgba(58,38,22,0.65)]"
+                    className="relative aspect-video overflow-hidden rounded-xl border border-amber/50 bg-[#20140b] shadow-[0_12px_28px_-20px_rgba(58,38,22,0.65)]"
                   >
-                    <span
-                      className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-95 blur-md"
-                      style={{
-                        backgroundImage: `url("${assetUrl(banner.image)}")`,
-                        backgroundPosition: 'center 18%',
-                      }}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(21,13,7,0.82)_0%,rgba(21,13,7,0.6)_38%,rgba(21,13,7,0.16)_66%,rgba(21,13,7,0)_100%)]"
-                      aria-hidden="true"
-                    />
-                    <span
-                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(21,13,7,0.86)_0%,rgba(21,13,7,0.22)_44%,rgba(21,13,7,0)_72%)]"
-                      aria-hidden="true"
-                    />
                     {heroExists && bannerHeroSlug ? (
                       <Link
                         to={`/heroes/${bannerHeroSlug}`}
                         aria-label={heroLinkLabel}
-                        className="absolute inset-0 z-[1]"
+                        className="block h-full w-full"
                       >
                         <img
                           data-testid="release-hero-banner"
                           src={assetUrl(banner.image)}
                           alt={banner.heroName}
-                          className="absolute bottom-0 right-0 h-full w-auto max-w-[62%] object-contain drop-shadow-[0_12px_26px_rgba(0,0,0,0.55)]"
+                          width={1672}
+                          height={941}
+                          className="h-full w-full object-cover"
                           loading="eager"
                           decoding="async"
                         />
@@ -501,7 +487,9 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                         data-testid="release-hero-banner"
                         src={assetUrl(banner.image)}
                         alt={banner.heroName}
-                        className="absolute bottom-0 right-0 h-full w-auto max-w-[62%] object-contain drop-shadow-[0_12px_26px_rgba(0,0,0,0.55)]"
+                        width={1672}
+                        height={941}
+                        className="h-full w-full object-cover"
                         loading="eager"
                         decoding="async"
                       />
@@ -509,7 +497,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                     <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-wrap items-center gap-2 sm:left-4 sm:top-4">
                       <span
                         className={cx(
-                          'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] shadow-[0_2px_8px_rgba(0,0,0,0.35)]',
+                          'inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] shadow-[0_2px_8px_rgba(0,0,0,0.25)]',
                           live ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
                         )}
                       >
@@ -522,22 +510,25 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                         />
                         {banner.badge || (live ? t.releases.statusLive : t.releases.statusUpcoming)}
                       </span>
-                      <span className="rounded-md border border-ivory/25 bg-[#1d1209]/65 px-2.5 py-1 text-[11px] font-semibold text-ivory backdrop-blur">
+                      <span className="rounded-md border border-ivory/25 bg-[#1d1209]/70 px-2.5 py-1 text-[11px] font-semibold text-ivory backdrop-blur-sm">
                         {t.releases.limitedSummon}
                       </span>
                     </div>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 max-w-[72%] p-3.5 sm:max-w-[62%] sm:p-5">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-amber">
+                  </div>
+
+                  <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a5214]">
                         {t.releases.summonWindow}
                       </p>
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-ivory">
+                      <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-inksoft">
                         <IconClock size={14} className="shrink-0 text-amber" />
                         {releaseText(banner.window, lang)}
                       </p>
-                      <h3 className="mt-1.5 text-[26px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] sm:text-[34px]">
-                        {banner.heroName}
-                      </h3>
                     </div>
+                    <h3 className="text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
+                      {banner.heroName}
+                    </h3>
                   </div>
 
                   <p className="text-[13.5px] leading-relaxed text-inksoft">
@@ -608,7 +599,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                           <div className="mt-2.5 flex items-center gap-2.5">
                             <span className="h-[54px] w-[34px] shrink-0 overflow-hidden rounded-md border border-amber/70 bg-[#2a1a0e]">
                               <img
-                                src={assetUrl(banner.image)}
+                                src={assetUrl(bannerHero?.image ?? banner.image)}
                                 alt={banner.heroName}
                                 className="h-full w-full object-cover"
                                 loading="lazy"
@@ -730,11 +721,23 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                             </span>
                           )}
                           <div className="min-w-0 flex-1">
-                            <h4 className="text-[14px] font-extrabold text-ink">
-                              {awakening.heroName}
-                            </h4>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                              <h4 className="text-[14px] font-extrabold text-ink">
+                                {awakening.heroName}
+                              </h4>
+                              {awakening.level !== undefined && (
+                                <span className="inline-flex items-center rounded-md border border-amber/55 bg-amberwash/75 px-1.5 py-0.5 text-[10px] font-extrabold text-[#8a5214]">
+                                  Lv.{awakening.level}
+                                </span>
+                              )}
+                            </div>
+                            {awakening.awakeningName && (
+                              <p className="mt-1 text-[13px] font-extrabold leading-snug text-[#8a5214]">
+                                {releaseText(awakening.awakeningName, lang)}
+                              </p>
+                            )}
                             {awakening.note && (
-                              <p className="mt-1 text-[12.5px] font-bold text-[#8a5214]">
+                              <p className="mt-1 text-[12px] leading-relaxed text-inksoft">
                                 {releaseText(awakening.note, lang)}
                               </p>
                             )}

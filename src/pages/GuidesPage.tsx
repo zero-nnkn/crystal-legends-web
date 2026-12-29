@@ -34,6 +34,11 @@ function blockSearchText(block: GuideBlock): string {
       return block.items
         .map((item) => `${localizedPair(item.title.vi, item.title.en)} ${localizedPair(item.text.vi, item.text.en)}`)
         .join(' ');
+    case 'hero-chips':
+      return [
+        block.label ? localizedPair(block.label.vi, block.label.en) : '',
+        block.items.map((item) => `${item.name} ${item.slug}`).join(' '),
+      ].join(' ');
     case 'boss-roster':
       return 'eternal dream boss roster';
   }
@@ -82,6 +87,7 @@ export function GuidesPage() {
     newbie: t.guides.tabNewbie,
     modes: t.guides.tabModes,
     achievements: t.guides.tabAchievements,
+    progression: t.guides.tabProgression,
   };
   const filterTabs: Array<{ id: GuideCategoryId | 'all'; label: string }> = [
     { id: 'all', label: t.guides.all },

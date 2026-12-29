@@ -7,6 +7,7 @@ import {
   IconBook,
   IconCalendar,
   IconChevronDown,
+  IconClock,
   IconCheck,
   IconHome,
   IconMenu,
@@ -21,7 +22,7 @@ const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierHeroes' | 'tierGear' | 'guides' | 'codes';
+  key: 'home' | 'heroes' | 'gear' | 'releases' | 'schedule' | 'tierHeroes' | 'tierGear' | 'guides' | 'codes';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
   titleKey?: 'tierHeroesLong' | 'tierGearLong';
@@ -43,7 +44,10 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     labelKey: 'groupTimeline',
-    items: [{ to: '/releases', key: 'releases', icon: IconCalendar }],
+    items: [
+      { to: '/releases', key: 'releases', icon: IconCalendar },
+      { to: '/schedule', key: 'schedule', icon: IconClock },
+    ],
   },
   {
     labelKey: 'groupTierLists',

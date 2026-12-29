@@ -46,6 +46,24 @@ export interface BaseStats {
 
 export type BaseStatKey = keyof BaseStats;
 
+export type AwakeningStatKey =
+  | 'strength'
+  | 'agility'
+  | 'intelligence'
+  | 'hp'
+  | 'physicalAttack'
+  | 'magicPower';
+
+export interface HeroAwakening {
+  name: LocalizedText;
+  level: number;
+  upcoming?: boolean;
+  /** YYYY-MM-DD date when the awakening arrives (e.g. Morphling release). */
+  releaseDate?: string;
+  stats: Partial<Record<AwakeningStatKey, number>>;
+  effects: LocalizedText[];
+}
+
 export interface Hero {
   id: string;
   slug: string;
@@ -59,7 +77,7 @@ export interface Hero {
   upcoming?: boolean;
   tags: string[];
   skills: Skill[];
-  awakening: DetailNode[] | null;
+  awakening: HeroAwakening | null;
   baseStats: BaseStats;
   /** First limited-window start date (YYYY-MM-DD), when the hero is in the schedule. */
   startDate?: string | null;
@@ -177,6 +195,8 @@ export interface ReleaseAwakening {
   heroSlug?: string;
   heroName: string;
   image?: string;
+  awakeningName?: ReleaseText;
+  level?: number;
   note?: ReleaseText;
 }
 
@@ -243,11 +263,14 @@ export interface ReleasesFile {
   releases: ReleaseEntry[];
 }
 
+export type GlobalScheduleStatus = 'in' | 'upcoming';
+
 export interface ScheduleEntry {
   id: string;
   slug: string;
   name: string;
   attribute: AttributeKey;
+  /** Raw Notion banner dates (never rendered as Global dates). */
   limitedStart: string;
   limitedEnd: string;
   days: number | null;
@@ -257,12 +280,27 @@ export interface ScheduleEntry {
   note: string;
   icon: string;
   heroSlug: string | null;
+  /** 1 = earliest Global limited hero (Brewmaster) ... 39 = latest (Morphling). */
+  globalOrder: number;
+  /** Estimated/known Global banner window (ISO dates); raw CN dates are never shown. */
+  globalStart: string;
+  globalEnd: string;
+  globalStartConfirmed: boolean;
+  globalEndConfirmed: boolean;
+  /** Global Soul Chest III status as of the current patch (Dome, Dec 2026). */
+  globalChest3Status: GlobalScheduleStatus;
+  /** Confirmed date (Beast King) or estimated +6 months date for upcoming heroes. */
+  globalChest3Date: string;
+  globalChest3DateConfirmed: boolean;
 }
 
 export interface ScheduleFile {
   meta: DataMeta & {
     upcoming: number;
     inChest: number;
+    globalAsOf?: string;
+    globalLastEntered?: string;
+    globalLastEnteredDate?: string;
   };
   entries: ScheduleEntry[];
 }
@@ -332,7 +370,7 @@ export type LocalizedText = Record<Lang, string>;
 
 // ---- Guides hub & giftcodes ------------------------------------------------
 
-export type GuideCategoryId = 'newbie' | 'modes' | 'achievements';
+export type GuideCategoryId = 'newbie' | 'modes' | 'achievements' | 'progression';
 
 export type GuideBlock =
   | { kind: 'paragraph'; text: LocalizedText }
@@ -357,6 +395,11 @@ export type GuideBlock =
       kind: 'steps';
       items: Array<{ title: LocalizedText; text: LocalizedText }>;
     }
+  | {
+      kind: 'hero-chips';
+      label?: LocalizedText;
+      items: Array<{ name: string; slug: string }>;
+    }
   | { kind: 'boss-roster' };
 
 export interface GuideSection {
@@ -365,12 +408,22 @@ export interface GuideSection {
   blocks: GuideBlock[];
 }
 
+export interface GuideMeta {
+  /** Author / credit badge, e.g. "Nguyễn Tuấn Phong (2 năm · ~20 server)". */
+  credit: LocalizedText;
+  /** Content patch stamp, e.g. "12/2026 · Patch Dome (O2)". */
+  patch: LocalizedText;
+  /** Target audience, e.g. "F2P & Monthly Pass". */
+  audience: LocalizedText;
+}
+
 export interface Guide {
   slug: string;
   category: GuideCategoryId;
   title: LocalizedText;
   summary: LocalizedText;
   notionBlockId?: string;
+  meta?: GuideMeta;
   sections: GuideSection[];
 }
 

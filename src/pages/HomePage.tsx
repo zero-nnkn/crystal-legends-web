@@ -305,86 +305,97 @@ export function HomePage() {
               data-release-id={upcomingRelease.id}
               data-release-status={upcomingRelease.status}
             >
-              <div className="flex gap-3.5 p-3.5 sm:gap-4 sm:p-4">
-                {upcomingRelease.heroBanner && (
-                  <div className="relative h-[164px] w-[102px] shrink-0 overflow-hidden rounded-lg border border-amber/50 bg-[#20140b] shadow-[0_8px_18px_-12px_rgba(58,38,22,0.7)] sm:h-[188px] sm:w-[118px]">
-                    <img
-                      data-testid="home-upcoming-image"
-                      src={assetUrl(upcomingRelease.heroBanner.image)}
-                      alt={upcomingRelease.heroBanner.heroName}
-                      className="h-full w-full object-cover"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </div>
-                )}
-                <div className="flex min-w-0 flex-1 flex-col">
-                  <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-teal px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-ivory">
-                    <span className="h-1.5 w-1.5 rounded-full bg-ivory" aria-hidden="true" />
-                    {t.releases.upcoming}
-                  </span>
-                  <h2 className="mt-1.5 text-[18px] font-extrabold leading-tight tracking-tight text-ink sm:text-[20px]">
-                    {releaseText(upcomingRelease.title, lang)}
-                  </h2>
-                  {upcomingRelease.heroBanner && (
-                    <>
-                      <p className="mt-1 flex items-start gap-1 text-[11.5px] font-semibold leading-snug text-tealdeep">
-                        <IconCalendar size={12} className="mt-0.5 shrink-0 text-amber" />
-                        <span>{releaseText(upcomingRelease.heroBanner.window, lang)}</span>
-                      </p>
-                      <p className="mt-2 text-[12px] leading-relaxed text-inksoft">
-                        {releaseText(upcomingRelease.heroBanner.summary, lang)}
-                      </p>
-                    </>
-                  )}
-                  <span className="btn btn-teal mt-3 w-full justify-center text-[12px] sm:mt-auto sm:w-fit">
-                    {t.common.viewDetails}
-                    <IconArrowRight size={13} />
-                  </span>
+              {upcomingRelease.heroBanner && (
+                <div
+                  data-testid="home-upcoming-banner"
+                  className="aspect-video w-full overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
+                >
+                  <img
+                    data-testid="home-upcoming-image"
+                    src={assetUrl(upcomingRelease.heroBanner.image)}
+                    alt={upcomingRelease.heroBanner.heroName}
+                    width={1672}
+                    height={941}
+                    className="h-full w-full object-cover"
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
+              )}
+              <div className="flex min-w-0 flex-col p-3.5 sm:p-4">
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-teal px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-ivory">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ivory" aria-hidden="true" />
+                  {t.releases.upcoming}
+                </span>
+                <h2 className="mt-1.5 text-[18px] font-extrabold leading-tight tracking-tight text-ink sm:text-[20px]">
+                  {releaseText(upcomingRelease.title, lang)}
+                </h2>
+                {upcomingRelease.heroBanner && (
+                  <>
+                    <p className="mt-1 flex items-start gap-1 text-[11.5px] font-semibold leading-snug text-tealdeep">
+                      <IconCalendar size={12} className="mt-0.5 shrink-0 text-amber" />
+                      <span>{releaseText(upcomingRelease.heroBanner.window, lang)}</span>
+                    </p>
+                    <p className="mt-2 text-[12px] leading-relaxed text-inksoft">
+                      {releaseText(upcomingRelease.heroBanner.summary, lang)}
+                    </p>
+                  </>
+                )}
+                <span className="btn btn-teal mt-3 w-full justify-center text-[12px] sm:w-fit">
+                  {t.common.viewDetails}
+                  <IconArrowRight size={13} />
+                </span>
               </div>
             </Link>
           )}
           {latestRelease && (
             <Link
               to={`/releases/${latestRelease.slug}`}
-              className="panel group mt-3 flex items-center gap-3 p-3 transition-colors hover:border-teal/55 hover:bg-paper sm:p-3.5"
+              className="panel group mt-3 block overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
               data-testid="home-latest-release"
               data-release-id={latestRelease.id}
               data-release-status={latestRelease.status}
             >
               {latestRelease.heroBanner && (
-                <span className="h-[72px] w-[46px] shrink-0 overflow-hidden rounded-md border border-amber/65 bg-[#2a1a0e]">
+                <div
+                  data-testid="home-latest-banner"
+                  className="aspect-video w-full overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
+                >
                   <img
+                    data-testid="home-latest-image"
                     src={assetUrl(latestRelease.heroBanner.image)}
                     alt={latestRelease.heroBanner.heroName}
+                    width={1670}
+                    height={942}
                     className="h-full w-full object-cover"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
                   />
-                </span>
+                </div>
               )}
-              <div className="min-w-0 flex-1">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-amber px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-[#2b1a0e]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2b1a0e]" aria-hidden="true" />
-                  {t.releases.live}
+              <div className="flex min-w-0 items-center gap-3 p-3.5 sm:p-4">
+                <div className="min-w-0 flex-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-amber px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-[#2b1a0e]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2b1a0e]" aria-hidden="true" />
+                    {t.releases.live}
+                  </span>
+                  <h3 className="mt-1 break-words text-[14px] font-extrabold leading-tight text-ink sm:text-[15px]">
+                    {releaseText(latestRelease.title, lang)}
+                  </h3>
+                  {latestRelease.heroBanner && (
+                    <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-muted">
+                      <IconCalendar size={11} className="shrink-0 text-amber" />
+                      {releaseText(latestRelease.heroBanner.window, lang)}
+                    </p>
+                  )}
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/50 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep"
+                >
+                  <IconArrowRight size={15} />
                 </span>
-                <h3 className="mt-1 truncate text-[14px] font-extrabold leading-tight text-ink">
-                  {releaseText(latestRelease.title, lang)}
-                </h3>
-                {latestRelease.heroBanner && (
-                  <p className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-muted">
-                    <IconCalendar size={11} className="text-amber" />
-                    {releaseText(latestRelease.heroBanner.window, lang)}
-                  </p>
-                )}
               </div>
-              <span
-                aria-hidden="true"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/50 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep"
-              >
-                <IconArrowRight size={15} />
-              </span>
             </Link>
           )}
         </div>

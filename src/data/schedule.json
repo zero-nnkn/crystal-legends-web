@@ -8,8 +8,8 @@
     "collectionId": "44119b6f-d193-81ff-a93c-000ba8a94608",
     "viewId": "44119b6f-d193-8146-b251-000cfe27ac57",
     "count": 39,
-    "upcoming": 0,
-    "inChest": 39,
+    "upcoming": 11,
+    "inChest": 28,
     "rawCount": 56,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
@@ -19,7 +19,10 @@
       "upcomingHeroes": [
         "morphling"
       ],
-      "upcomingAwakening": [],
+      "upcomingAwakening": [
+        "doomsday-envoy",
+        "little"
+      ],
       "equipmentCutoff": "dagon",
       "uniqueGear": 7,
       "commonGear": 5,
@@ -27,7 +30,10 @@
       "removedPostDagonItems": 6,
       "unreleasedCommonGear": 3,
       "removedUnreleasedHeroes": 4
-    }
+    },
+    "globalAsOf": "2026-12-29",
+    "globalLastEntered": "beast-king",
+    "globalLastEnteredDate": "2026-12-14"
   },
   "entries": [
     {
@@ -43,7 +49,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g19.png",
-      "heroSlug": "dome"
+      "heroSlug": "dome",
+      "globalOrder": 38,
+      "globalStart": "2026-12-15",
+      "globalEnd": "2027-01-03",
+      "globalStartConfirmed": true,
+      "globalEndConfirmed": true,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-07-03",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81e5-8dde-da1321b24259",
@@ -58,7 +72,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g18.png",
-      "heroSlug": "morphling"
+      "heroSlug": "morphling",
+      "globalOrder": 39,
+      "globalStart": "2027-01-05",
+      "globalEnd": "2027-01-25",
+      "globalStartConfirmed": true,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-07-25",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8107-90ba-d38a5db481b9",
@@ -73,7 +95,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g20.png",
-      "heroSlug": "serpent"
+      "heroSlug": "serpent",
+      "globalOrder": 37,
+      "globalStart": "2026-11-26",
+      "globalEnd": "2026-12-14",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-06-14",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81a1-891e-fd371ac8bc59",
@@ -88,7 +118,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g21.png",
-      "heroSlug": "chaos-knight"
+      "heroSlug": "chaos-knight",
+      "globalOrder": 36,
+      "globalStart": "2026-11-07",
+      "globalEnd": "2026-11-25",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-05-25",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-811a-b094-ef66c9d34d7d",
@@ -103,7 +141,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 21 ngày, tính theo ngày là 20",
       "icon": "g22.png",
-      "heroSlug": "explosive-expert"
+      "heroSlug": "explosive-expert",
+      "globalOrder": 35,
+      "globalStart": "2026-10-17",
+      "globalEnd": "2026-11-06",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-05-06",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8158-9fdf-e5364fcb6a00",
@@ -118,7 +164,15 @@
       "soulChest3PredictedDate": "",
       "note": "Tướng kỷ niệm",
       "icon": "g23.png",
-      "heroSlug": "mammoth"
+      "heroSlug": "mammoth",
+      "globalOrder": 34,
+      "globalStart": "2026-09-28",
+      "globalEnd": "2026-10-16",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-04-16",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81f3-8b62-ec2acaff729b",
@@ -133,7 +187,15 @@
       "soulChest3PredictedDate": "",
       "note": "Tướng kỷ niệm. App ghi 21 ngày, tính theo ngày là 19",
       "icon": "g24.png",
-      "heroSlug": "frost-dragon"
+      "heroSlug": "frost-dragon",
+      "globalOrder": 33,
+      "globalStart": "2026-09-07",
+      "globalEnd": "2026-09-27",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-03-27",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-815c-87ba-c29f315334f4",
@@ -148,7 +210,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 21 ngày, tính theo ngày là 20",
       "icon": "g25.png",
-      "heroSlug": "alchemist"
+      "heroSlug": "alchemist",
+      "globalOrder": 32,
+      "globalStart": "2026-08-17",
+      "globalEnd": "2026-09-06",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-03-06",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8170-b5a4-e67f3698452b",
@@ -163,7 +233,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g26.png",
-      "heroSlug": "gemini"
+      "heroSlug": "gemini",
+      "globalOrder": 31,
+      "globalStart": "2026-07-29",
+      "globalEnd": "2026-08-16",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-02-16",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8120-830e-ec156787fbdd",
@@ -178,7 +256,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g27.png",
-      "heroSlug": "sanguine"
+      "heroSlug": "sanguine",
+      "globalOrder": 30,
+      "globalStart": "2026-07-10",
+      "globalEnd": "2026-07-28",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-01-28",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8194-a0a2-ebff7030107e",
@@ -193,7 +279,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g28.png",
-      "heroSlug": "bugsy"
+      "heroSlug": "bugsy",
+      "globalOrder": 29,
+      "globalStart": "2026-06-20",
+      "globalEnd": "2026-07-09",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "upcoming",
+      "globalChest3Date": "2027-01-09",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8177-ae9e-cbcb54b8fcd5",
@@ -208,7 +302,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 20 ngày, tính theo ngày là 19",
       "icon": "g29.png",
-      "heroSlug": "beast-king"
+      "heroSlug": "beast-king",
+      "globalOrder": 28,
+      "globalStart": "2026-05-31",
+      "globalEnd": "2026-06-19",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "2026-12-14",
+      "globalChest3DateConfirmed": true
     },
     {
       "id": "44119b6f-d193-81b1-a347-ebe54838f4cc",
@@ -223,7 +325,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 20 ngày, tính theo ngày là 16",
       "icon": "g30.png",
-      "heroSlug": "storm-spirit"
+      "heroSlug": "storm-spirit",
+      "globalOrder": 27,
+      "globalStart": "2026-05-11",
+      "globalEnd": "2026-05-30",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-819c-a757-ecf79e0e0776",
@@ -238,7 +348,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 20 ngày, tính theo ngày là 19",
       "icon": "g31.png",
-      "heroSlug": "sand-lord"
+      "heroSlug": "sand-lord",
+      "globalOrder": 26,
+      "globalStart": "2026-04-21",
+      "globalEnd": "2026-05-10",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8143-a710-d6d04a0e95f9",
@@ -253,7 +371,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 29 ngày, tính theo ngày là 33",
       "icon": "g32.png",
-      "heroSlug": "enchanter"
+      "heroSlug": "enchanter",
+      "globalOrder": 25,
+      "globalStart": "2026-03-23",
+      "globalEnd": "2026-04-20",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81e5-a1b0-d55f4da7cfee",
@@ -268,7 +394,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 11 ngày, tính theo ngày là 12",
       "icon": "33_shangjin.png",
-      "heroSlug": "bounty-hunter"
+      "heroSlug": "bounty-hunter",
+      "globalOrder": 24,
+      "globalStart": "2026-03-12",
+      "globalEnd": "2026-03-22",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-814b-8a81-ff6103a2ef26",
@@ -283,7 +417,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 21 ngày, tính theo ngày là 19",
       "icon": "g34.png",
-      "heroSlug": "mecha-racoon"
+      "heroSlug": "mecha-racoon",
+      "globalOrder": 23,
+      "globalStart": "2026-02-19",
+      "globalEnd": "2026-03-11",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81e8-ba3a-c6c77b752c44",
@@ -298,7 +440,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g35.png",
-      "heroSlug": "fantasy-venerable"
+      "heroSlug": "fantasy-venerable",
+      "globalOrder": 22,
+      "globalStart": "2026-01-31",
+      "globalEnd": "2026-02-18",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8144-b751-dd0bbd721312",
@@ -313,7 +463,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g36.png",
-      "heroSlug": "timbernatic"
+      "heroSlug": "timbernatic",
+      "globalOrder": 21,
+      "globalStart": "2026-01-12",
+      "globalEnd": "2026-01-30",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8183-a51c-f42808941446",
@@ -328,7 +486,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g37.png",
-      "heroSlug": "minotaur"
+      "heroSlug": "minotaur",
+      "globalOrder": 20,
+      "globalStart": "2025-12-24",
+      "globalEnd": "2026-01-11",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-816e-a321-d15fbcee9485",
@@ -343,7 +509,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g38.png",
-      "heroSlug": "dark-savant"
+      "heroSlug": "dark-savant",
+      "globalOrder": 19,
+      "globalStart": "2025-11-28",
+      "globalEnd": "2025-12-23",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8198-9144-f32e0d8399d3",
@@ -358,7 +532,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g39.png",
-      "heroSlug": "jammer"
+      "heroSlug": "jammer",
+      "globalOrder": 18,
+      "globalStart": "2025-11-09",
+      "globalEnd": "2025-11-27",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8183-afe9-dc5f1a20437d",
@@ -373,7 +555,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g40.png",
-      "heroSlug": "grim"
+      "heroSlug": "grim",
+      "globalOrder": 17,
+      "globalStart": "2025-10-21",
+      "globalEnd": "2025-11-08",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8195-aca8-eee33812bd43",
@@ -388,7 +578,15 @@
       "soulChest3PredictedDate": "",
       "note": "Tướng kỷ niệm",
       "icon": "g41.png",
-      "heroSlug": "spectre"
+      "heroSlug": "spectre",
+      "globalOrder": 16,
+      "globalStart": "2025-10-02",
+      "globalEnd": "2025-10-20",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81bb-9744-e0b7458a129f",
@@ -403,7 +601,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g42.png",
-      "heroSlug": "night-overlord"
+      "heroSlug": "night-overlord",
+      "globalOrder": 15,
+      "globalStart": "2025-09-13",
+      "globalEnd": "2025-10-01",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8146-b006-e06242b648f2",
@@ -418,7 +624,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g43.png",
-      "heroSlug": "branco-bull"
+      "heroSlug": "branco-bull",
+      "globalOrder": 14,
+      "globalStart": "2025-08-25",
+      "globalEnd": "2025-09-12",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8171-81dd-cdd6c8a97785",
@@ -433,7 +647,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g44.png",
-      "heroSlug": "frost-spirit"
+      "heroSlug": "frost-spirit",
+      "globalOrder": 13,
+      "globalStart": "2025-08-06",
+      "globalEnd": "2025-08-24",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8108-add8-f6e9dcb90c9f",
@@ -448,7 +670,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g45.png",
-      "heroSlug": "void-nemesis"
+      "heroSlug": "void-nemesis",
+      "globalOrder": 12,
+      "globalStart": "2025-07-11",
+      "globalEnd": "2025-08-05",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-811f-baad-f6c36622ebc7",
@@ -463,7 +693,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g46.png",
-      "heroSlug": "dragon-knight"
+      "heroSlug": "dragon-knight",
+      "globalOrder": 11,
+      "globalStart": "2025-06-22",
+      "globalEnd": "2025-07-10",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8136-9798-c343561ea87c",
@@ -478,7 +716,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 26 ngày, tính theo ngày là 19",
       "icon": "g47.png",
-      "heroSlug": "prophet"
+      "heroSlug": "prophet",
+      "globalOrder": 10,
+      "globalStart": "2025-05-27",
+      "globalEnd": "2025-06-21",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81f4-96be-c65d50ede268",
@@ -493,7 +739,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g48.png",
-      "heroSlug": "sorceress-dragon"
+      "heroSlug": "sorceress-dragon",
+      "globalOrder": 9,
+      "globalStart": "2025-05-01",
+      "globalEnd": "2025-05-26",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81a5-8416-da9a6f7cdd91",
@@ -508,7 +762,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g49.png",
-      "heroSlug": "ronin-blade"
+      "heroSlug": "ronin-blade",
+      "globalOrder": 8,
+      "globalStart": "2025-04-12",
+      "globalEnd": "2025-04-30",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81c1-b91d-c70852b3b216",
@@ -523,7 +785,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g50.png",
-      "heroSlug": "necromancer"
+      "heroSlug": "necromancer",
+      "globalOrder": 7,
+      "globalStart": "2025-03-24",
+      "globalEnd": "2025-04-11",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8181-8b5c-f0cf8ae1cb2b",
@@ -538,7 +808,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g51.png",
-      "heroSlug": "spirit-of-ashes"
+      "heroSlug": "spirit-of-ashes",
+      "globalOrder": 6,
+      "globalStart": "2025-03-04",
+      "globalEnd": "2025-03-23",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81f8-9876-e544b2505ae7",
@@ -553,7 +831,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g52.png",
-      "heroSlug": "divine-guard"
+      "heroSlug": "divine-guard",
+      "globalOrder": 5,
+      "globalStart": "2025-02-13",
+      "globalEnd": "2025-03-03",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8163-8484-ef0ad1ade093",
@@ -568,7 +854,15 @@
       "soulChest3PredictedDate": "",
       "note": "App ghi 18 ngày, tính theo ngày là 19",
       "icon": "g53.png",
-      "heroSlug": "gallant-assassin"
+      "heroSlug": "gallant-assassin",
+      "globalOrder": 4,
+      "globalStart": "2025-01-26",
+      "globalEnd": "2025-02-12",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-818a-b2b1-cdf231a9439f",
@@ -583,7 +877,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g54.png",
-      "heroSlug": "storm-mage"
+      "heroSlug": "storm-mage",
+      "globalOrder": 3,
+      "globalStart": "2025-01-11",
+      "globalEnd": "2025-01-25",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-8104-a2e7-f16c5d76a9e8",
@@ -598,7 +900,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g55.png",
-      "heroSlug": "soul-guard"
+      "heroSlug": "soul-guard",
+      "globalOrder": 2,
+      "globalStart": "2024-12-27",
+      "globalEnd": "2025-01-10",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     },
     {
       "id": "44119b6f-d193-81ef-808b-cb685867a884",
@@ -613,7 +923,15 @@
       "soulChest3PredictedDate": "",
       "note": "",
       "icon": "g56.png",
-      "heroSlug": "brewmaster"
+      "heroSlug": "brewmaster",
+      "globalOrder": 1,
+      "globalStart": "2024-12-06",
+      "globalEnd": "2024-12-26",
+      "globalStartConfirmed": false,
+      "globalEndConfirmed": false,
+      "globalChest3Status": "in",
+      "globalChest3Date": "",
+      "globalChest3DateConfirmed": false
     }
   ]
 }

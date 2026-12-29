@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { bosses, bossDisplayName, damageTypeLabel, guideBySlug } from '../lib/data';
+import { bosses, bossDisplayName, damageTypeLabel, getAttributeMeta, guideBySlug, heroesBySlug } from '../lib/data';
 import type { Guide, GuideBlock, GuideSection } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
 import {
   IconArrowLeft,
+  IconArrowRight,
   IconBook,
+  IconCrown,
   IconInfo,
   IconList,
   IconSearch,
   IconSparkles,
+  IconSwords,
 } from '../components/Icons';
 
 const DAMAGE_TONES: Record<string, string> = {
@@ -124,6 +127,54 @@ function BossRoster() {
             </div>
           </article>
         ))}
+      </div>
+    </div>
+  );
+}
+
+function HeroChips({ block }: { block: Extract<GuideBlock, { kind: 'hero-chips' }> }) {
+  const { t, lang } = useI18n();
+  return (
+    <div className="space-y-2" data-testid="guide-hero-chips">
+      <p className="flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted">
+        <IconSwords size={13} className="text-amber" />
+        {block.label?.[lang] ?? t.guides.heroChipsLabel}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {block.items.map((item) => {
+          const hero = heroesBySlug.get(item.slug);
+          return (
+            <Link
+              key={item.slug}
+              to={`/heroes/${item.slug}`}
+              data-testid="guide-hero-chip"
+              data-hero-slug={item.slug}
+              className="group inline-flex items-center gap-2 rounded-full border border-borderwarm/85 bg-paper/80 py-1 pl-1 pr-3 text-[12.5px] font-bold text-ink shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-teal/55 hover:bg-tealwash/40 hover:text-tealdeep"
+            >
+              {hero?.image && (
+                <span className="h-7 w-5 shrink-0 overflow-hidden rounded-full border border-amber/60 bg-[#2a1a0e]">
+                  <img
+                    src={assetUrl(hero.image)}
+                    alt=""
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+              )}
+              <span>{item.name}</span>
+              {hero && (
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.05em] text-amber">
+                  {getAttributeMeta(hero.attribute).short}
+                </span>
+              )}
+              <IconArrowRight
+                size={12}
+                className="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal"
+              />
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
@@ -265,6 +316,8 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
           ))}
         </ol>
       );
+    case 'hero-chips':
+      return <HeroChips block={block} />;
     case 'boss-roster':
       return <BossRoster />;
   }
@@ -368,6 +421,31 @@ function GuideArticle({ guide }: { guide: Guide }) {
         <p className="mt-2.5 max-w-[68ch] text-[14px] leading-relaxed text-muted">
           {guide.summary[lang]}
         </p>
+        {guide.meta && (
+          <div data-testid="guide-meta" className="mt-3 flex flex-wrap items-center gap-2">
+            <span
+              data-testid="guide-meta-credit"
+              className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash/60 px-2 py-1 text-[11px] font-semibold leading-tight text-[#8a5214]"
+            >
+              <IconBook size={12} className="shrink-0" />
+              {guide.meta.credit[lang]}
+            </span>
+            <span
+              data-testid="guide-meta-patch"
+              className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2 py-1 text-[11px] font-semibold leading-tight text-tealdeep"
+            >
+              <IconSparkles size={12} className="shrink-0" />
+              {guide.meta.patch[lang]}
+            </span>
+            <span
+              data-testid="guide-meta-audience"
+              className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream/70 px-2 py-1 text-[11px] font-semibold leading-tight text-inksoft"
+            >
+              <IconCrown size={12} className="shrink-0 text-amber" />
+              {guide.meta.audience[lang]}
+            </span>
+          </div>
+        )}
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_232px] lg:items-start">

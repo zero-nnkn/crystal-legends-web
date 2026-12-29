@@ -4,7 +4,7 @@
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
     "updatedAt": "2026-12-29T11:20:00.000Z",
-    "guideCount": 8,
+    "guideCount": 9,
     "categories": [
       {
         "id": "newbie",
@@ -25,6 +25,13 @@
         "label": {
           "vi": "Thành tựu",
           "en": "Achievements"
+        }
+      },
+      {
+        "id": "progression",
+        "label": {
+          "vi": "Kinh nghiệm & Lộ trình",
+          "en": "Progression & Tips"
         }
       }
     ]
@@ -2146,6 +2153,366 @@
               "text": {
                 "vi": "Ghi lại số lần Khe Nứt đã tham gia sau mỗi đợt và ưu tiên làm đủ 5 lần đầu tiên; phần còn lại chỉ cần kiên trì đều đặn qua các phiên bản.",
                 "en": "Log your Rift runs after each cycle and make sure you finish the first 5; the rest just needs steady participation across versions."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "f2p-lv1-80-roadmap",
+      "category": "progression",
+      "title": {
+        "vi": "Lộ trình F2P từ Lv.1 đến Lv.80",
+        "en": "F2P Lv.1–80 Progression Roadmap"
+      },
+      "summary": {
+        "vi": "Lộ trình tiết kiệm tài nguyên cho người chơi F2P và Thẻ Tháng: chọn tướng, dồn tài nguyên đúng chỗ, mốc 80/160 triệu hồi và con đường trang bị O2 đến Lv.80.",
+        "en": "A resource-efficient roadmap for F2P and Monthly Pass players: hero picks, where to invest, the 80/160 summon milestones and the O2 gear path to Lv.80."
+      },
+      "meta": {
+        "credit": {
+          "vi": "Tác giả: Nguyễn Tuấn Phong",
+          "en": "Author: Nguyen Tuan Phong"
+        },
+        "patch": {
+          "vi": "Patch 12/2026 · Patch Dome (O2)",
+          "en": "Patch 12/2026 · Patch Dome (O2)"
+        },
+        "audience": {
+          "vi": "F2P & Thẻ Tháng",
+          "en": "F2P & Monthly Pass"
+        }
+      },
+      "sections": [
+        {
+          "id": "early-game-lv-1-30",
+          "heading": {
+            "vi": "Giai đoạn đầu Lv.1–30",
+            "en": "Early game Lv.1–30"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Mục tiêu của 30 cấp đầu là mở khóa đủ hệ thống và dựng một đội hình lõi thật chắc, không phải sở hữu thật nhiều tướng. Chỉ nâng cấp 5 tướng chính và giữ mọi tài nguyên có thể quy đổi cho chủ lực.",
+                "en": "The goal of the first 30 levels is to unlock every system and build one solid core team, not to own as many heroes as possible. Level only your five main heroes and save every resource that can be converted into your carry."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Hoàn thành nhiệm vụ chính và nhiệm vụ hằng ngày trước khi đăng xuất; đây là nguồn kinh nghiệm và tài nguyên ổn định nhất cho người chơi F2P.",
+                  "en": "Finish the main quest and daily tasks before logging out; they are the most reliable source of experience and resources for F2P players."
+                },
+                {
+                  "vi": "Chốt 3 Anh hùng Ước Nguyện ngay khi mở Triệu Hồi Tân Thủ Định Hướng và dùng hết Phiếu Triệu Hồi Định Hướng trước khi hồ kết thúc.",
+                  "en": "Lock your 3 Wish Heroes as soon as Beginner Directed Summon opens and spend every Beginner Directed Summon Ticket before the pool closes."
+                },
+                {
+                  "vi": "Tích Đồng Hồ Cát Thời Gian và Vé Triệu Hồi cho đến khi có 80 lượt; chỉ đổi ở banner giới hạn có tướng bạn thật sự muốn nâng sao.",
+                  "en": "Stockpile Time Hourglasses and Summon Tickets until you can reach 80 pulls; only spend on a limited banner whose hero you truly plan to star up."
+                },
+                {
+                  "vi": "Nhận giftcode Global ở mục Giftcode mỗi khi có mã mới, đổi quà ngay trong game và không bỏ lỡ phần thưởng sự kiện tân thủ.",
+                  "en": "Claim new Global giftcodes from the Codes page, redeem them in game right away and never skip beginner event rewards."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Mốc 80 và 160 triệu hồi",
+                "en": "The 80 and 160 summon milestones"
+              },
+              "text": {
+                "vi": "Bảo hiểm 80 lần chắc chắn ra tướng 3★; nếu lần 3★ đó không phải tướng mới, lần 3★ kế tiếp chắc chắn là tướng mới (tệ nhất 160 lượt). Đừng rải vé sang nhiều banner khi chưa đủ 80 lượt.",
+                "en": "The 80-pull pity guarantees a 3★ hero; if that 3★ is not the new hero, the next 3★ is guaranteed to be the new hero (160 pulls worst case). Do not spread tickets across banners before you can reach 80 pulls."
+              }
+            }
+          ]
+        },
+        {
+          "id": "f2p-core-team",
+          "heading": {
+            "vi": "Đội hình lõi F2P",
+            "en": "F2P core team"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Một đội hình 5 tướng cân bằng gồm 1–2 tướng tuyến trước chịu đòn, 1–2 tướng sát thương chính và 1 tướng hỗ trợ/khống chế. Ưu tiên tướng dễ kiếm mảnh, dễ nâng sao và dùng được lâu dài thay vì chạy theo từng banner giới hạn.",
+                "en": "A balanced five-hero team has 1–2 front-line tanks, 1–2 main damage dealers and 1 support/control hero. Prioritise heroes with accessible shards, easy star-ups and long-term value instead of chasing every limited banner."
+              }
+            },
+            {
+              "kind": "hero-chips",
+              "label": {
+                "vi": "Tướng F2P nên ưu tiên",
+                "en": "F2P heroes to prioritise"
+              },
+              "items": [
+                {
+                  "name": "Bone Archer",
+                  "slug": "bone-archer"
+                },
+                {
+                  "name": "Crimson Mars",
+                  "slug": "crimson-mars"
+                },
+                {
+                  "name": "Medusa",
+                  "slug": "medusa"
+                },
+                {
+                  "name": "Beast King",
+                  "slug": "beast-king"
+                },
+                {
+                  "name": "Dome",
+                  "slug": "dome"
+                },
+                {
+                  "name": "Little",
+                  "slug": "little"
+                }
+              ]
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Bone Archer (Mẫn, tuyến sau): sát thương đơn mục tiêu ổn định, dễ dùng từ sớm và là lựa chọn xuyên suốt lộ trình.",
+                  "en": "Bone Archer (Agility, back line): steady single-target damage, easy to field early and useful throughout the roadmap."
+                },
+                {
+                  "vi": "Crimson Mars (Lực, tuyến trước): tuyến trước chắc khỏe cho cả PvP lẫn Eternal Dream, giúp đội hình chịu đòn tốt hơn.",
+                  "en": "Crimson Mars (Strength, front line): a sturdy front-liner for both PvP and Eternal Dream who keeps the team alive."
+                },
+                {
+                  "vi": "Medusa (Mẫn, tuyến giữa) và Beast King (Lực, tuyến giữa): khống chế và sát thương diện rộng, phù hợp với đội hình F2P ít tài nguyên.",
+                  "en": "Medusa (Agility, mid line) and Beast King (Strength, mid line): control and area damage that suit low-resource F2P teams."
+                },
+                {
+                  "vi": "Dome (Trí tuệ, tuyến sau) và Little (Lực, tuyến trước): ưu tiên sau khi đội hình lõi đã ổn định; Little còn có Thức tỉnh Gậy Hồi Âm sắp mở cùng bản Morphling.",
+                  "en": "Dome (Intelligence, back line) and Little (Strength, front line): prioritise them once the core team is stable; Little also receives the Echo Staff Awakening in the Morphling update."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "mid-game-lv-31-60",
+          "heading": {
+            "vi": "Giai đoạn giữa Lv.31–60",
+            "en": "Mid game Lv.31–60"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Từ Lv.31, hãy khóa vòng lặp hằng ngày và chỉ tiêu tài nguyên vào 5 tướng lõi. Đây là giai đoạn bạn bắt đầu tham gia đủ các chế độ để lấy mảnh, trang bị và nguyên liệu nâng cấp.",
+                "en": "From Lv.31, lock in a daily loop and spend resources only on your five core heroes. This is when you start joining every mode for shards, gear and upgrade materials."
+              }
+            },
+            {
+              "kind": "steps",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Dọn nhiệm vụ & sự kiện trước",
+                    "en": "Clear quests and events first"
+                  },
+                  "text": {
+                    "vi": "Làm nhiệm vụ hằng ngày, sự kiện đang chạy và nhận thưởng thư trước khi dùng tài nguyên, để không bỏ lỡ mốc tích lũy.",
+                    "en": "Finish daily tasks, active events and mail rewards before spending resources so you never miss a cumulative milestone."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Chơi đủ chế độ nội dung",
+                    "en": "Play every content mode"
+                  },
+                  "text": {
+                    "vi": "Eternal Dream, Super Arena, Thám Hiểm Địa Cung, Ma Vực Vạn Tháp và Lò Rèn Cổ Đại đều cho tài nguyên quan trọng; xem cẩm nang chế độ tương ứng nếu chưa rõ cơ chế.",
+                    "en": "Eternal Dream, Super Arena, Underground Expedition, Tower of Mirage and Ancient Forge all provide key resources; check the matching mode guide if a mechanic is unclear."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Kiểm tra bảng xếp hạng trước khi dồn sao",
+                    "en": "Check the tier list before committing stars"
+                  },
+                  "text": {
+                    "vi": "Dùng Tier List để tham khảo đội hình và ưu tiên nâng sao cho tướng còn dùng được ở giai đoạn cuối, tránh đầu tư dàn trải.",
+                    "en": "Use the Tier List for team reference and star up heroes that remain useful late, avoiding spread-out investment."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Giữ tài nguyên cho mốc lớn",
+                    "en": "Save for milestone spending"
+                  },
+                  "text": {
+                    "vi": "Chỉ kéo banner khi đủ 80 lượt và chừa tài nguyên cho sự kiện tích lũy triệu hồi kế tiếp.",
+                    "en": "Only pull when you can reach 80 summons and keep resources for the next cumulative summon event."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gear-and-star-priority",
+          "heading": {
+            "vi": "Ưu tiên trang bị O2 và nâng sao",
+            "en": "O2 gear and star-up priority"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Chuẩn tham chiếu của wiki là Orange+2 (O2) Full Gear. Với người chơi F2P, thứ tự đầu tư rõ ràng quan trọng hơn việc rải đều mọi trang bị.",
+                "en": "The wiki reference standard is Orange+2 (O2) Full Gear. For F2P players, a clear investment order matters more than spreading gear across the roster."
+              }
+            },
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Ưu tiên",
+                  "en": "Priority"
+                },
+                {
+                  "vi": "Mục tiêu",
+                  "en": "Target"
+                },
+                {
+                  "vi": "Lý do",
+                  "en": "Why"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "1",
+                    "en": "1"
+                  },
+                  {
+                    "vi": "Trang bị chính cho chủ lực",
+                    "en": "Main gear on the carry"
+                  },
+                  {
+                    "vi": "Tăng sát thương rõ rệt nhất và giúp vượt mốc nội dung sớm.",
+                    "en": "Gives the clearest damage increase and clears early content walls."
+                  }
+                ],
+                [
+                  {
+                    "vi": "2",
+                    "en": "2"
+                  },
+                  {
+                    "vi": "Nâng sao 5 tướng lõi",
+                    "en": "Star-ups for the five core heroes"
+                  },
+                  {
+                    "vi": "Mở khóa kỹ năng và mốc chỉ số quan trọng trước khi lo tướng mới.",
+                    "en": "Unlocks skills and key stat milestones before chasing new heroes."
+                  }
+                ],
+                [
+                  {
+                    "vi": "3",
+                    "en": "3"
+                  },
+                  {
+                    "vi": "Trang bị phòng thủ cho tuyến trước",
+                    "en": "Defensive gear for the front line"
+                  },
+                  {
+                    "vi": "Giữ tuyến trước sống lâu để chủ lực và hỗ trợ có thời gian gây sát thương.",
+                    "en": "Keeps the front line alive so the carry and support have time to deal damage."
+                  }
+                ],
+                [
+                  {
+                    "vi": "4",
+                    "en": "4"
+                  },
+                  {
+                    "vi": "Rương Hồn 3 và Thức tỉnh",
+                    "en": "Soul Chest III and Awakenings"
+                  },
+                  {
+                    "vi": "Tướng giới hạn vào Rương Hồn 3 sau 6 tháng kể từ khi banner Global kết thúc; Beast King đã được xác nhận vào ngày 14/12/2026.",
+                    "en": "Limited heroes enter Soul Chest III 6 months after their Global banner ends; Beast King was confirmed for Dec 14, 2026."
+                  }
+                ]
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Đừng bỏ qua Common Gear",
+                "en": "Do not ignore Common Gear"
+              },
+              "text": {
+                "vi": "5 món Common Gear (Vanguard, Veil of Discord, Oblivion Staff, Falcon Blade, Sange) và 7 món Unique Gear đến Dagon đều có vai trò riêng; hãy xem mục Trang bị để chọn món phù hợp với từng tướng.",
+                "en": "The 5 Common Gear items (Vanguard, Veil of Discord, Oblivion Staff, Falcon Blade, Sange) and 7 Unique Gear items up to Dagon each have a role; check the Gear page to match them to each hero."
+              }
+            }
+          ]
+        },
+        {
+          "id": "late-game-lv-61-80",
+          "heading": {
+            "vi": "Giai đoạn cuối Lv.61–80",
+            "en": "Late game Lv.61–80"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Ở Lv.61–80, bạn không còn thiếu tướng mà thiếu tài nguyên tinh chỉnh. Hãy hoàn thiện đội hình lõi, chọn đúng mục tiêu nâng sao và chỉ đầu tư vào tướng bạn sẽ dùng trong PvP hoặc Eternal Dream.",
+                "en": "At Lv.61–80 you are no longer short on heroes but on refinement resources. Finish your core team, choose star-up targets carefully and invest only in heroes you will use in PvP or Eternal Dream."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Theo dõi Lịch tướng & Rương Hồn 3 để biết tướng giới hạn nào sắp vào Rương Hồn 3 và lên kế hoạch tích mảnh từ sớm.",
+                  "en": "Follow the Hero & Soul Chest III Schedule to see which limited heroes enter Soul Chest III next and plan shard saving early."
+                },
+                {
+                  "vi": "Chỉ nâng Thức tỉnh cho tướng nằm trong đội hình chính; Thức tỉnh Lv.25 của Doomsday Envoy và Little mở cùng bản Morphling (04/01/2027).",
+                  "en": "Only raise Awakenings for heroes in your main team; the Lv.25 Awakenings for Doomsday Envoy and Little arrive with the Morphling update (Jan 4, 2027)."
+                },
+                {
+                  "vi": "Dùng Tier List để chốt đội hình PvP và Eternal Dream riêng, tránh đổi tướng liên tục làm loãng tài nguyên.",
+                  "en": "Use the Tier List to lock separate PvP and Eternal Dream teams and avoid constantly swapping heroes and diluting resources."
+                },
+                {
+                  "vi": "Kiểm tra giftcode và sự kiện mỗi tuần; phần thưởng miễn phí luôn có giá trị với tài khoản F2P.",
+                  "en": "Check giftcodes and events every week; free rewards always matter on an F2P account."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Lộ trình không cần nạp",
+                "en": "A roadmap without spending"
+              },
+              "text": {
+                "vi": "Kiên trì với 5 tướng lõi, mốc 80 lượt triệu hồi và trang bị O2 sẽ giúp bạn theo kịp nội dung Global mà không cần nạp thêm.",
+                "en": "Sticking with five core heroes, 80-pull summon milestones and O2 gear lets you keep up with Global content without extra spending."
               }
             }
           ]

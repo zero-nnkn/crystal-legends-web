@@ -30,12 +30,12 @@
       },
       "stages": {
         "heroTeaser": true,
-        "awakeningTeaser": false,
+        "awakeningTeaser": true,
         "patchNotes": false
       },
       "heroBanner": {
         "heroName": "Morphling",
-        "image": "images/releases/morphling.jpg",
+        "image": "images/releases/morphling-banner.jpg",
         "window": {
           "vi": "Dự kiến mở quay: Thứ 3, 05/01/2027",
           "en": "Expected banner: Tue, Jan 5, 2027"
@@ -46,7 +46,38 @@
         },
         "heroSlug": "morphling"
       },
-      "awakenings": [],
+      "awakenings": [
+        {
+          "id": "doomsday-envoy",
+          "heroSlug": "doomsday-envoy",
+          "heroName": "Doomsday Envoy",
+          "image": "images/heroes/doomsday-envoy.jpg",
+          "awakeningName": {
+            "vi": "Phán Quyết Hỏa Viêm",
+            "en": "Blazing Judgment"
+          },
+          "level": 25,
+          "note": {
+            "vi": "Thức tỉnh Lv.25 — Phán Quyết Hỏa Viêm: Tiêu Thổ hồi chiêu còn 15 giây và hồi máu 0.4x sát thương; Ngày Tận Thế xóa hiệu ứng và choáng 2 giây; Nuốt Chửng đánh ngẫu nhiên tướng địch gây 0.8x Cường độ Phép sát thương chuẩn khi không có lính triệu hồi hay ảo ảnh.",
+            "en": "Lv.25 Awakening — Blazing Judgment: Scorched Earth cooldown drops to 15s with 0.4x damage healing; Doom dispels and stuns for 2s; Devour hits a random enemy hero for 0.8x Magic Power as True Damage when no summons or illusions are present."
+          }
+        },
+        {
+          "id": "little",
+          "heroSlug": "little",
+          "heroName": "Little",
+          "image": "images/heroes/little.jpg",
+          "awakeningName": {
+            "vi": "Gậy Hồi Âm",
+            "en": "Echo Staff"
+          },
+          "level": 25,
+          "note": {
+            "vi": "Thức tỉnh Lv.25 — Gậy Hồi Âm: Núi Lở giảm hồi chiêu, nhận 120 năng lượng và gây 3 đợt sát thương (+0.1x Công vật lý); Little miễn nhiễm Choáng, Đóng băng, Sợ hãi và tăng +10% ngưỡng kháng gián đoạn.",
+            "en": "Lv.25 Awakening — Echo Staff: Avalanche has a shorter cooldown, gains 120 energy and deals 3 damage waves (+0.1x Physical ATK); Little becomes immune to Stun, Freeze and Fear and gains +10% interruption resistance threshold."
+          }
+        }
+      ],
       "balanceChanges": [],
       "updates": [],
       "events": [],
@@ -73,7 +104,7 @@
       "heroBanner": {
         "heroSlug": "dome",
         "heroName": "Dome",
-        "image": "images/heroes/dome.jpg",
+        "image": "images/releases/dome-banner.jpg",
         "badge": "LIVE",
         "window": {
           "vi": "15/12/2026 10:00 – 03/01/2027 23:59",

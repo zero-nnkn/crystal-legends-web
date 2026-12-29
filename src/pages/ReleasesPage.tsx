@@ -48,6 +48,8 @@ function releaseSearchFields(release: ReleaseEntry): string[] {
     release.newServer?.note.en,
     ...release.awakenings.flatMap((awakening) => [
       awakening.heroName,
+      awakening.awakeningName?.vi,
+      awakening.awakeningName?.en,
       awakening.note?.vi,
       awakening.note?.en,
     ]),
@@ -207,21 +209,26 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
       data-release-slug={item.slug}
       data-release-status={item.status}
       aria-label={`${title} — ${t.common.viewDetails}`}
-      className="group panel flex flex-col gap-3 p-3 transition duration-150 hover:-translate-y-0.5 hover:border-teal/55 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)] sm:flex-row sm:items-center sm:gap-4 sm:p-3.5"
+      className="group panel flex flex-col overflow-hidden transition duration-150 hover:-translate-y-0.5 hover:border-teal/55 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)]"
     >
-      <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-lg border border-borderwarm/70 bg-[#20140b] sm:h-[98px] sm:w-[146px]">
+      <div
+        data-testid="release-card-banner"
+        className="relative aspect-video w-full overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
+      >
         {image ? (
           <img
             data-testid="release-card-image"
             src={assetUrl(image)}
             alt={imageAlt}
-            loading="lazy"
+            width={1672}
+            height={941}
+            loading="eager"
             decoding="async"
-            className="h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.04]"
+            className="h-full w-full object-cover"
           />
         ) : (
           <span
-            className="flex h-full w-full items-center justify-center text-[20px] font-extrabold text-ivory"
+            className="flex h-full w-full items-center justify-center text-[28px] font-extrabold text-ivory"
             aria-hidden="true"
           >
             {title.charAt(0)}
@@ -229,7 +236,7 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
         )}
       </div>
 
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-col gap-2 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span
             data-testid="release-status-badge"
@@ -250,35 +257,32 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
           </span>
         </div>
 
-        <h2 className="mt-1.5 truncate text-[17px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-tealdeep sm:text-[19px]">
+        <h2 className="break-words text-[18px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-tealdeep sm:text-[21px]">
           {title}
         </h2>
 
-        <p className="mt-1 flex items-start gap-1.5 text-[12px] leading-snug text-inksoft">
+        <p className="flex items-start gap-1.5 text-[12.5px] leading-snug text-inksoft">
           <IconClock size={13} className="mt-0.5 shrink-0 text-teal" />
-          <span className="line-clamp-1" title={metaText}>
-            {metaText}
-          </span>
+          <span>{metaText}</span>
         </p>
 
         <StageProgress release={release} t={t} />
 
         <p
           data-testid="release-card-highlights"
-          className="mt-1.5 truncate text-[12.5px] font-semibold leading-snug text-inksoft"
-          title={highlights}
+          className="text-[12.5px] font-semibold leading-relaxed text-inksoft"
         >
           {highlights}
         </p>
-      </div>
 
-      <span
-        data-testid="release-card-cta"
-        className="inline-flex shrink-0 items-center gap-1 self-end text-[12px] font-bold text-teal transition-colors group-hover:text-tealdeep sm:self-center"
-      >
-        <span className="hidden sm:inline">{t.common.viewDetails}</span>
-        <IconChevronRight size={17} className="transition-transform group-hover:translate-x-0.5" />
-      </span>
+        <span
+          data-testid="release-card-cta"
+          className="inline-flex items-center gap-1 self-end pt-1 text-[12.5px] font-bold text-teal transition-colors group-hover:text-tealdeep"
+        >
+          {t.common.viewDetails}
+          <IconChevronRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </div>
     </Link>
   );
 }

@@ -7,6 +7,7 @@ const CATEGORY_TONES: Record<GuideCategoryId, string> = {
   newbie: 'border-amber/55 bg-amberwash/75 text-[#8a5214]',
   modes: 'border-teal/45 bg-tealwash text-tealdeep',
   achievements: 'border-borderwarm bg-cream/85 text-inksoft',
+  progression: 'border-amber/55 bg-tealwash/65 text-tealdeep',
 };
 
 export function guideCategoryLabel(category: GuideCategoryId, lang: Lang): string {

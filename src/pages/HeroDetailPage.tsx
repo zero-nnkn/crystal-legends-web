@@ -10,8 +10,8 @@ import {
   skillUpgrades,
   tagLabel,
 } from '../lib/data';
-import type { BaseStats } from '../lib/types';
-import { assetUrl, cx, formatNumber } from '../lib/utils';
+import type { AwakeningStatKey, BaseStats } from '../lib/types';
+import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import {
   IconArrowLeft,
@@ -19,6 +19,7 @@ import {
   IconBow,
   IconInfo,
   IconShield,
+  IconSparkles,
   IconStar,
   IconSwords,
 } from '../components/Icons';
@@ -38,8 +39,47 @@ const STAT_KEYS: Array<keyof BaseStats> = [
   'energy',
 ];
 
-const TAB_IDS = ['skills', 'stats'] as const;
-type TabId = (typeof TAB_IDS)[number];
+type TabId = 'skills' | 'awakening' | 'stats';
+
+const AWAKENING_STAT_ORDER: AwakeningStatKey[] = [
+  'strength',
+  'agility',
+  'intelligence',
+  'hp',
+  'physicalAttack',
+  'magicPower',
+];
+
+function awakeningStatLabel(key: AwakeningStatKey, t: Copy): string {
+  switch (key) {
+    case 'strength':
+      return t.attributes.strength;
+    case 'agility':
+      return t.attributes.agility;
+    case 'intelligence':
+      return t.attributes.intelligence;
+    case 'hp':
+      return t.hero.stat.hp;
+    case 'physicalAttack':
+      return t.hero.stat.physicalAttack;
+    case 'magicPower':
+      return t.hero.stat.magicAttack;
+  }
+}
+
+function formatAwakeningDate(iso: string, lang: 'vi' | 'en'): string {
+  if (!iso) return '';
+  if (lang === 'vi') return formatDate(iso);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
 
 function skillTagLabel(tag: string, t: Copy): string {
   const norm = tag.trim().toLowerCase();
@@ -88,7 +128,8 @@ export function HeroDetailPage() {
 
   useEffect(() => {
     if (!hero) return undefined;
-    const elements = TAB_IDS.map((id) => document.getElementById(id)).filter(
+    const ids: TabId[] = hero.awakening ? ['skills', 'awakening', 'stats'] : ['skills', 'stats'];
+    const elements = ids.map((id) => document.getElementById(id)).filter(
       (element): element is HTMLElement => Boolean(element),
     );
     if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
@@ -107,6 +148,10 @@ export function HeroDetailPage() {
 
   if (!hero) return <HeroNotFound t={t} />;
 
+  const awakening = hero.awakening;
+  const awakeningDateText = awakening?.releaseDate
+    ? formatAwakeningDate(awakening.releaseDate, lang)
+    : '';
   const heroIndex = heroesOrdered.findIndex((item) => item.id === hero.id);
   const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
@@ -246,8 +291,9 @@ export function HeroDetailPage() {
         {(
           [
             ['skills', t.hero.tabs.skills],
+            ...(awakening ? ([['awakening', t.hero.tabs.awakening]] as Array<[TabId, string]>) : []),
             ['stats', t.hero.tabs.stats],
-          ] as const
+          ] as Array<[TabId, string]>
         ).map(([id, label]) => (
           <button
             key={id}
@@ -352,6 +398,99 @@ export function HeroDetailPage() {
           </div>
         )}
       </section>
+
+      {/* Awakening (only heroes with published awakening data) */}
+      {awakening && (
+        <section id="awakening" data-testid="hero-awakening" className="section-anchor space-y-3 pt-3">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                {t.hero.awakeningTitle}
+              </h2>
+              <p className="mt-1 text-[13px] text-muted">{t.hero.awakeningSub}</p>
+            </div>
+            {awakening.upcoming && (
+              <span
+                data-testid="hero-awakening-upcoming"
+                className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2.5 py-1 text-[11px] font-bold leading-tight text-tealdeep"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-teal" aria-hidden="true" />
+                {interpolate(t.hero.awakeningUpcoming, { date: awakeningDateText })}
+              </span>
+            )}
+          </div>
+
+          <article className="panel overflow-hidden p-4 sm:p-5">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber/55 bg-amberwash/70 text-[#8a5214]"
+                aria-hidden="true"
+              >
+                <IconSparkles size={17} />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-xl">
+                  {awakening.name[lang]}
+                </h3>
+                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#8a5214]">
+                  {t.hero.awakeningTitle} ·{' '}
+                  {interpolate(t.hero.awakeningLevel, { n: awakening.level })}
+                </p>
+              </div>
+              {awakening.releaseDate && (
+                <Link
+                  to="/releases/morphling"
+                  data-testid="hero-awakening-release-link"
+                  className="ml-auto inline-flex items-center gap-1 text-[11.5px] font-bold text-teal transition-colors hover:text-tealdeep"
+                >
+                  {t.hero.awakeningReleaseLink}
+                  <IconArrowRight size={12} />
+                </Link>
+              )}
+            </div>
+
+            <div className="mt-4">
+              <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted">
+                {t.hero.awakeningStats}
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" data-testid="hero-awakening-stats">
+                {AWAKENING_STAT_ORDER.filter(
+                  (key) => awakening.stats[key] !== undefined && awakening.stats[key] !== null,
+                ).map((key) => (
+                  <div
+                    key={key}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-borderwarm/70 bg-cream/45 px-3 py-2 text-[12.5px]"
+                  >
+                    <span className="text-muted">{awakeningStatLabel(key, t)}</span>
+                    <span className="font-extrabold tabular-nums text-ink">
+                      {formatNumber(awakening.stats[key], lang)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.06em] text-muted">
+                {t.hero.awakeningEffects}
+              </p>
+              <ul className="space-y-2" data-testid="hero-awakening-effects">
+                {awakening.effects.map((effect, index) => (
+                  <li
+                    key={index}
+                    className="flex gap-2.5 rounded-lg border border-borderwarm/70 bg-paper/70 px-3 py-2.5 text-[13px] leading-relaxed text-inksoft"
+                  >
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold tabular-nums text-ivory">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0">{effect[lang]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        </section>
+      )}
 
       {/* O2 Base Stats */}
       <section id="stats" className="section-anchor space-y-3 pt-3">
