@@ -3,9 +3,10 @@
  * Crystal Legends Global - one-off Notion snapshot sync.
  *
  * Pulls the owner's public Notion collections (heroes + skills, mythic
- * equipment, release schedule), strips every CJK character and writes static
- * JSON files into src/data/. Divine Staffs are not released in the Global
- * build yet, so no staff dataset is fetched or written.
+ * equipment, release schedule), strips every CJK character, applies the
+ * Global cutoff (12 gear items: 7 Unique + 5 released Common Gear; Faerie
+ * Fire, Yasha and Kaya stay excluded), fills the bilingual English /
+ * Vietnamese fields and writes static JSON files into src/data/.
  *
  * Usage:
  *   npm run sync                 # full fresh fetch
@@ -27,6 +28,7 @@ import {
   NEXT_WEEK_HERO_SLUGS,
   applyGlobalCutoff,
 } from './global-cutoff.mjs';
+import { localizeData } from './i18n-translate.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -1032,6 +1034,8 @@ async function main() {
   const keptHeroes = cutoff.heroes;
   const keptEquipment = cutoff.equipment;
   const keptSchedule = cutoff.schedule;
+  // Fill English skill / gear fields from the deterministic translation cache.
+  await localizeData({ heroes: keptHeroes, equipment: keptEquipment });
   const releases = buildReleases({
     rawHeroes: heroesBuild.heroes,
     keptHeroes,

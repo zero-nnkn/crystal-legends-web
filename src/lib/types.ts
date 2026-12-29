@@ -19,9 +19,14 @@ export interface Skill {
   slot: number;
   /** e.g. "Ultimate", "Bị động", "Aura", "Hào quang" (may be empty). */
   tag: string;
+  /** Vietnamese skill name. */
   name: string;
+  /** English skill name. */
+  nameEn: string;
   description: string[];
+  descriptionEn: string[];
   upgrades: string[];
+  upgradesEn: string[];
 }
 
 export interface BaseStats {
@@ -78,15 +83,32 @@ export interface HeroesFile {
 
 export type EquipmentCategory = 'unique' | 'common';
 
+export interface EquipmentDetailNode {
+  kind: DetailKind;
+  text: string;
+  textEn: string;
+  depth: number;
+}
+
+export interface EquipmentSection {
+  title: string;
+  titleEn: string;
+  items: EquipmentDetailNode[];
+}
+
 export interface EquipmentItem {
   id: string;
   slug: string;
   tier: 1 | 2;
   category: EquipmentCategory;
+  /** Original English proper name (used in both vi and en modes). */
   name: string;
+  /** Original English proper name (kept for compatibility; same as name). */
   nameEn: string;
+  summary: string;
+  summaryEn: string;
   status: string;
-  sections: DetailSection[];
+  sections: EquipmentSection[];
   image?: string;
 }
 

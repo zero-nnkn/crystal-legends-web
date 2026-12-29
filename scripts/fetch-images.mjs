@@ -27,6 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { BESPOKE_BOSS_ART, BOSS_NOTION_PORTRAIT_MAP } from './boss-art.mjs';
+import { UNRELEASED_EQUIPMENT_SLUGS } from './global-cutoff.mjs';
 
 const execFileAsync = promisify(execFile);
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -88,7 +89,7 @@ function gearFallbackSvg(item) {
   <path d="M24 36h18" stroke="#755E45" stroke-width="2" stroke-linecap="round"/>
   <text x="24" y="202" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="13" font-weight="700" fill="#127A8C" letter-spacing="1.5">${escapeXml(label)}</text>
   <text x="24" y="233" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="25" font-weight="800" fill="#3A2616">${name}</text>
-  ${nameEn ? `<text x="24" y="254" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="13" font-weight="500" fill="#755E45">${nameEn}</text>` : ''}
+  ${nameEn && nameEn !== name ? `<text x="24" y="254" font-family="'Be Vietnam Pro',Arial,sans-serif" font-size="13" font-weight="500" fill="#755E45">${nameEn}</text>` : ''}
 </svg>
 `;
 }
@@ -387,6 +388,13 @@ async function main() {
     equipmentFile.items.map((item) => ({ item, outFile: path.join(equipmentDir, `${item.slug}.jpg`) })),
   );
   console.log(`Mythic equipment art: ${equipmentFile.items.length} items, ${equipJobs.length} to download...`);
+  // Unreleased Common Gear (Faerie Fire, Yasha, Kaya) must never keep artwork
+  // in the shipped bundle.
+  for (const slug of UNRELEASED_EQUIPMENT_SLUGS) {
+    for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'svg']) {
+      await fs.rm(path.join(equipmentDir, `${slug}.${ext}`), { force: true });
+    }
+  }
   const equipFailures = [];
   const equipFallbacks = new Set();
   await mapWithConcurrency(equipJobs, CONCURRENCY, async (job) => {

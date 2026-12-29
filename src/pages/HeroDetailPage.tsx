@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { getAttributeMeta, heroesBySlug, heroesOrdered, tagLabel } from '../lib/data';
+import {
+  getAttributeMeta,
+  heroesBySlug,
+  heroesOrdered,
+  skillDescription,
+  skillName,
+  skillUpgrades,
+  tagLabel,
+} from '../lib/data';
 import type { BaseStats } from '../lib/types';
 import { assetUrl, cx, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
-import {
-  IconArrowLeft,
-  IconArrowRight,
-  IconInfo,
-  IconShield,
-  IconSwords,
-} from '../components/Icons';
+import { IconArrowLeft, IconArrowRight, IconInfo, IconShield, IconSwords } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 const STAT_KEYS: Array<keyof BaseStats> = [
@@ -209,12 +211,6 @@ export function HeroDetailPage() {
             <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.skillsTitle}</h2>
             <p className="mt-1 text-[13px] text-muted">{t.hero.skillsSub}</p>
           </div>
-          {lang === 'en' && (
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-              <IconInfo size={13} />
-              {t.common.sourceLanguageNote}
-            </span>
-          )}
         </div>
 
         {hero.skills.length === 0 ? (
@@ -224,9 +220,12 @@ export function HeroDetailPage() {
             {hero.skills.map((skill) => {
               const isUltimate = skill.tag.trim().toLowerCase() === 'ultimate';
               const tagLabelText = skillTagLabel(skill.tag, t);
+              const displayName = skillName(skill, lang);
+              const description = skillDescription(skill, lang);
+              const upgrades = skillUpgrades(skill, lang);
               return (
                 <article
-                  key={`${skill.slot}-${skill.name}`}
+                  key={`${skill.slot}-${skill.nameEn || skill.name}`}
                   className={cx(
                     'panel overflow-hidden p-4 sm:p-5',
                     isUltimate && 'border-amber/65 shadow-[inset_3px_0_0_#D48622]',
@@ -259,11 +258,11 @@ export function HeroDetailPage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-2 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{skill.name}</h3>
+                  <h3 className="mt-2 text-lg font-extrabold tracking-tight text-ink sm:text-xl">{displayName}</h3>
 
-                  {skill.description.length > 0 && (
+                  {description.length > 0 && (
                     <div className="mt-2.5 space-y-2">
-                      {skill.description.map((line, index) => (
+                      {description.map((line, index) => (
                         <p key={index} className="text-[13.5px] leading-relaxed text-inksoft">
                           {line}
                         </p>
@@ -271,13 +270,13 @@ export function HeroDetailPage() {
                     </div>
                   )}
 
-                  {skill.upgrades.length > 0 && (
+                  {upgrades.length > 0 && (
                     <div className="mt-3.5">
                       <p className="mb-1.5 text-[11.5px] font-bold text-muted">
-                        {t.hero.upgrades} · {skill.upgrades.length}
+                        {t.hero.upgrades} · {upgrades.length}
                       </p>
                       <div className="space-y-1.5">
-                        {skill.upgrades.map((upgrade, index) => (
+                        {upgrades.map((upgrade, index) => (
                           <div key={index} className="upgrade-row">
                             <span className="upgrade-chip">
                               {interpolate(t.hero.upgradeChip, { n: index + 1 })}

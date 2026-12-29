@@ -6,7 +6,12 @@
  *  - 114 released Global heroes up to Dome (2025-11-04); Morphling and the 17
  *    CN-future heroes stay out of heroes.json
  *  - no upcoming badges or awakening previews on hero records
- *  - 7 Unique Gear items up to Dagon + 8 Common Gear items = 15 total
+ *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
+ *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
+ *    from data and images
+ *  - Hero and Gear proper names stay in their original English form
+ *  - Every Hero skill and every Gear section/text has clean English text with
+ *    zero Vietnamese diacritics
  *  - releases.json has 1 LIVE current (Dome), 2 UPCOMING (Morphling +
  *    Zeus & Doomsday Envoy Awakening) and the 37 earlier releases
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
@@ -76,10 +81,26 @@ const COMMON_EQUIPMENT = [
   'oblivion-staff',
   'falcon-blade',
   'sange',
+];
+const UNRELEASED_EQUIPMENT = [
   'faerie-fire',
   'yasha',
   'kaya',
 ];
+const EQUIPMENT_ENGLISH_NAMES = {
+  'heart-of-tarrasque': 'Heart of Tarrasque',
+  'shiva-s-guard': "Shiva's Guard",
+  'manta-style': 'Manta Style',
+  'blade-mail': 'Blade Mail',
+  radiance: 'Radiance',
+  maelstrom: 'Maelstrom',
+  dagon: 'Dagon',
+  vanguard: 'Vanguard',
+  'veil-of-discord': 'Veil of Discord',
+  'oblivion-staff': 'Oblivion Staff',
+  'falcon-blade': 'Falcon Blade',
+  sange: 'Sange',
+};
 const EXCLUDED_EQUIPMENT = [
   'ghost-scepter',
   'desolator',
@@ -91,6 +112,8 @@ const EXCLUDED_EQUIPMENT = [
 const UPCOMING_HERO_SLUGS = ['morphling'];
 const FORBIDDEN_HERO_TAGS = ['latest', 'next-week', 'next-patch-awakening', 'awakening', 'divine-staff'];
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
+const VI_DIACRITIC_RE =
+  /[ăâđêôơưĂÂĐÊÔƠƯáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/u;
 
 const failures = [];
 function check(condition, message) {
@@ -107,6 +130,14 @@ async function fileOk(relPath) {
   try {
     const stat = await fs.stat(full);
     return stat.isFile() && stat.size > 1200;
+  } catch {
+    return false;
+  }
+}
+
+async function fileExists(fullPath) {
+  try {
+    return (await fs.stat(fullPath)).isFile();
   } catch {
     return false;
   }
@@ -129,12 +160,13 @@ const pastReleases = releasesFile.past || [];
 // ---- Counts ---------------------------------------------------------------
 check(heroes.length === 114, `expected 114 released heroes, found ${heroes.length}`);
 check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
-check(equipment.length === 15, `expected 15 gear items (7 Unique + 8 Common), found ${equipment.length}`);
+check(equipment.length === 12, `expected 12 gear items (7 Unique + 5 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
 check(heroesFile.meta.count === heroes.length, 'heroes.json meta.count is stale');
 check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is stale');
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
-check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 8, 'equipment.json meta unique/common counts are stale');
+check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 5, 'equipment.json meta unique/common counts are stale');
+check(equipmentFile.meta.cutoff?.commonGear === 5, 'equipment.json meta.cutoff.commonGear is stale');
 check(currentReleases.length === 1, `expected 1 LIVE release, found ${currentReleases.length}`);
 check(upcomingReleases.length === 2, `expected 2 upcoming releases, found ${upcomingReleases.length}`);
 check(pastReleases.length === 37, `expected 37 past releases, found ${pastReleases.length}`);
@@ -172,6 +204,25 @@ for (const hero of heroes) {
   const allowedTags = hero.tags.filter((tag) => tag === 'anniversary');
   check(allowedTags.length === hero.tags.length, `unexpected hero tags on ${hero.name}: ${hero.tags.join(', ')}`);
   check(Array.isArray(hero.awakening) && hero.awakening.length === 0, `awakening preview must be empty on hero: ${hero.name}`);
+  check(!VI_DIACRITIC_RE.test(hero.name), `hero proper name must stay English: ${hero.name}`);
+  for (const skill of hero.skills) {
+    check(Boolean(skill.nameEn), `missing English skill name on ${hero.name}: ${skill.name}`);
+    check(
+      Array.isArray(skill.descriptionEn) && skill.descriptionEn.length === skill.description.length,
+      `descriptionEn length mismatch on ${hero.name}: ${skill.name}`,
+    );
+    check(
+      Array.isArray(skill.upgradesEn) && skill.upgradesEn.length === skill.upgrades.length,
+      `upgradesEn length mismatch on ${hero.name}: ${skill.name}`,
+    );
+    for (const line of [skill.nameEn, ...(skill.descriptionEn || []), ...(skill.upgradesEn || [])]) {
+      check(Boolean(line && line.trim()), `empty English skill text on ${hero.name}: ${skill.name}`);
+      check(
+        !VI_DIACRITIC_RE.test(line || ''),
+        `Vietnamese text leaked into English skill on ${hero.name}: ${line}`,
+      );
+    }
+  }
 }
 
 // ---- Releases -------------------------------------------------------------
@@ -213,7 +264,7 @@ check(
 );
 check(
   JSON.stringify(commonSlugs) === JSON.stringify(COMMON_EQUIPMENT),
-  `Common Gear must be the 8 Tier-2 items, found ${commonSlugs.join(', ')}`,
+  `Common Gear must be the 5 released Tier-2 items, found ${commonSlugs.join(', ')}`,
 );
 for (const item of equipment) {
   check(item.tier === 1 || item.tier === 2, `equipment item has invalid tier: ${item.slug}`);
@@ -221,9 +272,45 @@ for (const item of equipment) {
     (item.category === 'unique' && item.tier === 1) || (item.category === 'common' && item.tier === 2),
     `equipment category/tier mismatch: ${item.slug}`,
   );
+  const expectedName = EQUIPMENT_ENGLISH_NAMES[item.slug];
+  check(Boolean(expectedName), `unexpected equipment item: ${item.slug}`);
+  check(item.name === expectedName, `equipment name must be original English: ${item.slug} (found ${item.name})`);
+  check(item.nameEn === expectedName, `equipment nameEn mismatch: ${item.slug} (found ${item.nameEn})`);
+  check(!VI_DIACRITIC_RE.test(item.name || ''), `equipment proper name has Vietnamese text: ${item.slug}`);
+  check(Boolean(item.summary?.trim()) && Boolean(item.summaryEn?.trim()), `missing bilingual summary: ${item.slug}`);
+  check(!VI_DIACRITIC_RE.test(item.summaryEn || ''), `Vietnamese text in equipment summaryEn: ${item.slug}`);
+  for (const section of item.sections) {
+    check(Boolean(section.titleEn?.trim()), `missing English section title: ${item.slug}/${section.title}`);
+    check(
+      !VI_DIACRITIC_RE.test(section.titleEn || ''),
+      `Vietnamese text in equipment titleEn: ${item.slug}/${section.titleEn}`,
+    );
+    for (const node of section.items) {
+      check(Boolean(node.textEn?.trim()), `missing English section text: ${item.slug}/${node.text}`);
+      check(
+        !VI_DIACRITIC_RE.test(node.textEn || ''),
+        `Vietnamese text in equipment textEn: ${item.slug}/${node.textEn}`,
+      );
+    }
+  }
+}
+for (const slug of UNRELEASED_EQUIPMENT) {
+  check(!equipment.some((item) => item.slug === slug), `unreleased Common Gear still present: ${slug}`);
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'svg']) {
+    check(
+      !(await fileExists(path.join(IMAGES_DIR, 'equipment', `${slug}.${ext}`))),
+      `unreleased Common Gear image still present: ${slug}.${ext}`,
+    );
+  }
 }
 for (const slug of EXCLUDED_EQUIPMENT) {
   check(!equipment.some((item) => item.slug === slug), `excluded / post-Dagon item present: ${slug}`);
+}
+for (const retiredName of ['Faerie Fire', 'Yasha', 'Kaya', 'Tim Rồng', 'Băng Giáp', 'Thần Lực Dagon']) {
+  check(
+    !JSON.stringify(equipmentFile).includes(retiredName),
+    `retired gear proper name still present in equipment.json: ${retiredName}`,
+  );
 }
 
 // ---- Divine Staffs --------------------------------------------------------

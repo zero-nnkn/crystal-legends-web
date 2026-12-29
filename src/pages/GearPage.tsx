@@ -7,14 +7,16 @@ import {
   equipmentDisplayName,
   equipmentItems,
   equipmentMatchesQuery,
+  equipmentNodeText,
   equipmentOrdered,
-  equipmentSecondaryName,
+  equipmentSectionTitle,
+  equipmentSummary,
   localizedStatus,
 } from '../lib/data';
 import type { EquipmentItem } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill, SearchInput } from '../components/ui';
-import { IconChevronDown, IconInfo, IconShield, IconX } from '../components/Icons';
+import { IconChevronDown, IconShield, IconX } from '../components/Icons';
 
 type CategoryFilter = 'all' | 'unique' | 'common';
 
@@ -29,9 +31,10 @@ function EquipmentCard({
 }) {
   const { t, lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
-  const secondary = equipmentSecondaryName(item, lang);
+  const summary = equipmentSummary(item, lang);
   const statsSection =
-    item.sections.find((section) => /thuộc tính cơ bản|basic stats/i.test(section.title)) ?? item.sections[0];
+    item.sections.find((section) => /thuộc tính cơ bản|basic stats/i.test(`${section.title} ${section.titleEn}`)) ??
+    item.sections[0];
   const previewItems = statsSection ? statsSection.items.slice(0, 5) : [];
   const categoryLabel = equipmentCategoryLabel(item.category, lang);
 
@@ -69,14 +72,13 @@ function EquipmentCard({
 
       <div className="flex flex-1 flex-col p-4">
         <h2 className="text-[17px] font-extrabold leading-snug tracking-tight text-ink">{name}</h2>
-        {secondary && <p className="mt-0.5 text-[12.5px] text-muted">{secondary}</p>}
 
         {!expanded && previewItems.length > 0 && (
           <ul className="mt-3 space-y-1">
             {previewItems.map((node, index) => (
               <li key={index} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
                 <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-amber" aria-hidden="true" />
-                <span>{node.text}</span>
+                <span>{equipmentNodeText(node, lang)}</span>
               </li>
             ))}
           </ul>
@@ -84,10 +86,23 @@ function EquipmentCard({
 
         {expanded && (
           <div className="mt-3 space-y-3.5 border-t border-borderwarm/60 pt-3">
+            {summary && <p className="text-[12.5px] leading-relaxed text-muted">{summary}</p>}
             {item.sections.map((section, index) => (
               <div key={`${section.title}-${index}`}>
-                {section.title && <h3 className="mb-1.5 text-[13px] font-bold text-ink">{section.title}</h3>}
-                {section.items.length > 0 && <DetailNodes nodes={section.items} />}
+                {section.title && (
+                  <h3 className="mb-1.5 text-[13px] font-bold text-ink">
+                    {equipmentSectionTitle(section, lang)}
+                  </h3>
+                )}
+                {section.items.length > 0 && (
+                  <DetailNodes
+                    nodes={section.items.map((node) => ({
+                      kind: node.kind,
+                      text: equipmentNodeText(node, lang),
+                      depth: node.depth,
+                    }))}
+                  />
+                )}
               </div>
             ))}
             {item.sections.length === 0 && <p className="text-xs text-muted">{t.hero.statsPending}</p>}
@@ -109,7 +124,7 @@ function EquipmentCard({
 }
 
 export function GearPage() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const location = useLocation();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
@@ -196,12 +211,6 @@ export function GearPage() {
               <IconX size={13} />
               {t.common.reset}
             </button>
-          )}
-          {lang === 'en' && (
-            <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted">
-              <IconInfo size={13} />
-              {t.common.sourceLanguageNote}
-            </span>
           )}
         </div>
 

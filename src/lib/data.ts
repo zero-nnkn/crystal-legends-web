@@ -8,8 +8,10 @@ import type {
   Boss,
   BossesFile,
   EquipmentCategory,
+  EquipmentDetailNode,
   EquipmentFile,
   EquipmentItem,
+  EquipmentSection,
   Hero,
   HeroesFile,
   PastRelease,
@@ -18,6 +20,7 @@ import type {
   ReleasesFile,
   ScheduleEntry,
   ScheduleFile,
+  Skill,
 } from './types';
 import { normalizeText } from './utils';
 import type { Lang } from './i18n';
@@ -121,7 +124,13 @@ export function heroMatchesQuery(hero: Hero, query: string): boolean {
 
 export function equipmentSectionsText(item: EquipmentItem): string {
   return item.sections
-    .map((section) => [section.title, ...section.items.map((node) => node.text)].join(' '))
+    .map((section) =>
+      [
+        section.title,
+        section.titleEn,
+        ...section.items.flatMap((node) => [node.text, node.textEn]),
+      ].join(' '),
+    )
     .join(' ');
 }
 
@@ -129,15 +138,36 @@ export function equipmentCategoryLabel(category: EquipmentCategory, _lang: Lang)
   return category === 'unique' ? 'Unique Gear' : 'Common Gear';
 }
 
+export function equipmentSectionTitle(section: EquipmentSection, lang: Lang): string {
+  if (lang === 'en' && section.titleEn) return section.titleEn;
+  return section.title;
+}
+
+export function equipmentNodeText(node: EquipmentDetailNode, lang: Lang): string {
+  if (lang === 'en' && node.textEn) return node.textEn;
+  return node.text;
+}
+
+export function equipmentSummary(item: EquipmentItem, lang: Lang): string {
+  if (lang === 'en' && item.summaryEn) return item.summaryEn;
+  return item.summary || '';
+}
+
 export function equipmentMatchesQuery(item: EquipmentItem, query: string): boolean {
   return matchesSearch(
     [
       item.name,
       item.nameEn,
+      item.summary,
+      item.summaryEn,
       item.slug,
       item.status,
       item.category === 'unique' ? 'Unique Gear' : 'Common Gear',
-      ...item.sections.map((section) => section.title),
+      ...item.sections.flatMap((section) => [
+        section.title,
+        section.titleEn,
+        ...section.items.flatMap((node) => [node.text, node.textEn]),
+      ]),
       equipmentSectionsText(item),
     ],
     query,
@@ -165,15 +195,26 @@ export function tagLabel(tag: string, lang: Lang): string {
   return meta ? meta.label[lang] : tag;
 }
 
-export function equipmentDisplayName(item: EquipmentItem, lang: Lang): string {
-  if (lang === 'en' && item.nameEn) return item.nameEn;
-  return item.name;
+/**
+ * Proper names of gear stay in their original English form in both languages.
+ */
+export function equipmentDisplayName(item: EquipmentItem, _lang?: Lang): string {
+  return item.nameEn || item.name;
 }
 
-export function equipmentSecondaryName(item: EquipmentItem, lang: Lang): string {
-  if (lang === 'vi' && item.nameEn) return item.nameEn;
-  if (lang === 'en' && item.nameEn && item.nameEn !== item.name) return item.name;
-  return '';
+export function skillName(skill: Skill, lang: Lang): string {
+  if (lang === 'en' && skill.nameEn) return skill.nameEn;
+  return skill.name;
+}
+
+export function skillDescription(skill: Skill, lang: Lang): string[] {
+  if (lang === 'en' && skill.descriptionEn?.length) return skill.descriptionEn;
+  return skill.description;
+}
+
+export function skillUpgrades(skill: Skill, lang: Lang): string[] {
+  if (lang === 'en' && skill.upgradesEn?.length) return skill.upgradesEn;
+  return skill.upgrades;
 }
 
 export function bossDisplayName(boss: Boss, lang: Lang): string {

@@ -4,6 +4,7 @@ import { interpolate, useI18n } from '../lib/i18n';
 import {
   attributeLabel,
   currentReleases,
+  equipmentDisplayName,
   equipmentItems,
   heroesBySlug,
   pastReleases,
@@ -185,7 +186,7 @@ function ReleaseCard({ release }: { release: ReleaseEntry }) {
               <span className="h-8 w-11 shrink-0 overflow-hidden rounded-md border border-amber/60 bg-[#2a1a0e]">
                 <img
                   src={assetUrl(item.image)}
-                  alt={item.nameEn || item.name}
+                  alt={equipmentDisplayName(item, lang)}
                   className="h-full w-full object-cover"
                   loading="lazy"
                   decoding="async"
@@ -193,7 +194,7 @@ function ReleaseCard({ release }: { release: ReleaseEntry }) {
               </span>
               <span className="min-w-0">
                 <span className="block max-w-[140px] truncate text-[12px] font-bold leading-tight text-ink">
-                  {lang === 'en' && item.nameEn ? item.nameEn : item.name}
+                  {equipmentDisplayName(item, lang)}
                 </span>
                 <span className="mt-0.5 block text-[10.5px] font-semibold text-[#8a5214]">
                   {t.common.uniqueGearBadge}

@@ -10,8 +10,9 @@
  * or pre-release awakening previews are kept on hero records. Upcoming
  * awakenings (Zeus & Doomsday Envoy) are surfaced on the Releases page only.
  *
- * Equipment: keep the 7 Unique Gear items (Tier 1 up to Dagon) plus all 8
- * Common Gear items (Tier 2). Items after Dagon stay excluded.
+ * Equipment: keep the 7 Unique Gear items (Tier 1 up to Dagon) plus the 5
+ * released Common Gear items (Tier 2). Unreleased Common Gear
+ * (Faerie Fire, Yasha, Kaya) and items after Dagon stay excluded.
  *
  * Divine Staffs are not released in Crystal Legends Global yet, so no staff
  * dataset is produced.
@@ -78,20 +79,24 @@ export const KEPT_EQUIPMENT_SLUGS = [
   'dagon',
 ];
 
-// The 8 Tier-2 items are Common Gear. They live alongside Unique Gear.
+// The 5 released Tier-2 items are Common Gear. They live alongside Unique Gear.
 export const COMMON_EQUIPMENT_SLUGS = [
   'vanguard',
   'veil-of-discord',
   'oblivion-staff',
   'falcon-blade',
   'sange',
+];
+
+// Unreleased Common Gear (v2.2 owner rule): excluded from data, images and UI.
+export const UNRELEASED_EQUIPMENT_SLUGS = [
   'faerie-fire',
   'yasha',
   'kaya',
 ];
 
-// 6 unreleased CN items after Dagon (excluded together with every Tier-2 item
-// because the roster cutoff keeps ONLY the first 7 Tier-1 items).
+// 6 unreleased CN items after Dagon (the roster cutoff keeps ONLY the first
+// 7 Tier-1 Unique Gear items up to Dagon).
 export const EXCLUDED_POST_DAGON_SLUGS = [
   'ghost-scepter',
   'desolator',
@@ -120,6 +125,7 @@ function isRemovedHero(hero) {
 export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   const removedSlugs = new Set(REMOVED_HERO_SLUGS);
   const upcomingSlugs = new Set(UPCOMING_HERO_SLUGS);
+  const unreleasedEquipmentSlugs = new Set(UNRELEASED_EQUIPMENT_SLUGS);
 
   const keptSchedule = schedule
     .filter((entry) => {
@@ -161,12 +167,12 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
   const uniqueEquipment = KEPT_EQUIPMENT_SLUGS.map((slug) =>
     equipment.find((item) => item.slug === slug),
   )
-    .filter(Boolean)
+    .filter((item) => item && !unreleasedEquipmentSlugs.has(item.slug))
     .map((item) => ({ ...item, category: 'unique' }));
   const commonEquipment = COMMON_EQUIPMENT_SLUGS.map((slug) =>
     equipment.find((item) => item.slug === slug),
   )
-    .filter(Boolean)
+    .filter((item) => item && !unreleasedEquipmentSlugs.has(item.slug))
     .map((item) => ({ ...item, category: 'common' }));
   const orderedEquipment = [...uniqueEquipment, ...commonEquipment];
 
@@ -192,6 +198,7 @@ export const CUTOFF_META = {
   equipmentCutoff: 'dagon',
   uniqueGear: KEPT_EQUIPMENT_SLUGS.length,
   commonGear: COMMON_EQUIPMENT_SLUGS.length,
+  unreleasedCommonGear: UNRELEASED_EQUIPMENT_SLUGS.length,
   removedCnHeroes: REMOVED_HERO_NAMES.length,
   removedPostDagonItems: EXCLUDED_POST_DAGON_SLUGS.length,
 };

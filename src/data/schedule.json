@@ -25,9 +25,10 @@
       ],
       "equipmentCutoff": "dagon",
       "uniqueGear": 7,
-      "commonGear": 8,
+      "commonGear": 5,
       "removedCnHeroes": 17,
-      "removedPostDagonItems": 6
+      "removedPostDagonItems": 6,
+      "unreleasedCommonGear": 3
     }
   },
   "entries": [

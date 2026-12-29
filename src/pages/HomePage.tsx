@@ -8,7 +8,6 @@ import {
   equipmentDisplayName,
   equipmentItems,
   equipmentMatchesQuery,
-  equipmentSecondaryName,
   heroes,
   heroesOrdered,
   heroMatchesQuery,
@@ -29,7 +28,7 @@ import {
   IconSwords,
 } from '../components/Icons';
 
-const QUICK_SEARCHES = ['Dome', 'Crimson Mars', 'Dagon', 'Khiên Tiên Phong', 'Zeus', 'Medusa'];
+const QUICK_SEARCHES = ['Dome', 'Crimson Mars', 'Dagon', 'Vanguard', 'Zeus', 'Medusa'];
 
 type GearResult = {
   item: EquipmentItem;
@@ -91,7 +90,6 @@ function HeroResultRow({ hero }: { hero: Hero }) {
 function GearResultRow({ item, category }: GearResult) {
   const { lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
-  const secondary = equipmentSecondaryName(item, lang);
   const isUnique = category === 'unique';
   return (
     <li>
@@ -109,10 +107,7 @@ function GearResultRow({ item, category }: GearResult) {
             decoding="async"
           />
         </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13.5px] font-bold text-ink">{name}</span>
-          {secondary && <span className="block truncate text-[11px] text-muted">{secondary}</span>}
-        </span>
+        <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">{name}</span>
         <span
           className={cx(
             'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
