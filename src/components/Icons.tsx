@@ -313,6 +313,72 @@ export function IconBow(props: IconProps) {
   );
 }
 
+export function IconFist(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="fist">
+      <path d="M7 12.2V8.8a1.5 1.5 0 0 1 3 0v1.4" />
+      <path d="M10 10.2V7.2a1.5 1.5 0 0 1 3 0v3" />
+      <path d="M13 10.2V7.7a1.5 1.5 0 0 1 3 0v2.5" />
+      <path d="M16 10.2V9a1.5 1.5 0 0 1 3 0v6.1c0 3.2-2.3 5.7-5.6 5.7h-.9c-1.6 0-3.1-.6-4.2-1.8l-3.3-3.6a1.6 1.6 0 0 1 2.3-2.2L7 13.5" />
+      <path d="M10 13.5v2M13 13.5v2M16 13.5v2" />
+    </svg>
+  );
+}
+
+export function IconWingedFoot(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="winged-foot">
+      <path d="M6.5 14.5h8.2c1.1 0 2.2-.4 3-1.2l3-3c.9-.9.3-2.4-1-2.4h-4.1l-1.9-2.2a2 2 0 0 0-1.5-.7H7.6A2.1 2.1 0 0 0 5.5 7.1v7.4" />
+      <path d="M5.5 17.5h11" />
+      <path d="M5.2 8.4C3.9 7.6 2.5 7.5 1.4 8c1 .2 1.8.6 2.5 1.2M5.2 10.8c-1.3-.6-2.6-.5-3.6 0 1 .2 1.8.6 2.4 1.1" />
+    </svg>
+  );
+}
+
+export function IconArcaneOrb(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="arcane-orb">
+      <circle cx="12" cy="13" r="5.3" />
+      <path d="M9.6 13c.8-.7 1.6-.7 2.4 0s1.6.7 2.4 0" />
+      <path d="M12 3v2.2M5.8 5.2 7.3 6.7M18.2 5.2l-1.5 1.5M3 12.5h2.1M18.9 12.5H21" />
+      <path d="M12 18.6v1.9M9.7 20h4.6" />
+    </svg>
+  );
+}
+
+function FormationIcon({
+  activeIndex,
+  ...props
+}: IconProps & { activeIndex: 0 | 1 | 2 }) {
+  return (
+    <svg {...base(props)}>
+      {([0, 1, 2] as const).map((index) => (
+        <rect
+          key={index}
+          x={2.5 + index * 7}
+          y={7}
+          width={5}
+          height={10}
+          rx={1.6}
+          fill={index === activeIndex ? 'currentColor' : 'none'}
+        />
+      ))}
+    </svg>
+  );
+}
+
+export function IconFormationFront(props: IconProps) {
+  return <FormationIcon {...props} activeIndex={2} data-icon="formation-front" />;
+}
+
+export function IconFormationMid(props: IconProps) {
+  return <FormationIcon {...props} activeIndex={1} data-icon="formation-mid" />;
+}
+
+export function IconFormationBack(props: IconProps) {
+  return <FormationIcon {...props} activeIndex={0} data-icon="formation-back" />;
+}
+
 export function IconStar(props: IconProps) {
   return (
     <svg {...base(props)} data-icon="star">

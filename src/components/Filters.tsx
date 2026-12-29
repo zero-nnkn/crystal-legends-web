@@ -8,7 +8,18 @@ import {
 } from '../lib/data';
 import type { AttributeKey, EquipmentCategory, HeroPosition } from '../lib/types';
 import { cx } from '../lib/utils';
-import { IconAsterisk, IconBow, IconCrystal, IconCrown, IconDagger, IconGem, IconShield, IconStar, IconSword, IconSwords, IconX } from './Icons';
+import {
+  IconArcaneOrb,
+  IconCrown,
+  IconFist,
+  IconFormationBack,
+  IconFormationFront,
+  IconFormationMid,
+  IconGem,
+  IconStar,
+  IconWingedFoot,
+  IconX,
+} from './Icons';
 import { SearchInput } from './ui';
 
 type FilterTint = 'neutral' | 'strength' | 'agility' | 'intelligence' | 'unique' | 'common';
@@ -153,9 +164,9 @@ export function HeroFilterBar({
     (heroInitialStarOptions.length > 0 && stars !== 'all');
 
   const attributeIcons: Record<string, ReactNode> = {
-    strength: <IconSword size={16} />,
-    agility: <IconDagger size={16} />,
-    intelligence: <IconCrystal size={16} />,
+    strength: <IconFist size={16} className="text-[#C23B2B]" />,
+    agility: <IconWingedFoot size={16} className="text-[#3E8E41]" />,
+    intelligence: <IconArcaneOrb size={16} className="text-[#2484C6]" />,
   };
   const attributeTints: Record<string, FilterTint> = {
     strength: 'strength',
@@ -164,9 +175,9 @@ export function HeroFilterBar({
   };
 
   const positionMeta: Record<HeroPosition, { icon: ReactNode; label: string }> = {
-    front: { icon: <IconShield size={16} />, label: t.heroes.positionFront },
-    mid: { icon: <IconSwords size={16} />, label: t.heroes.positionMid },
-    back: { icon: <IconBow size={16} />, label: t.heroes.positionBack },
+    front: { icon: <IconFormationFront size={16} />, label: t.heroes.positionFront },
+    mid: { icon: <IconFormationMid size={16} />, label: t.heroes.positionMid },
+    back: { icon: <IconFormationBack size={16} />, label: t.heroes.positionBack },
   };
 
   return (
@@ -180,20 +191,12 @@ export function HeroFilterBar({
       />
 
       <FilterGroup group="attribute" label={t.heroes.attributeFilterLabel}>
-        <IconFilterButton
-          active={attribute === 'all'}
-          onClick={() => onAttributeChange('all')}
-          label={t.heroes.allAttributes}
-          dataFilter="all"
-        >
-          <IconAsterisk size={16} />
-        </IconFilterButton>
         {ATTRIBUTE_KEYS.map((key) => (
           <IconFilterButton
             key={key}
             active={attribute === key}
             onClick={() => onAttributeChange(attribute === key ? 'all' : key)}
-            label={ATTRIBUTE_META[key].filterLabel[lang]}
+            label={`${ATTRIBUTE_META[key].short} · ${ATTRIBUTE_META[key].label[lang]}`}
             tint={attributeTints[key]}
             dataFilter={key}
           >
@@ -204,14 +207,6 @@ export function HeroFilterBar({
 
       {heroPositionOptions.length > 0 && (
         <FilterGroup group="position" label={t.heroes.positionFilterLabel}>
-          <IconFilterButton
-            active={position === 'all'}
-            onClick={() => onPositionChange('all')}
-            label={t.heroes.allPositions}
-            dataFilter="all"
-          >
-            <IconAsterisk size={16} />
-          </IconFilterButton>
           {heroPositionOptions.map((key) => (
             <IconFilterButton
               key={key}
@@ -228,14 +223,6 @@ export function HeroFilterBar({
 
       {heroInitialStarOptions.length > 0 && (
         <FilterGroup group="stars" label={t.heroes.starsFilterLabel}>
-          <IconFilterButton
-            active={stars === 'all'}
-            onClick={() => onStarsChange('all')}
-            label={t.heroes.allStars}
-            dataFilter="all"
-          >
-            <IconAsterisk size={16} />
-          </IconFilterButton>
           {heroInitialStarOptions.map((star) => (
             <IconFilterButton
               key={star}
