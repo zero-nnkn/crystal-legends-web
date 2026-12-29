@@ -30,7 +30,7 @@
       },
       "stages": {
         "heroTeaser": true,
-        "awakeningTeaser": true,
+        "awakeningTeaser": false,
         "patchNotes": false
       },
       "heroBanner": {
@@ -43,30 +43,10 @@
         "summary": {
           "vi": "Tướng 3★ chuyển đổi linh hoạt 2 dạng Mẫn/Lực: dạng Nhanh nhẹn tăng tốc độ và hai loại kháng; dạng Sức mạnh hồi máu liên tục.",
           "en": "Initial 3★ dual-form Agility/Strength switcher: Agility form boosts speed and dual resistance; Strength form continuously regenerates HP."
-        }
-      },
-      "awakenings": [
-        {
-          "id": "zeus",
-          "heroSlug": "zeus",
-          "heroName": "Zeus",
-          "image": "images/heroes/zeus.jpg",
-          "note": {
-            "vi": "Thức tỉnh đợt tới",
-            "en": "Upcoming Awakening"
-          }
         },
-        {
-          "id": "doomsday-envoy",
-          "heroSlug": "doomsday-envoy",
-          "heroName": "Doomsday Envoy",
-          "image": "images/heroes/doomsday-envoy.jpg",
-          "note": {
-            "vi": "Thức tỉnh đợt tới",
-            "en": "Upcoming Awakening"
-          }
-        }
-      ],
+        "heroSlug": "morphling"
+      },
+      "awakenings": [],
       "balanceChanges": [],
       "updates": [],
       "events": [],

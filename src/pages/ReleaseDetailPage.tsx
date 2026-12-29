@@ -281,6 +281,12 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
   const banner = release.heroBanner;
   const bannerHeroSlug = banner?.heroSlug;
   const heroExists = Boolean(bannerHeroSlug && heroesBySlug.has(bannerHeroSlug));
+  const bannerHero = bannerHeroSlug ? heroesBySlug.get(bannerHeroSlug) : undefined;
+  const heroLinkLabel = banner
+    ? interpolate(bannerHero?.upcoming ? t.releases.viewHeroSkills : t.releases.viewHero, {
+        name: banner.heroName,
+      })
+    : '';
   const hasAwakening = release.awakenings.length > 0;
   const pendingPatchNotes = hasPendingPatchNotes(release);
 
@@ -560,7 +566,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                     {heroExists && bannerHeroSlug ? (
                       <Link
                         to={`/heroes/${bannerHeroSlug}`}
-                        aria-label={interpolate(t.releases.viewHero, { name: banner.heroName })}
+                        aria-label={heroLinkLabel}
                         className="absolute inset-0 z-[1]"
                       >
                         <img
@@ -628,6 +634,17 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                       <IconInfo size={14} className="mt-0.5 shrink-0 text-teal" />
                       {t.releases.upcomingNote}
                     </p>
+                  )}
+
+                  {heroExists && bannerHeroSlug && !banner.preview && (
+                    <Link
+                      to={`/heroes/${bannerHeroSlug}`}
+                      data-testid="release-hero-link"
+                      className="btn btn-amber w-fit"
+                    >
+                      {heroLinkLabel}
+                      <IconArrowRight size={14} />
+                    </Link>
                   )}
 
                   {Boolean(banner.rules?.length || banner.preview) && (
@@ -731,7 +748,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                               data-testid="release-hero-link"
                               className="btn btn-amber mt-3 w-full"
                             >
-                              {interpolate(t.releases.viewHero, { name: banner.heroName })}
+                              {heroLinkLabel}
                               <IconArrowRight size={14} />
                             </Link>
                           )}

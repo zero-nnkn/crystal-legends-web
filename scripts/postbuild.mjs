@@ -59,10 +59,21 @@ const releaseSlugs = (releasesJson.releases ?? [])
   .map((release) => String(release.slug ?? '').trim())
   .filter(Boolean);
 
+// Upcoming heroes are published on their own detail routes (e.g.
+// /heroes/morphling), so pre-render static shells for those deep links too.
+const heroesJson = JSON.parse(
+  await fs.readFile(path.resolve(__dirname, '..', 'src', 'data', 'heroes.json'), 'utf8'),
+);
+const upcomingHeroSlugs = (heroesJson.heroes ?? [])
+  .filter((hero) => hero && hero.upcoming === true)
+  .map((hero) => String(hero.slug ?? '').trim())
+  .filter(Boolean);
+
 const STATIC_ROUTES = [
   'releases',
   ...releaseSlugs.map((slug) => `releases/${slug}`),
   'heroes',
+  ...upcomingHeroSlugs.map((slug) => `heroes/${slug}`),
   'gear',
   'tier-list',
   'tier-list/heroes',

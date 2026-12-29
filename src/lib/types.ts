@@ -55,9 +55,11 @@ export interface Hero {
   position?: HeroPosition | null;
   /** Optional owner-verified initial star tier (1-3). */
   initialStars?: 1 | 2 | 3 | null;
+  /** True for a spoiled/published hero that is not released yet. */
+  upcoming?: boolean;
   tags: string[];
   skills: Skill[];
-  awakening: DetailNode[];
+  awakening: DetailNode[] | null;
   baseStats: BaseStats;
   /** First limited-window start date (YYYY-MM-DD), when the hero is in the schedule. */
   startDate?: string | null;

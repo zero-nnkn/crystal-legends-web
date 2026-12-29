@@ -7,10 +7,10 @@
     "syncedAt": "2026-12-28T16:58:43.281Z",
     "collectionId": "37919b6f-d193-81e0-9987-000bb2d820e7",
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
-    "count": 110,
-    "withSkills": 110,
+    "count": 111,
+    "withSkills": 111,
     "withAwakening": 0,
-    "skillsTotal": 440,
+    "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
@@ -20,10 +20,7 @@
       "upcomingHeroes": [
         "morphling"
       ],
-      "upcomingAwakening": [
-        "zeus",
-        "doomsday-envoy"
-      ],
+      "upcomingAwakening": [],
       "equipmentCutoff": "dagon",
       "uniqueGear": 7,
       "commonGear": 5,
@@ -32,7 +29,7 @@
       "unreleasedCommonGear": 3,
       "removedUnreleasedHeroes": 4
     },
-    "withImages": 110
+    "withImages": 111
   },
   "heroes": [
     {
@@ -12916,6 +12913,144 @@
       },
       "startDate": null,
       "image": "images/heroes/venom-dragon.jpg"
+    },
+    {
+      "id": "37919b6f-d193-80ae-af20-d1ff29a32fb4",
+      "slug": "morphling",
+      "name": "Morphling",
+      "attribute": "agility",
+      "position": "mid",
+      "initialStars": 3,
+      "upcoming": true,
+      "tags": [],
+      "skills": [
+        {
+          "slot": 1,
+          "tag": "",
+          "name": "Xung Kích Sóng Nước",
+          "description": [
+            "Morphling hóa thành cơn sóng lao vào kẻ địch phía trước.",
+            "Morphling hệ Mẫn tiệp gây (3200 + 1.5 × Công vật lý) Sát thương vật lý.",
+            "Morphling hệ Sức Mạnh gây (1600 + 1 × Công vật lý) Sát thương vật lý và giảm 250 Giáp vật lý của mục tiêu trong 6 giây.",
+            "Khi bắt đầu thi triển, Morphling nhận Bất Tử và Không thể bị chọn làm mục tiêu cho đến khi kỹ năng kết thúc. Kỹ năng không thể bị né tránh."
+          ],
+          "upgrades": [
+            "Cấp 1: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.6 × Công vật lý",
+            "Cấp 2: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.8 × Công vật lý",
+            "Cấp 3: Sau khi kết thúc kỹ năng nhận 30% Miễn giảm sát thương vật lý cuối cùng và 30% Miễn giảm sát thương phép cuối cùng trong 4 giây"
+          ],
+          "nameEn": "Wave Rush",
+          "descriptionEn": [
+            "Morphling transforms into a wave and charges at the enemy in front.",
+            "In Agility form, Morphling deals (3200 + 1.5 × Physical Attack) Physical Damage.",
+            "In Strength form, Morphling deals (1600 + 1 × Physical Attack) Physical Damage and reduces the target's Physical Armor by 250 for 6 seconds.",
+            "When the cast begins, Morphling gains Immortal and Untargetable until the skill ends. This skill cannot be dodged."
+          ],
+          "upgradesEn": [
+            "Level 1: Agility form damage coefficient increased to 1.6 × Physical Attack",
+            "Level 2: Agility form damage coefficient increased to 1.8 × Physical Attack",
+            "Level 3: After the skill ends, gain 30% Final Physical Damage Reduction and 30% Final Magic Damage Reduction for 4 seconds"
+          ]
+        },
+        {
+          "slot": 2,
+          "tag": "",
+          "name": "Chuyển Đổi Thuộc Tính",
+          "description": [
+            "Morphling có thể chuyển đổi giữa thuộc tính Sức Mạnh và Mẫn tiệp.",
+            "Mặc định ở dạng Mẫn tiệp, chuyển đổi 50% Mẫn tiệp cơ bản thành thuộc tính tương ứng.",
+            "Dạng Mẫn tiệp: tăng 60 Tốc độ hành động và Tốc độ ra đòn, 120 Giáp vật lý và Kháng phép.",
+            "Dạng Sức Mạnh: mỗi giây hồi (2200 + 2% Máu tối đa cơ bản).",
+            "Khi Máu dưới 40%, tự động chuyển sang dạng Sức Mạnh. Khi Máu trên 90%, tự động chuyển sang dạng Mẫn tiệp.",
+            "Khi biến hình nhận Miễn khống chế trong 2 giây. Trong vòng 5 giây chỉ được chuyển đổi một lần."
+          ],
+          "upgrades": [
+            "Cấp 1: Dạng Mẫn tiệp tăng thêm (4 × cấp anh hùng) Sức Mạnh",
+            "Cấp 2: Dạng Sức Mạnh tăng thêm (4 × cấp anh hùng) Mẫn tiệp",
+            "Cấp 3: Khi biến hình nhận 50% Miễn giảm sát thương vật lý cuối cùng và 50% Miễn giảm sát thương phép cuối cùng trong 1 giây"
+          ],
+          "nameEn": "Attribute Shift",
+          "descriptionEn": [
+            "Morphling can switch between Strength and Agility attributes.",
+            "Defaults to Agility form, converting 50% of base Agility into the corresponding attribute.",
+            "Agility form: increases Action Speed and Attack Speed by 60, and grants 120 Physical Armor and Magic Resist.",
+            "Strength form: restores (2200 + 2% of base Max HP) HP every second.",
+            "When HP falls below 40%, automatically switches to Strength form. When HP rises above 90%, automatically switches to Agility form.",
+            "When transforming, gains Control Immunity for 2 seconds. Can only switch once every 5 seconds."
+          ],
+          "upgradesEn": [
+            "Level 1: Agility form grants an additional (4 × hero level) Strength",
+            "Level 2: Strength form grants an additional (4 × hero level) Agility",
+            "Level 3: When transforming, gain 50% Final Physical Damage Reduction and 50% Final Magic Damage Reduction for 1 second"
+          ]
+        },
+        {
+          "slot": 3,
+          "tag": "",
+          "name": "Đòn Đánh Biến Hình",
+          "description": [
+            "Morphling tung một đòn tấn công đặc biệt lên mục tiêu.",
+            "Dạng Mẫn tiệp gây (2800 + 1.5 × Công vật lý) Sát thương vật lý và 1 giây Choáng.",
+            "Dạng Sức Mạnh gây (1200 + 0.6 × Công vật lý) Sát thương vật lý, hất lùi mục tiêu và gây 3 giây Choáng.",
+            "Kỹ năng không thể bị né tránh. Tỷ lệ hiệu ứng tăng theo cấp kỹ năng."
+          ],
+          "upgrades": [
+            "Cấp 1: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.6 × Công vật lý",
+            "Cấp 2: Hệ số sát thương của dạng Mẫn tiệp tăng lên 1.8 × Công vật lý",
+            "Cấp 3: Thời gian Choáng của dạng Sức Mạnh tăng lên 4 giây"
+          ],
+          "nameEn": "Morph Strike",
+          "descriptionEn": [
+            "Morphling launches a special strike against the target.",
+            "Agility form deals (2800 + 1.5 × Physical Attack) Physical Damage and Stuns the target for 1 second.",
+            "Strength form deals (1200 + 0.6 × Physical Attack) Physical Damage, knocks the target back, and Stuns them for 3 seconds.",
+            "This skill cannot be dodged. Effect chance increases with skill level."
+          ],
+          "upgradesEn": [
+            "Level 1: Agility form damage coefficient increased to 1.6 × Physical Attack",
+            "Level 2: Agility form damage coefficient increased to 1.8 × Physical Attack",
+            "Level 3: Strength form Stun duration increased to 4 seconds"
+          ]
+        },
+        {
+          "slot": 4,
+          "tag": "",
+          "name": "Phân Thân Gương Ảnh",
+          "description": [
+            "Morphling có thể sao chép một kẻ địch để tạo ra phân thân chiến đấu. Phân thân kế thừa 90% thuộc tính cơ bản của mục tiêu, trong đó Máu tối đa không vượt quá 200.000. Phân thân tồn tại tối đa 12 giây."
+          ],
+          "upgrades": [
+            "Cấp 1: Phân thân kế thừa thêm 5% thuộc tính cơ bản",
+            "Cấp 2: Phân thân kế thừa thêm 5% thuộc tính cơ bản",
+            "Cấp 3: Khi Máu của Morphling thấp hơn 25%, nếu trên sân có phân thân, sẽ lập tức dịch chuyển đến vị trí phân thân và hủy phân thân. Trong lúc dịch chuyển nhận Bất Tử và Không thể bị chọn làm mục tiêu trong 2 giây."
+          ],
+          "nameEn": "Mirror Image",
+          "descriptionEn": [
+            "Morphling can copy an enemy to create a combat clone. The clone inherits 90% of the target's base stats, with Max HP not exceeding 200,000. The clone lasts up to 12 seconds."
+          ],
+          "upgradesEn": [
+            "Level 1: Clone inherits an additional 5% of base stats",
+            "Level 2: Clone inherits an additional 5% of base stats",
+            "Level 3: When Morphling's HP drops below 25%, if a clone is on the field, instantly teleports to the clone's position and destroys the clone. During the teleport, gains Immortal and Untargetable for 2 seconds."
+          ]
+        }
+      ],
+      "awakening": null,
+      "baseStats": {
+        "hp": null,
+        "physicalAttack": null,
+        "magicAttack": null,
+        "physicalArmor": null,
+        "magicResist": null,
+        "physicalCrit": null,
+        "magicCrit": null,
+        "physicalDodge": null,
+        "magicDodge": null,
+        "attackSpeed": null,
+        "energy": null
+      },
+      "startDate": null,
+      "image": "images/heroes/morphling.jpg"
     }
   ]
 }

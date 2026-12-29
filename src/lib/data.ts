@@ -116,11 +116,12 @@ export const attributeCounts = ATTRIBUTE_KEYS.reduce<Record<AttributeKey, number
 );
 
 /**
- * Default roster order: newest released limited window first (Dome leads),
- * then launch heroes alphabetically. Upcoming heroes are not part of the
- * released roster anymore.
+ * Default roster order: spoiled upcoming heroes lead (Morphling), then the
+ * newest released limited window first (Dome leads), then launch heroes
+ * alphabetically.
  */
 export const heroesOrdered: Hero[] = [...heroes].sort((a, b) => {
+  if (Boolean(a.upcoming) !== Boolean(b.upcoming)) return a.upcoming ? -1 : 1;
   const aDate = a.startDate || '';
   const bDate = b.startDate || '';
   if (aDate && bDate && aDate !== bDate) return bDate.localeCompare(aDate);

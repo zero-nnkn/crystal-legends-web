@@ -86,6 +86,7 @@ const vi = {
   },
   card: {
     o2: 'O2',
+    upcoming: 'Sắp ra mắt',
   },
   home: {
     title: 'Cơ sở dữ liệu Crystal Legends Global',
@@ -99,7 +100,7 @@ const vi = {
     searchEmpty: 'Không có tướng hoặc trang bị nào khớp từ khoá.',
     searchGo: 'Xem tất cả tướng khớp',
     statHeroes: 'Tướng Global',
-    statHeroesSub: 'đã ra mắt, đến Dome',
+    statHeroesSub: '110 đã ra mắt · Morphling sắp ra mắt',
     statGear: 'Trang bị',
     statGearSub: '7 Unique + 5 Common = 12',
     statReleases: 'Bản phát hành',
@@ -267,6 +268,7 @@ const vi = {
     previewStars: 'Sao khởi điểm',
     previewRole: 'Vai trò chính',
     viewHero: 'Xem chi tiết {name}',
+    viewHeroSkills: 'Xem bộ kỹ năng {name}',
     openHero: 'Mở chi tiết tướng',
     awakeningSection: 'Thức tỉnh / Astrolabe',
     balanceSection: 'Cân bằng tướng',
@@ -432,6 +434,7 @@ const en: typeof vi = {
   },
   card: {
     o2: 'O2',
+    upcoming: 'Upcoming',
   },
   home: {
     title: 'Crystal Legends Global database',
@@ -445,7 +448,7 @@ const en: typeof vi = {
     searchEmpty: 'No heroes or gear match that search.',
     searchGo: 'See all matching heroes',
     statHeroes: 'Global Heroes',
-    statHeroesSub: 'released, up to Dome',
+    statHeroesSub: '110 released · Morphling upcoming',
     statGear: 'Gear',
     statGearSub: '7 Unique + 5 Common = 12',
     statReleases: 'Releases',
@@ -613,6 +616,7 @@ const en: typeof vi = {
     previewStars: 'Initial Stars',
     previewRole: 'Core role',
     viewHero: 'View {name} details',
+    viewHeroSkills: 'View {name} Skills',
     openHero: 'Open hero details',
     awakeningSection: 'Awakening / Astrolabe',
     balanceSection: 'Hero Balance',

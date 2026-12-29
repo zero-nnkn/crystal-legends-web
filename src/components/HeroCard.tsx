@@ -13,6 +13,7 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
       to={`/heroes/${hero.slug}`}
       data-hero={hero.slug}
       data-badge-kind="o2"
+      data-upcoming={hero.upcoming ? 'true' : undefined}
       className="portrait-card aspect-[328/526]"
       aria-label={`${hero.name} — ${t.card.o2}`}
     >
@@ -26,7 +27,16 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
       />
       <span className="portrait-vignette" aria-hidden="true" />
       <span className="portrait-attr">{t.attributes.short[meta.key]}</span>
-      <span className="portrait-badge portrait-badge--o2">{t.card.o2}</span>
+      {hero.upcoming ? (
+        <span className="portrait-badge-stack">
+          <span className="portrait-badge portrait-badge--portal" data-testid="hero-upcoming-badge">
+            {t.card.upcoming}
+          </span>
+          <span className="portrait-badge portrait-badge--o2">{t.card.o2}</span>
+        </span>
+      ) : (
+        <span className="portrait-badge portrait-badge--o2">{t.card.o2}</span>
+      )}
       <span className="portrait-name">{hero.name}</span>
     </Link>
   );

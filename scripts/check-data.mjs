@@ -3,10 +3,12 @@
  * Global cutoff + artwork guard (v2.1 owner feedback spec).
  *
  * Enforces:
- *  - 110 released Global heroes up to Dome (2025-11-04); Morphling, the 17
- *    CN-future heroes and the 4 unreleased heroes (Eye of Watcher, Golem,
- *    Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
- *  - no upcoming badges or awakening previews on hero records
+ *  - 110 released Global heroes up to Dome (2025-11-04) + the spoiled
+ *    upcoming Morphling (111 total) with its full 4-skill kit, `upcoming: true`,
+ *    attribute agility, position mid, 3 initial stars and `awakening: null`;
+ *    the 17 CN-future heroes and the 4 unreleased heroes (Eye of Watcher,
+ *    Golem, Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
+ *  - no pre-release badge tags or awakening previews on hero records
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
@@ -15,10 +17,11 @@
  *    zero Vietnamese diacritics
  *  - releases.json is a 3-week Release Hub: 1 upcoming release (Morphling,
  *    Jan 4 2027 at index 0), 1 LIVE release (Dome, Dec 14 2026) and the 37
- *    earlier releases. Morphling is teaser-only (hero banner + Zeus /
- *    Doomsday Envoy awakenings + empty patch-note lists); Dome carries valid
- *    stages, New Hero banner, Hero Balance, System Updates, Events and Bug
- *    Fixes in both Vietnamese and English, with zero Vietnamese diacritics in EN.
+ *    earlier releases. Morphling is a hero teaser with a banner linking to
+ *    /heroes/morphling and pending official Patch Notes — no unconfirmed
+ *    Zeus / Doomsday Envoy awakenings; Dome carries valid stages, New Hero
+ *    banner, Hero Balance, System Updates, Events and Bug Fixes in both
+ *    Vietnamese and English, with zero Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
  *  - zero CJK characters in data or image filenames
@@ -124,6 +127,8 @@ const EXCLUDED_EQUIPMENT = [
   'crimson-guard',
 ];
 const UPCOMING_HERO_SLUGS = ['morphling'];
+const TOTAL_HERO_COUNT = 111;
+const RELEASED_HERO_COUNT = 110;
 const FORBIDDEN_HERO_TAGS = ['latest', 'next-week', 'next-patch-awakening', 'awakening', 'divine-staff'];
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 const VI_DIACRITIC_RE =
@@ -173,7 +178,10 @@ const upcomingReleases = releases.filter((release) => release.status === 'upcomi
 const pastReleases = releasesFile.past || [];
 
 // ---- Counts ---------------------------------------------------------------
-check(heroes.length === 110, `expected 110 released heroes, found ${heroes.length}`);
+check(
+  heroes.length === TOTAL_HERO_COUNT,
+  `expected ${TOTAL_HERO_COUNT} Global heroes (110 released + upcoming Morphling), found ${heroes.length}`,
+);
 check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
 check(equipment.length === 12, `expected 12 gear items (7 Unique + 5 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);
@@ -205,7 +213,7 @@ for (const slug of REMOVED_HERO_SLUGS) {
   );
 }
 for (const slug of UPCOMING_HERO_SLUGS) {
-  check(!heroSlugs.has(slug), `upcoming hero must not be in released heroes.json: ${slug}`);
+  check(heroSlugs.has(slug), `upcoming hero must be published in heroes.json: ${slug}`);
 }
 for (const slug of UNRELEASED_HERO_SLUGS) {
   check(!heroSlugs.has(slug), `unreleased hero still present in heroes.json: ${slug}`);
@@ -245,14 +253,63 @@ check(
 );
 check(heroSlugs.has('zeus') && heroSlugs.has('doomsday-envoy'), 'Zeus and Doomsday Envoy must stay in the released roster');
 
-// ---- No upcoming badges / awakening previews on heroes --------------------
+// ---- Published upcoming hero + no awakening previews ----------------------
+const releasedHeroes = heroes.filter((hero) => hero.upcoming !== true);
+const upcomingHeroes = heroes.filter((hero) => hero.upcoming === true);
+check(
+  releasedHeroes.length === RELEASED_HERO_COUNT,
+  `expected ${RELEASED_HERO_COUNT} released heroes, found ${releasedHeroes.length}`,
+);
+check(
+  upcomingHeroes.length === UPCOMING_HERO_SLUGS.length &&
+    UPCOMING_HERO_SLUGS.every((slug) => upcomingHeroes.some((hero) => hero.slug === slug)),
+  `expected upcoming heroes ${UPCOMING_HERO_SLUGS.join(', ')}, found ${upcomingHeroes.map((hero) => hero.slug).join(', ')}`,
+);
+const morphling = heroes.find((hero) => hero.slug === 'morphling');
+check(Boolean(morphling), 'Morphling must be published in heroes.json');
+if (morphling) {
+  check(morphling.upcoming === true, 'Morphling must carry upcoming: true');
+  check(morphling.attribute === 'agility', `Morphling attribute must be agility: ${morphling.attribute}`);
+  check(morphling.position === 'mid', `Morphling position must be mid: ${morphling.position}`);
+  check(morphling.initialStars === 3, `Morphling initialStars must be 3: ${morphling.initialStars}`);
+  check(morphling.awakening === null, 'Morphling awakening must be null (unconfirmed)');
+  check(morphling.image === 'images/heroes/morphling.jpg', `Morphling image mismatch: ${morphling.image}`);
+  check(morphling.skills.length === 4, `Morphling must have 4 skills, found ${morphling.skills.length}`);
+  check(
+    morphling.skills.map((skill) => skill.slot).join(',') === '1,2,3,4',
+    `Morphling skills must cover slots 1-4: ${morphling.skills.map((skill) => skill.slot).join(', ')}`,
+  );
+  check(
+    morphling.skills.every(
+      (skill) =>
+        skill.description.length > 0 &&
+        skill.descriptionEn.length === skill.description.length &&
+        skill.upgrades.length > 0 &&
+        skill.upgradesEn.length === skill.upgrades.length,
+    ),
+    'Morphling skills must include descriptions and upgrade tiers in both VI and EN',
+  );
+}
+
 for (const hero of heroes) {
+  if (hero.upcoming) {
+    check(hero.slug === 'morphling', `unexpected upcoming hero: ${hero.slug}`);
+  } else {
+    check(!hero.upcoming, `released hero must not carry upcoming badge: ${hero.name}`);
+  }
   for (const tag of FORBIDDEN_HERO_TAGS) {
     check(!hero.tags.includes(tag), `hero still carries forbidden badge tag "${tag}": ${hero.name}`);
   }
   const allowedTags = hero.tags.filter((tag) => tag === 'anniversary');
   check(allowedTags.length === hero.tags.length, `unexpected hero tags on ${hero.name}: ${hero.tags.join(', ')}`);
-  check(Array.isArray(hero.awakening) && hero.awakening.length === 0, `awakening preview must be empty on hero: ${hero.name}`);
+  if (hero.upcoming) {
+    check(hero.awakening === null, `upcoming hero awakening must be null: ${hero.name}`);
+  } else {
+    check(
+      Array.isArray(hero.awakening) && hero.awakening.length === 0,
+      `awakening preview must be empty on hero: ${hero.name}`,
+    );
+  }
   check(!VI_DIACRITIC_RE.test(hero.name), `hero proper name must stay English: ${hero.name}`);
   for (const skill of hero.skills) {
     check(Boolean(skill.nameEn), `missing English skill name on ${hero.name}: ${skill.name}`);
@@ -423,18 +480,19 @@ check(
 );
 check(
   upcomingRelease?.stages?.heroTeaser === true &&
-    upcomingRelease?.stages?.awakeningTeaser === true &&
+    upcomingRelease?.stages?.awakeningTeaser === false &&
     upcomingRelease?.stages?.patchNotes === false,
-  'Morphling stages must be { heroTeaser: true, awakeningTeaser: true, patchNotes: false }',
+  'Morphling stages must be { heroTeaser: true, awakeningTeaser: false, patchNotes: false }',
 );
 
 const morphlingBanner = upcomingRelease?.heroBanner;
 check(Boolean(morphlingBanner), 'Morphling release is missing heroBanner');
 if (morphlingBanner) {
   check(
-    !morphlingBanner.heroSlug,
-    'Morphling banner must not link to an unreleased hero slug',
+    morphlingBanner.heroSlug === 'morphling',
+    `Morphling banner heroSlug mismatch: ${morphlingBanner.heroSlug}`,
   );
+  check(heroSlugs.has('morphling'), 'Morphling banner must link to the published hero: morphling');
   check(morphlingBanner.heroName === 'Morphling', `Morphling banner heroName mismatch: ${morphlingBanner.heroName}`);
   check(
     morphlingBanner.image === 'images/releases/morphling.jpg',
@@ -462,26 +520,20 @@ if (morphlingBanner) {
 }
 
 const morphlingAwakenings = upcomingRelease?.awakenings || [];
-check(morphlingAwakenings.length === 2, `Morphling release must list 2 awakenings, found ${morphlingAwakenings.length}`);
-for (const [slug, name] of [
-  ['zeus', 'Zeus'],
-  ['doomsday-envoy', 'Doomsday Envoy'],
-]) {
-  const awakening = morphlingAwakenings.find((item) => item.heroSlug === slug);
-  check(Boolean(awakening), `Morphling awakenings must include ${name}`);
-  if (awakening) {
-    check(awakening.heroName === name, `Morphling awakening heroName mismatch: ${awakening.heroName}`);
-    check(heroSlugs.has(slug), `Morphling awakening links to missing hero: ${slug}`);
-    check(
-      awakening.image === `images/heroes/${slug}.jpg`,
-      `Morphling awakening image mismatch for ${slug}: ${awakening.image}`,
-    );
-    check(await fileOk(awakening.image), `Morphling awakening image missing: ${awakening.image}`);
-    check(
-      awakening.note?.vi?.trim() && awakening.note?.en?.trim(),
-      `Morphling awakening note is not bilingual: ${slug}`,
-    );
-  }
+check(
+  morphlingAwakenings.length === 0,
+  `Morphling release must not list unconfirmed awakenings, found ${morphlingAwakenings.length}`,
+);
+check(
+  upcomingRelease?.stages?.awakeningTeaser === false,
+  'Morphling release must not tease unconfirmed awakenings',
+);
+const upcomingReleaseText = JSON.stringify(upcomingRelease || {});
+for (const unconfirmedName of ['Zeus', 'Doomsday Envoy']) {
+  check(
+    !upcomingReleaseText.includes(unconfirmedName),
+    `Morphling release must not mention unconfirmed awakening hero: ${unconfirmedName}`,
+  );
 }
 for (const key of ['balanceChanges', 'updates', 'events', 'bugFixes']) {
   check(
@@ -720,7 +772,7 @@ if (failures.length > 0) {
 const bossJpg = bosses.filter((boss) => boss.image.endsWith('.jpg')).length;
 const bossSvg = bosses.filter((boss) => boss.image.endsWith('.svg')).length;
 console.log(
-  `Data check passed: ${heroes.length} released Global heroes (up to Dome, cutoff ${HERO_CUTOFF_DATE}); ` +
+  `Data check passed: ${heroes.length} Global heroes (${releasedHeroes.length} released up to Dome, cutoff ${HERO_CUTOFF_DATE} + ${upcomingHeroes.length} upcoming Morphling); ` +
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
     `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases ` +
     '(3-week Release Hub: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ' +

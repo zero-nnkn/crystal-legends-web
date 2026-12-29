@@ -180,6 +180,15 @@ export function HeroDetailPage() {
                 <IconShield size={12} />
                 {t.common.o2Badge}
               </span>
+              {hero.upcoming && (
+                <span
+                  data-testid="hero-upcoming-badge"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-teal px-2 py-0.5 text-[11.5px] font-bold text-ivory shadow-[0_1px_2px_rgba(58,38,22,0.14)]"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-ivory" aria-hidden="true" />
+                  {t.card.upcoming}
+                </span>
+              )}
               {positionText && (
                 <span
                   data-testid="hero-position-pill"

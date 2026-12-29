@@ -131,7 +131,10 @@ export function HomePage() {
 
   const latestRelease = currentReleases[0];
   const upcomingRelease = upcomingReleases[0];
-  const featured = useMemo(() => heroesOrdered.slice(0, 12), []);
+  const featured = useMemo(
+    () => heroesOrdered.filter((hero) => !hero.upcoming).slice(0, 12),
+    [],
+  );
 
   const trimmedQuery = query.trim();
 

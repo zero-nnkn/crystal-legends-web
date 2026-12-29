@@ -2,14 +2,15 @@
  * Global server cutoff rules (owner-approved final spec, v2.1).
  *
  * Hero roster: keep base/launch heroes + post-launch heroes released on or
- * before 2025-11-04 (up to Dome). The 17 CN-future heroes, the 4 unreleased
- * heroes (Eye of Watcher, Golem, Thorn, Spider Maiden) and the upcoming
- * Morphling ("next week") are removed from the released heroes roster;
- * upcoming content lives only in src/data/releases.json.
+ * before 2025-11-04 (up to Dome), plus the spoiled upcoming hero Morphling
+ * published with `upcoming: true` and its full skill kit. The 17 CN-future
+ * heroes and the 4 unreleased heroes (Eye of Watcher, Golem, Thorn,
+ * Spider Maiden) stay out of heroes.json, artwork and UI data.
  *
- * Tags: no upcoming badges ("latest", "next-week", "next-patch-awakening")
- * or pre-release awakening previews are kept on hero records. Upcoming
- * awakenings (Zeus & Doomsday Envoy) are surfaced on the Releases page only.
+ * Tags: no pre-release tags ("latest", "next-week", "next-patch-awakening")
+ * or awakening previews are kept on hero records. Upcoming awakenings are
+ * unconfirmed (Zeus & Doomsday Envoy are not officially confirmed yet), so
+ * no awakening teaser data is published on hero or release records.
  *
  * Equipment: keep the 7 Unique Gear items (Tier 1 up to Dagon) plus the 5
  * released Common Gear items (Tier 2). Unreleased Common Gear
@@ -24,9 +25,11 @@ export const HERO_CUTOFF_DATE = '2025-11-04';
 
 export const LATEST_HERO_SLUGS = ['dome'];
 export const NEXT_WEEK_HERO_SLUGS = ['morphling'];
-export const NEXT_PATCH_AWAKENING_SLUGS = ['zeus', 'doomsday-envoy'];
+// Unconfirmed awakening teasers (Zeus & Doomsday Envoy) are not published
+// until the owner confirms them officially.
+export const NEXT_PATCH_AWAKENING_SLUGS = [];
 
-/** Upcoming heroes shown on the Releases page only (not in released heroes). */
+/** Upcoming heroes published on /heroes with `upcoming: true` (not released yet). */
 export const UPCOMING_HERO_SLUGS = ['morphling'];
 
 // The 17 CN-future heroes whose schedule window starts after 2025-11-04.
@@ -167,10 +170,10 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
       (hero) =>
         !isRemovedHero(hero) &&
         !isUnreleasedHero(hero) &&
-        !upcomingSlugs.has(hero.slug) &&
         !unreleasedSlugs.has(hero.slug),
     )
     .map((hero) => {
+      const isUpcoming = upcomingSlugs.has(hero.slug);
       const entry = scheduleByHero.get(hero.slug) ?? null;
       const tags = (hero.tags || []).filter(
         (tag) =>
@@ -184,6 +187,7 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
 
       return {
         ...hero,
+        ...(isUpcoming ? { upcoming: true } : {}),
         tags,
         position: HERO_POSITIONS[hero.slug] ?? hero.position ?? null,
         initialStars:
@@ -191,10 +195,11 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
           HERO_INITIAL_STARS[hero.slug] ??
           hero.initialStars ??
           null,
-        // No upcoming awakening previews on hero records: they belong to the
-        // Releases page only.
-        awakening: [],
-        startDate: entry?.limitedStart || null,
+        // Upcoming heroes publish no awakening preview (null) until the
+        // owner confirms them; released heroes keep an empty awakening list.
+        awakening: isUpcoming ? null : [],
+        // Keep upcoming heroes out of the released limited-window timeline.
+        startDate: isUpcoming ? null : entry?.limitedStart || null,
       };
     });
 
@@ -216,7 +221,7 @@ export function applyGlobalCutoff({ heroes, schedule, equipment }) {
     equipment: orderedEquipment,
     summary: {
       removedHeroes: heroes.length - keptHeroes.length,
-      removedUpcomingHeroes: upcomingSlugs.size,
+      includedUpcomingHeroes: upcomingSlugs.size,
       removedSchedule: schedule.length - keptSchedule.length,
       removedEquipment: equipment.length - orderedEquipment.length,
     },
