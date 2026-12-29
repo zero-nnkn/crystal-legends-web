@@ -9,7 +9,7 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 - **Sidebar groups**
   - **Tra cứu / DATABASE** — Home (`Trang chủ`), Heroes (`Tướng`), Gear (`Trang bị`)
   - **Lịch phát hành / TIMELINE** — Releases (`Bản phát hành`)
-  - **Bảng xếp hạng / TIER LISTS** — Tier List (`Tier List`)
+  - **Bảng xếp hạng / TIER LISTS** — Hero Tier List (`Tướng` / `Heroes`) → `/tier-list/heroes`, Gear Tier List (`Trang bị` / `Gear`) → `/tier-list/gear`
 - **Restraint** — no long reading-mode backgrounds; subtle amber/teal washes, clean panels, warm data tables and compact cards.
 
 ## Data snapshots
@@ -50,7 +50,7 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 - **Hero Detail (`/heroes/:slug`)** — O2 portrait header, `Kỹ năng / Skills` and `O2 Stats & Gear` tabs, skill cards with Ultimate accent and upgrade chips, O2 base stats, Gear shortcut, previous/next hero. No awakening preview, no dates and no Boss Lab links.
 - **Gear (`/gear`, also reachable via `/equipment` redirect)** — filter tabs `Tất cả (15)` / `Unique Gear (7)` / `Common Gear (8)`, category badges, illustrations and expandable sections.
 - **Releases (`/releases`, also reachable via `/schedule` redirect)** — two-column desktop layout with visual 16:9 release banner cards (status pill `LIVE` / `UPCOMING`, version/date labels, featured hero portraits and gear chips, bilingual summaries) and a sticky right-hand table of contents (`Current Release`, `Upcoming Release`, `Past Releases`). The past archive is compact/collapsible and searchable.
-- **Tier List (`/tier-list`)** — top-level `Tướng / Heroes` and `Trang bị / Gear` tabs; Heroes ranks the 114 released heroes, Gear ranks all 15 Unique + Common items with real item illustrations (plus All / Unique / Common filters). Boards persist in `localStorage`.
+- **Tier List (`/tier-list/heroes`, `/tier-list/gear`; `/tier-list` redirects to `/tier-list/heroes`)** — route-synced `Tướng / Heroes` and `Trang bị / Gear` tabs; Heroes ranks the 114 released heroes, Gear ranks all 15 Unique + Common items with real item illustrations (plus All / Unique / Common filters). Boards persist in `localStorage`.
 - **404** — `/lab` and unknown routes render the not-found page.
 
 ## Scripts

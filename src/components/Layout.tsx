@@ -19,9 +19,10 @@ const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierList';
+  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierHeroes' | 'tierGear';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
+  titleKey?: 'tierHeroesLong' | 'tierGearLong';
 };
 
 type NavGroup = {
@@ -44,7 +45,20 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     labelKey: 'groupTierLists',
-    items: [{ to: '/tier-list', key: 'tierList', icon: IconList }],
+    items: [
+      {
+        to: '/tier-list/heroes',
+        key: 'tierHeroes',
+        icon: IconList,
+        titleKey: 'tierHeroesLong',
+      },
+      {
+        to: '/tier-list/gear',
+        key: 'tierGear',
+        icon: IconList,
+        titleKey: 'tierGearLong',
+      },
+    ],
   },
 ];
 
@@ -91,6 +105,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                     key={item.to}
                     to={item.to}
                     end={item.end}
+                    title={item.titleKey ? t.nav[item.titleKey] : undefined}
                     onClick={onNavigate}
                     className={({ isActive }) =>
                       cx(
@@ -225,7 +240,7 @@ function Footer() {
             {NAV_GROUPS.flatMap((group) => group.items).map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-inksoft transition-colors hover:text-teal">
-                  {t.nav[item.key]}
+                  {t.nav[item.titleKey ?? item.key]}
                 </Link>
               </li>
             ))}

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type DragEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
   equipmentByCategory,
@@ -181,9 +182,9 @@ function GearTile({
   );
 }
 
-export function TierListPage() {
+export function TierListPage({ mode }: { mode: Mode }) {
   const { t, lang } = useI18n();
-  const [mode, setMode] = useState<Mode>('heroes');
+  const navigate = useNavigate();
   const [heroAssignments, setHeroAssignments] = useState<Assignments>(() =>
     sanitize(readStorage<unknown>(HERO_STORAGE_KEY, {}), new Set(heroesById.keys())),
   );
@@ -197,6 +198,9 @@ export function TierListPage() {
   const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
+  const setMode = (nextMode: Mode) => {
+    if (nextMode !== mode) navigate(`/tier-list/${nextMode}`);
+  };
 
   const gearById = useMemo(() => new Map(equipmentItems.map((item) => [item.id, item])), []);
 

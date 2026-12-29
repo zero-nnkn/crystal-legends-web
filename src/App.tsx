@@ -22,7 +22,9 @@ export default function App() {
             <Route path="equipment" element={<Navigate to="/gear" replace />} />
             <Route path="releases" element={<ReleasesPage />} />
             <Route path="schedule" element={<Navigate to="/releases" replace />} />
-            <Route path="tier-list" element={<TierListPage />} />
+            <Route path="tier-list" element={<Navigate to="/tier-list/heroes" replace />} />
+            <Route path="tier-list/heroes" element={<TierListPage mode="heroes" />} />
+            <Route path="tier-list/gear" element={<TierListPage mode="gear" />} />
             <Route path="lab" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
