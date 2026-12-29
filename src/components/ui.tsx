@@ -70,6 +70,7 @@ export function SearchInput({
   className,
   id,
   inputRef,
+  testId,
 }: {
   value: string;
   onChange: (value: string) => void;
@@ -80,6 +81,7 @@ export function SearchInput({
   className?: string;
   id?: string;
   inputRef?: Ref<HTMLInputElement>;
+  testId?: string;
 }) {
   const { t } = useI18n();
   return (
@@ -104,12 +106,14 @@ export function SearchInput({
         autoFocus={autoFocus}
         autoComplete="off"
         spellCheck={false}
+        data-testid={testId}
         className={cx('input appearance-none pl-9 pr-9', size === 'lg' && 'py-3 pl-11 text-base', className)}
       />
       {value && (
         <button
           type="button"
           onClick={() => onChange('')}
+          data-testid={testId ? `${testId}-clear` : undefined}
           aria-label={t.common.clear}
           title={t.common.clear}
           className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition hover:bg-cream hover:text-ink"

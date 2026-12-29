@@ -1,26 +1,126 @@
-import { useDeferredValue, useMemo, useState } from 'react';
+import { Fragment, useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { interpolate, useI18n, type Copy } from '../lib/i18n';
 import {
   attributeLabel,
   currentReleases,
-  heroesBySlug,
   pastReleases,
   releaseText,
+  releases,
   upcomingReleases,
 } from '../lib/data';
-import type { ReleaseEntry, ReleaseStatus } from '../lib/types';
-import { assetUrl, cx } from '../lib/utils';
-import { AttributeBadge, Breadcrumbs, PageHeader, SearchInput } from '../components/ui';
+import type { PastRelease, ReleaseEntry, ReleaseStatus } from '../lib/types';
+import { assetUrl, cx, normalizeText } from '../lib/utils';
+import { Breadcrumbs, PageHeader, SearchInput } from '../components/ui';
 import {
+  IconArrowLeft,
   IconArrowRight,
   IconCalendar,
   IconCheck,
-  IconChevronDown,
+  IconChevronRight,
   IconClock,
 } from '../components/Icons';
 
-const PAST_PREVIEW_COUNT = 6;
+const PAGE_SIZE = 10;
+
+interface ReleaseListItem {
+  key: string;
+  id: string;
+  slug: string;
+  status: ReleaseStatus;
+  date: string;
+  year: string;
+  release?: ReleaseEntry;
+  past?: PastRelease;
+  searchText: string;
+}
+
+function releaseSearchFields(release: ReleaseEntry): string[] {
+  const fields: Array<string | undefined> = [
+    release.title.vi,
+    release.title.en,
+    release.slug,
+    release.heroBanner?.heroName,
+    release.heroBanner?.badge,
+    release.heroBanner?.window.vi,
+    release.heroBanner?.window.en,
+    release.heroBanner?.summary.vi,
+    release.heroBanner?.summary.en,
+    release.newServer?.title.vi,
+    release.newServer?.title.en,
+    release.newServer?.note.vi,
+    release.newServer?.note.en,
+    ...release.awakenings.flatMap((awakening) => [
+      awakening.heroName,
+      awakening.note?.vi,
+      awakening.note?.en,
+    ]),
+    ...release.balanceChanges.flatMap((change) => [
+      change.heroName,
+      ...change.changes.flatMap((line) => [line.vi, line.en]),
+    ]),
+    ...release.updates.flatMap((update) => [
+      update.title.vi,
+      update.title.en,
+      update.description.vi,
+      update.description.en,
+    ]),
+    ...release.events.flatMap((event) => [
+      event.title.vi,
+      event.title.en,
+      event.description.vi,
+      event.description.en,
+      event.rewards?.vi,
+      event.rewards?.en,
+    ]),
+    ...release.bugFixes.flatMap((fix) => [
+      fix.target,
+      fix.description.vi,
+      fix.description.en,
+    ]),
+  ];
+  return fields.filter((field): field is string => Boolean(field));
+}
+
+function pastSearchFields(past: PastRelease): string[] {
+  return [
+    past.name,
+    past.slug,
+    past.attribute,
+    attributeLabel(past.attribute, 'vi'),
+    attributeLabel(past.attribute, 'en'),
+    past.limitedStart,
+    past.limitedEnd,
+    past.dateLabel,
+  ].filter(Boolean);
+}
+
+/**
+ * One unified chronological list: Morphling (upcoming) -> Dome (live) ->
+ * the earlier hero releases, newest first. Ready to scale to 100+ entries.
+ */
+const ALL_RELEASES: ReleaseListItem[] = [
+  ...releases.map((release) => ({
+    key: `release-${release.id}`,
+    id: release.id,
+    slug: release.slug,
+    status: release.status,
+    date: release.releaseDate,
+    year: release.releaseDate.slice(0, 4),
+    release,
+    searchText: normalizeText(releaseSearchFields(release).join(' ')),
+  })),
+  ...pastReleases.map((past) => ({
+    key: `past-${past.id}`,
+    id: past.id,
+    slug: past.slug,
+    status: 'past' as const,
+    date: past.limitedStart,
+    year: past.limitedStart.slice(0, 4),
+    past,
+    searchText: normalizeText(pastSearchFields(past).join(' ')),
+  })),
+].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 function statusLabel(status: ReleaseStatus, t: Copy): string {
   if (status === 'live') return t.releases.statusLive;
@@ -43,6 +143,9 @@ function releaseHighlights(release: ReleaseEntry, t: Copy): string {
       interpolate(t.releases.balanceCount, { count: release.balanceChanges.length }),
     );
   }
+  if (release.updates.length > 0) {
+    parts.push(interpolate(t.releases.updatesCount, { count: release.updates.length }));
+  }
   if (release.events.length > 0) {
     parts.push(interpolate(t.releases.eventsCount, { count: release.events.length }));
   }
@@ -53,15 +156,9 @@ function releaseHighlights(release: ReleaseEntry, t: Copy): string {
   return parts.join(' · ');
 }
 
-function ReleaseCard({ release }: { release: ReleaseEntry }) {
-  const { t, lang } = useI18n();
-  const title = releaseText(release.title, lang);
-  const maintenance = releaseText(release.maintenanceWindow, lang);
-  const banner = release.heroBanner;
+function StageProgress({ release, t }: { release: ReleaseEntry; t: Copy }) {
   const hasAwakening = release.awakenings.length > 0;
-  const highlights = releaseHighlights(release, t);
-
-  const stageDefs = [
+  const stages = [
     {
       key: 'heroTeaser',
       step: 1,
@@ -87,187 +184,190 @@ function ReleaseCard({ release }: { release: ReleaseEntry }) {
   ];
 
   return (
-    <Link
-      to={`/releases/${release.slug}`}
-      data-testid="release-card"
-      data-release-id={release.id}
-      data-release-slug={release.slug}
-      data-release-status={release.status}
-      aria-label={`${title} — ${t.common.viewDetails}`}
-      className="group panel flex flex-col overflow-hidden transition duration-150 hover:-translate-y-0.5 hover:border-teal/55 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)]"
+    <ol
+      data-testid="release-stage-progress"
+      className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"
     >
-      {banner ? (
-        <div className="relative aspect-[16/7] overflow-hidden border-b border-borderwarm/60 bg-[#20140b]">
+      {stages.map((stage) => (
+        <li
+          key={stage.key}
+          data-stage={stage.key}
+          data-stage-active={stage.done ? 'true' : 'false'}
+          className="inline-flex items-center gap-1.5 text-[11px] font-semibold leading-none"
+        >
           <span
-            className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-90 blur-md"
-            style={{
-              backgroundImage: `url("${assetUrl(banner.image)}")`,
-              backgroundPosition: 'center 18%',
-            }}
+            className={cx(
+              'inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full text-[9.5px] font-extrabold',
+              stage.done
+                ? 'bg-amber text-[#2b1a0e]'
+                : 'border border-borderwarm bg-cream/50 text-muted',
+            )}
             aria-hidden="true"
-          />
-          <span
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(21,13,7,0.88)_0%,rgba(21,13,7,0.58)_44%,rgba(21,13,7,0.14)_74%,rgba(21,13,7,0)_100%)]"
-            aria-hidden="true"
-          />
-          <span
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(21,13,7,0.74)_0%,rgba(21,13,7,0.14)_48%,rgba(21,13,7,0)_76%)]"
-            aria-hidden="true"
-          />
-          {banner.heroName && (
-            <div className="pointer-events-none absolute bottom-0 left-0 z-10 p-3.5 sm:p-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-amber">
-                {t.releases.heroBannerLabel}
-              </p>
-              <p className="text-[21px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] sm:text-[24px]">
-                {banner.heroName}
-              </p>
-            </div>
-          )}
+          >
+            {stage.done ? <IconCheck size={10} /> : stage.step}
+          </span>
+          <span className={stage.done ? 'text-ink' : 'text-muted'}>{stage.label}</span>
+          <span className="sr-only">
+            {stage.done ? t.releases.stageDone : t.releases.stagePending}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function ReleaseRow({ item }: { item: ReleaseListItem }) {
+  const { t, lang } = useI18n();
+  const { release, past } = item;
+  const title = release ? releaseText(release.title, lang) : past?.name ?? '';
+  const image = release?.heroBanner?.image ?? past?.image ?? '';
+  const imageAlt = release?.heroBanner?.heroName ?? past?.name ?? title;
+  const highlights = release ? releaseHighlights(release, t) : t.releases.pastArchiveLabel;
+  const metaText = release
+    ? releaseText(release.maintenanceWindow, lang)
+    : past
+      ? `${attributeLabel(past.attribute, lang)} · ${t.releases.limitedSummon}`
+      : '';
+  const showStatusBadge = Boolean(release && release.status !== 'past');
+
+  return (
+    <Link
+      to={`/releases/${item.slug}`}
+      data-testid="release-card"
+      data-release-id={item.id}
+      data-release-slug={item.slug}
+      data-release-status={item.status}
+      aria-label={`${title} — ${t.common.viewDetails}`}
+      className="group panel flex flex-col gap-3 p-3 transition duration-150 hover:-translate-y-0.5 hover:border-teal/55 hover:bg-paper hover:shadow-[0_14px_32px_-22px_rgba(58,38,22,0.55)] sm:flex-row sm:items-center sm:gap-4 sm:p-3.5"
+    >
+      <div className="relative h-36 w-full shrink-0 overflow-hidden rounded-lg border border-borderwarm/70 bg-[#20140b] sm:h-[98px] sm:w-[146px]">
+        {image ? (
           <img
             data-testid="release-card-image"
-            src={assetUrl(banner.image)}
-            alt={banner.heroName}
-            className="absolute bottom-0 right-0 h-full w-auto max-w-[58%] object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)] transition-transform duration-300 group-hover:scale-[1.03]"
+            src={assetUrl(image)}
+            alt={imageAlt}
             loading="lazy"
             decoding="async"
+            className="h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.04]"
           />
+        ) : (
           <span
-            data-testid="release-status-badge"
-            className={cx(
-              'absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-extrabold tracking-[0.06em] shadow-[0_2px_8px_rgba(0,0,0,0.35)]',
-              release.status === 'live'
-                ? 'bg-amber text-[#2b1a0e]'
-                : release.status === 'upcoming'
-                  ? 'bg-teal text-ivory'
-                  : 'bg-ink/85 text-ivory',
-            )}
+            className="flex h-full w-full items-center justify-center text-[20px] font-extrabold text-ivory"
+            aria-hidden="true"
           >
+            {title.charAt(0)}
+          </span>
+        )}
+      </div>
+
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {showStatusBadge && release ? (
             <span
+              data-testid="release-status-badge"
+              data-status={release.status}
               className={cx(
-                'h-1.5 w-1.5 rounded-full',
-                release.status === 'live' ? 'bg-[#2b1a0e]' : 'bg-ivory',
-              )}
-              aria-hidden="true"
-            />
-            {statusLabel(release.status, t)}
-          </span>
-        </div>
-      ) : (
-        <div className="flex aspect-[16/7] items-center justify-center border-b border-borderwarm/60 bg-[#20140b]">
-          <span
-            data-testid="release-status-badge"
-            className="inline-flex items-center gap-1.5 rounded-md bg-teal px-2.5 py-1 text-[11px] font-extrabold tracking-[0.06em] text-ivory"
-          >
-            {statusLabel(release.status, t)}
-          </span>
-        </div>
-      )}
-
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <h2 className="text-[19px] font-extrabold leading-tight tracking-tight text-ink transition-colors group-hover:text-tealdeep sm:text-[21px]">
-          {title}
-        </h2>
-        <p className="mt-2 flex items-start gap-1.5 text-[12px] leading-snug text-inksoft">
-          <IconClock size={13} className="mt-0.5 shrink-0 text-teal" />
-          <span className="line-clamp-1" title={maintenance}>
-            {maintenance}
-          </span>
-        </p>
-
-        <ol
-          data-testid="release-stage-progress"
-          className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5"
-        >
-          {stageDefs.map((stage) => (
-            <li
-              key={stage.key}
-              data-stage={stage.key}
-              data-stage-active={stage.done ? 'true' : 'false'}
-              className={cx(
-                'inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-bold leading-none',
-                stage.done
-                  ? 'border-amber/50 bg-amberwash/55 text-ink'
-                  : 'border-borderwarm/70 bg-cream/35 text-muted',
+                'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10.5px] font-extrabold tracking-[0.06em] shadow-[0_2px_8px_rgba(58,38,22,0.14)]',
+                release.status === 'live' ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
               )}
             >
               <span
                 className={cx(
-                  'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full',
-                  stage.done
-                    ? 'bg-amber text-[#2b1a0e]'
-                    : 'border border-borderwarm bg-paper/70 text-muted',
+                  'h-1.5 w-1.5 rounded-full',
+                  release.status === 'live' ? 'bg-[#2b1a0e]' : 'bg-ivory',
                 )}
                 aria-hidden="true"
-              >
-                {stage.done ? <IconCheck size={10} /> : null}
-              </span>
-              <span>
-                {stage.step}. {stage.label}
-              </span>
-              <span className="sr-only">
-                {stage.done ? t.releases.stageDone : t.releases.stagePending}
-              </span>
-            </li>
-          ))}
-        </ol>
+              />
+              {statusLabel(release.status, t)}
+            </span>
+          ) : (
+            <span
+              data-testid="release-muted-date"
+              className="inline-flex items-center gap-1 text-[11.5px] font-semibold leading-none text-muted"
+            >
+              <IconCalendar size={12} className="text-mutedsoft" />
+              {past?.dateLabel}
+            </span>
+          )}
+        </div>
+
+        <h2 className="mt-1.5 truncate text-[17px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-tealdeep sm:text-[19px]">
+          {title}
+        </h2>
+
+        <p className="mt-1 flex items-start gap-1.5 text-[12px] leading-snug text-inksoft">
+          {release ? (
+            <IconClock size={13} className="mt-0.5 shrink-0 text-teal" />
+          ) : (
+            <IconCalendar size={13} className="mt-0.5 shrink-0 text-teal" />
+          )}
+          <span className="line-clamp-1" title={metaText}>
+            {metaText}
+          </span>
+        </p>
+
+        {release && <StageProgress release={release} t={t} />}
 
         <p
           data-testid="release-card-highlights"
-          className="mt-3 truncate text-[12.5px] font-semibold leading-snug text-inksoft"
+          className="mt-1.5 truncate text-[12.5px] font-semibold leading-snug text-inksoft"
           title={highlights}
         >
           {highlights}
         </p>
-
-        <span
-          data-testid="release-card-cta"
-          className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-teal transition-colors group-hover:text-tealdeep"
-        >
-          {t.common.viewDetails}
-          <IconArrowRight
-            size={14}
-            className="transition-transform group-hover:translate-x-0.5"
-          />
-        </span>
       </div>
+
+      <span
+        data-testid="release-card-cta"
+        className="inline-flex shrink-0 items-center gap-1 self-end text-[12px] font-bold text-teal transition-colors group-hover:text-tealdeep sm:self-center"
+      >
+        <span className="hidden sm:inline">{t.common.viewDetails}</span>
+        <IconChevronRight size={17} className="transition-transform group-hover:translate-x-0.5" />
+      </span>
     </Link>
   );
 }
 
 export function ReleasesPage() {
   const { t } = useI18n();
-  const [pastQuery, setPastQuery] = useState('');
-  const deferredPastQuery = useDeferredValue(pastQuery);
-  const [showAllPast, setShowAllPast] = useState(false);
-  const orderedReleases = useMemo(() => [...upcomingReleases, ...currentReleases], []);
+  const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
+  const [page, setPage] = useState(1);
 
-  const filteredPast = useMemo(() => {
-    const q = deferredPastQuery.trim().toLowerCase();
-    if (!q) return pastReleases;
-    return pastReleases.filter((release) => {
-      const haystack = [
-        release.name,
-        release.slug,
-        release.attribute,
-        attributeLabel(release.attribute, 'vi'),
-        attributeLabel(release.attribute, 'en'),
-        release.limitedStart,
-        release.limitedEnd,
-        release.dateLabel,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return q.split(/\s+/).every((token) => haystack.includes(token));
-    });
-  }, [deferredPastQuery]);
+  const filtered = useMemo(() => {
+    const tokens = normalizeText(deferredQuery).split(/\s+/).filter(Boolean);
+    if (tokens.length === 0) return ALL_RELEASES;
+    return ALL_RELEASES.filter((item) =>
+      tokens.every((token) => item.searchText.includes(token)),
+    );
+  }, [deferredQuery]);
 
-  const visiblePast =
-    deferredPastQuery.trim() || showAllPast ? filteredPast : filteredPast.slice(0, PAST_PREVIEW_COUNT);
-  const pastCount = pastReleases.length;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(pageStart, pageStart + PAGE_SIZE);
+  const showYearDividers = useMemo(
+    () => new Set(filtered.map((item) => item.year)).size > 1,
+    [filtered],
+  );
+
+  const pageGroups: Array<{ year: string; items: ReleaseListItem[] }> = [];
+  for (const item of pageItems) {
+    const lastGroup = pageGroups[pageGroups.length - 1];
+    if (lastGroup && lastGroup.year === item.year) lastGroup.items.push(item);
+    else pageGroups.push({ year: item.year, items: [item] });
+  }
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+  const goToPage = (next: number) => {
+    setPage(Math.max(1, Math.min(totalPages, next)));
+  };
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto w-full max-w-4xl space-y-5">
       <Breadcrumbs
         items={[{ label: t.heroes.breadcrumbRoot, to: '/' }, { label: t.releases.breadcrumb }]}
       />
@@ -276,117 +376,123 @@ export function ReleasesPage() {
         title={t.releases.title}
         meta={`${t.releases.statusUpcoming}: ${upcomingReleases.length} · ${t.releases.statusLive}: ${
           currentReleases.length
-        } · ${interpolate(t.releases.pastSub, { count: pastCount })}`}
+        } · ${interpolate(t.releases.pastSub, { count: pastReleases.length })}`}
         description={t.releases.subtitle}
       />
 
-      {/* Upcoming + live releases as clean, compact, fully clickable cards */}
-      <section
-        aria-label={t.releases.title}
-        data-testid="releases-list"
-        className="grid gap-4 md:grid-cols-2"
-      >
-        {orderedReleases.map((release) => (
-          <ReleaseCard key={release.id} release={release} />
-        ))}
-      </section>
-      {orderedReleases.length === 0 && (
-        <p className="panel p-5 text-sm text-muted">{t.releases.empty}</p>
-      )}
-
-      {/* Past releases archive */}
-      <section id="past-releases" className="section-anchor space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-borderwarm/70 pb-2">
-          <div>
-            <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-              {t.releases.pastTitle}
-            </h2>
-            <p className="mt-0.5 text-[12.5px] text-muted">
-              {interpolate(t.releases.pastSub, { count: pastCount })}
-            </p>
-          </div>
+      <section aria-label={t.releases.title} className="space-y-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <SearchInput
-            value={pastQuery}
-            onChange={setPastQuery}
-            placeholder={t.releases.pastSearchPlaceholder}
-            ariaLabel={t.releases.pastSearchPlaceholder}
-            className="w-full sm:w-64"
+            value={query}
+            onChange={handleQueryChange}
+            placeholder={t.releases.searchPlaceholder}
+            ariaLabel={t.releases.searchAriaLabel}
+            className="w-full sm:max-w-md"
+            testId="releases-search"
           />
+          {query.trim() !== '' && (
+            <p
+              data-testid="releases-result-count"
+              aria-live="polite"
+              className="text-[12px] font-semibold text-muted"
+            >
+              {interpolate(t.releases.searchResults, { count: filtered.length })}
+            </p>
+          )}
         </div>
 
-        {visiblePast.length === 0 ? (
-          <div className="panel px-4 py-8 text-center text-[13px] text-muted">
-            {t.releases.pastEmpty}
+        {filtered.length === 0 ? (
+          <div
+            data-testid="releases-empty"
+            className="panel px-4 py-10 text-center text-[13px] text-muted"
+          >
+            {query.trim() ? t.releases.searchEmpty : t.releases.empty}
           </div>
         ) : (
-          <ul
-            className="panel divide-y divide-borderwarm/50 overflow-hidden"
-            data-testid="past-releases-list"
-          >
-            {visiblePast.map((release) => {
-              const heroExists = Boolean(release.heroSlug && heroesBySlug.has(release.heroSlug));
-              return (
-                <li
-                  key={release.id}
-                  data-release-slug={release.slug}
-                  className="flex flex-wrap items-center gap-3 px-3 py-2.5 transition-colors hover:bg-cream/45 sm:px-4"
-                >
-                  <span className="h-[54px] w-[34px] shrink-0 overflow-hidden rounded border border-amber/65 bg-[#2a1a0e]">
-                    {release.image ? (
-                      <img
-                        src={assetUrl(release.image)}
-                        alt={release.name}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-[11px] font-extrabold text-ivory">
-                        {release.name.charAt(0)}
-                      </span>
-                    )}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    {heroExists ? (
-                      <Link
-                        to={`/heroes/${release.heroSlug}`}
-                        className="truncate text-[13.5px] font-bold text-ink transition-colors hover:text-teal"
-                      >
-                        {release.name}
-                      </Link>
-                    ) : (
-                      <span className="truncate text-[13.5px] font-bold text-ink">
-                        {release.name}
-                      </span>
-                    )}
-                    <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-muted">
-                      <IconCalendar size={12} className="text-amber" />
-                      {release.dateLabel}
-                    </p>
-                  </div>
-                  <AttributeBadge attribute={release.attribute} />
-                </li>
-              );
-            })}
-          </ul>
+          <ol data-testid="releases-list" className="flex flex-col gap-2.5">
+            {pageGroups.map((group) => (
+              <Fragment key={group.year}>
+                {showYearDividers && (
+                  <li
+                    data-testid="release-year-divider"
+                    className="flex items-center gap-2 pt-1.5 first:pt-0"
+                  >
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                      {group.year}
+                    </span>
+                    <span className="h-px flex-1 bg-borderwarm/60" aria-hidden="true" />
+                  </li>
+                )}
+                {group.items.map((item) => (
+                  <li key={item.key}>
+                    <ReleaseRow item={item} />
+                  </li>
+                ))}
+              </Fragment>
+            ))}
+          </ol>
         )}
 
-        {filteredPast.length > PAST_PREVIEW_COUNT && !deferredPastQuery.trim() && (
-          <button
-            type="button"
-            onClick={() => setShowAllPast((value) => !value)}
-            aria-expanded={showAllPast}
-            data-testid="past-toggle"
-            className="btn w-full justify-between sm:w-auto"
+        {filtered.length > PAGE_SIZE && (
+          <nav
+            aria-label={t.releases.paginationLabel}
+            data-testid="releases-pagination"
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-borderwarm/60 pt-3"
           >
-            {showAllPast
-              ? t.releases.pastShowLess
-              : interpolate(t.releases.pastShowAll, { count: filteredPast.length })}
-            <IconChevronDown
-              size={15}
-              className={cx('transition-transform', showAllPast && 'rotate-180')}
-            />
-          </button>
+            <p
+              data-testid="releases-page-summary"
+              className="text-[12px] font-semibold text-muted"
+            >
+              {interpolate(t.releases.paginationShowing, {
+                from: pageStart + 1,
+                to: Math.min(pageStart + PAGE_SIZE, filtered.length),
+                total: filtered.length,
+              })}
+            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                data-testid="pagination-prev"
+                disabled={currentPage === 1}
+                onClick={() => goToPage(currentPage - 1)}
+                className="btn px-2.5 py-1.5 text-[12px]"
+              >
+                <IconArrowLeft size={13} />
+                {t.releases.paginationPrev}
+              </button>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => {
+                const active = pageNumber === currentPage;
+                return (
+                  <button
+                    key={pageNumber}
+                    type="button"
+                    data-testid={`pagination-page-${pageNumber}`}
+                    aria-current={active ? 'page' : undefined}
+                    aria-label={interpolate(t.releases.paginationPage, { page: pageNumber })}
+                    onClick={() => goToPage(pageNumber)}
+                    className={cx(
+                      'min-w-8 rounded-lg border px-2.5 py-1.5 text-[12px] font-bold tabular-nums transition-colors',
+                      active
+                        ? 'border-teal bg-teal text-ivory shadow-[0_2px_8px_rgba(26,150,170,0.22)]'
+                        : 'border-borderwarm bg-paper text-inksoft hover:border-teal/55 hover:text-tealdeep',
+                    )}
+                  >
+                    {pageNumber}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                data-testid="pagination-next"
+                disabled={currentPage === totalPages}
+                onClick={() => goToPage(currentPage + 1)}
+                className="btn px-2.5 py-1.5 text-[12px]"
+              >
+                {t.releases.paginationNext}
+                <IconArrowRight size={13} />
+              </button>
+            </div>
+          </nav>
         )}
       </section>
     </div>
