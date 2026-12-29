@@ -229,18 +229,6 @@ export interface ReleaseEntry {
   bugFixes: ReleaseBugFix[];
 }
 
-export interface PastRelease {
-  id: string;
-  slug: string;
-  name: string;
-  attribute: AttributeKey;
-  limitedStart: string;
-  limitedEnd: string;
-  dateLabel: string;
-  image: string;
-  heroSlug: string | null;
-}
-
 export interface ReleasesFile {
   meta: DataMeta & {
     currentVersion: string;
@@ -253,7 +241,6 @@ export interface ReleasesFile {
     cycle?: string;
   };
   releases: ReleaseEntry[];
-  past: PastRelease[];
 }
 
 export interface ScheduleEntry {

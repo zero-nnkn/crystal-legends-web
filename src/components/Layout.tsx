@@ -218,7 +218,7 @@ function LanguageDropdown() {
 
 function Footer() {
   const { t } = useI18n();
-  const releasesCount = releasesFile.releases.length + releasesFile.past.length;
+  const releasesCount = releasesFile.releases.length;
   const dataNote = interpolate(t.footer.dataNote, {
     heroes: heroesFile.heroes.length,
     gear: equipmentItems.length,

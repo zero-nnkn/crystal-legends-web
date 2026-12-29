@@ -2,20 +2,17 @@ import { Fragment, useDeferredValue, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { interpolate, useI18n, type Copy } from '../lib/i18n';
 import {
-  attributeLabel,
   currentReleases,
-  pastReleases,
   releaseText,
   releases,
   upcomingReleases,
 } from '../lib/data';
-import type { PastRelease, ReleaseEntry, ReleaseStatus } from '../lib/types';
+import type { ReleaseEntry, ReleaseStatus } from '../lib/types';
 import { assetUrl, cx, normalizeText } from '../lib/utils';
 import { Breadcrumbs, PageHeader, SearchInput } from '../components/ui';
 import {
   IconArrowLeft,
   IconArrowRight,
-  IconCalendar,
   IconCheck,
   IconChevronRight,
   IconClock,
@@ -30,8 +27,7 @@ interface ReleaseListItem {
   status: ReleaseStatus;
   date: string;
   year: string;
-  release?: ReleaseEntry;
-  past?: PastRelease;
+  release: ReleaseEntry;
   searchText: string;
 }
 
@@ -82,25 +78,13 @@ function releaseSearchFields(release: ReleaseEntry): string[] {
   return fields.filter((field): field is string => Boolean(field));
 }
 
-function pastSearchFields(past: PastRelease): string[] {
-  return [
-    past.name,
-    past.slug,
-    past.attribute,
-    attributeLabel(past.attribute, 'vi'),
-    attributeLabel(past.attribute, 'en'),
-    past.limitedStart,
-    past.limitedEnd,
-    past.dateLabel,
-  ].filter(Boolean);
-}
-
 /**
- * One unified chronological list: Morphling (upcoming) -> Dome (live) ->
- * the earlier hero releases, newest first. Ready to scale to 100+ entries.
+ * Curated releases from releases.json, newest first: Morphling (upcoming) ->
+ * Dome (live). Pre-Dome archive entries are not rendered as releases; the
+ * search and PAGE_SIZE pagination stay ready for future entries.
  */
-const ALL_RELEASES: ReleaseListItem[] = [
-  ...releases.map((release) => ({
+const ALL_RELEASES: ReleaseListItem[] = releases
+  .map((release) => ({
     key: `release-${release.id}`,
     id: release.id,
     slug: release.slug,
@@ -109,18 +93,8 @@ const ALL_RELEASES: ReleaseListItem[] = [
     year: release.releaseDate.slice(0, 4),
     release,
     searchText: normalizeText(releaseSearchFields(release).join(' ')),
-  })),
-  ...pastReleases.map((past) => ({
-    key: `past-${past.id}`,
-    id: past.id,
-    slug: past.slug,
-    status: 'past' as const,
-    date: past.limitedStart,
-    year: past.limitedStart.slice(0, 4),
-    past,
-    searchText: normalizeText(pastSearchFields(past).join(' ')),
-  })),
-].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  }))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 function statusLabel(status: ReleaseStatus, t: Copy): string {
   if (status === 'live') return t.releases.statusLive;
@@ -218,17 +192,12 @@ function StageProgress({ release, t }: { release: ReleaseEntry; t: Copy }) {
 
 function ReleaseRow({ item }: { item: ReleaseListItem }) {
   const { t, lang } = useI18n();
-  const { release, past } = item;
-  const title = release ? releaseText(release.title, lang) : past?.name ?? '';
-  const image = release?.heroBanner?.image ?? past?.image ?? '';
-  const imageAlt = release?.heroBanner?.heroName ?? past?.name ?? title;
-  const highlights = release ? releaseHighlights(release, t) : t.releases.pastArchiveLabel;
-  const metaText = release
-    ? releaseText(release.maintenanceWindow, lang)
-    : past
-      ? `${attributeLabel(past.attribute, lang)} · ${t.releases.limitedSummon}`
-      : '';
-  const showStatusBadge = Boolean(release && release.status !== 'past');
+  const { release } = item;
+  const title = releaseText(release.title, lang);
+  const image = release.heroBanner?.image ?? '';
+  const imageAlt = release.heroBanner?.heroName ?? title;
+  const highlights = releaseHighlights(release, t);
+  const metaText = releaseText(release.maintenanceWindow, lang);
 
   return (
     <Link
@@ -262,33 +231,23 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          {showStatusBadge && release ? (
+          <span
+            data-testid="release-status-badge"
+            data-status={release.status}
+            className={cx(
+              'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10.5px] font-extrabold tracking-[0.06em] shadow-[0_2px_8px_rgba(58,38,22,0.14)]',
+              release.status === 'live' ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
+            )}
+          >
             <span
-              data-testid="release-status-badge"
-              data-status={release.status}
               className={cx(
-                'inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[10.5px] font-extrabold tracking-[0.06em] shadow-[0_2px_8px_rgba(58,38,22,0.14)]',
-                release.status === 'live' ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
+                'h-1.5 w-1.5 rounded-full',
+                release.status === 'live' ? 'bg-[#2b1a0e]' : 'bg-ivory',
               )}
-            >
-              <span
-                className={cx(
-                  'h-1.5 w-1.5 rounded-full',
-                  release.status === 'live' ? 'bg-[#2b1a0e]' : 'bg-ivory',
-                )}
-                aria-hidden="true"
-              />
-              {statusLabel(release.status, t)}
-            </span>
-          ) : (
-            <span
-              data-testid="release-muted-date"
-              className="inline-flex items-center gap-1 text-[11.5px] font-semibold leading-none text-muted"
-            >
-              <IconCalendar size={12} className="text-mutedsoft" />
-              {past?.dateLabel}
-            </span>
-          )}
+              aria-hidden="true"
+            />
+            {statusLabel(release.status, t)}
+          </span>
         </div>
 
         <h2 className="mt-1.5 truncate text-[17px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-tealdeep sm:text-[19px]">
@@ -296,17 +255,13 @@ function ReleaseRow({ item }: { item: ReleaseListItem }) {
         </h2>
 
         <p className="mt-1 flex items-start gap-1.5 text-[12px] leading-snug text-inksoft">
-          {release ? (
-            <IconClock size={13} className="mt-0.5 shrink-0 text-teal" />
-          ) : (
-            <IconCalendar size={13} className="mt-0.5 shrink-0 text-teal" />
-          )}
+          <IconClock size={13} className="mt-0.5 shrink-0 text-teal" />
           <span className="line-clamp-1" title={metaText}>
             {metaText}
           </span>
         </p>
 
-        {release && <StageProgress release={release} t={t} />}
+        <StageProgress release={release} t={t} />
 
         <p
           data-testid="release-card-highlights"
@@ -374,9 +329,7 @@ export function ReleasesPage() {
 
       <PageHeader
         title={t.releases.title}
-        meta={`${t.releases.statusUpcoming}: ${upcomingReleases.length} · ${t.releases.statusLive}: ${
-          currentReleases.length
-        } · ${interpolate(t.releases.pastSub, { count: pastReleases.length })}`}
+        meta={`${t.releases.statusUpcoming}: ${upcomingReleases.length} · ${t.releases.statusLive}: ${currentReleases.length}`}
         description={t.releases.subtitle}
       />
 

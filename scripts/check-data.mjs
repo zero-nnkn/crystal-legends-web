@@ -15,9 +15,10 @@
  *  - Hero and Gear proper names stay in their original English form
  *  - Every Hero skill and every Gear section/text has clean English text with
  *    zero Vietnamese diacritics
- *  - releases.json is a 3-week Release Hub: 1 upcoming release (Morphling,
- *    Jan 4 2027 at index 0), 1 LIVE release (Dome, Dec 14 2026) and the 37
- *    earlier releases. Morphling is a hero teaser with a banner linking to
+ *  - releases.json is a curated 3-week Release Hub with only 2 releases:
+ *    1 upcoming release (Morphling, Jan 4 2027 at index 0) and 1 LIVE release
+ *    (Dome, Dec 14 2026); the 37 older pre-Dome schedule entries are not
+ *    exposed as releases. Morphling is a hero teaser with a banner linking to
  *    /heroes/morphling and pending official Patch Notes — no unconfirmed
  *    Zeus / Doomsday Envoy awakenings; Dome carries valid stages, New Hero
  *    banner, Hero Balance, System Updates, Events and Bug Fixes in both
@@ -127,6 +128,7 @@ const EXCLUDED_EQUIPMENT = [
   'crimson-guard',
 ];
 const UPCOMING_HERO_SLUGS = ['morphling'];
+const CURATED_RELEASE_SLUGS = ['morphling', 'dome'];
 const TOTAL_HERO_COUNT = 111;
 const RELEASED_HERO_COUNT = 110;
 const FORBIDDEN_HERO_TAGS = ['latest', 'next-week', 'next-patch-awakening', 'awakening', 'divine-staff'];
@@ -196,7 +198,15 @@ check(Array.isArray(releasesFile.releases), 'releases.json must expose a release
 check(releases.length === 2, `expected 2 release hub entries, found ${releases.length}`);
 check(currentReleases.length === 1, `expected 1 LIVE release, found ${currentReleases.length}`);
 check(upcomingReleases.length === 1, `expected 1 upcoming release, found ${upcomingReleases.length}`);
-check(pastReleases.length === 37, `expected 37 past releases, found ${pastReleases.length}`);
+check(
+  pastReleases.length === 0,
+  `expected no pre-Dome past releases, found ${pastReleases.length}`,
+);
+check(
+  CURATED_RELEASE_SLUGS.every((slug) => releases.some((release) => release.slug === slug)) &&
+    releases.length === CURATED_RELEASE_SLUGS.length,
+  `expected only curated releases ${CURATED_RELEASE_SLUGS.join(', ')}, found ${releases.map((release) => release.slug).join(', ')}`,
+);
 check(releases[0]?.status === 'upcoming', 'releases[0] must be the upcoming Morphling release');
 check(releasesFile.meta.currentCount === currentReleases.length, 'releases.json meta.currentCount is stale');
 check(releasesFile.meta.upcomingCount === upcomingReleases.length, 'releases.json meta.upcomingCount is stale');
@@ -655,9 +665,17 @@ for (const fix of bugFixes) {
   );
 }
 
-for (const past of pastReleases) {
-  check(Boolean(past.name && past.dateLabel), `past release ${past.slug} is missing name/date`);
-  check(await fileOk(past.image), `past release image missing: ${past.slug} (${past.image})`);
+check(
+  new Set(releases.map((release) => release.slug)).size === releases.length,
+  'releases.json contains duplicate release slugs',
+);
+for (const release of releases) {
+  if (release.heroBanner) {
+    check(
+      await fileOk(release.heroBanner.image),
+      `release ${release.slug} banner image missing: ${release.heroBanner.image}`,
+    );
+  }
 }
 
 // ---- Equipment cutoff -----------------------------------------------------
@@ -774,8 +792,7 @@ const bossSvg = bosses.filter((boss) => boss.image.endsWith('.svg')).length;
 console.log(
   `Data check passed: ${heroes.length} Global heroes (${releasedHeroes.length} released up to Dome, cutoff ${HERO_CUTOFF_DATE} + ${upcomingHeroes.length} upcoming Morphling); ` +
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
-    `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases ` +
-    '(3-week Release Hub: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ' +
+    `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `no Divine Staff data; all local artwork present; 0 CJK.`,
 );

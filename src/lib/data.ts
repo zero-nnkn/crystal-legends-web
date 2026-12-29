@@ -15,7 +15,6 @@ import type {
   Hero,
   HeroesFile,
   HeroPosition,
-  PastRelease,
   ReleaseEntry,
   ReleaseText,
   ReleasesFile,
@@ -39,7 +38,6 @@ export const bosses: Boss[] = bossesFile.bosses;
 export const releases: ReleaseEntry[] = releasesFile.releases;
 export const currentReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'live');
 export const upcomingReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'upcoming');
-export const pastReleases: PastRelease[] = releasesFile.past;
 
 export type { EquipmentCategory };
 

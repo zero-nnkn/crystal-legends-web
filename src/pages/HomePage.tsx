@@ -11,7 +11,6 @@ import {
   heroes,
   heroesOrdered,
   heroMatchesQuery,
-  pastReleases,
   releaseText,
   upcomingReleases,
 } from '../lib/data';
@@ -173,7 +172,7 @@ export function HomePage() {
     if (trimmedQuery) navigate(`/heroes?q=${encodeURIComponent(trimmedQuery)}`);
   };
 
-  const releasesCount = currentReleases.length + upcomingReleases.length + pastReleases.length;
+  const releasesCount = currentReleases.length + upcomingReleases.length;
 
   const stats = [
     { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },

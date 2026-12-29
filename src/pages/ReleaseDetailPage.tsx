@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { interpolate, useI18n, type Copy, type Lang } from '../lib/i18n';
-import { heroesBySlug, pastReleases, releaseText, releases } from '../lib/data';
-import type { HeroPosition, PastRelease, ReleaseEntry } from '../lib/types';
+import { heroesBySlug, releaseText, releases } from '../lib/data';
+import type { HeroPosition, ReleaseEntry } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import { AttributeBadge, Breadcrumbs, Pill } from '../components/ui';
 import {
@@ -188,88 +188,6 @@ function UpdateIcon({ icon }: { icon?: string }) {
   if (icon === 'soul') return <IconGem size={14} />;
   if (icon === 'astrolabe') return <IconStar size={13} />;
   return <IconInfo size={14} />;
-}
-
-/**
- * Older hero releases live in the release archive rather than the 3-week hub,
- * so their `/releases/:slug` route renders a compact summary instead of 404.
- */
-function PastReleaseArchive({ past }: { past: PastRelease }) {
-  const { t, lang } = useI18n();
-  const heroExists = Boolean(past.heroSlug && heroesBySlug.has(past.heroSlug));
-  const range = `${formatReleaseDate(past.limitedStart, lang)} – ${formatReleaseDate(
-    past.limitedEnd,
-    lang,
-  )}`;
-
-  return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Breadcrumbs
-          items={[
-            { label: t.heroes.breadcrumbRoot, to: '/' },
-            { label: t.releases.breadcrumb, to: '/releases' },
-            { label: past.name },
-          ]}
-        />
-        <Link
-          to="/releases"
-          data-testid="release-back-link"
-          className="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-teal transition-colors hover:text-tealdeep"
-        >
-          <span aria-hidden="true">←</span>
-          {t.releases.backToList}
-        </Link>
-      </div>
-
-      <article
-        data-testid="release-detail"
-        data-release-id={past.id}
-        data-release-slug={past.slug}
-        data-release-status="past"
-        className="panel p-4 sm:p-5"
-      >
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <span className="h-[132px] w-[84px] shrink-0 overflow-hidden rounded-lg border border-amber/65 bg-[#2a1a0e]">
-            {past.image && (
-              <img
-                src={assetUrl(past.image)}
-                alt={past.name}
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            )}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream/70 px-2.5 py-1 text-[11px] font-bold text-muted">
-                <IconCalendar size={12} className="text-amber" />
-                {range}
-              </span>
-              <AttributeBadge attribute={past.attribute} />
-            </div>
-            <h1 className="mt-2.5 text-[24px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
-              {past.name}
-            </h1>
-            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
-              {t.releases.archiveNote}
-            </p>
-            {heroExists && past.heroSlug && (
-              <Link
-                to={`/heroes/${past.heroSlug}`}
-                data-testid="release-hero-link"
-                className="btn btn-outline-teal mt-3"
-              >
-                {interpolate(t.releases.viewHero, { name: past.name })}
-                <IconArrowRight size={14} />
-              </Link>
-            )}
-          </div>
-        </div>
-      </article>
-    </div>
-  );
 }
 
 function ReleaseDetail({ release }: { release: ReleaseEntry }) {
@@ -1156,10 +1074,6 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
 export function ReleaseDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const release = releases.find((entry) => entry.slug === slug);
-  if (!release) {
-    const past = pastReleases.find((entry) => entry.slug === slug);
-    if (past) return <PastReleaseArchive key={past.slug} past={past} />;
-    return <NotFoundPage />;
-  }
+  if (!release) return <NotFoundPage />;
   return <ReleaseDetail key={release.slug} release={release} />;
 }
