@@ -20,11 +20,13 @@ import { AttributeBadge, SearchInput } from '../components/ui';
 import { HeroCard } from '../components/HeroCard';
 import {
   IconArrowRight,
+  IconBook,
   IconCalendar,
   IconList,
   IconSearch,
   IconShield,
   IconSwords,
+  IconTicket,
 } from '../components/Icons';
 
 const QUICK_SEARCHES = ['Dome', 'Crimson Mars', 'Dagon', 'Vanguard', 'Zeus', 'Medusa'];
@@ -186,6 +188,8 @@ export function HomePage() {
     { to: '/gear', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
     { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
     { to: '/tier-list', icon: <IconList size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
+    { to: '/guides', icon: <IconBook size={17} />, title: t.home.browseGuidesTitle, desc: t.home.browseGuidesDesc },
+    { to: '/codes', icon: <IconTicket size={17} />, title: t.home.browseCodesTitle, desc: t.home.browseCodesDesc },
   ];
 
   return (
@@ -433,7 +437,7 @@ export function HomePage() {
         <h2 id="home-shortcuts" className="mb-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
           {t.home.browseTitle}
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {shortcuts.map((item) => (
             <Link
               key={item.to}

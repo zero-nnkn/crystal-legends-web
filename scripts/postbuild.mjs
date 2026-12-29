@@ -69,6 +69,14 @@ const heroSlugs = (heroesJson.heroes ?? [])
   .map((hero) => String(hero.slug ?? '').trim())
   .filter(Boolean);
 
+// Guides hub: pre-render shells for /guides, /guides/<slug> and /codes too.
+const guidesJson = JSON.parse(
+  await fs.readFile(path.resolve(__dirname, '..', 'src', 'data', 'guides.json'), 'utf8'),
+);
+const guideSlugs = (guidesJson.guides ?? [])
+  .map((guide) => String(guide.slug ?? '').trim())
+  .filter(Boolean);
+
 const STATIC_ROUTES = [
   'releases',
   ...releaseSlugs.map((slug) => `releases/${slug}`),
@@ -78,6 +86,9 @@ const STATIC_ROUTES = [
   'tier-list',
   'tier-list/heroes',
   'tier-list/gear',
+  'guides',
+  ...guideSlugs.map((slug) => `guides/${slug}`),
+  'codes',
 ];
 for (const route of STATIC_ROUTES) {
   const routeDir = path.join(dist, route);

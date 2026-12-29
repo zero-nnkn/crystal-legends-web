@@ -1,5 +1,7 @@
 import bossesRaw from '../data/bosses.json';
+import codesRaw from '../data/codes.json';
 import equipmentRaw from '../data/equipment.json';
+import guidesRaw from '../data/guides.json';
 import heroesRaw from '../data/heroes.json';
 import releasesRaw from '../data/releases.json';
 import scheduleRaw from '../data/schedule.json';
@@ -7,11 +9,16 @@ import type {
   AttributeKey,
   Boss,
   BossesFile,
+  CodesFile,
   EquipmentCategory,
   EquipmentDetailNode,
   EquipmentFile,
   EquipmentItem,
   EquipmentSection,
+  Giftcode,
+  Guide,
+  GuideCategory,
+  GuidesFile,
   Hero,
   HeroesFile,
   HeroPosition,
@@ -30,12 +37,18 @@ export const equipmentFile = equipmentRaw as unknown as EquipmentFile;
 export const scheduleFile = scheduleRaw as unknown as ScheduleFile;
 export const bossesFile = bossesRaw as unknown as BossesFile;
 export const releasesFile = releasesRaw as unknown as ReleasesFile;
+export const guidesFile = guidesRaw as unknown as GuidesFile;
+export const codesFile = codesRaw as unknown as CodesFile;
 
 export const heroes: Hero[] = heroesFile.heroes;
 export const equipmentItems: EquipmentItem[] = equipmentFile.items;
 export const scheduleEntries: ScheduleEntry[] = scheduleFile.entries;
 export const bosses: Boss[] = bossesFile.bosses;
 export const releases: ReleaseEntry[] = releasesFile.releases;
+export const guides: Guide[] = guidesFile.guides;
+export const guideCategories: GuideCategory[] = guidesFile.meta.categories;
+export const giftcodes: Giftcode[] = codesFile.codes;
+export const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]));
 export const currentReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'live');
 export const upcomingReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'upcoming');
 

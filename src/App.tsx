@@ -8,6 +8,9 @@ import { GearPage } from './pages/GearPage';
 import { ReleasesPage } from './pages/ReleasesPage';
 import { ReleaseDetailPage } from './pages/ReleaseDetailPage';
 import { TierListPage } from './pages/TierListPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
+import { CodesPage } from './pages/CodesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -27,6 +30,9 @@ export default function App() {
             <Route path="tier-list" element={<Navigate to="/tier-list/heroes" replace />} />
             <Route path="tier-list/heroes" element={<TierListPage mode="heroes" />} />
             <Route path="tier-list/gear" element={<TierListPage mode="gear" />} />
+            <Route path="guides" element={<GuidesPage />} />
+            <Route path="guides/:slug" element={<GuideDetailPage />} />
+            <Route path="codes" element={<CodesPage />} />
             <Route path="lab" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

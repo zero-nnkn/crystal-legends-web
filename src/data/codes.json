@@ -1,0 +1,134 @@
+{
+  "meta": {
+    "game": "Crystal Legends Global",
+    "source": "https://tungtt96.notion.site/",
+    "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
+    "notionBlockId": "44119b6f-d193-819b-af95-e122b6c6adba",
+    "updatedAt": "2026-12-29T11:20:00.000Z",
+    "count": 10
+  },
+  "codes": [
+    {
+      "code": "pis666",
+      "status": "active",
+      "note": {
+        "vi": "Mã quà tân thủ — nhận hòm quà khởi đầu qua thư trong game.",
+        "en": "Beginner gift code — claim the starter pack from your in-game mail."
+      }
+    },
+    {
+      "code": "sppa",
+      "status": "active",
+      "note": {
+        "vi": "Mã ưu đãi cộng đồng — phần thưởng gửi qua thư trong game.",
+        "en": "Community promo code — rewards delivered to your in-game mail."
+      }
+    },
+    {
+      "code": "sf666",
+      "status": "active",
+      "note": {
+        "vi": "Mã ưu đãi phiên bản — dành cho tài khoản mới.",
+        "en": "Version promo code — aimed at new accounts."
+      }
+    },
+    {
+      "code": "xbbdqq",
+      "status": "active",
+      "note": {
+        "vi": "Mã quà sự kiện — kiểm tra hộp thư sau khi nhập.",
+        "en": "Event gift code — check your mailbox after redeeming."
+      }
+    },
+    {
+      "code": "xbbcq99",
+      "status": "active",
+      "note": {
+        "vi": "Mã quà sự kiện — kiểm tra hộp thư sau khi nhập.",
+        "en": "Event gift code — check your mailbox after redeeming."
+      }
+    },
+    {
+      "code": "greedisgood",
+      "status": "check-in-game",
+      "note": {
+        "vi": "Mã cộng đồng cổ điển — có thể vẫn dùng được trên một số máy chủ.",
+        "en": "Classic community code — may still work on some servers."
+      }
+    },
+    {
+      "code": "randomdraft",
+      "status": "check-in-game",
+      "note": {
+        "vi": "Mã chế độ chơi — phần thưởng gửi qua thư trong game.",
+        "en": "Game-mode code — rewards delivered to your in-game mail."
+      }
+    },
+    {
+      "code": "whosyourdaddy",
+      "status": "check-in-game",
+      "note": {
+        "vi": "Mã cộng đồng cổ điển — nên thử trước khi hết hạn.",
+        "en": "Classic community code — try it before it expires."
+      }
+    },
+    {
+      "code": "showmethemoney",
+      "status": "check-in-game",
+      "note": {
+        "vi": "Mã cộng đồng cổ điển — nhập thử để nhận quà qua thư.",
+        "en": "Classic community code — redeem to see what lands in your mailbox."
+      }
+    },
+    {
+      "code": "lilith13th",
+      "status": "check-in-game",
+      "note": {
+        "vi": "Mã kỷ niệm — kiểm tra hộp thư sau khi nhập.",
+        "en": "Anniversary code — check your mailbox after redeeming."
+      }
+    }
+  ],
+  "redeemSteps": [
+    {
+      "title": {
+        "vi": "Mở game",
+        "en": "Open the game"
+      },
+      "text": {
+        "vi": "Mở Crystal Legends và đăng nhập tài khoản Global.",
+        "en": "Open Crystal Legends and sign in to your Global account."
+      }
+    },
+    {
+      "title": {
+        "vi": "Tìm mục đổi mã",
+        "en": "Find the redemption menu"
+      },
+      "text": {
+        "vi": "Vào Cài đặt → Giftcode (hoặc Sự kiện → Đổi mã).",
+        "en": "Go to Settings → Gift Code (or Events → Redeem Code)."
+      }
+    },
+    {
+      "title": {
+        "vi": "Nhập mã",
+        "en": "Enter the code"
+      },
+      "text": {
+        "vi": "Dán mã vào ô nhập, không thêm dấu cách và bấm Xác nhận.",
+        "en": "Paste the code into the input with no spaces and confirm."
+      }
+    },
+    {
+      "title": {
+        "vi": "Nhận quà qua thư",
+        "en": "Claim from Mail"
+      },
+      "text": {
+        "vi": "Mở Hộp thư trong game để nhận quà; nếu không thấy, hãy chờ vài phút hoặc kiểm tra lại mã.",
+        "en": "Open your in-game Mail to claim the reward; if nothing arrives, wait a few minutes or recheck the code."
+      }
+    }
+  ]
+}

@@ -136,6 +136,44 @@ const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uff
 const VI_DIACRITIC_RE =
   /[ăâđêôơưĂÂĐÊÔƠƯáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/u;
 
+const EXPECTED_GUIDES = {
+  newbie: ['summon-rules', 'wish-goddess'],
+  modes: ['eternal-dream', 'super-arena', 'underground-expedition', 'tower-of-mirage', 'ancient-forge'],
+  achievements: ['hidden-achievements'],
+};
+const EXPECTED_GUIDE_BLOCKS = {
+  'summon-rules': '44119b6f-d193-81c8-97f9-cbd03b19184d',
+  'wish-goddess': '44119b6f-d193-81ca-a45d-cccf2359916b',
+  'super-arena': '38319b6f-d193-801d-b00b-daabfea19155',
+  'underground-expedition': '38319b6f-d193-807d-bd87-ded2367dac2a',
+  'tower-of-mirage': '39819b6f-d193-80b8-841d-f7016fd46565',
+  'ancient-forge': '3b219b6f-d193-8084-9dab-c4ad2e73874c',
+  'hidden-achievements': '3de19b6f-d193-803a-840f-da231c53005e',
+};
+const CODE_BLOCK_ID = '44119b6f-d193-819b-af95-e122b6c6adba';
+const EXPECTED_CODES = [
+  'pis666',
+  'sppa',
+  'sf666',
+  'xbbdqq',
+  'xbbcq99',
+  'greedisgood',
+  'randomdraft',
+  'whosyourdaddy',
+  'showmethemoney',
+  'lilith13th',
+];
+const CODE_STATUSES = ['active', 'check-in-game'];
+const FORBIDDEN_GLOBAL_TERMS = ['Bàn Cờ Ác Ma', 'Thần Vực Mê Cung', 'Gói nạp'];
+const FORBIDDEN_GLOBAL_TERMS_EN = [
+  'Demon Board',
+  'Demon Chess',
+  'Top-up',
+  'Top up',
+  'Divine Realm Maze',
+  'God Realm Maze',
+];
+
 const failures = [];
 function check(condition, message) {
   if (!condition) failures.push(message);
@@ -169,6 +207,8 @@ const scheduleFile = await readJson('schedule.json');
 const equipmentFile = await readJson('equipment.json');
 const bossesFile = await readJson('bosses.json');
 const releasesFile = await readJson('releases.json');
+const guidesFile = await readJson('guides.json');
+const codesFile = await readJson('codes.json');
 
 const heroes = heroesFile.heroes;
 const schedule = scheduleFile.entries;
@@ -752,6 +792,171 @@ check(
   'public/images/staffs must not exist (Divine Staffs are not released Global)',
 );
 
+// ---- Guides hub & giftcodes ------------------------------------------------
+function foldText(value) {
+  return String(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+}
+
+function validateLocalized(value, label) {
+  if (!value || typeof value !== 'object') {
+    check(false, `${label}: localized text object required`);
+    return;
+  }
+  const viOk = typeof value.vi === 'string' && value.vi.trim().length > 0;
+  const enOk = typeof value.en === 'string' && value.en.trim().length > 0;
+  check(viOk, `${label}: missing Vietnamese (vi) text`);
+  check(enOk, `${label}: missing English (en) text`);
+  if (viOk) check(!CJK_RE.test(value.vi), `${label}: CJK characters found in vi text`);
+  if (enOk) {
+    check(!CJK_RE.test(value.en), `${label}: CJK characters found in en text`);
+    check(
+      !VI_DIACRITIC_RE.test(value.en),
+      `${label}: Vietnamese diacritics found in en text (${value.en.slice(0, 60)})`,
+    );
+  }
+}
+
+const guides = Array.isArray(guidesFile.guides) ? guidesFile.guides : [];
+const codes = Array.isArray(codesFile.codes) ? codesFile.codes : [];
+const expectedGuideSlugs = Object.values(EXPECTED_GUIDES).flat();
+
+check(Array.isArray(guidesFile.guides), 'guides.json must expose a guides array');
+check(guides.length === 8, `expected 8 guides, found ${guides.length}`);
+check(guidesFile.meta?.guideCount === guides.length, 'guides.json meta.guideCount is stale');
+check(
+  Array.isArray(guidesFile.meta?.categories) &&
+    guidesFile.meta.categories.length === 3 &&
+    Object.keys(EXPECTED_GUIDES).every((id) =>
+      guidesFile.meta.categories.some((category) => category.id === id),
+    ),
+  'guides.json meta.categories must list newbie, modes and achievements',
+);
+for (const category of guidesFile.meta?.categories ?? []) {
+  check(Object.keys(EXPECTED_GUIDES).includes(category.id), `guides.meta.category: unexpected id ${category.id}`);
+  validateLocalized(category.label, `guides.meta.category.${category.id}.label`);
+}
+
+const seenGuideSlugs = new Set();
+for (const guide of guides) {
+  const label = `guides/${guide?.slug || '?'}`;
+  check(typeof guide?.slug === 'string' && /^[a-z0-9-]+$/.test(guide.slug), `${label}: invalid slug`);
+  check(!seenGuideSlugs.has(guide.slug), `${label}: duplicate slug`);
+  seenGuideSlugs.add(guide.slug);
+  check(expectedGuideSlugs.includes(guide.slug), `${label}: unexpected guide slug`);
+  check(Object.keys(EXPECTED_GUIDES).includes(guide.category), `${label}: invalid category ${guide.category}`);
+  check(
+    (EXPECTED_GUIDES[guide.category] ?? []).includes(guide.slug),
+    `${label}: slug is not assigned to category ${guide.category}`,
+  );
+  validateLocalized(guide.title, `${label}.title`);
+  validateLocalized(guide.summary, `${label}.summary`);
+  const expectedBlockId = EXPECTED_GUIDE_BLOCKS[guide.slug];
+  if (expectedBlockId) {
+    check(guide.notionBlockId === expectedBlockId, `${label}: notionBlockId mismatch`);
+  } else {
+    check(!guide.notionBlockId, `${label}: unexpected notionBlockId`);
+  }
+  check(Array.isArray(guide.sections) && guide.sections.length > 0, `${label}: must have sections`);
+
+  const seenSectionIds = new Set();
+  let hasBossRoster = false;
+  for (const section of guide.sections ?? []) {
+    const sLabel = `${label}#${section?.id || '?'}`;
+    check(typeof section?.id === 'string' && /^[a-z0-9-]+$/.test(section.id), `${sLabel}: invalid section id`);
+    check(!seenSectionIds.has(section.id), `${sLabel}: duplicate section id`);
+    seenSectionIds.add(section.id);
+    validateLocalized(section.heading, `${sLabel}.heading`);
+    check(Array.isArray(section.blocks) && section.blocks.length > 0, `${sLabel}: must have blocks`);
+    for (const [blockIndex, block] of (section.blocks ?? []).entries()) {
+      const bLabel = `${sLabel}.blocks[${blockIndex}]`;
+      if (!block || typeof block !== 'object') {
+        check(false, `${bLabel}: invalid block`);
+        continue;
+      }
+      if (block.kind === 'paragraph') {
+        validateLocalized(block.text, `${bLabel}.text`);
+      } else if (block.kind === 'bullets' || block.kind === 'numbered') {
+        check(Array.isArray(block.items) && block.items.length > 0, `${bLabel}: items required`);
+        for (const [i, item] of (block.items ?? []).entries()) validateLocalized(item, `${bLabel}.items[${i}]`);
+      } else if (block.kind === 'table') {
+        check(Array.isArray(block.headers) && block.headers.length > 0, `${bLabel}: headers required`);
+        check(Array.isArray(block.rows) && block.rows.length > 0, `${bLabel}: rows required`);
+        for (const [i, cell] of (block.headers ?? []).entries()) validateLocalized(cell, `${bLabel}.headers[${i}]`);
+        for (const [r, row] of (block.rows ?? []).entries()) {
+          check(
+            Array.isArray(row) && row.length === (block.headers ?? []).length,
+            `${bLabel}.rows[${r}]: column count mismatch`,
+          );
+          for (const [c, cell] of (row ?? []).entries()) validateLocalized(cell, `${bLabel}.rows[${r}][${c}]`);
+        }
+      } else if (block.kind === 'callout') {
+        check(block.tone === 'amber' || block.tone === 'teal', `${bLabel}: invalid callout tone`);
+        validateLocalized(block.text, `${bLabel}.text`);
+        if (block.title !== undefined) validateLocalized(block.title, `${bLabel}.title`);
+      } else if (block.kind === 'cards' || block.kind === 'steps') {
+        check(Array.isArray(block.items) && block.items.length > 0, `${bLabel}: items required`);
+        for (const [i, item] of (block.items ?? []).entries()) {
+          validateLocalized(item?.title, `${bLabel}.items[${i}].title`);
+          validateLocalized(item?.text, `${bLabel}.items[${i}].text`);
+        }
+      } else if (block.kind === 'boss-roster') {
+        hasBossRoster = true;
+      } else {
+        check(false, `${bLabel}: unknown block kind ${block.kind}`);
+      }
+    }
+  }
+
+  if (guide.slug === 'eternal-dream') {
+    check(hasBossRoster, 'guides/eternal-dream: must contain a boss-roster block');
+    check(bosses.length === 12, 'guides/eternal-dream: bosses.json must expose 12 bosses');
+  } else {
+    check(!hasBossRoster, `${label}: boss-roster block is only allowed in eternal-dream`);
+  }
+}
+check(
+  seenGuideSlugs.size === expectedGuideSlugs.length && expectedGuideSlugs.every((slug) => seenGuideSlugs.has(slug)),
+  `guides.json must contain exactly: ${expectedGuideSlugs.join(', ')}`,
+);
+
+check(Array.isArray(codesFile.codes), 'codes.json must expose a codes array');
+check(codes.length === EXPECTED_CODES.length, `expected ${EXPECTED_CODES.length} giftcodes, found ${codes.length}`);
+check(codesFile.meta?.count === codes.length, 'codes.json meta.count is stale');
+check(codesFile.meta?.notionBlockId === CODE_BLOCK_ID, 'codes.json meta.notionBlockId mismatch');
+
+const seenCodes = new Set();
+for (const entry of codes) {
+  const label = `codes/${entry?.code || '?'}`;
+  check(typeof entry?.code === 'string' && /^[a-z0-9]{4,}$/i.test(entry.code), `${label}: invalid code format`);
+  check(!seenCodes.has(entry.code), `${label}: duplicate code`);
+  seenCodes.add(entry.code);
+  check(EXPECTED_CODES.includes(entry.code), `${label}: unexpected code`);
+  check(CODE_STATUSES.includes(entry.status), `${label}: invalid status ${entry.status}`);
+  validateLocalized(entry.note, `${label}.note`);
+}
+check(EXPECTED_CODES.every((code) => seenCodes.has(code)), 'codes.json is missing expected giftcodes');
+check(
+  Array.isArray(codesFile.redeemSteps) && codesFile.redeemSteps.length >= 3,
+  'codes.json: redeemSteps must describe how to redeem in game',
+);
+for (const [index, step] of (codesFile.redeemSteps ?? []).entries()) {
+  validateLocalized(step?.title, `codes.redeemSteps[${index}].title`);
+  validateLocalized(step?.text, `codes.redeemSteps[${index}].text`);
+}
+
+const guidesCorpus = foldText(JSON.stringify([guidesFile, codesFile]));
+for (const term of [...FORBIDDEN_GLOBAL_TERMS, ...FORBIDDEN_GLOBAL_TERMS_EN]) {
+  check(
+    !guidesCorpus.includes(foldText(term)),
+    `forbidden Global exclusion term found in guides.json / codes.json: ${term}`,
+  );
+}
+
 // ---- Artwork --------------------------------------------------------------
 for (const hero of heroes) {
   check(Boolean(hero.image) && hero.image.startsWith('images/heroes/'), `hero image path missing: ${hero.slug}`);
@@ -768,7 +973,7 @@ for (const boss of bosses) {
 
 // ---- Zero CJK in data + filenames ----------------------------------------
 check(
-  !CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile, releasesFile])),
+  !CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile, releasesFile, guidesFile, codesFile])),
   'CJK characters found in src/data/*.json',
 );
 async function walk(dir) {
@@ -794,5 +999,5 @@ console.log(
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
-    `no Divine Staff data; all local artwork present; 0 CJK.`,
+    `no Divine Staff data; ${guides.length} bilingual guides (3 categories) + ${codes.length} giftcodes; all local artwork present; 0 CJK.`,
 );

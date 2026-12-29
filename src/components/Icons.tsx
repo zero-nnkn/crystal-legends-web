@@ -451,3 +451,31 @@ export function IconPodium(props: IconProps) {
     </svg>
   );
 }
+
+export function IconBook(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="book">
+      <path d="M12 6.6C10.2 5.3 7.8 4.7 4.5 4.9v13c3.3-.2 5.7.4 7.5 1.7 1.8-1.3 4.2-1.9 7.5-1.7v-13c-3.3-.2-5.7.4-7.5 1.7Z" />
+      <path d="M12 6.6v13" />
+      <path d="M7.2 8.6c1.2 0 2.3.2 3.2.6M16.8 8.6c-1.2 0-2.3.2-3.2.6" />
+    </svg>
+  );
+}
+
+export function IconTicket(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="ticket">
+      <path d="M4 8.2A2.2 2.2 0 0 1 6.2 6h11.6A2.2 2.2 0 0 1 20 8.2v1.3a2.5 2.5 0 0 0 0 5v1.3a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 15.8v-1.3a2.5 2.5 0 0 0 0-5V8.2Z" />
+      <path d="M14 8.5v1.4M14 11.3v1.4M14 14.1v1.4" />
+    </svg>
+  );
+}
+
+export function IconCopy(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="copy">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" />
+    </svg>
+  );
+}

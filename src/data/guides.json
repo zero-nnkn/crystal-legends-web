@@ -1,0 +1,2156 @@
+{
+  "meta": {
+    "game": "Crystal Legends Global",
+    "source": "https://tungtt96.notion.site/",
+    "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
+    "updatedAt": "2026-12-29T11:20:00.000Z",
+    "guideCount": 8,
+    "categories": [
+      {
+        "id": "newbie",
+        "label": {
+          "vi": "Tân thủ & Triệu hồi",
+          "en": "Newbie & Summoning"
+        }
+      },
+      {
+        "id": "modes",
+        "label": {
+          "vi": "Chế độ chơi",
+          "en": "Game Modes"
+        }
+      },
+      {
+        "id": "achievements",
+        "label": {
+          "vi": "Thành tựu",
+          "en": "Achievements"
+        }
+      }
+    ]
+  },
+  "guides": [
+    {
+      "slug": "summon-rules",
+      "category": "newbie",
+      "title": {
+        "vi": "Quy tắc Triệu Hồi & Rương Hồn 3",
+        "en": "Summon Rules & Destiny Souls III"
+      },
+      "summary": {
+        "vi": "Tất cả bể triệu hồi Global: Tân thủ Định hướng, Giới hạn, Anh hùng, Định mệnh và Tinh Huy — kèm pity, tỷ lệ và quy luật luân chuyển 6 tháng của Rương Hồn 3.",
+        "en": "Every Global summon pool: Beginner Directed, Limited, Hero, Destiny and Star Soul — with pity, rates and the 6-month Destiny Souls III rotation."
+      },
+      "notionBlockId": "44119b6f-d193-81c8-97f9-cbd03b19184d",
+      "sections": [
+        {
+          "id": "beginner-directed-summon",
+          "heading": {
+            "vi": "Triệu Hồi Tân Thủ Định Hướng",
+            "en": "Beginner Directed Summon"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Triệu Hồi Tân Thủ Định Hướng mở trong vòng 7 ngày đầu sau khi tạo nhân vật và cho phép Đội trưởng triệu hồi các Anh hùng giới hạn theo từng kỳ.",
+                "en": "Beginner Directed Summon opens for the first 7 days after character creation and lets the Captain summon limited heroes from a rotating period pool."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Trước khi triệu hồi, chọn 3 Anh hùng Ước Nguyện. Sau khi xác nhận, danh sách này không thể thay đổi trong kỳ hiện tại. Mỗi lượt dùng Phiếu Triệu Hồi Định Hướng Tân Thủ.",
+                  "en": "Choose 3 Wish Heroes before summoning. Once confirmed, the list is locked for the current period. Each pull uses a Beginner Directed Summon Ticket."
+                },
+                {
+                  "vi": "Trong sự kiện này, mỗi lần nhận Anh hùng 3★ ban đầu chắc chắn là một trong 3 Anh hùng Ước Nguyện.",
+                  "en": "During this event, every 3★ initial hero pull is guaranteed to be one of your 3 Wish Heroes."
+                },
+                {
+                  "vi": "Cứ mỗi 80 lần triệu hồi, chắc chắn nhận 1 Anh hùng Ước Nguyện.",
+                  "en": "Every 80 summons guarantees 1 Wish Hero."
+                },
+                {
+                  "vi": "Một Anh hùng Ước Nguyện nhận đủ 8 lần sẽ rời khỏi danh sách triệu hồi.",
+                  "en": "A Wish Hero leaves the summon pool after being obtained 8 times."
+                },
+                {
+                  "vi": "Khi cả 3 Anh hùng Ước Nguyện đều đủ 8 lần, các Anh hùng Ước Nguyện không còn xuất hiện. Từ đó, cứ mỗi 80 lần triệu hồi chắc chắn nhận 1 Anh hùng 3★ ban đầu (không gồm Anh hùng Ước Nguyện).",
+                  "en": "Once all 3 Wish Heroes have been obtained 8 times each, Wish Heroes stop appearing. From then on, every 80 summons guarantees a 3★ initial hero (excluding Wish Heroes)."
+                },
+                {
+                  "vi": "Danh sách Anh hùng Ước Nguyện loại trừ toàn bộ Anh hùng giới hạn ngoài mùa hiện tại và mùa trước, đồng thời được cập nhật Anh hùng mới theo từng phiên bản.",
+                  "en": "The Wish Hero list excludes every limited hero outside the current and previous season and is updated with new heroes each version."
+                },
+                {
+                  "vi": "Sau khi hồ triệu hồi kết thúc, Phiếu Triệu Hồi Định Hướng Tân Thủ chưa dùng được quy đổi tương đương thành Vé Triệu Hồi và gửi qua Thư.",
+                  "en": "When the pool closes, unused Beginner Directed Summon Tickets convert into standard Summon Tickets and arrive by mail."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Mẹo chốt đội hình",
+                "en": "Lock your wishlist early"
+              },
+              "text": {
+                "vi": "Chốt 3 Anh hùng Ước Nguyện ngay khi mở khóa — danh sách bị khóa cả kỳ, nên hãy chọn theo đội hình bạn thực sự muốn nâng sao.",
+                "en": "Lock in your 3 Wish Heroes as soon as the pool opens — the list is fixed for the whole period, so pick the heroes you actually plan to star up."
+              }
+            }
+          ]
+        },
+        {
+          "id": "limited-summon",
+          "heading": {
+            "vi": "Triệu Hồi Giới Hạn",
+            "en": "Limited Summon"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Triệu Hồi Giới Hạn mở theo từng đợt cho Anh hùng mới của kỳ hiện tại. Dùng Đồng Hồ Cát Thời Gian để triệu hồi; tỷ lệ và các phần thưởng khác giống hệt Triệu Hồi Anh Hùng thông thường.",
+                "en": "Limited Summon runs in waves for the current period's new hero. Pull with Time Hourglass; rates and other rewards match the standard Hero Summon."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Bảo hiểm 80 lần: cứ mỗi 80 lần triệu hồi chắc chắn nhận ít nhất 1 Anh hùng 3★ khởi đầu.",
+                  "en": "80-pull pity: every 80 summons guarantees at least one 3★ initial hero."
+                },
+                {
+                  "vi": "Trong lần nhận 3★ đó: 50% là Anh hùng mới của kỳ hiện tại, 50% là tướng 3★ khác.",
+                  "en": "On that 3★ pull: 50% chance for the current period's new hero and 50% for another 3★ hero."
+                },
+                {
+                  "vi": "Bảo hiểm nhân đôi: nếu lần nhận 3★ vừa rồi không phải tướng mới, lần nhận 3★ kế tiếp chắc chắn là tướng mới của kỳ đó. Tệ nhất cần 160 lần triệu hồi để chắc chắn có tướng mới.",
+                  "en": "Double pity: if the latest 3★ pull was not the new hero, the next 3★ pull is guaranteed to be that new hero. Worst case is 160 summons to guarantee the new hero."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Quà tích lũy 80 lần đầu",
+                "en": "First-80 cumulative gift"
+              },
+              "text": {
+                "vi": "Trong mỗi kỳ, khi tổng số lần triệu hồi đạt 80 lần đầu tiên, bạn nhận thêm 1 bản sao hoàn chỉnh của tướng kỳ hiện tại. Nếu đã sở hữu tướng này, phần thưởng tự chuyển thành 80 Mảnh Linh Hồn của tướng đó. Tiến độ phần thưởng này sẽ được xóa khi đổi sang kỳ triệu hồi mới.",
+                "en": "In each period, the first time total summons reach 80 you also get 1 complete copy of the current hero. If you already own that hero, the reward converts into 80 Soul Stones of that hero. This reward progress resets when the summon period changes."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Sau khi sự kiện kết thúc, tướng của kỳ hiện tại được thêm vào Triệu Hồi Anh Hùng thường và Triệu Hồi Định Mệnh ở phiên bản tiếp theo.",
+                  "en": "After the event ends, the current hero joins the standard Hero Summon and Destiny Summon pools in the next version."
+                },
+                {
+                  "vi": "Bộ đếm bảo hiểm được giữ lại: số lần chưa ra 3★ khởi đầu và số lần chưa ra tướng mới của kỳ hiện tại đều được cộng dồn vĩnh viễn và không reset khi đổi sang banner mới.",
+                  "en": "Pity counters carry over: both the pulls since the last 3★ initial hero and the pulls since the last current-period new hero accumulate permanently and do not reset when switching banners."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hero-summon",
+          "heading": {
+            "vi": "Triệu Hồi Anh Hùng",
+            "en": "Hero Summon"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Bể triệu hồi tiêu chuẩn, dùng Vé Triệu Hồi. Đây là nền tảng của mọi hệ thống triệu hồi khác.",
+                "en": "The standard summon pool, pulled with Summon Tickets. It is the baseline for every other summon system."
+              }
+            },
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Tỷ lệ",
+                  "en": "Rate"
+                },
+                {
+                  "vi": "Phần thưởng",
+                  "en": "Reward"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "19.98%",
+                    "en": "19.98%"
+                  },
+                  {
+                    "vi": "Anh hùng 1★",
+                    "en": "1★ hero"
+                  }
+                ],
+                [
+                  {
+                    "vi": "4.39%",
+                    "en": "4.39%"
+                  },
+                  {
+                    "vi": "Anh hùng 2★",
+                    "en": "2★ hero"
+                  }
+                ],
+                [
+                  {
+                    "vi": "1.71% (đã tính bảo hiểm)",
+                    "en": "1.71% (pity included)"
+                  },
+                  {
+                    "vi": "Anh hùng 3★",
+                    "en": "3★ hero"
+                  }
+                ],
+                [
+                  {
+                    "vi": "56.44%",
+                    "en": "56.44%"
+                  },
+                  {
+                    "vi": "Linh hồn anh hùng 1★",
+                    "en": "1★ hero souls"
+                  }
+                ],
+                [
+                  {
+                    "vi": "14.98%",
+                    "en": "14.98%"
+                  },
+                  {
+                    "vi": "Linh hồn anh hùng 2★",
+                    "en": "2★ hero souls"
+                  }
+                ],
+                [
+                  {
+                    "vi": "2.50%",
+                    "en": "2.50%"
+                  },
+                  {
+                    "vi": "Linh hồn anh hùng 3★",
+                    "en": "3★ hero souls"
+                  }
+                ]
+              ]
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Bảo hiểm (Pity): cứ 80 lần triệu hồi chắc chắn nhận 1 Anh hùng 3★. Khi ra 3★, bộ đếm đặt lại về 80.",
+                  "en": "Pity: every 80 summons guarantees 1 3★ hero. Pulling a 3★ resets the counter to 80."
+                },
+                {
+                  "vi": "Mỗi 10 lần triệu hồi chắc chắn có ít nhất một Anh hùng.",
+                  "en": "Every 10 summons guarantees at least one hero."
+                },
+                {
+                  "vi": "10 lần đầu: chắc chắn nhận một trong bốn tướng 3★ — Electric Soul, Demon Warlock, Swiftwind, Brewmaster.",
+                  "en": "First 10 pulls: guaranteed one of four 3★ heroes — Electric Soul, Demon Warlock, Swiftwind, Brewmaster."
+                },
+                {
+                  "vi": "Tướng trùng lặp: 3★ → 80 linh hồn tương ứng; 2★ → 30 linh hồn; 1★ → 10 linh hồn. Linh hồn dùng để nâng sao Anh hùng.",
+                  "en": "Duplicate heroes: 3★ → 80 souls; 2★ → 30 souls; 1★ → 10 souls. Souls are used to star up heroes."
+                }
+              ]
+            },
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Sau khi tích lũy đủ 50 lần triệu hồi, tính năng Ước Nguyện sẽ mở khóa. Bạn có thể chọn các Anh hùng 3★ yêu thích.",
+                "en": "After 50 cumulative summons, the Wishlist unlocks. You can select your favorite 3★ heroes."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Khi xuất hiện tướng 3★, xác suất ra mỗi tướng được chọn tăng thêm 35%.",
+                  "en": "When a 3★ hero appears, each selected hero gains a +35% rate boost."
+                },
+                {
+                  "vi": "Chọn 2 tướng thì mỗi tướng chiếm 35%, tổng cộng 70%; tỷ lệ ra 3★ tổng thể giữ nguyên, chỉ thay đổi phân phối bên trong.",
+                  "en": "With 2 selected heroes, each gets 35% for a 70% combined share; the overall 3★ rate stays the same, only the distribution changes."
+                },
+                {
+                  "vi": "Sau khi lần đầu tiên trong tuần triệu hồi được một tướng nằm trong danh sách Ước Nguyện, hiệu ứng tăng tỷ lệ sẽ mất hiệu lực. Hiệu ứng làm mới vào 05:00 sáng thứ Hai.",
+                  "en": "Once you summon a wishlist hero for the first time in a week, the rate boost expires until it refreshes at 05:00 Monday."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Tóm tắt nhanh",
+                "en": "Quick summary"
+              },
+              "text": {
+                "vi": "Bảo hiểm: 10 lần đầu chắc chắn có Anh hùng; 80 lần chắc chắn có 1 tướng 3★. 10 lần đầu chắc chắn một trong bốn tướng Electric Soul, Demon Warlock, Swiftwind, Brewmaster. Sau 50 lần mở hệ thống Ước Nguyện, mỗi tuần hưởng một lần tăng tỷ lệ cho tướng đã chọn, reset lúc 05:00 sáng thứ Hai. Nói cách khác, đây là banner thường với pity 80, và sau 50 lần quay sẽ mở Wishlist giúp tăng mạnh khả năng nhận các tướng 3★ mong muốn.",
+                "en": "Pity: 10 pulls guarantee at least one hero; 80 pulls guarantee a 3★ hero. The first 10 pulls guarantee one of four heroes — Electric Soul, Demon Warlock, Swiftwind and Brewmaster. After 50 pulls the Wishlist unlocks, giving one weekly rate boost for selected heroes and refreshing at 05:00 Monday. In short, this is the standard 80-pity banner, and after 50 pulls the Wishlist greatly improves your odds of getting the 3★ heroes you want."
+              }
+            }
+          ]
+        },
+        {
+          "id": "destiny-summon",
+          "heading": {
+            "vi": "Triệu Hồi Định Mệnh",
+            "en": "Destiny Summon"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mở khóa sau khi cộng dồn tổng cộng 200 lần triệu hồi (gồm Triệu Hồi Anh Hùng và Triệu Hồi Giới Hạn).",
+                  "en": "Unlocks after 200 cumulative summons across Hero Summon and Limited Summon."
+                },
+                {
+                  "vi": "Chỉ định bất kỳ Anh hùng Hot nào của tuần này làm mục tiêu và dùng Vé Định Mệnh để triệu hồi; ngoài tướng mục tiêu còn nhận được các vật phẩm khác.",
+                  "en": "Pick any of this week's Hot Heroes as your target and pull with Destiny Tickets; pulls also award other items besides the target hero."
+                },
+                {
+                  "vi": "Phần thưởng theo độ hiếm ban đầu: tướng 3★ → 1 bản sao hoàn chỉnh; tướng 2★ → 3 bản sao hoàn chỉnh; tướng 1★ → 9 bản sao hoàn chỉnh.",
+                  "en": "Rewards by initial rarity: 3★ hero → 1 complete copy; 2★ hero → 3 complete copies; 1★ hero → 9 complete copies."
+                },
+                {
+                  "vi": "Nếu đã sở hữu tướng đó, tướng nhận được tự động chuyển thành Linh Hồn Anh Hùng với tỷ lệ chuyển đổi giống Triệu Hồi Anh Hùng thông thường.",
+                  "en": "If you already own that hero, the copy automatically converts into Hero Souls at the same ratio as standard Hero Summon."
+                },
+                {
+                  "vi": "Bảo hiểm: cứ mỗi 60 lần triệu hồi chắc chắn nhận ít nhất 1 lần xuất hiện của tướng đã chỉ định; hiệu lực không giới hạn số lần kích hoạt, cứ mỗi 60 lượt lại có một lần bảo hiểm mới.",
+                  "en": "Pity: every 60 summons guarantees at least one appearance of your selected hero; it triggers unlimited times, so every 60 pulls grants another guarantee."
+                },
+                {
+                  "vi": "Danh sách Anh hùng Hot làm mới vào 05:00 sáng thứ Hai; toàn bộ Anh hùng trong game sẽ lần lượt xuất hiện trong vòng 6 tuần.",
+                  "en": "The Hot Hero list refreshes at 05:00 Monday; every hero in the game rotates through the list over 6 weeks."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Mẹo tích vé",
+                "en": "Ticket tip"
+              },
+              "text": {
+                "vi": "Theo dõi danh sách Hot Hero theo tuần và tích Vé Định Mệnh để chạm mốc bảo hiểm 60 lượt cho đúng tướng bạn cần.",
+                "en": "Track the weekly Hot Hero list and save Destiny Tickets so you can reach the 60-pull pity on the hero you need."
+              }
+            }
+          ]
+        },
+        {
+          "id": "star-soul-summon",
+          "heading": {
+            "vi": "Triệu Hồi Tinh Huy Giới Hạn",
+            "en": "Limited Star Soul Summon"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Mở khóa khi Đội trưởng đạt cấp 70, giúp dễ dàng nhận Anh hùng 3★ hơn. Bạn chỉ định 1 Anh hùng 3★ để tăng tỷ lệ xuất hiện, sau đó dùng Phiếu Triệu Hồi để triệu hồi; nội dung và tỷ lệ khác giống Triệu Hồi Anh Hùng thông thường.",
+                "en": "Unlocks at Captain Lv 70 to make 3★ heroes easier to obtain. Designate 1 3★ hero to raise their appearance rate, then pull with Summon Tickets; other content and rates match standard Hero Summon."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Cứ mỗi 80 lần triệu hồi chắc chắn nhận 1 Anh hùng 3★ cơ bản, trong đó 50% tỷ lệ là Anh hùng đã chỉ định.",
+                  "en": "Every 80 summons guarantees a base 3★ hero, with a 50% chance to be your designated hero."
+                },
+                {
+                  "vi": "Nếu lần 3★ cơ bản đó không phải Anh hùng đã chỉ định, lần 3★ cơ bản tiếp theo chắc chắn là Anh hùng đã chỉ định.",
+                  "en": "If that base 3★ pull is not your designated hero, the next base 3★ pull is guaranteed to be your designated hero."
+                },
+                {
+                  "vi": "Khi tổng số lần triệu hồi lần đầu đạt 80, nhận thêm 1 thẻ Anh hùng hoàn chỉnh của Anh hùng đã chỉ định. Nếu đã sở hữu, phần thưởng đổi thành 80 Đá Linh Hồn của Anh hùng đó.",
+                  "en": "The first time total summons reach 80, you also receive 1 complete hero card of your designated hero. If already owned, it converts into 80 Soul Stones of that hero."
+                },
+                {
+                  "vi": "Bộ đếm chưa nhận 3★ cơ bản và chưa nhận Anh hùng đã chỉ định được tính riêng, không dùng chung với các hình thức triệu hồi khác.",
+                  "en": "The counters for base 3★ pulls and designated-hero pulls are tracked separately and are not shared with other summon types."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "destiny-souls-iii",
+          "heading": {
+            "vi": "Rương Hồn 3 (Destiny Souls III) — luân chuyển 6 tháng",
+            "en": "Destiny Souls III — 6-month rotation"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Rương Hồn 3 (Destiny Souls III) là bể luân chuyển Anh hùng giới hạn đã qua. Trên máy chủ Global, chu kỳ phiên bản là 3 tuần, và mỗi phiên bản mới sẽ thêm đúng 1 Anh hùng giới hạn trong quá khứ vào Rương Hồn 3 — thường là tướng có banner giới hạn cách đó khoảng 6 tháng, tức khoảng 8–9 phiên bản trước.",
+                "en": "Destiny Souls III is the rotating pool for past limited heroes. On the Global server the version cadence is 3 weeks, and each new version adds exactly 1 past limited hero to Destiny Souls III — usually a hero whose limited banner ran about 6 months earlier, roughly 8–9 versions back."
+              }
+            },
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Chu kỳ 3 tuần",
+                    "en": "3-week cadence"
+                  },
+                  "text": {
+                    "vi": "Mỗi phiên bản Global kéo dài 3 tuần, tương đương khoảng 8–9 phiên bản trong 6 tháng.",
+                    "en": "Each Global version lasts 3 weeks, which works out to about 8–9 versions in 6 months."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "1 tướng mỗi phiên bản",
+                    "en": "1 hero per version"
+                  },
+                  "text": {
+                    "vi": "Mỗi phiên bản mới thêm đúng 1 Anh hùng giới hạn cũ vào Rương Hồn 3, theo đúng thứ tự ra mắt.",
+                    "en": "Every new version adds exactly 1 past limited hero to Destiny Souls III, following debut order."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "~6 tháng ≈ 8–9 phiên bản",
+                    "en": "~6 months ≈ 8–9 versions"
+                  },
+                  "text": {
+                    "vi": "Tướng ra mắt ở phiên bản N sẽ vào Rương Hồn 3 quanh phiên bản N+8 hoặc N+9.",
+                    "en": "A hero released in version N enters Destiny Souls III around version N+8 or N+9."
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mốc thời gian: từ lúc tướng giới hạn ra mắt đến khi vào Rương Hồn 3 là khoảng 6 tháng, tức khoảng 8–9 phiên bản (mỗi phiên bản 3 tuần).",
+                  "en": "Timeline: about 6 months from a limited hero's debut to entering Destiny Souls III, which is about 8–9 versions at 3 weeks per version."
+                },
+                {
+                  "vi": "Mỗi phiên bản mới chỉ thêm 1 tướng giới hạn cũ, nên thứ tự vào Rương Hồn 3 đi theo đúng thứ tự ra mắt.",
+                  "en": "Each new version adds only 1 past limited hero, so Destiny Souls III entry follows debut order."
+                },
+                {
+                  "vi": "Ví dụ: tướng ra mắt ở phiên bản N sẽ vào Rương Hồn 3 quanh phiên bản N+8 hoặc N+9 — hãy tính trước số vé và tài nguyên nếu đang chờ một tướng cụ thể.",
+                  "en": "Example: a hero released in version N enters Destiny Souls III around version N+8 or N+9 — plan your tickets and resources ahead if you are waiting for a specific hero."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Vì sao 6 tháng quan trọng",
+                "en": "Why 6 months matters"
+              },
+              "text": {
+                "vi": "Nếu bỏ lỡ banner giới hạn, bạn có thể ước tính thời điểm tướng xuất hiện lại trong Rương Hồn 3 và giữ tài nguyên cho đúng mốc thay vì tiêu hết vào banner khác.",
+                "en": "If you missed a limited banner, estimate when the hero returns in Destiny Souls III and hold resources for that window instead of spending them elsewhere."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "wish-goddess",
+      "category": "newbie",
+      "title": {
+        "vi": "Nữ Thần Cầu Nguyện",
+        "en": "Wish Goddess"
+      },
+      "summary": {
+        "vi": "Hệ thống Phúc Lành hỗ trợ tài nguyên: cách nhận Tâm Nguyện, nâng cấp 7 Phúc Lành và mốc Nữ Thần Lv.20.",
+        "en": "The Blessing resource system: how to earn Heart's Wishes, upgrade all 7 Blessings and reach Goddess Lv.20."
+      },
+      "notionBlockId": "44119b6f-d193-81ca-a45d-cccf2359916b",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Giới thiệu hệ thống",
+            "en": "System overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Nữ Thần Cầu Nguyện là hệ thống hỗ trợ phát triển tài nguyên. Thông qua việc kích hoạt và nâng cấp các Phúc Lành, Đội trưởng có thể tăng lượng tài nguyên nhận được từ nhiều chế độ chơi.",
+                "en": "Wish Goddess is a resource-growth support system. By activating and upgrading Blessings, Captains can increase the resources earned from many game modes."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mỗi Phúc Lành tăng lượng tài nguyên nhận được từ một hoạt động cụ thể.",
+                  "en": "Each Blessing increases the resources gained from one specific activity."
+                },
+                {
+                  "vi": "Cấp Nữ Thần và cấp Phúc Lành càng cao, hiệu quả cộng thêm càng lớn.",
+                  "en": "Higher Goddess level and Blessing level give larger bonuses."
+                },
+                {
+                  "vi": "Hoàn thành 10 nhiệm vụ hằng ngày để nhận Tâm Nguyện — vật phẩm dùng để kích hoạt và nâng cấp Phúc Lành.",
+                  "en": "Complete 10 daily quests to earn Heart's Wishes, the item used to activate and upgrade Blessings."
+                },
+                {
+                  "vi": "Mỗi ngày nhận tối đa 10 Tâm Nguyện và có thể tích trữ tối đa 30.",
+                  "en": "You can earn up to 10 Heart's Wishes per day and store up to 30."
+                },
+                {
+                  "vi": "Mở khóa và nâng cấp các Phúc Lành theo yêu cầu để tăng cấp Nữ Thần và nhận phần thưởng.",
+                  "en": "Unlock and upgrade Blessings as required to raise the Goddess level and claim rewards."
+                },
+                {
+                  "vi": "Hiệu ứng Phúc Lành được cộng dồn với hiệu ứng từ sự kiện.",
+                  "en": "Blessing effects stack with event bonuses."
+                },
+                {
+                  "vi": "Xu Công Hội cộng thêm từ Phúc Lành không tính vào giới hạn Xu Công Hội nhận từ phụ bản tổ đội.",
+                  "en": "Bonus Guild Coins from Blessings do not count against the Guild Coins cap from guild raids."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Mẹo phân bổ",
+                "en": "Allocation tip"
+              },
+              "text": {
+                "vi": "Ưu tiên nâng các Phúc Lành khớp với chế độ bạn farm nhiều nhất; Tâm Nguyện vượt quá 30 sẽ không tích thêm, hãy tiêu đều mỗi ngày.",
+                "en": "Prioritize Blessings for the modes you farm most; Heart's Wishes stop stacking past 30, so spend them regularly."
+              }
+            }
+          ]
+        },
+        {
+          "id": "blessings",
+          "heading": {
+            "vi": "Danh sách Phúc Lành (Lv.20)",
+            "en": "Blessing list (Lv.20)"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Bảy Phúc Lành dưới đây là các mốc hiển thị ở cấp tối đa Lv.20 trong Notion của owner.",
+                "en": "The seven Blessings below are the Lv.20 values shown in the owner's Notion."
+              }
+            },
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Phúc Lành Mùa Bội Thu",
+                    "en": "Harvest Blessing"
+                  },
+                  "text": {
+                    "vi": "+40% tỷ lệ rơi trang bị chiến dịch trước Chương 11.",
+                    "en": "+40% Campaign gear drop rate before Chapter 11."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Anh Hùng",
+                    "en": "Hero Blessing"
+                  },
+                  "text": {
+                    "vi": "+40% tỷ lệ rơi trang bị Thử Luyện Anh Hùng ở độ khó X trở xuống.",
+                    "en": "+40% Hero Trial gear drop rate at difficulty X and below."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Phồn Vinh",
+                    "en": "Prosperity Blessing"
+                  },
+                  "text": {
+                    "vi": "+40% lượng vàng nhận được.",
+                    "en": "+40% Gold gained."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Phán Quyết",
+                    "en": "Judgment Blessing"
+                  },
+                  "text": {
+                    "vi": "+20% Xu Đấu Trường.",
+                    "en": "+20% Arena Coins."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Khải Hoàn",
+                    "en": "Triumph Blessing"
+                  },
+                  "text": {
+                    "vi": "+20% Xu Viễn Chinh.",
+                    "en": "+20% Expedition Coins."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Đồng Tâm",
+                    "en": "Unity Blessing"
+                  },
+                  "text": {
+                    "vi": "+20% Xu Công Hội.",
+                    "en": "+20% Guild Coins."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phúc Lành Thần Khải",
+                    "en": "Divine Revelation Blessing"
+                  },
+                  "text": {
+                    "vi": "+20% Xu Cảnh Mộng.",
+                    "en": "+20% Dreamland Coins."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "goddess-level",
+          "heading": {
+            "vi": "Hiệu ứng Nữ Thần hiện tại",
+            "en": "Current Goddess effect"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Nữ Thần Cầu Nguyện Lv.20",
+                "en": "Wish Goddess Lv.20"
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "EXP Đội nhận được trong chiến đấu tăng 100%.",
+                  "en": "Team EXP gained in battle is increased by 100%."
+                },
+                {
+                  "vi": "Điều kiện nâng cấp: thăng cấp các Phúc Lành theo chỉ định.",
+                  "en": "Upgrade condition: level the required Blessings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "heart-wish",
+          "heading": {
+            "vi": "Vật phẩm: Tâm Nguyện",
+            "en": "Item: Heart's Wish"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Dùng để cường hóa các Phúc Lành của Nữ Thần Cầu Nguyện.",
+                "en": "Used to strengthen the Wish Goddess's Blessings."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Hoàn thành 10 nhiệm vụ hằng ngày nhận 10 Tâm Nguyện.",
+                  "en": "Complete 10 daily quests to receive 10 Heart's Wishes."
+                },
+                {
+                  "vi": "Khi toàn bộ Phúc Lành đã đạt cấp tối đa thì sẽ không nhận thêm.",
+                  "en": "Once every Blessing is at max level, no more Heart's Wishes are granted."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "eternal-dream",
+      "category": "modes",
+      "title": {
+        "vi": "Eternal Dream (Chế độ Boss)",
+        "en": "Eternal Dream (Boss Mode)"
+      },
+      "summary": {
+        "vi": "Cẩm nang chế độ Eternal Dream Global: 12 Boss với minh họa thật, tóm tắt cơ chế, loại sát thương và mẹo chiến đấu chuẩn O2.",
+        "en": "Global Eternal Dream guide: all 12 bosses with real artwork, mechanic summaries, damage types and O2 strategy tips."
+      },
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Tổng quan chế độ",
+            "en": "Mode overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Eternal Dream là chế độ Boss theo lượt của Crystal Legends Global. Phiên bản Global hiện có 12 Boss, mỗi Boss có bộ kỹ năng, loại sát thương và nhịp chiến đấu riêng. Cẩm nang này dựng trực tiếp từ bộ dữ liệu Boss Global (chuẩn Orange+2) và dùng chính chân dung Boss trong game.",
+                "en": "Eternal Dream is Crystal Legends Global's turn-based boss mode. The Global build currently features 12 bosses, each with its own skill kit, damage type and fight rhythm. This guide is built directly from the Global boss dataset (Orange+2 standard) and uses the real in-game boss portraits."
+              }
+            },
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "12 Boss Global",
+                    "en": "12 Global bosses"
+                  },
+                  "text": {
+                    "vi": "Toàn bộ 12 Boss được liệt kê kèm cơ chế và mốc thời gian ở phần dưới.",
+                    "en": "All 12 bosses are listed below with mechanics and timeline checkpoints."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "3 nhóm sát thương",
+                    "en": "3 damage types"
+                  },
+                  "text": {
+                    "vi": "Vật lý, Phép và Hỗn hợp — mỗi nhóm cần cách chuẩn bị giảm sát thương khác nhau.",
+                    "en": "Physical, Magic and Hybrid — each group needs different mitigation prep."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Chuẩn O2",
+                    "en": "O2 standard"
+                  },
+                  "text": {
+                    "vi": "Mọi gợi ý chiến đấu đều tính theo mốc Orange+2 (O2) Full Gear.",
+                    "en": "Every combat tip is framed around Orange+2 (O2) Full Gear."
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Cách đọc trang này",
+                "en": "How to read this page"
+              },
+              "text": {
+                "vi": "Mỗi Boss có ảnh chân dung, loại sát thương, tóm tắt cơ chế và 6 mốc thời gian chuẩn (0:00 → 2:00). Dùng các mốc này để canh Ult, khiên và hồi máu.",
+                "en": "Each boss card shows the portrait, damage type, mechanic summary and the 6 standard timeline checkpoints (0:00 → 2:00). Use them to time ultimates, shields and heals."
+              }
+            }
+          ]
+        },
+        {
+          "id": "how-to-prepare",
+          "heading": {
+            "vi": "Chuẩn bị theo loại sát thương",
+            "en": "Prepare by damage type"
+          },
+          "blocks": [
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Vật lý",
+                    "en": "Physical"
+                  },
+                  "text": {
+                    "vi": "Ưu tiên giảm sát thương vật lý, giáp và hồi máu; xếp tuyến trước chắc để tuyến sau sống qua các vòng Ult.",
+                    "en": "Prioritize physical damage reduction, armor and sustain; anchor the frontline so the backline survives ultimate cycles."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Phép",
+                    "en": "Magic"
+                  },
+                  "text": {
+                    "vi": "Xếp kháng phép, thanh tẩy hiệu ứng và miễn khống chế; dồn DPS vào cửa sổ bùng nổ sau khi Boss xả chiêu.",
+                    "en": "Stack magic resist, cleanse debuffs and bring crowd-control immunity; dump DPS in the burst window after the boss spends its skill."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Hỗn hợp",
+                    "en": "Hybrid"
+                  },
+                  "text": {
+                    "vi": "Giữ cân bằng giảm sát thương vật lý lẫn phép và để dành khiên, hồi máu cho giai đoạn cuối.",
+                    "en": "Balance physical and magic mitigation, and save shields and heals for the late phase."
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "numbered",
+              "items": [
+                {
+                  "vi": "Đọc loại sát thương của Boss trước khi chốt đội hình.",
+                  "en": "Check the boss's damage type before locking your formation."
+                },
+                {
+                  "vi": "Chọn 2–3 tướng chống chịu tuyến trước và 2–3 nguồn sát thương chính; tránh đội hình quá mỏng trước AoE.",
+                  "en": "Bring 2–3 durable frontline heroes and 2–3 main damage dealers; avoid a formation too thin against AoE."
+                },
+                {
+                  "vi": "Canh Ult theo các mốc 0:30, 1:15 và 2:00 thay vì bật ngẫu nhiên.",
+                  "en": "Time ultimates around 0:30, 1:15 and 2:00 instead of firing them at random."
+                },
+                {
+                  "vi": "Giữ một chiêu phòng thủ hoặc hồi máu cho pha quyết định 1:30–2:00.",
+                  "en": "Hold one defensive or healing skill for the 1:30–2:00 deciding phase."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boss-roster",
+          "heading": {
+            "vi": "12 Boss Eternal Dream Global",
+            "en": "12 Global Eternal Dream bosses"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Danh sách đầy đủ 12 Boss Global. Mỗi thẻ hiển thị chân dung thật, loại sát thương, tóm tắt cơ chế theo ngôn ngữ đang chọn và các mốc thời gian của trận đấu.",
+                "en": "The full roster of 12 Global bosses. Each card shows the real portrait, damage type, mechanics summary in the selected language and the fight's timeline checkpoints."
+              }
+            },
+            {
+              "kind": "boss-roster"
+            }
+          ]
+        },
+        {
+          "id": "strategy-tips",
+          "heading": {
+            "vi": "Mẹo chiến đấu chung",
+            "en": "General strategy tips"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Boss có khống chế (choáng, quyến rũ, đóng băng) cần tướng miễn khống chế đúng nhịp — xem cơ chế từng Boss để biết nên giữ chiêu cho mốc nào.",
+                  "en": "Bosses with crowd control (stun, charm, freeze) need immunity timed to the mechanic — check each boss card to know which checkpoint to save it for."
+                },
+                {
+                  "vi": "Boss triệu hồi lính phụ: dọn lính nhanh để không mất thời gian, rồi dồn sát thương vào Boss.",
+                  "en": "Summoner bosses: clear adds quickly so they do not eat your timer, then focus damage on the boss."
+                },
+                {
+                  "vi": "Boss có pha kết liễu hoặc bùng nổ: giữ khiên, hồi máu và giảm sát thương cho giai đoạn cuối thay vì dùng hết từ đầu.",
+                  "en": "Bosses with execute or burst phases: save shields, heals and mitigation for the late phase instead of burning them early."
+                },
+                {
+                  "vi": "Với Boss đơn mục tiêu sát thương cao: ưu tiên giảm sát thương vật lý và hồi máu ổn định để trụ qua các đòn liên tiếp.",
+                  "en": "Against high single-target bosses: prioritize physical mitigation and steady sustain to survive chained strikes."
+                },
+                {
+                  "vi": "Thử lại với đội hình khác nhau và ghi lại mốc thua để điều chỉnh vị trí, thứ tự Ult; chuẩn O2 Full Gear là mốc tham chiếu.",
+                  "en": "Retry with different formations and note where you wipe so you can adjust positioning and ultimate order; Orange+2 Full Gear is the reference standard."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "super-arena",
+      "category": "modes",
+      "title": {
+        "vi": "Đấu Trường Đỉnh Cao (Super Arena)",
+        "en": "Super Arena"
+      },
+      "summary": {
+        "vi": "Thử thách cấp 60, 7 bậc xếp hạng, trận thăng cấp 5500 điểm, phần thưởng tuần/mùa và Phúc Lợi Phe Phái S30.",
+        "en": "Lv 60 challenge, 7 ranked tiers, the 5500-point promotion match, weekly and season rewards and the Season 30 Faction Blessings."
+      },
+      "notionBlockId": "38319b6f-d193-801d-b00b-daabfea19155",
+      "sections": [
+        {
+          "id": "challenge",
+          "heading": {
+            "vi": "Thử thách",
+            "en": "Challenge"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Chỉ Đội trưởng đạt cấp 60 mới được tham gia.",
+                  "en": "Captains must reach Lv 60 to enter."
+                },
+                {
+                  "vi": "Toàn bộ tướng được tăng máu và khiên theo cùng một tỷ lệ.",
+                  "en": "All heroes receive the same percentage scaling to HP and shields."
+                },
+                {
+                  "vi": "Giờ thi đấu: 08:00–24:00 mỗi ngày; riêng thứ Bảy ngày tổng kết kết thúc lúc 22:00.",
+                  "en": "Battle hours: 08:00–24:00 daily; on Saturday, the settlement day closes at 22:00."
+                },
+                {
+                  "vi": "Mỗi ngày có 5 lượt khiêu chiến; có thể dùng vé hoặc kim cương để mua thêm. Vé chưa dùng sẽ hết hạn khi mùa giải kết thúc.",
+                  "en": "You get 5 challenge attempts per day and can buy more with tickets or diamonds. Unused tickets expire when the season ends."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tiers-scoring",
+          "heading": {
+            "vi": "Bậc xếp hạng & cách tính điểm",
+            "en": "Ranks & scoring"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "7 bậc: Tiên Phong → Vệ Sĩ → Trung Quân → Thống Soái → Đại Sư → Truyền Kỳ → Bất Hủ.",
+                  "en": "7 tiers: Pioneer → Guardian → Centurion → Marshal → Grandmaster → Legend → Immortal."
+                },
+                {
+                  "vi": "Dưới Truyền Kỳ: đấu 3 đội hình, thắng 2/3 trận.",
+                  "en": "Below Legend: 3 formations, win 2 of 3 battles."
+                },
+                {
+                  "vi": "Từ Truyền Kỳ trở lên: đấu 5 đội hình, thắng 3/5 trận; đội phòng thủ thứ 4 và 5 là đội dự bị.",
+                  "en": "From Legend upward: 5 formations, win 3 of 5 battles; the 4th and 5th defense teams are reserves."
+                },
+                {
+                  "vi": "Tính điểm: tấn công thắng cộng điểm, tấn công thua trừ điểm, phòng thủ thắng cộng điểm, phòng thủ thua trừ điểm.",
+                  "en": "Scoring: attack wins add points, attack losses deduct points, defense wins add points and defense losses deduct points."
+                },
+                {
+                  "vi": "Riêng Tiên Phong và Vệ Sĩ được bảo vệ: thua không bị trừ điểm.",
+                  "en": "Pioneer and Guardian are protected: defeats do not deduct points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defense-matchmaking",
+          "heading": {
+            "vi": "Phòng thủ, ghép trận & giảm điểm",
+            "en": "Defense, matchmaking & loss protection"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mỗi ngày được chỉnh phòng thủ 50 lần; sau mỗi lần chỉnh phải chờ 5 phút mới chỉnh tiếp.",
+                  "en": "You can adjust defense 50 times per day; each edit has a 5-minute cooldown."
+                },
+                {
+                  "vi": "Mỗi lần ghép 3 đối thủ; đánh xong tự làm mới. Có thể làm mới thủ công, hồi 1 lần mỗi 30 phút và tích trữ tối đa 10 lần.",
+                  "en": "Each matchmaking roll offers 3 opponents and auto-refreshes after battle. Manual refresh recharges every 30 minutes and stores up to 10 charges."
+                },
+                {
+                  "vi": "Sau khi ghép, trong vòng 1 giờ đội hình đối thủ được khóa (trừ việc tăng sức mạnh do nâng cấp tướng).",
+                  "en": "After matchmaking, opponent formations stay locked for 1 hour (except power gained from hero upgrades)."
+                },
+                {
+                  "vi": "Cừu bí ẩn: trong lúc khiêu chiến có thể gặp cừu đặc biệt được thần lực bảo hộ; đánh bại nhận thêm rất nhiều điểm.",
+                  "en": "Mysterious Sheep: while challenging you may meet special sheep protected by divine power; defeating them grants a large bonus of points."
+                },
+                {
+                  "vi": "Giảm điểm khi thủ thua quá nhiều (mùa giải chính thức): thua phòng thủ tổng cộng 20 trận trong ngày giảm thêm 5 điểm trừ; thua 30 trận giảm thêm 5 điểm nữa; mức thấp nhất khi thua chỉ còn trừ 5 điểm.",
+                  "en": "Defense loss protection (official season): after 20 total defense losses in a day, each loss costs 5 fewer points; at 30 losses, another 5 points are removed; the minimum loss penalty is 5 points."
+                },
+                {
+                  "vi": "Ghép liên server: trước Truyền Kỳ chỉ gặp người chơi cùng chiến khu (server gần nhau); sau Truyền Kỳ cạnh tranh với cao thủ toàn server.",
+                  "en": "Cross-server matchmaking: below Legend you only face players in the same warzone (nearby servers); from Legend upward you compete with top players server-wide."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "promotion",
+          "heading": {
+            "vi": "Trận thăng cấp",
+            "en": "Promotion match"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Khi đạt 5500 điểm sẽ mở trận thăng cấp.",
+                "en": "Reaching 5500 points opens the promotion match."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Không tự động vào trận thăng cấp. Nếu nhờ phòng thủ thắng để đạt 5500 điểm thì tối đa chỉ lên tới 5499 điểm; cần tự mình thắng thêm một trận tấn công mới được vào.",
+                  "en": "Promotion is not automatic. If defense wins carry you to 5500, your points cap at 5499; you need one more attack win to enter."
+                },
+                {
+                  "vi": "Luật trận: ghép 3 đối thủ, không thể đổi đối thủ, đấu BO3 (thắng 2 trận sẽ thăng cấp), không tiêu hao lượt đánh hằng ngày và không bị giới hạn thời gian 08:00–24:00.",
+                  "en": "Match rules: 3 opponents are matched and cannot be swapped, best-of-3 (win 2 to promote), no daily attack cost and no 08:00–24:00 time limit."
+                },
+                {
+                  "vi": "Thăng cấp thành công → bắt đầu từ 5600 điểm. Thất bại → tụt xuống 5400 điểm. Không hoàn thành trong 24 giờ → tính là thất bại.",
+                  "en": "Success starts you at 5600 points. Failure drops you to 5400. Not finishing within 24 hours counts as a failure."
+                },
+                {
+                  "vi": "Trong thời gian đánh thăng cấp: điểm bị đóng băng và không bị mất điểm do phòng thủ thất bại.",
+                  "en": "During the promotion match points are frozen and defense losses do not deduct points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "legend-and-rewards",
+          "heading": {
+            "vi": "Sau khi lên Truyền Kỳ & phần thưởng",
+            "en": "Life in Legend & rewards"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Không được chủ động làm mới đối thủ. Nếu số lần tấn công chủ động trong tuần dưới 3, mỗi tuần bị trừ 100 điểm.",
+                  "en": "Manual opponent refresh is disabled. If you make fewer than 3 active attacks in a week, you lose 100 points each week."
+                },
+                {
+                  "vi": "Khi người khác chọn bạn làm đối thủ, thông tin bị ẩn bằng mặt nạ: server, avatar, tên, bang hội, lực chiến, điểm và xếp hạng.",
+                  "en": "When another player picks you as an opponent, your details are masked: server, avatar, name, guild, combat power, points and rank."
+                },
+                {
+                  "vi": "Nếu bị đánh tụt khỏi Truyền Kỳ, phải đánh lại trận thăng cấp.",
+                  "en": "If you are knocked out of Legend, you must clear the promotion match again."
+                },
+                {
+                  "vi": "Tiền Đỉnh Cao: thắng hay thua đều nhận số lượng như nhau; 5 trận tấn công đầu mỗi ngày nhận nhiều hơn; dùng để đổi thưởng tại Trạm Tiếp Tế Vinh Quang.",
+                  "en": "Peak Coins: awarded equally on win or loss, with higher amounts on the first 5 attacks each day; spend them at the Glory Supply Station."
+                },
+                {
+                  "vi": "Thưởng thăng hạng: lần đầu lên một bậc mới sẽ được gửi thưởng qua thư.",
+                  "en": "Promotion rewards: first-time arrival at a new tier is rewarded via mail."
+                },
+                {
+                  "vi": "Thưởng tuần: tổng kết 22:00 tối thứ Bảy và phát thưởng theo thứ hạng chiến khu.",
+                  "en": "Weekly rewards: settled at 22:00 Saturday and paid by warzone rank."
+                },
+                {
+                  "vi": "Thưởng cuối mùa: theo bậc cuối cùng, xếp hạng chiến khu; Top 1000 toàn server nhận thêm phần thưởng danh dự đặc biệt.",
+                  "en": "Season rewards: based on final tier and warzone rank; the server-wide Top 1000 receive an extra special honor reward."
+                },
+                {
+                  "vi": "Mùa nghỉ: sau khi mùa chính thức kết thúc, vẫn giữ cơ chế chiến đấu và điểm nhưng không có thưởng thăng hạng, thưởng tuần hay thưởng cuối mùa; chỉ còn nhận Tiền Đỉnh Cao khi tấn công. Vé Đỉnh Cao chưa dùng sẽ hết hạn.",
+                  "en": "Off-season: after the official season ends, combat and scoring remain but promotion, weekly and season rewards are disabled; only Peak Coins from attacks remain. Unused Peak Arena tickets expire."
+                },
+                {
+                  "vi": "Ngôi Sao Quyết Đấu: mỗi mùa chỉ định một số tướng nhận hiệu ứng đặc biệt khi công và thủ; hiệu ứng thay đổi theo từng mùa.",
+                  "en": "Duel Stars: each season designates heroes that gain special attack and defense effects; the effects change every season."
+                },
+                {
+                  "vi": "Trạm Tiếp Tế Vinh Quang: dùng Tiền Đỉnh Cao để đổi thưởng, kể cả trong mùa nghỉ; cửa hàng làm mới khi mùa mới bắt đầu và Tiền Đỉnh Cao chưa dùng của mùa trước sẽ bị xóa — hãy tiêu hết trước khi sang mùa.",
+                  "en": "Glory Supply Station: exchange Peak Coins for rewards even during the off-season; the shop refreshes at the start of a new season and unused Peak Coins from the previous season are cleared, so spend them before the reset."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "faction-blessings",
+          "heading": {
+            "vi": "Phúc Lợi Phe Phái S30",
+            "en": "Season 30 Faction Blessings"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Mùa giải này, các Anh hùng được chia thành 4 phe. Khi đưa ít nhất 3 tướng cùng phe vào đội hình sẽ kích hoạt hiệu ứng phe tương ứng.",
+                "en": "This season, heroes are split into 4 factions. Fielding at least 3 heroes from the same faction activates that faction's effect."
+              }
+            },
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Thần Hộ Hựu",
+                    "en": "Guardian God"
+                  },
+                  "text": {
+                    "vi": "Tướng cùng phe nhận 20% giảm sát thương vật lý cuối cùng khi bắt đầu trận, duy trì 20 giây.",
+                    "en": "Faction heroes gain 20% final physical damage reduction at the start of battle for 20 seconds."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Thần Tử Vong",
+                    "en": "Death God"
+                  },
+                  "text": {
+                    "vi": "Khi tướng địch tử trận, tướng cùng phe được tăng 15% Công vật lý và Cường độ phép trong 6 giây.",
+                    "en": "When an enemy hero dies, faction heroes gain 15% Physical Attack and Magic Power for 6 seconds."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Thần Cuồng Nộ",
+                    "en": "Fury God"
+                  },
+                  "text": {
+                    "vi": "Tướng cùng phe gây sát thương từ đòn đánh thường lên tướng địch được tăng thêm 20% sát thương.",
+                    "en": "Faction heroes deal 20% extra damage with basic attacks against enemy heroes."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Thần Bí Pháp",
+                    "en": "Arcane God"
+                  },
+                  "text": {
+                    "vi": "Tướng cùng phe hồi phục lượng máu bằng 15% sát thương trực tiếp gây ra.",
+                    "en": "Faction heroes heal for 15% of the direct damage they deal."
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Lưu ý mùa giải",
+                "en": "Season note"
+              },
+              "text": {
+                "vi": "Nội dung phe phái theo mùa S30 trong Notion của owner; hiệu ứng và danh sách phe có thể thay đổi theo mùa giải.",
+                "en": "Faction content reflects season S30 in the owner Notion; effects and faction rosters may change each season."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "underground-expedition",
+      "category": "modes",
+      "title": {
+        "vi": "Thám Hiểm Địa Cung",
+        "en": "Underground Expedition"
+      },
+      "summary": {
+        "vi": "Bản đồ phi tuyến 5 chương mỗi mùa, màn thường, màn thử thách, Boss 4 độ khó và Công nghệ Người Lùn.",
+        "en": "Five nonlinear chapters per season, normal and challenge stages, 4-difficulty bosses and Dwarf Tech."
+      },
+      "notionBlockId": "38319b6f-d193-807d-bd87-ded2367dac2a",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Tổng quan sự kiện",
+            "en": "Event overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Trong thời gian sự kiện sẽ mở Thám Hiểm Địa Cung trong thời gian giới hạn. Mỗi mùa có 5 chương, mỗi chương là một bản đồ phi tuyến được ghép từ nhiều loại ô địa hình khác nhau.",
+                "en": "Underground Expedition opens for a limited time during the event. Each season has 5 chapters, and each chapter is a nonlinear map assembled from many terrain tile types."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Đội trưởng điều khiển Xe khoan xoắn tự do khám phá bản đồ, đánh bại quái vật, hoàn thành thử thách, mở rương báu và tìm đường xuống tầng tiếp theo.",
+                  "en": "Captains drive the spiral drill vehicle freely across the map, defeating monsters, completing challenges, opening treasure chests and finding the way to the next floor."
+                },
+                {
+                  "vi": "Khi độ khám phá của mỗi chương đạt 100%, nhận được phần thưởng bổ sung.",
+                  "en": "Reaching 100% exploration in a chapter grants a bonus reward."
+                },
+                {
+                  "vi": "Trong Thám Hiểm Địa Cung có nhiều loại màn chiến đấu khác nhau.",
+                  "en": "Underground Expedition contains several different battle stage types."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normal-stages",
+          "heading": {
+            "vi": "Màn thường",
+            "en": "Normal stages"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Khiêu chiến màn thường tiêu hao Năng lượng; Năng lượng tự hồi theo thời gian.",
+                  "en": "Challenging normal stages costs Energy, which regenerates over time."
+                },
+                {
+                  "vi": "Lần đầu vượt ải nhận nguyên liệu Thức Tỉnh và tăng hiệu suất Quét.",
+                  "en": "First clears grant Awakening materials and increase Sweep efficiency."
+                },
+                {
+                  "vi": "Sau khi mở khóa hiệu suất Quét lần đầu, dùng chức năng Quét để nhanh chóng thu thập nguyên liệu Thức Tỉnh.",
+                  "en": "Once Sweep efficiency is unlocked, use Sweep to quickly collect Awakening materials."
+                },
+                {
+                  "vi": "Quái vật trong màn thường không có cơ chế hoặc hiệu ứng đặc biệt.",
+                  "en": "Monsters in normal stages have no special mechanics or effects."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "challenge-stages",
+          "heading": {
+            "vi": "Màn thử thách",
+            "en": "Challenge stages"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Xuất hiện trong quá trình thám hiểm với những cơ chế đặc biệt, ví dụ thay đổi số lượng quái vật.",
+                  "en": "Encountered during exploration with special mechanics, such as changing monster counts."
+                },
+                {
+                  "vi": "Mỗi màn có điều kiện chiến thắng riêng; chỉ khi hoàn thành toàn bộ điều kiện trong trận mới tính là vượt ải.",
+                  "en": "Each stage has its own victory conditions; the clear only counts when every condition is completed in battle."
+                },
+                {
+                  "vi": "Chơi màn thử thách không tiêu hao Năng lượng.",
+                  "en": "Challenge stages do not cost Energy."
+                },
+                {
+                  "vi": "Khi tham gia màn thử thách có thể thuê Lính Đánh Thuê.",
+                  "en": "You can hire Mercenaries when entering a challenge stage."
+                },
+                {
+                  "vi": "Màn thử thách không có phần thưởng vượt ải nhưng thường dẫn tới rương thưởng bổ sung (đôi khi có lối đi khác); bạn tự quyết định có tham gia hay không.",
+                  "en": "Challenge stages give no clear reward but usually lead to extra treasure chests (sometimes other paths); joining is optional."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boss-stages",
+          "heading": {
+            "vi": "Boss",
+            "en": "Boss stages"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Khiêu chiến Boss tiêu hao Năng lượng và không làm tăng hiệu suất Quét.",
+                  "en": "Boss challenges cost Energy and do not increase Sweep efficiency."
+                },
+                {
+                  "vi": "Mỗi Boss có 4 độ khó: Thường, Khó, Ác Mộng, Địa Ngục.",
+                  "en": "Each boss has 4 difficulties: Normal, Hard, Nightmare and Hell."
+                },
+                {
+                  "vi": "Mỗi lần khiêu chiến ghi nhận tiến độ (chỉ lấy thành tích cao nhất của một lần, không cộng dồn); đạt mốc tương ứng nhận phần thưởng tiến độ.",
+                  "en": "Each attempt records progress using only your highest single run (not cumulative); reaching milestones grants progress rewards."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dwarf-tech",
+          "heading": {
+            "vi": "Công nghệ Người Lùn",
+            "en": "Dwarf Tech"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Một Xạ Thủ giấu tên đã hỗ trợ cuộc thám hiểm. Mỗi khi tiêu hao 1 điểm Năng lượng, nhận 1 điểm Kinh nghiệm Công nghệ dùng để tăng cấp Công nghệ Người Lùn.",
+                "en": "An unnamed Gunner supports the expedition. Every 1 Energy spent grants 1 Tech EXP used to level up Dwarf Tech."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mỗi cấp Công nghệ tăng thuộc tính cho toàn bộ Anh hùng trong thám hiểm.",
+                  "en": "Each Tech level boosts stats for all heroes in the expedition."
+                },
+                {
+                  "vi": "Khi đạt một số cấp quan trọng, các Anh hùng Thức Tỉnh của mùa hiện tại nhận thêm tăng trưởng thuộc tính.",
+                  "en": "At key levels, this season's Awakened heroes receive extra stat growth."
+                },
+                {
+                  "vi": "Tăng cấp Công nghệ Người Lùn cũng tăng giới hạn tối đa của Năng lượng.",
+                  "en": "Leveling Dwarf Tech also raises the maximum Energy cap."
+                },
+                {
+                  "vi": "Mỗi lần tăng 1 cấp nhận phần thưởng cấp tương ứng.",
+                  "en": "Each level-up grants its corresponding level reward."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pioneer-challenge",
+          "heading": {
+            "vi": "Thử thách Tiên Phong",
+            "en": "Pioneer Challenge"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Trong Thám Hiểm Địa Cung, kẻ địch nhận Buff Thử thách Tiên Phong: tăng Công vật lý, Cường độ phép và Máu tối đa.",
+                  "en": "In Underground Expedition, enemies receive the Pioneer Challenge buff: increased Physical Attack, Magic Power and Max HP."
+                },
+                {
+                  "vi": "Càng tiến sâu vào các chương sau, Buff của kẻ địch càng mạnh; Buff giảm dần theo thời gian.",
+                  "en": "The deeper the chapter, the stronger the enemy buff; the buff decays over time."
+                },
+                {
+                  "vi": "Đội trưởng đầu tiên vượt qua bất kỳ cửa ải nào sẽ được lưu lại vinh danh trên máy chủ.",
+                  "en": "The first Captain to clear any stage is recorded with server-wide glory."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Mẹo tiêu Năng lượng",
+                "en": "Energy tip"
+              },
+              "text": {
+                "vi": "Tập trung tiêu Năng lượng để vừa tăng Kinh nghiệm Công nghệ vừa mở khóa Quét; Quét giúp farm nguyên liệu Thức Tỉnh nhanh hơn nhiều.",
+                "en": "Spend Energy steadily to raise Tech EXP and unlock Sweep; Sweep makes farming Awakening materials much faster."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tower-of-mirage",
+      "category": "modes",
+      "title": {
+        "vi": "Ma Vực Vạn Tháp",
+        "en": "Tower of Mirage"
+      },
+      "summary": {
+        "vi": "Quy tắc Phước Lành, cách tích Điểm Phước Lành hằng ngày và bảng kỹ năng Vật lý, Pháp thuật, Phòng thủ, Debuff.",
+        "en": "Blessing rules, how to earn daily Blessing Points and the full Physical, Magic, Defense and Debuff skill tables."
+      },
+      "notionBlockId": "39819b6f-d193-80b8-841d-f7016fd46565",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Bối cảnh",
+            "en": "Lore & overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Tại di tích Ma Vực, Chén Thánh Phước Lành mang theo ân ban của các vị thần giáng xuống từ bầu trời. Mỗi lần tỏa sáng đều có thể thay đổi cục diện trận chiến. Theo thời gian chinh phục, các kỹ năng Phước Lành bị phong ấn sẽ dần thức tỉnh trong Kho Báu.",
+                "en": "In the Mirage ruins, the Chalice of Blessing carries divine favor down from the heavens. Each activation can turn the tide of battle. As you conquer the towers, sealed Blessing skills gradually awaken in the Treasury."
+              }
+            }
+          ]
+        },
+        {
+          "id": "blessing-rules",
+          "heading": {
+            "vi": "Quy tắc Phước Lành",
+            "en": "Blessing rules"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Sau khi mở Tháp, mỗi nhiệm vụ hằng ngày hoàn thành nhận 10 Điểm Phước Lành, tối đa 100 điểm/ngày.",
+                  "en": "After the Tower opens, each completed daily quest grants 10 Blessing Points, up to 100 points per day."
+                },
+                {
+                  "vi": "Dùng Điểm Phước Lành để mua các Kỹ năng Phước Lành.",
+                  "en": "Spend Blessing Points to buy Blessing skills."
+                },
+                {
+                  "vi": "Khi tổng Điểm Phước Lành đạt 4600, sẽ chạm giới hạn và nhiệm vụ hằng ngày không tiếp tục tích lũy điểm.",
+                  "en": "At 4600 total Blessing Points you hit the cap and daily quests stop granting points."
+                },
+                {
+                  "vi": "Điểm Phước Lành của mọi tòa tháp được cộng dồn chung, nhưng việc mua kỹ năng là riêng cho từng tháp. Hãy chọn bộ Phước Lành phù hợp nhất với từng tháp.",
+                  "en": "Blessing Points are shared across all towers, but skill purchases are per tower. Pick the Blessing set that best fits each tower."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Mốc tích điểm",
+                "en": "Point milestone"
+              },
+              "text": {
+                "vi": "Với 100 điểm/ngày, 4600 điểm tương đương 46 ngày làm đủ nhiệm vụ hằng ngày. Đừng bỏ ngày nào nếu muốn mở đủ kỹ năng.",
+                "en": "At 100 points per day, 4600 points equals 46 days of completing daily quests. Do not skip days if you want the full skill set."
+              }
+            }
+          ]
+        },
+        {
+          "id": "physical-skills",
+          "heading": {
+            "vi": "Nhóm Vật lý",
+            "en": "Physical group"
+          },
+          "blocks": [
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Kỹ năng",
+                  "en": "Skill"
+                },
+                {
+                  "vi": "Hiệu ứng",
+                  "en": "Effect"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "Cuồng Nộ II",
+                    "en": "Fury II"
+                  },
+                  {
+                    "vi": "+200 Công Vật lý",
+                    "en": "+200 Physical Attack"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Phán Quyết II",
+                    "en": "Judgment II"
+                  },
+                  {
+                    "vi": "+100 Tỷ lệ Bạo kích Vật lý",
+                    "en": "+100 Physical Crit"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Chiến Thần II",
+                    "en": "God of War II"
+                  },
+                  {
+                    "vi": "+200 Công Vật lý, +100 Tỷ lệ Bạo kích Vật lý, +50 Sát thương Bạo kích Vật lý",
+                    "en": "+200 Physical Attack, +100 Physical Crit, +50 Physical Crit Damage"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magic-skills",
+          "heading": {
+            "vi": "Nhóm Pháp thuật",
+            "en": "Magic group"
+          },
+          "blocks": [
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Kỹ năng",
+                  "en": "Skill"
+                },
+                {
+                  "vi": "Hiệu ứng",
+                  "en": "Effect"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "Khai Sáng II",
+                    "en": "Enlightenment II"
+                  },
+                  {
+                    "vi": "+300 Cường độ Phép",
+                    "en": "+300 Magic Power"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Linh Bạo II",
+                    "en": "Spirit Burst II"
+                  },
+                  {
+                    "vi": "+20 Bạo kích Phép",
+                    "en": "+20 Magic Crit"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Tinh Khung II",
+                    "en": "Star Dome II"
+                  },
+                  {
+                    "vi": "+300 Cường độ Phép, +20 Bạo kích Phép, +50 Sát thương Bạo kích Phép",
+                    "en": "+300 Magic Power, +20 Magic Crit, +50 Magic Crit Damage"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "defense-skills",
+          "heading": {
+            "vi": "Nhóm Phòng thủ",
+            "en": "Defense group"
+          },
+          "blocks": [
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Kỹ năng",
+                  "en": "Skill"
+                },
+                {
+                  "vi": "Hiệu ứng",
+                  "en": "Effect"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "Giáp Thép II",
+                    "en": "Steel Armor II"
+                  },
+                  {
+                    "vi": "+80 Giáp",
+                    "en": "+80 Armor"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Linh Giáp II",
+                    "en": "Spirit Armor II"
+                  },
+                  {
+                    "vi": "+80 Kháng Phép",
+                    "en": "+80 Magic Resist"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Bất Khuất II",
+                    "en": "Unyielding II"
+                  },
+                  {
+                    "vi": "+80 Giáp, +80 Kháng Phép, +120 Hồi máu mỗi giây",
+                    "en": "+80 Armor, +80 Magic Resist, +120 HP regen per second"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "debuff-skills",
+          "heading": {
+            "vi": "Nhóm Debuff",
+            "en": "Debuff group"
+          },
+          "blocks": [
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Kỹ năng",
+                  "en": "Skill"
+                },
+                {
+                  "vi": "Hiệu ứng",
+                  "en": "Effect"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "Phá Ma II",
+                    "en": "Magic Break II"
+                  },
+                  {
+                    "vi": "Giảm 40 Kháng Phép của địch",
+                    "en": "-40 enemy Magic Resist"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Phá Giáp II",
+                    "en": "Armor Break II"
+                  },
+                  {
+                    "vi": "Giảm 40 Giáp của địch",
+                    "en": "-40 enemy Armor"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Khô Héo II",
+                    "en": "Wither II"
+                  },
+                  {
+                    "vi": "Giảm 40 Giáp và 40 Kháng Phép của địch, đồng thời làm địch mất 100 Năng lượng mỗi giây",
+                    "en": "-40 enemy Armor and -40 enemy Magic Resist, and drains 100 enemy Energy per second"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "build-tips",
+          "heading": {
+            "vi": "Gợi ý chọn nhóm",
+            "en": "Choosing a build"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Đội thiên về sát thương vật lý: ưu tiên nhóm Vật lý, cân nhắc Phá Giáp II nếu đội thiếu sát thương xuyên giáp.",
+                  "en": "Physical damage teams: prioritize the Physical group and consider Armor Break II when damage struggles to cut through armor."
+                },
+                {
+                  "vi": "Đội pháp sư: nhóm Pháp thuật kết hợp Phá Ma II để tăng sát thương phép toàn đội.",
+                  "en": "Mage teams: pair the Magic group with Magic Break II to amplify magic damage for the whole team."
+                },
+                {
+                  "vi": "Đội cần trụ lâu: nhóm Phòng thủ với Bất Khuất II giúp tuyến trước ổn định.",
+                  "en": "Teams that need to survive: the Defense group with Unyielding II stabilizes the frontline."
+                },
+                {
+                  "vi": "Khô Héo II hữu ích khi địch dựa nhiều vào kỹ năng Năng lượng — vừa giảm giáp và kháng phép vừa rút Năng lượng.",
+                  "en": "Wither II shines against Energy-reliant enemies — it shreds armor and magic resist while draining Energy."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "ancient-forge",
+      "category": "modes",
+      "title": {
+        "vi": "Lò Rèn Cổ Đại",
+        "en": "Ancient Forge"
+      },
+      "summary": {
+        "vi": "Mở khóa Lv80, Phúc Lành Thần Rèn 130 lượt, tỷ lệ & pity, Wish List hằng tuần và Cửa hàng Lò Rèn.",
+        "en": "Unlocks at Lv80, the 130-craft Forge God blessing, drop rates and pity, weekly Wish List and the Forge Shop."
+      },
+      "notionBlockId": "3b219b6f-d193-8084-9dab-c4ad2e73874c",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Tổng quan",
+            "en": "Overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Khi Đội đạt Lv80, hệ thống Lò Rèn Cổ Đại sẽ mở khóa. Đội trưởng thu thập Tinh thể Đỏ để nhờ vị thần rèn Suen chế tạo trang bị. Sau mỗi lần rèn nhận ngẫu nhiên: một Trang bị Truyền Thuyết hoàn chỉnh hoặc Mảnh Trang bị Truyền Thuyết.",
+                "en": "Ancient Forge unlocks when the team reaches Lv80. Captains collect Red Crystals and ask the forge god Suen to craft gear. Each craft randomly yields either a complete Legendary gear piece or a Legendary gear shard."
+              }
+            }
+          ]
+        },
+        {
+          "id": "forge-blessing",
+          "heading": {
+            "vi": "Phúc Lành Thần Rèn",
+            "en": "Forge God Blessing"
+          },
+          "blocks": [
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "130 lượt rèn đầu tiên",
+                "en": "First 130 crafts"
+              },
+              "text": {
+                "vi": "Sau khi mở khóa Lò Rèn Cổ Đại, đội trưởng nhận Phúc Lành của Thần Rèn: trong 130 lần rèn đầu tiên chắc chắn nhận 1 bộ Trang bị Độc Nhất hoàn chỉnh. Sau khi nhận được 1 bộ Độc Nhất hoàn chỉnh, Phúc Lành sẽ biến mất.",
+                "en": "After unlocking Ancient Forge, Captains receive the Forge God's Blessing: during the first 130 crafts, you are guaranteed 1 complete Unique gear set. Once you receive a complete Unique gear set, the Blessing disappears."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Đây là cơ chế dành cho người mới mở tính năng: bạn có 130 lượt rèn đầu tiên để nhận ít nhất 1 món Trang bị Độc Nhất.",
+                  "en": "This is a catch-up mechanic for newly unlocked accounts: the first 130 crafts guarantee at least 1 Unique gear piece."
+                },
+                {
+                  "vi": "Nếu may mắn rơi sớm (ví dụ lượt 20), Phúc Lành kết thúc ngay, không chờ đến lượt 130.",
+                  "en": "If it drops early (for example on craft 20), the Blessing ends immediately rather than waiting for craft 130."
+                },
+                {
+                  "vi": "Nếu xui, đến lượt thứ 130 hệ thống bắt buộc cho bạn 1 món Độc Nhất.",
+                  "en": "If unlucky, craft 130 forces a Unique piece."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gear-types",
+          "heading": {
+            "vi": "Hai loại trang bị",
+            "en": "Two gear types"
+          },
+          "blocks": [
+            {
+              "kind": "cards",
+              "items": [
+                {
+                  "title": {
+                    "vi": "Trang bị Độc Nhất",
+                    "en": "Unique Gear"
+                  },
+                  "text": {
+                    "vi": "Mỗi đội chỉ sở hữu 1 bộ hoàn chỉnh; nếu rơi thêm sẽ tự động đổi thành 100 mảnh. Khởi đầu 3★, nâng tối đa 5★.",
+                    "en": "Each team can own only 1 complete set; extra drops automatically convert into 100 shards. Starts at 3★ and upgrades to 5★."
+                  }
+                },
+                {
+                  "title": {
+                    "vi": "Trang bị Thường",
+                    "en": "Common Gear"
+                  },
+                  "text": {
+                    "vi": "Không giới hạn số lượng. Khởi đầu 1★, nâng tối đa 5★.",
+                    "en": "No quantity limit. Starts at 1★ and upgrades to 5★."
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hero-binding",
+          "heading": {
+            "vi": "Trang bị cho tướng",
+            "en": "Equipping gear on heroes"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Khi Đội đạt Lv80 và tướng đạt Tím +2, bạn có thể liên kết linh hồn với một trang bị Truyền Thuyết. Sau khi liên kết, trang bị tăng chỉ số và mở thêm kỹ năng riêng của trang bị.",
+                "en": "When the team reaches Lv80 and a hero reaches Purple +2, you can soul-link a Legendary gear piece to that hero. After linking, the gear boosts stats and unlocks its exclusive gear skill."
+              }
+            }
+          ]
+        },
+        {
+          "id": "forges-slots",
+          "heading": {
+            "vi": "Lò rèn và ô rèn",
+            "en": "Forges and crafting slots"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Có 3 lò rèn, mỗi lò có nhiều ô chế tạo. Muốn bắt đầu rèn phải có ô trống.",
+                  "en": "There are 3 forges, each with multiple crafting slots. You need an empty slot to start crafting."
+                },
+                {
+                  "vi": "Việc rèn cần thời gian; có thể rèn đồng thời ở nhiều lò để tăng hiệu suất.",
+                  "en": "Crafting takes time; you can craft in several forges at once to raise throughput."
+                },
+                {
+                  "vi": "Có thể dùng Kim cương hoặc Nhiên liệu tăng tốc để hoàn thành ngay; khi tăng tốc, lượng tài nguyên tiêu hao được làm tròn lên.",
+                  "en": "Use diamonds or speed-up fuel to finish instantly; when speeding up, resource costs round up."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rates-pity",
+          "heading": {
+            "vi": "Tỷ lệ và bảo hiểm (Pity)",
+            "en": "Rates and pity"
+          },
+          "blocks": [
+            {
+              "kind": "table",
+              "headers": [
+                {
+                  "vi": "Kết quả",
+                  "en": "Outcome"
+                },
+                {
+                  "vi": "Tỷ lệ",
+                  "en": "Rate"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "vi": "Trang bị hoàn chỉnh",
+                    "en": "Complete gear set"
+                  },
+                  {
+                    "vi": "5.71%",
+                    "en": "5.71%"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Mảnh trang bị",
+                    "en": "Gear shards"
+                  },
+                  {
+                    "vi": "94.29%",
+                    "en": "94.29%"
+                  }
+                ],
+                [
+                  {
+                    "vi": "Trang bị Độc Nhất (khi rơi bộ hoàn chỉnh)",
+                    "en": "Unique Gear (when a complete set drops)"
+                  },
+                  {
+                    "vi": "6.66%",
+                    "en": "6.66%"
+                  }
+                ]
+              ]
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Bảo hiểm: sau 25 lần rèn chắc chắn có 1 bộ hoàn chỉnh; sau 300 lần rèn chắc chắn có 1 bộ Độc Nhất.",
+                  "en": "Pity: after 25 crafts you are guaranteed 1 complete set; after 300 crafts you are guaranteed 1 Unique set."
+                },
+                {
+                  "vi": "Mỗi lần hoàn thành rèn: 5.71% nhận 1 bộ trang bị hoàn chỉnh; 94.29% nhận mảnh trang bị.",
+                  "en": "Per completed craft: 5.71% for 1 complete gear set and 94.29% for gear shards."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wish-list",
+          "heading": {
+            "vi": "Danh sách mong muốn (Wish List)",
+            "en": "Wish List"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Mỗi tuần đội trưởng có thể chọn 1 Trang bị Độc Nhất và 3 Trang bị Thường (được phép trùng) làm Wish.",
+                "en": "Each week Captains can choose 1 Unique gear and 3 Common gear (duplicates allowed) as wishes."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Khi rèn ra trang bị hoàn chỉnh, chắc chắn sẽ là một trong các món đã chọn.",
+                  "en": "When a complete gear piece drops, it is guaranteed to be one of your selected items."
+                },
+                {
+                  "vi": "Giới hạn: Wish Độc Nhất có hiệu lực 1 lần/tuần; Wish Thường có hiệu lực 3 lần/tuần.",
+                  "en": "Limits: the Unique wish works once per week; Common wishes work 3 times per week."
+                },
+                {
+                  "vi": "Mỗi tuần lúc 05:00 sáng sẽ reset số lượt Wish.",
+                  "en": "Wish uses reset every week at 05:00."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "extra-notes",
+          "heading": {
+            "vi": "Mẹo khác",
+            "en": "Extra notes"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Nếu một Trang bị Độc Nhất đã nâng đầy sao, các mảnh dư có thể bán trong túi đồ Lò Rèn; mỗi mảnh bán được 7 Thần Hỏa Dư Tận.",
+                  "en": "If a Unique gear piece is already maxed, surplus shards can be sold in the Forge bag; each shard sells for 7 Embers of Divine Fire."
+                },
+                {
+                  "vi": "Tướng có thể tháo liên kết trang bị; sau khi tháo, trong 2 ngày không thể tháo tiếp trang bị đó. Xem thời gian hồi của từng món trong Túi Trang bị Truyền Thuyết.",
+                  "en": "Heroes can unbind gear; after unbinding, that piece cannot be unbound again for 2 days. Check each piece's cooldown in the Legendary Gear Bag."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "forge-shop",
+          "heading": {
+            "vi": "Cửa hàng Lò Rèn",
+            "en": "Forge Shop"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Thợ rèn huyền thoại Suen đang thu thập Thần Hỏa Dư Tận và sẵn sàng dùng các món thần trang để trao đổi với bạn.",
+                "en": "The legendary blacksmith Suen collects Embers of Divine Fire and is ready to trade divine gear for them."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Mỗi lần hoàn thành một lần rèn, đội trưởng nhận thêm 1 Thần Hỏa Dư Tận để đổi vật phẩm trong Cửa hàng Lò Rèn.",
+                  "en": "Each completed craft grants 1 extra Ember of Divine Fire to spend in the Forge Shop."
+                },
+                {
+                  "vi": "Cửa hàng mỗi tuần bán: Tinh thể Đỏ (nguyên liệu rèn), Nhiên liệu tăng tốc và các Trang bị Độc Nhất khác nhau.",
+                  "en": "The shop sells Red Crystals (forge material), speed-up fuel and a rotating selection of Unique gear every week."
+                },
+                {
+                  "vi": "Trang bị Độc Nhất trong cửa hàng luân phiên xuất hiện; danh sách làm mới 05:00 mỗi tuần và toàn bộ các món được quay vòng đầy đủ trong 4 tuần.",
+                  "en": "Unique gear in the shop rotates; the list refreshes at 05:00 each week and every piece cycles through within 4 weeks."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hidden-achievements",
+      "category": "achievements",
+      "title": {
+        "vi": "Thành Tựu & Nhiệm Vụ Ẩn",
+        "en": "Achievements & Hidden Quests"
+      },
+      "summary": {
+        "vi": "Tổng hợp thành tựu ẩn mới nhất bản Cam 3: phó bản thường, Ngũ Tiểu Cường, Ogre Magi, Khe Nứt và mẹo cày full.",
+        "en": "Latest Orange 3 hidden achievements: normal dungeons, the Five Little Strong, Ogre Magi, the Rift and tips to clear them all."
+      },
+      "notionBlockId": "3de19b6f-d193-803a-840f-da231c53005e",
+      "sections": [
+        {
+          "id": "overview",
+          "heading": {
+            "vi": "Tổng quan",
+            "en": "Overview"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Bản Cam 3 bổ sung thêm nhiều thành tựu ẩn. Ghi chú nguồn từ Notion tóm tắt các nhóm chính bằng ảnh chụp trong game có chứa chữ Trung, nên cẩm nang này giữ lại nội dung dưới dạng văn bản sạch, không nhúng ảnh chụp. Hãy dùng mục Thành tựu trong game để xem tiến độ chi tiết từng mục.",
+                "en": "The Orange 3 version adds many hidden achievements. The Notion source summarizes the main groups with in-game screenshots that contain Chinese text, so this guide keeps the content as clean text without embedding those screenshots. Use the in-game Achievements menu to track each entry's exact progress."
+              }
+            },
+            {
+              "kind": "callout",
+              "tone": "teal",
+              "title": {
+                "vi": "Lưu ý",
+                "en": "Note"
+              },
+              "text": {
+                "vi": "Tên thành tựu và phần thưởng có thể khác nhau theo bản cập nhật; các mục dưới đây giúp bạn biết nên làm gì để kích hoạt chúng.",
+                "en": "Achievement names and rewards may vary by update; the notes below tell you what to do to trigger them."
+              }
+            }
+          ]
+        },
+        {
+          "id": "dungeon-achievements",
+          "heading": {
+            "vi": "Thành tựu ẩn trong phó bản",
+            "en": "Hidden dungeon achievements"
+          },
+          "blocks": [
+            {
+              "kind": "paragraph",
+              "text": {
+                "vi": "Các thành tựu ẩn trong phó bản được thực hiện ở ải thường, không phải ải Tinh Anh.",
+                "en": "Hidden dungeon achievements are completed in normal stages, not Elite stages."
+              }
+            },
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Chọn ải thường trong chiến dịch thay vì ải Tinh Anh khi đi săn các thành tựu này.",
+                  "en": "Run normal campaign stages instead of Elite stages when hunting these achievements."
+                },
+                {
+                  "vi": "Kiểm tra mục Thành tựu trong game để biết chính xác ải và điều kiện đang thiếu.",
+                  "en": "Check the in-game Achievements menu to see exactly which stage and condition are still missing."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "other-achievements",
+          "heading": {
+            "vi": "Các thành tựu khác",
+            "en": "Other hidden achievements"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Một số thành tựu liên quan đến quay/rút thưởng — hãy tích vé và quay đều trong các đợt banner.",
+                  "en": "Several achievements are tied to summoning and reward draws — save tickets and pull regularly during banners."
+                },
+                {
+                  "vi": "Ngũ Tiểu Cường (Five Little Strong — bộ năm tướng tân thủ) đều có những thành tựu tương tự nhau; cày đủ bộ để không bỏ sót mục nào.",
+                  "en": "The Five Little Strong (the five starter heroes) each have similar hidden achievements; build all five so none are missed."
+                },
+                {
+                  "vi": "Có thành tựu đến từ sự kiện lật thẻ của Ogre Magi — tham gia đủ các lượt lật thẻ trong sự kiện.",
+                  "en": "Some achievements come from Ogre Magi's card-flip event — join enough card-flip turns while the event runs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rift-achievements",
+          "heading": {
+            "vi": "Khe Nứt (Rift)",
+            "en": "The Rift"
+          },
+          "blocks": [
+            {
+              "kind": "bullets",
+              "items": [
+                {
+                  "vi": "Khe Nứt có tổng cộng 15 ô, tương ứng 15 thành tựu.",
+                  "en": "The Rift has 15 slots in total, corresponding to 15 achievements."
+                },
+                {
+                  "vi": "Theo tình hình hiện tại: 5 lần đầu, sau đó cứ mỗi 10 lần sẽ có một thành tựu.",
+                  "en": "Based on the current pattern: the first 5 runs, then one achievement every 10 runs."
+                },
+                {
+                  "vi": "Như vậy ít nhất vẫn còn phải tham gia hơn 30 lần Khe Nứt nữa (hiện chưa rõ về sau số lần yêu cầu có tăng thêm hay không).",
+                  "en": "That means at least 30+ more Rift runs are still required (whether later requirements increase is not yet confirmed)."
+                },
+                {
+                  "vi": "Mỗi 1–2 phiên bản mới có một đợt Khe Nứt, vì vậy muốn hoàn thành hết chắc vẫn phải mất vài năm — hãy tham gia đều mỗi đợt.",
+                  "en": "One Rift event arrives every 1–2 new versions, so completing everything will take a few years — join every cycle consistently."
+                }
+              ]
+            },
+            {
+              "kind": "callout",
+              "tone": "amber",
+              "title": {
+                "vi": "Mẹo theo dõi",
+                "en": "Tracking tip"
+              },
+              "text": {
+                "vi": "Ghi lại số lần Khe Nứt đã tham gia sau mỗi đợt và ưu tiên làm đủ 5 lần đầu tiên; phần còn lại chỉ cần kiên trì đều đặn qua các phiên bản.",
+                "en": "Log your Rift runs after each cycle and make sure you finish the first 5; the rest just needs steady participation across versions."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

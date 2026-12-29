@@ -4,6 +4,7 @@ import { interpolate, useI18n } from '../lib/i18n';
 import { equipmentItems, heroesFile, releasesFile } from '../lib/data';
 import { cx } from '../lib/utils';
 import {
+  IconBook,
   IconCalendar,
   IconChevronDown,
   IconCheck,
@@ -12,6 +13,7 @@ import {
   IconPodium,
   IconShield,
   IconSwords,
+  IconTicket,
   IconX,
 } from './Icons';
 
@@ -19,14 +21,14 @@ const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierHeroes' | 'tierGear';
+  key: 'home' | 'heroes' | 'gear' | 'releases' | 'tierHeroes' | 'tierGear' | 'guides' | 'codes';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
   titleKey?: 'tierHeroesLong' | 'tierGearLong';
 };
 
 type NavGroup = {
-  labelKey: 'groupDatabase' | 'groupTimeline' | 'groupTierLists';
+  labelKey: 'groupDatabase' | 'groupTimeline' | 'groupTierLists' | 'groupGuides';
   items: NavItem[];
 };
 
@@ -58,6 +60,13 @@ const NAV_GROUPS: NavGroup[] = [
         icon: IconPodium,
         titleKey: 'tierGearLong',
       },
+    ],
+  },
+  {
+    labelKey: 'groupGuides',
+    items: [
+      { to: '/guides', key: 'guides', icon: IconBook },
+      { to: '/codes', key: 'codes', icon: IconTicket },
     ],
   },
 ];

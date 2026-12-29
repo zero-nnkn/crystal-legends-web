@@ -329,3 +329,90 @@ export interface LabExportBundle {
 }
 
 export type LocalizedText = Record<Lang, string>;
+
+// ---- Guides hub & giftcodes ------------------------------------------------
+
+export type GuideCategoryId = 'newbie' | 'modes' | 'achievements';
+
+export type GuideBlock =
+  | { kind: 'paragraph'; text: LocalizedText }
+  | { kind: 'bullets'; items: LocalizedText[] }
+  | { kind: 'numbered'; items: LocalizedText[] }
+  | {
+      kind: 'table';
+      headers: LocalizedText[];
+      rows: LocalizedText[][];
+    }
+  | {
+      kind: 'callout';
+      tone: 'amber' | 'teal';
+      title?: LocalizedText;
+      text: LocalizedText;
+    }
+  | {
+      kind: 'cards';
+      items: Array<{ title: LocalizedText; text: LocalizedText }>;
+    }
+  | {
+      kind: 'steps';
+      items: Array<{ title: LocalizedText; text: LocalizedText }>;
+    }
+  | { kind: 'boss-roster' };
+
+export interface GuideSection {
+  id: string;
+  heading: LocalizedText;
+  blocks: GuideBlock[];
+}
+
+export interface Guide {
+  slug: string;
+  category: GuideCategoryId;
+  title: LocalizedText;
+  summary: LocalizedText;
+  notionBlockId?: string;
+  sections: GuideSection[];
+}
+
+export interface GuideCategory {
+  id: GuideCategoryId;
+  label: LocalizedText;
+}
+
+export interface GuidesFile {
+  meta: {
+    game: string;
+    source: string;
+    spaceId: string;
+    updatedAt: string;
+    guideCount: number;
+    categories: GuideCategory[];
+  };
+  guides: Guide[];
+}
+
+export type GiftcodeStatus = 'active' | 'check-in-game';
+
+export interface Giftcode {
+  code: string;
+  status: GiftcodeStatus;
+  note: LocalizedText;
+}
+
+export interface RedeemStep {
+  title: LocalizedText;
+  text: LocalizedText;
+}
+
+export interface CodesFile {
+  meta: {
+    game: string;
+    source: string;
+    spaceId: string;
+    notionBlockId: string;
+    updatedAt: string;
+    count: number;
+  };
+  codes: Giftcode[];
+  redeemSteps: RedeemStep[];
+}
