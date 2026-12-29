@@ -11,24 +11,23 @@ import {
   heroes,
   heroesOrdered,
   heroMatchesQuery,
-  releaseText,
   upcomingReleases,
 } from '../lib/data';
 import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { assetUrl, cx } from '../lib/utils';
 import { AttributeBadge, SearchInput } from '../components/ui';
-import { HeroCard } from '../components/HeroCard';
 import {
   IconArrowRight,
   IconCalendar,
-  IconList,
+  IconClock,
+  IconPodium,
   IconSearch,
   IconShield,
   IconSwords,
   IconTicket,
 } from '../components/Icons';
 
-const QUICK_SEARCHES = ['Dome', 'Crimson Mars', 'Dagon', 'Vanguard', 'Zeus', 'Medusa'];
+const QUICK_SEARCHES = ['Morphling', 'Dome', 'Dagon', 'Vanguard', 'Zeus'];
 
 type GearResult = {
   item: EquipmentItem;
@@ -125,16 +124,12 @@ function GearResultRow({ item, category }: GearResult) {
 }
 
 export function HomePage() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
   const latestRelease = currentReleases[0];
   const upcomingRelease = upcomingReleases[0];
-  const featured = useMemo(
-    () => heroesOrdered.filter((hero) => !hero.upcoming).slice(0, 12),
-    [],
-  );
 
   const trimmedQuery = query.trim();
 
@@ -179,57 +174,74 @@ export function HomePage() {
     { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },
     { to: '/gear', value: equipmentItems.length, label: t.home.statGear, sub: t.home.statGearSub },
     { to: '/releases', value: releasesCount, label: t.home.statReleases, sub: t.home.statReleasesSub },
-    { to: '/tier-list', value: 2, label: t.home.statTier, sub: t.home.statTierSub },
+    { to: '/tier-list/heroes', value: 2, label: t.home.statTier, sub: t.home.statTierSub },
   ];
 
   const shortcuts = [
     { to: '/heroes', icon: <IconSwords size={17} />, title: t.home.browseHeroesTitle, desc: t.home.browseHeroesDesc },
     { to: '/gear', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
     { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
-    { to: '/tier-list', icon: <IconList size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
+    { to: '/schedule', icon: <IconClock size={17} />, title: t.home.browseScheduleTitle, desc: t.home.browseScheduleDesc },
+    { to: '/tier-list/heroes', icon: <IconPodium size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
     { to: '/codes', icon: <IconTicket size={17} />, title: t.home.browseCodesTitle, desc: t.home.browseCodesDesc },
   ];
 
+  const morphlingAwakenings =
+    upcomingRelease?.awakenings.map((awakening) => awakening.heroName).join(' & ') ||
+    'Doomsday Envoy & Little';
+  const morphlingMeta = interpolate(t.home.releaseMorphlingMeta, {
+    date: t.home.morphlingBannerDate,
+    awakenings: morphlingAwakenings,
+  });
+  const domeMeta = interpolate(t.home.releaseDomeMeta, {
+    date: t.home.domeBannerDate,
+  });
+
   return (
-    <div className="space-y-9">
-      {/* Masthead */}
-      <section className="grid gap-7 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
-        <div>
-          <p className="text-[12.5px] font-semibold text-tealdeep">
-            {t.patch.current} · {t.patch.dome} · {t.common.o2Long}
-          </p>
-          <h1 className="mt-2 max-w-[17ch] text-[32px] font-extrabold leading-[1.06] tracking-tight text-ink sm:text-[42px]">
+    <div className="space-y-6">
+      {/* Compact full-width hero header */}
+      <header
+        data-testid="home-hero"
+        className="grid gap-4 border-b border-borderwarm/70 pb-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:items-end lg:gap-8"
+      >
+        <div className="min-w-0">
+          <h1 className="text-[28px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[32px]">
             {t.home.title}
           </h1>
-          <p className="mt-3 max-w-[58ch] text-[14.5px] leading-relaxed text-muted">{t.home.subtitle}</p>
+          <p className="mt-1.5 text-[13px] font-medium leading-snug text-muted sm:text-[13.5px]">
+            {t.home.subtitle}
+          </p>
+        </div>
 
-          <form onSubmit={handleSubmit} className="mt-5 max-w-xl" role="search">
-            <div className="relative">
-              <SearchInput
-                value={query}
-                onChange={setQuery}
-                placeholder={t.home.searchPlaceholder}
-                ariaLabel={t.home.searchPlaceholder}
-                size="lg"
-              />
-            </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted">
-              <span>{t.home.searchHint}:</span>
-              {QUICK_SEARCHES.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setQuery(name)}
-                  className="font-semibold text-inksoft underline decoration-borderwarm decoration-1 underline-offset-2 transition hover:text-teal hover:decoration-teal"
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          </form>
+        <form onSubmit={handleSubmit} className="relative min-w-0" role="search" data-testid="home-search-form">
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t.home.searchPlaceholder}
+            ariaLabel={t.home.searchPlaceholder}
+            size="lg"
+            testId="home-search-input"
+          />
+          <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-muted">
+            <span className="font-medium">{t.home.searchHint}:</span>
+            {QUICK_SEARCHES.map((name) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => setQuery(name)}
+                data-testid={`home-quick-chip-${name.toLowerCase()}`}
+                className="rounded-md border border-borderwarm/70 bg-paper/65 px-2 py-0.5 font-semibold text-inksoft transition-colors hover:border-teal/55 hover:bg-tealwash hover:text-tealdeep"
+              >
+                {name}
+              </button>
+            ))}
+          </div>
 
           {trimmedQuery && (
-            <div className="panel mt-3 max-w-xl overflow-hidden" data-testid="home-search-results">
+            <div
+              className="panel absolute inset-x-0 top-full z-30 mt-2 max-h-[min(68vh,520px)] overflow-y-auto"
+              data-testid="home-search-results"
+            >
               <div className="flex items-center justify-between border-b border-borderwarm/60 px-3.5 py-2 text-[11.5px] font-semibold text-muted">
                 <span>{t.common.search}</span>
                 <span data-testid="home-search-total">{search.total}</span>
@@ -276,29 +288,28 @@ export function HomePage() {
               </Link>
             </div>
           )}
+        </form>
+      </header>
+
+      {/* Latest releases */}
+      <section aria-labelledby="home-releases" data-testid="home-releases" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b border-borderwarm/70 pb-2">
+          <h2 id="home-releases" className="text-[19px] font-extrabold tracking-tight text-ink sm:text-[21px]">
+            {t.home.latestTitle}
+          </h2>
+          <Link
+            to="/releases"
+            className="inline-flex items-center gap-1 text-[12.5px] font-bold text-teal transition-colors hover:text-tealdeep"
+          >
+            {t.home.latestCta} →
+          </Link>
         </div>
 
-        {/* Compact latest release highlight */}
-        <div>
-          <div className="mb-2 flex items-end justify-between gap-2">
-            <div>
-              <p className="text-[12.5px] font-bold uppercase tracking-[0.06em] text-tealdeep">
-                {t.home.latestTitle}
-              </p>
-              <p className="mt-0.5 text-[12px] text-muted">{t.home.latestSub}</p>
-            </div>
-            <Link
-              to="/releases"
-              className="inline-flex items-center gap-1 text-[12px] font-bold text-teal transition-colors hover:text-tealdeep"
-            >
-              {t.home.latestCta}
-              <IconArrowRight size={13} />
-            </Link>
-          </div>
+        <div className="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2" data-testid="home-releases-grid">
           {upcomingRelease && (
             <Link
               to={`/releases/${upcomingRelease.slug}`}
-              className="panel group block overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
+              className="panel group flex h-full flex-col overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
               data-testid="home-upcoming-release"
               data-release-id={upcomingRelease.id}
               data-release-status={upcomingRelease.status}
@@ -306,7 +317,7 @@ export function HomePage() {
               {upcomingRelease.heroBanner && (
                 <div
                   data-testid="home-upcoming-banner"
-                  className="aspect-video w-full overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
+                  className="aspect-video w-full shrink-0 overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
                 >
                   <img
                     data-testid="home-upcoming-image"
@@ -320,36 +331,27 @@ export function HomePage() {
                   />
                 </div>
               )}
-              <div className="flex min-w-0 flex-col p-3.5 sm:p-4">
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-md bg-teal px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-ivory">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ivory" aria-hidden="true" />
-                  {t.releases.upcoming}
+              <div className="flex min-w-0 flex-1 flex-col p-4">
+                <span className="inline-flex w-fit items-center rounded-md bg-teal px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-ivory">
+                  • {t.home.badgeUpcoming}
                 </span>
-                <h2 className="mt-1.5 text-[18px] font-extrabold leading-tight tracking-tight text-ink sm:text-[20px]">
-                  {releaseText(upcomingRelease.title, lang)}
-                </h2>
-                {upcomingRelease.heroBanner && (
-                  <>
-                    <p className="mt-1 flex items-start gap-1 text-[11.5px] font-semibold leading-snug text-tealdeep">
-                      <IconCalendar size={12} className="mt-0.5 shrink-0 text-amber" />
-                      <span>{releaseText(upcomingRelease.heroBanner.window, lang)}</span>
-                    </p>
-                    <p className="mt-2 text-[12px] leading-relaxed text-inksoft">
-                      {releaseText(upcomingRelease.heroBanner.summary, lang)}
-                    </p>
-                  </>
-                )}
-                <span className="btn btn-teal mt-3 w-full justify-center text-[12px] sm:w-fit">
-                  {t.common.viewDetails}
-                  <IconArrowRight size={13} />
+                <h3 className="mt-2 text-[19px] font-extrabold leading-tight tracking-tight text-ink sm:text-[20px]">
+                  {upcomingRelease.heroBanner?.heroName ?? 'Morphling'}
+                </h3>
+                <p className="mb-3 mt-1 text-[12px] font-medium leading-relaxed text-inksoft">
+                  {morphlingMeta}
+                </p>
+                <span className="btn btn-teal mt-auto w-full justify-center text-[12.5px] sm:w-fit">
+                  {t.common.viewDetails} →
                 </span>
               </div>
             </Link>
           )}
+
           {latestRelease && (
             <Link
               to={`/releases/${latestRelease.slug}`}
-              className="panel group mt-3 block overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
+              className="panel group flex h-full flex-col overflow-hidden transition-colors hover:border-amber/60 hover:bg-paper"
               data-testid="home-latest-release"
               data-release-id={latestRelease.id}
               data-release-status={latestRelease.status}
@@ -357,7 +359,7 @@ export function HomePage() {
               {latestRelease.heroBanner && (
                 <div
                   data-testid="home-latest-banner"
-                  className="aspect-video w-full overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
+                  className="aspect-video w-full shrink-0 overflow-hidden border-b border-borderwarm/70 bg-[#20140b]"
                 >
                   <img
                     data-testid="home-latest-image"
@@ -371,27 +373,18 @@ export function HomePage() {
                   />
                 </div>
               )}
-              <div className="flex min-w-0 items-center gap-3 p-3.5 sm:p-4">
-                <div className="min-w-0 flex-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-md bg-amber px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-[#2b1a0e]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2b1a0e]" aria-hidden="true" />
-                    {t.releases.live}
-                  </span>
-                  <h3 className="mt-1 break-words text-[14px] font-extrabold leading-tight text-ink sm:text-[15px]">
-                    {releaseText(latestRelease.title, lang)}
-                  </h3>
-                  {latestRelease.heroBanner && (
-                    <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold text-muted">
-                      <IconCalendar size={11} className="shrink-0 text-amber" />
-                      {releaseText(latestRelease.heroBanner.window, lang)}
-                    </p>
-                  )}
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/50 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep"
-                >
-                  <IconArrowRight size={15} />
+              <div className="flex min-w-0 flex-1 flex-col p-4">
+                <span className="inline-flex w-fit items-center rounded-md bg-amber px-2 py-0.5 text-[10px] font-extrabold tracking-[0.08em] text-[#2b1a0e]">
+                  • {t.home.badgeLive}
+                </span>
+                <h3 className="mt-2 text-[19px] font-extrabold leading-tight tracking-tight text-ink sm:text-[20px]">
+                  {latestRelease.heroBanner?.heroName ?? 'Dome'}
+                </h3>
+                <p className="mb-3 mt-1 text-[12px] font-medium leading-relaxed text-inksoft">
+                  {domeMeta}
+                </p>
+                <span className="btn btn-outline-amber mt-auto w-full justify-center text-[12.5px] sm:w-fit">
+                  {t.common.viewDetails} →
                 </span>
               </div>
             </Link>
@@ -399,67 +392,52 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Dataset counters */}
+      {/* Clickable KPI strip */}
       <section
         aria-label={t.home.title}
+        data-testid="home-kpi-strip"
         className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 lg:grid-cols-4"
       >
         {stats.map((stat) => (
           <Link
             key={stat.to + stat.label}
             to={stat.to}
-            className="bg-paper/80 px-4 py-3.5 transition-colors hover:bg-cream/70"
+            data-testid="home-kpi-link"
+            className="bg-paper/80 px-4 py-3 transition-colors hover:bg-cream/70"
           >
-            <span className="block text-[27px] font-extrabold leading-none tabular-nums text-ink">{stat.value}</span>
+            <span className="block text-[26px] font-extrabold leading-none tabular-nums text-ink">{stat.value}</span>
             <span className="mt-1.5 block text-[12.5px] font-bold text-ink">{stat.label}</span>
             <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{stat.sub}</span>
           </Link>
         ))}
       </section>
 
-      {/* Featured hero portraits */}
-      <section aria-labelledby="home-featured">
-        <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-borderwarm/70 pb-2.5">
-          <div>
-            <h2 id="home-featured" className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-              {t.home.featuredTitle}
-            </h2>
-            <p className="mt-0.5 text-[13px] text-muted">{t.home.featuredSub}</p>
-          </div>
-          <Link
-            to="/heroes"
-            className="inline-flex items-center gap-1 text-[12.5px] font-bold text-teal transition-colors hover:text-tealdeep"
-          >
-            {t.home.featuredCta}
-            <IconArrowRight size={13} />
-          </Link>
-        </div>
-        <div className="hero-grid">
-          {featured.map((hero, index) => (
-            <HeroCard key={hero.id} hero={hero} eager={index < 8} />
-          ))}
-        </div>
-      </section>
-
       {/* Shortcuts */}
-      <section aria-labelledby="home-shortcuts">
-        <h2 id="home-shortcuts" className="mb-3 text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-          {t.home.browseTitle}
-        </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="home-shortcuts" data-testid="home-shortcuts">
+        <div className="mb-3 border-b border-borderwarm/70 pb-2">
+          <h2 id="home-shortcuts" className="text-[19px] font-extrabold tracking-tight text-ink sm:text-[21px]">
+            {t.home.browseTitle}
+          </h2>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="home-shortcuts-grid">
           {shortcuts.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="panel group flex items-start gap-3 p-4 transition-colors hover:border-teal/55 hover:bg-paper"
+              data-testid="home-shortcut-card"
+              data-shortcut={item.to}
+              className="panel group flex h-full items-start gap-3 p-4 transition-colors hover:border-teal/55 hover:bg-paper"
             >
               <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/70 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep">
                 {item.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2">
-                  <span className="text-[14.5px] font-extrabold text-ink">{item.title}</span>
-                  <IconArrowRight size={14} className="shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal" />
+                <span className="flex items-start justify-between gap-2">
+                  <span className="text-[14.5px] font-extrabold leading-snug text-ink">{item.title}</span>
+                  <IconArrowRight
+                    size={14}
+                    className="mt-0.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal"
+                  />
                 </span>
                 <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">{item.desc}</span>
               </span>

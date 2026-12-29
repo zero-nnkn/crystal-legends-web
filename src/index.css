@@ -224,6 +224,18 @@
     color: #0e5f6c;
   }
 
+  .btn-outline-amber {
+    border-color: rgba(212, 134, 34, 0.58);
+    background: rgba(212, 134, 34, 0.08);
+    color: #8a5214;
+  }
+
+  .btn-outline-amber:hover {
+    border-color: #D48622;
+    background: #F6E3C4;
+    color: #7a460d;
+  }
+
   .chip {
     display: inline-flex;
     align-items: center;
