@@ -7,10 +7,10 @@
     "syncedAt": "2026-12-28T16:58:43.281Z",
     "collectionId": "37919b6f-d193-81e0-9987-000bb2d820e7",
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
-    "count": 111,
-    "withSkills": 111,
+    "count": 110,
+    "withSkills": 110,
     "withAwakening": 0,
-    "skillsTotal": 444,
+    "skillsTotal": 440,
     "rawCount": 132,
     "cutoff": {
       "heroCutoffDate": "2025-11-04",
@@ -30,9 +30,9 @@
       "removedCnHeroes": 17,
       "removedPostDagonItems": 6,
       "unreleasedCommonGear": 3,
-      "removedUnreleasedHeroes": 3
+      "removedUnreleasedHeroes": 4
     },
-    "withImages": 111
+    "withImages": 110
   },
   "heroes": [
     {
@@ -7729,121 +7729,6 @@
       },
       "startDate": null,
       "image": "images/heroes/alice.jpg"
-    },
-    {
-      "id": "44119b6f-d193-8163-8a42-dd597ae98aa6",
-      "slug": "spider-maiden",
-      "name": "Spider Maiden",
-      "attribute": "intelligence",
-      "position": "mid",
-      "initialStars": 2,
-      "tags": [],
-      "skills": [
-        {
-          "slot": 1,
-          "tag": "Ultimate",
-          "name": "Nọc Độc Xâm Thực",
-          "description": [
-            "Tấn công kẻ địch gần mình nhất, gây (1596+1.1*Cường độ phép) sát thương phép và mỗi giây (960+0.25*Cường độ phép) sát thương trúng độc trong 8 giây, không thể bị Giải trừ. Nếu mục tiêu chết, nọc độc lây sang mục tiêu tiếp theo và đặt lại thời gian."
-          ],
-          "upgrades": [
-            "Hệ số sát thương nọc độc tăng lên 1.2*Cường độ phép",
-            "Hệ số sát thương nọc độc tăng lên 1.3*Cường độ phép",
-            "Sát thương trúng độc mỗi giây tăng thêm 100"
-          ],
-          "nameEn": "Corrosive Venom",
-          "descriptionEn": [
-            "Attacks the nearest enemy, dealing (1596+1.1*Magic Power) Magic Damage and every second (960+0.25*Magic Power) poison damage over 8 seconds, Unpurgeable. If the target dies, the venom spreads to the next target and resets the time."
-          ],
-          "upgradesEn": [
-            "Damage coefficient venom increased by 1.2*Magic Power",
-            "Damage coefficient venom increased by 1.3*Magic Power",
-            "Poison damage per second increases by 100"
-          ]
-        },
-        {
-          "slot": 2,
-          "tag": "",
-          "name": "Nanh Độc",
-          "description": [
-            "Dùng nanh độc tấn công, gây (1008+0.8*Cường độ phép) sát thương phép và mỗi giây (480+0.25*Cường độ phép) sát thương trúng độc trong 6 giây."
-          ],
-          "upgrades": [
-            "Hệ số sát thương tăng lên 1*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.1*Cường độ phép",
-            "Hệ số sát thương tăng lên 1.2*Cường độ phép"
-          ],
-          "nameEn": "Poison Fang",
-          "descriptionEn": [
-            "Use poison fangs to attack, dealing (1008+0.8*Magic Power) Magic Damage and every second (480+0.25*Magic Power) poison damage for 6 seconds."
-          ],
-          "upgradesEn": [
-            "Damage coefficient increased to 1*Magic Power",
-            "Damage coefficient increased to 1.1*Magic Power",
-            "Damage coefficient increased to 1.2*Magic Power"
-          ]
-        },
-        {
-          "slot": 3,
-          "tag": "",
-          "name": "Thuật Mạng Nhện",
-          "description": [
-            "Tung tối đa 2 tấm lưới nhện, kẻ địch bị trói chịu (420+0.2*Cường độ phép) sát thương phép, giảm 200 né tránh, bị Trói Chân và Cấm đánh thường 2.5 giây. Cấp chính xác của hiệu ứng tăng theo cấp kỹ năng."
-          ],
-          "upgrades": [
-            "Tung tối đa 3 tấm lưới",
-            "Tung tối đa 4 tấm lưới",
-            "Tung tối đa 5 tấm lưới"
-          ],
-          "nameEn": "Spider Web Technique",
-          "descriptionEn": [
-            "Throws up to 2 spider webs, bound enemies suffer (420+0.2*Magic Power) Magic Damage, reduce evasion by 200, are Rooted and forbidden from basic attacks for 2.5 seconds. Effect level accuracy increased by skill level."
-          ],
-          "upgradesEn": [
-            "Throw up to 3 nets",
-            "Throw up to 4 nets",
-            "Throw up to 5 nets"
-          ]
-        },
-        {
-          "slot": 4,
-          "tag": "",
-          "name": "Gai Độc",
-          "description": [
-            "Khi chịu sát thương vật lý, kẻ tấn công mỗi giây chịu 800 sát thương trúng độc trong 2 giây."
-          ],
-          "upgrades": [
-            "Sát thương trúng độc tăng 100",
-            "Sát thương trúng độc tăng 200",
-            "Gai độc còn giảm 5% kháng sát thương theo thời gian của địch"
-          ],
-          "nameEn": "Poison Thorn",
-          "descriptionEn": [
-            "When subjected to Physical Damage, the attacker takes 800 poison damage per second for 2 seconds."
-          ],
-          "upgradesEn": [
-            "Poison damage increased by 100",
-            "Poison damage increased by 200",
-            "Poisonous spikes also reduce enemy damage resistance by 5% over time"
-          ]
-        }
-      ],
-      "awakening": [],
-      "baseStats": {
-        "hp": null,
-        "physicalAttack": null,
-        "magicAttack": null,
-        "physicalArmor": null,
-        "magicResist": null,
-        "physicalCrit": null,
-        "magicCrit": null,
-        "physicalDodge": null,
-        "magicDodge": null,
-        "attackSpeed": null,
-        "energy": null
-      },
-      "startDate": null,
-      "image": "images/heroes/spider-maiden.jpg"
     },
     {
       "id": "44119b6f-d193-81bb-b008-e05a290a6d86",

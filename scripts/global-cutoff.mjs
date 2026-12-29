@@ -2,10 +2,10 @@
  * Global server cutoff rules (owner-approved final spec, v2.1).
  *
  * Hero roster: keep base/launch heroes + post-launch heroes released on or
- * before 2025-11-04 (up to Dome). The 17 CN-future heroes, the 3 unreleased
- * heroes (Eye of Watcher, Golem, Thorn) and the upcoming Morphling ("next
- * week") are removed from the released heroes roster; upcoming content lives
- * only in src/data/releases.json.
+ * before 2025-11-04 (up to Dome). The 17 CN-future heroes, the 4 unreleased
+ * heroes (Eye of Watcher, Golem, Thorn, Spider Maiden) and the upcoming
+ * Morphling ("next week") are removed from the released heroes roster;
+ * upcoming content lives only in src/data/releases.json.
  *
  * Tags: no upcoming badges ("latest", "next-week", "next-patch-awakening")
  * or pre-release awakening previews are kept on hero records. Upcoming
@@ -70,10 +70,10 @@ export const REMOVED_HERO_NAMES = [
   'Black Dragon',
 ];
 
-// Owner spot-check: 3 unreleased heroes are excluded from Global data, images
-// and UI entirely (not part of the released 111-hero roster).
-export const UNRELEASED_HERO_SLUGS = ['eye-of-watcher', 'golem', 'thorn'];
-export const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn'];
+// Owner spot-check: 4 unreleased heroes are excluded from Global data, images
+// and UI entirely (not part of the released 110-hero roster).
+export const UNRELEASED_HERO_SLUGS = ['eye-of-watcher', 'golem', 'thorn', 'spider-maiden'];
+export const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn', 'Spider Maiden'];
 
 // Owner spot-check star corrections that always win over the base hero map
 // (scripts/hero-meta.mjs) when syncing: Bone Archer starts at 3 stars.
@@ -131,7 +131,7 @@ function isRemovedHero(hero) {
   return REMOVED_HERO_NAMES.some((removed) => removed.toLowerCase() === name);
 }
 
-/** Exact/loose match for the 3 unreleased heroes removed by owner review. */
+/** Exact/loose match for the 4 unreleased heroes removed by owner review. */
 function isUnreleasedHero(hero) {
   if (UNRELEASED_HERO_SLUGS.includes(hero.slug)) return true;
   const name = String(hero.name || '').trim().toLowerCase();

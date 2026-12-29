@@ -3,9 +3,9 @@
  * Global cutoff + artwork guard (v2.1 owner feedback spec).
  *
  * Enforces:
- *  - 111 released Global heroes up to Dome (2025-11-04); Morphling, the 17
- *    CN-future heroes and the 3 unreleased heroes (Eye of Watcher, Golem,
- *    Thorn) stay out of heroes.json, artwork and UI data
+ *  - 110 released Global heroes up to Dome (2025-11-04); Morphling, the 17
+ *    CN-future heroes and the 4 unreleased heroes (Eye of Watcher, Golem,
+ *    Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
  *  - no upcoming badges or awakening previews on hero records
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
@@ -33,8 +33,9 @@ const UNRELEASED_HERO_SLUGS = [
   'eye-of-watcher',
   'golem',
   'thorn',
+  'spider-maiden',
 ];
-const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn'];
+const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn', 'Spider Maiden'];
 const BONE_ARCHER_SLUG = 'bone-archer';
 const BONE_ARCHER_STARS = 3;
 const REMOVED_HERO_SLUGS = [
@@ -167,7 +168,7 @@ const upcomingReleases = releasesFile.upcoming || [];
 const pastReleases = releasesFile.past || [];
 
 // ---- Counts ---------------------------------------------------------------
-check(heroes.length === 111, `expected 111 released heroes, found ${heroes.length}`);
+check(heroes.length === 110, `expected 110 released heroes, found ${heroes.length}`);
 check(schedule.length === 39, `expected 39 schedule archive rows, found ${schedule.length}`);
 check(equipment.length === 12, `expected 12 gear items (7 Unique + 5 Common), found ${equipment.length}`);
 check(bosses.length === 12, `expected 12 Eternal Dream bosses, found ${bosses.length}`);

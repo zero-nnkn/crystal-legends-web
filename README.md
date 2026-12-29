@@ -16,7 +16,7 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 
 | Dataset | File | Count | Notes |
 | --- | --- | --- | --- |
-| Heroes + skills | `src/data/heroes.json` | **111 heroes** | Released Global roster up to Dome (2025-11-04), each with verified `position` (`front` / `mid` / `back`) and `initialStars` (`3` / `2` / `1`). No upcoming badges or awakening previews on hero records. |
+| Heroes + skills | `src/data/heroes.json` | **110 heroes** | Released Global roster up to Dome (2025-11-04), each with verified `position` (`front` / `mid` / `back`) and `initialStars` (`3` / `2` / `1`). No upcoming badges or awakening previews on hero records. |
 | Gear | `src/data/equipment.json` | **12 items** | `category: "unique"` — 7 Tier-1 items ending at **Dagon**; `category: "common"` — 5 released Tier-2 items (Vanguard, Veil of Discord, Oblivion Staff, Falcon Blade, Sange). Every stat line, effect and detail is bilingual (VI + EN). |
 | Releases | `src/data/releases.json` | **1 live / 2 upcoming / 37 past** | Dome LIVE, Morphling UPCOMING (Next week), Zeus & Doomsday Envoy Awakening UPCOMING (Next patch), plus the earlier Global release archive. |
 | Release archive | `src/data/schedule.json` | **39 rows** | Source schedule rows used to build the past-releases archive. |
@@ -24,14 +24,14 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 
 ### Current rules
 
-- **Released heroes up to Dome** — the upcoming Morphling, the 17 CN-future heroes and the 3 unreleased heroes (Eye of Watcher, Golem, Thorn) are absent from `heroes.json`, images, Tier List and search. Upcoming content lives only in `releases.json`.
+- **Released heroes up to Dome** — the upcoming Morphling, the 17 CN-future heroes and the 4 unreleased heroes (Eye of Watcher, Golem, Thorn, Spider Maiden) are absent from `heroes.json`, images, Tier List and search. Upcoming content lives only in `releases.json`.
 - **No upcoming hero badges** — `latest`, `next-week`, `next-patch-awakening` and `awakening` tags/previews are stripped from hero records. Hero cards and hero detail pages show only the `O2` badge.
 - **No dates next to heroes** — hero grid cards, hero detail headers and Home hero cards never display release dates.
 - **Unique + Common Gear** — the 7 Tier-1 items (`Heart of Tarrasque`, `Shiva's Guard`, `Manta Style`, `Blade Mail`, `Radiance`, `Maelstrom`, `Dagon`) are `unique`; the 5 released Tier-2 items (`Vanguard`, `Veil of Discord`, `Oblivion Staff`, `Falcon Blade`, `Sange`) are `common`. The unreleased Common Gear `Faerie Fire`, `Yasha` and `Kaya` are completely removed from data, images, pages and scripts, and post-Dagon Tier-1 items stay excluded.
 - **English proper names only** — Hero and Gear proper names always use their original English names in both `vi` and `en` modes. No secondary opposite-language subtitle is rendered under any Hero or Gear name.
-- **True bilingual descriptions** — `heroes.json` carries Vietnamese + English skill names, descriptions and upgrade tiers for all 111 heroes (444 skills); `equipment.json` carries Vietnamese + English section titles, stat/effect lines and summaries for all 12 gear items. English UI surfaces contain zero Vietnamese diacritics.
+- **True bilingual descriptions** — `heroes.json` carries Vietnamese + English skill names, descriptions and upgrade tiers for all 110 heroes (440 skills); `equipment.json` carries Vietnamese + English section titles, stat/effect lines and summaries for all 12 gear items. English UI surfaces contain zero Vietnamese diacritics.
 - **No Divine Staffs** — no staff dataset, images, tags or routes ship.
-- **Verified Position & Initial Stars** — every hero carries a `position` (`front` / `mid` / `back`) checked against its skill kit and an `initialStars` tier (`3` / `2` / `1`); all post-launch limited heroes from the release schedule start at `3★`. `scripts/check-data.mjs` validates both fields on all 111 heroes; Bone Archer starts at `3★`.
+- **Verified Position & Initial Stars** — every hero carries a `position` (`front` / `mid` / `back`) checked against its skill kit and an `initialStars` tier (`3` / `2` / `1`); all post-launch limited heroes from the release schedule start at `3★`. `scripts/check-data.mjs` validates both fields on all 110 heroes; Bone Archer starts at `3★`.
 - **No community links** — YouTube, Zalo, Facebook and Discord links/sections are removed from the top bar, sidebar, Home and footer.
 - **Boss Lab hidden** — `/lab` renders the 404 page; `src/data/bosses.json` and `src/lib/labStorage.ts` stay in the repo for future re-enablement only.
 
@@ -39,7 +39,7 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 
 | Folder | Contents | Source |
 | --- | --- | --- |
-| `public/images/heroes/` | 112 `.jpg` (328×526) | Real portrait panel from each Global hero's Notion page (111 released heroes + Morphling artwork used by Releases) |
+| `public/images/heroes/` | 111 `.jpg` (328×526) | Real portrait panel from each Global hero's Notion page (110 released heroes + Morphling artwork used by Releases) |
 | `public/images/equipment/` | 12 `.jpg` (415×273) | Real item artwork from each Notion equipment page (7 Unique + 5 Common); unreleased Common Gear art is deleted and re-excluded by `fetch-images` |
 | `public/images/bosses/` | 9 `.jpg` + 3 `.svg` | Kept for future re-enablement; not referenced by v2.1 UI |
 | `public/images/releases/` | optional custom banners | Drop official Facebook fanpage banners here and point `banner` in `src/data/releases.json` to the path |
@@ -48,8 +48,8 @@ Bilingual (Vietnamese / English) Crystal Legends Global reference: released Glob
 
 ## Pages
 
-- **Home (`/`)** — hero/gear masthead, unified search across Heroes + Unique Gear + Common Gear (grouped results with thumbnails and direct click-through), compact current-release highlight card (Dome `LIVE` + link to Releases), four dataset counters (Heroes 111, Gear 12 = 7 Unique + 5 Common, Releases 40, Tier List), featured hero grid and four shortcuts.
-- **Heroes (`/heroes`)** — released Global roster only (111, up to Dome), search with inline clear and compact Prydwen-style icon filter buttons for Attribute (canonical red Fist STR `#C23B2B`, green Winged Foot AGI `#3E8E41`, blue Arcane Orb INT `#2484C6`), Position (3-slot formation bars: `□□■` Front, `□■□` Mid, `■□□` Back with `Hàng trước / Front` tooltips) and Initial Stars (`3★ | 2★ | 1★`) with no `*` All buttons — clicking an active button toggles it off — plus a compact Reset (with crisp 14px X icon), portrait cards with only the O2 badge and no dates.
+- **Home (`/`)** — hero/gear masthead, unified search across Heroes + Unique Gear + Common Gear (grouped results with thumbnails and direct click-through), compact current-release highlight card (Dome `LIVE` + link to Releases), four dataset counters (Heroes 110, Gear 12 = 7 Unique + 5 Common, Releases 40, Tier List), featured hero grid and four shortcuts.
+- **Heroes (`/heroes`)** — released Global roster only (110, up to Dome), search with inline clear and compact Prydwen-style icon filter buttons for Attribute (canonical red Fist STR `#C23B2B`, green Winged Foot AGI `#3E8E41`, blue Arcane Orb INT `#2484C6`), Position (3-slot formation bars: `□□■` Front, `□■□` Mid, `■□□` Back with `Hàng trước / Front` tooltips) and Initial Stars (`3★ | 2★ | 1★`) with no `*` All buttons — clicking an active button toggles it off — plus a compact Reset (with crisp 14px X icon), portrait cards with only the O2 badge and no dates.
 - **Hero Detail (`/heroes/:slug`)** — O2 portrait header with Attribute, localized Position (`Hàng trước / Hàng giữa / Hàng sau` · `Front / Mid / Back`) and Initial Stars (`3★ / 2★ / 1★`) pills, `Kỹ năng / Skills` and `O2 Stats & Gear` tabs, bilingual skill cards with Ultimate accent and upgrade chips (`Cấp 1–3` in VI, `Lv 1–3` in EN), O2 base stats, Gear shortcut, previous/next hero. No awakening preview, no dates and no Boss Lab links.
 - **Gear (`/gear`, also reachable via `/equipment` redirect)** — search with inline clear plus two toggle pills — Unique (gold/amber crown) and Common (clean white gem), each toggling off to show all 12 items — and a compact Reset, category badges, illustrations, English proper names with bilingual summaries and expandable VI/EN stat, skill and rune sections.
 - **Releases (`/releases`, also reachable via `/schedule` redirect)** — two-column desktop layout with visual 16:9 release banner cards (status pill `LIVE` / `UPCOMING`, version/date labels, featured hero portraits and gear chips, bilingual summaries) and a sticky right-hand table of contents (`Current Release`, `Upcoming Release`, `Past Releases`). The past archive is compact/collapsible and searchable.
