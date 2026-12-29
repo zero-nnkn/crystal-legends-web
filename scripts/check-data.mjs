@@ -13,8 +13,11 @@
  *  - Hero and Gear proper names stay in their original English form
  *  - Every Hero skill and every Gear section/text has clean English text with
  *    zero Vietnamese diacritics
- *  - releases.json has 1 LIVE current (Dome), 2 UPCOMING (Morphling +
- *    Zeus & Doomsday Envoy Awakening) and the 37 earlier releases
+ *  - releases.json is a 3-week Release Hub: 1 LIVE release (Dome,
+ *    Dec 14 2026), 0 upcoming placeholders (Morphling removed for now) and
+ *    the 37 earlier releases. The Dome release carries valid stages,
+ *    New Hero banner, Hero Balance, System Updates, Events and Bug Fixes in
+ *    both Vietnamese and English, with zero Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
  *  - zero CJK characters in data or image filenames
@@ -163,8 +166,9 @@ const heroes = heroesFile.heroes;
 const schedule = scheduleFile.entries;
 const equipment = equipmentFile.items;
 const bosses = bossesFile.bosses;
-const currentReleases = releasesFile.current || [];
-const upcomingReleases = releasesFile.upcoming || [];
+const releases = releasesFile.releases || [];
+const currentReleases = releases.filter((release) => release.status === 'live');
+const upcomingReleases = releases.filter((release) => release.status === 'upcoming');
 const pastReleases = releasesFile.past || [];
 
 // ---- Counts ---------------------------------------------------------------
@@ -179,9 +183,14 @@ check(scheduleFile.meta.count === schedule.length, 'schedule.json meta.count is 
 check(equipmentFile.meta.count === equipment.length, 'equipment.json meta.count is stale');
 check(equipmentFile.meta.unique === 7 && equipmentFile.meta.common === 5, 'equipment.json meta unique/common counts are stale');
 check(equipmentFile.meta.cutoff?.commonGear === 5, 'equipment.json meta.cutoff.commonGear is stale');
+check(Array.isArray(releasesFile.releases), 'releases.json must expose a releases array');
+check(releases.length === 1, `expected 1 release hub entry, found ${releases.length}`);
 check(currentReleases.length === 1, `expected 1 LIVE release, found ${currentReleases.length}`);
-check(upcomingReleases.length === 2, `expected 2 upcoming releases, found ${upcomingReleases.length}`);
+check(upcomingReleases.length === 0, `expected 0 upcoming placeholder releases, found ${upcomingReleases.length}`);
 check(pastReleases.length === 37, `expected 37 past releases, found ${pastReleases.length}`);
+check(releasesFile.meta.currentCount === currentReleases.length, 'releases.json meta.currentCount is stale');
+check(releasesFile.meta.upcomingCount === upcomingReleases.length, 'releases.json meta.upcomingCount is stale');
+check(releasesFile.meta.pastCount === pastReleases.length, 'releases.json meta.pastCount is stale');
 
 // ---- Hero cutoff ----------------------------------------------------------
 const heroSlugs = new Set(heroes.map((hero) => hero.slug));
@@ -293,30 +302,216 @@ check(
 );
 
 // ---- Releases -------------------------------------------------------------
-const domeRelease = currentReleases[0];
-check(domeRelease?.id === 'dome', 'current release must be Dome');
-check(domeRelease?.status === 'live', 'current release must be LIVE');
-check(domeRelease?.featured?.some((ref) => ref.slug === 'dome'), 'current release must feature Dome artwork');
-check(
-  upcomingReleases.some((release) => release.id === 'morphling' && release.featured?.some((ref) => ref.slug === 'morphling')),
-  'upcoming releases must include Morphling',
-);
-const awakeningRelease = upcomingReleases.find((release) => release.id === 'zeus-doomsday-awakening');
-check(Boolean(awakeningRelease), 'upcoming releases must include Zeus & Doomsday Envoy Awakening');
-check(
-  awakeningRelease?.featured?.some((ref) => ref.slug === 'zeus') &&
-    awakeningRelease?.featured?.some((ref) => ref.slug === 'doomsday-envoy'),
-  'awakening release must feature Zeus and Doomsday Envoy artwork',
-);
-for (const release of [...currentReleases, ...upcomingReleases]) {
-  check(release.status === 'live' || release.status === 'upcoming', `release ${release.id} has invalid status`);
-  check(Boolean(release.title?.vi && release.title?.en), `release ${release.id} title is not bilingual`);
-  check(Boolean(release.summary?.vi && release.summary?.en), `release ${release.id} summary is not bilingual`);
-  check(await fileOk(release.banner), `release ${release.id} banner image missing: ${release.banner}`);
-  for (const featured of release.featured || []) {
-    check(await fileOk(featured.image), `release ${release.id} featured image missing: ${featured.slug}`);
+function walkReleaseText(node, label) {
+  if (!node || typeof node !== 'object') return;
+  for (const [key, value] of Object.entries(node)) {
+    const nextLabel = `${label}.${key}`;
+    if (key === 'en' && typeof value === 'string') {
+      check(Boolean(value.trim()), `empty English text at ${nextLabel}`);
+      check(!VI_DIACRITIC_RE.test(value), `Vietnamese diacritics in English text at ${nextLabel}: ${value}`);
+      check(!CJK_RE.test(value), `CJK text in English text at ${nextLabel}: ${value}`);
+    } else if (key === 'vi' && typeof value === 'string') {
+      check(Boolean(value.trim()), `empty Vietnamese text at ${nextLabel}`);
+      check(!CJK_RE.test(value), `CJK text in Vietnamese text at ${nextLabel}: ${value}`);
+    } else if (value && typeof value === 'object') {
+      walkReleaseText(value, nextLabel);
+    } else if (typeof value === 'string') {
+      check(!CJK_RE.test(value), `CJK text at ${nextLabel}: ${value}`);
+    }
   }
 }
+
+const VALID_RELEASE_STATUSES = ['upcoming', 'live', 'past'];
+for (const release of releases) {
+  check(VALID_RELEASE_STATUSES.includes(release.status), `release ${release.id} has invalid status: ${release.status}`);
+  check(Boolean(release.id && release.slug && release.releaseDate), `release ${release.id} is missing id/slug/releaseDate`);
+  check(
+    Boolean(release.releaseDate && /^\d{4}-\d{2}-\d{2}$/.test(release.releaseDate)),
+    `release ${release.id} releaseDate must be YYYY-MM-DD`,
+  );
+  check(Boolean(release.title?.vi?.trim() && release.title?.en?.trim()), `release ${release.id} title is not bilingual`);
+  check(
+    Boolean(release.maintenanceWindow?.vi?.trim() && release.maintenanceWindow?.en?.trim()),
+    `release ${release.id} maintenanceWindow is not bilingual`,
+  );
+  check(
+    typeof release.stages?.heroTeaser === 'boolean' &&
+      typeof release.stages?.awakeningTeaser === 'boolean' &&
+      typeof release.stages?.patchNotes === 'boolean',
+    `release ${release.id} stages must expose heroTeaser/awakeningTeaser/patchNotes booleans`,
+  );
+  check(Array.isArray(release.awakenings), `release ${release.id} awakenings must be an array`);
+  check(
+    !release.stages?.awakeningTeaser || (release.awakenings || []).length > 0,
+    `release ${release.id} has awakeningTeaser=true but no awakenings`,
+  );
+  check(
+    release.stages?.awakeningTeaser || (release.awakenings || []).length === 0,
+    `release ${release.id} has awakenings while awakeningTeaser=false`,
+  );
+  check(Array.isArray(release.balanceChanges), `release ${release.id} balanceChanges must be an array`);
+  check(Array.isArray(release.updates), `release ${release.id} updates must be an array`);
+  check(Array.isArray(release.events), `release ${release.id} events must be an array`);
+  check(Array.isArray(release.bugFixes), `release ${release.id} bugFixes must be an array`);
+  if (release.newServer) {
+    check(typeof release.newServer.active === 'boolean', `release ${release.id} newServer.active must be boolean`);
+    if (release.newServer.active) {
+      check(
+        Boolean(release.newServer.title?.vi?.trim() && release.newServer.title?.en?.trim()),
+        `release ${release.id} active newServer title is not bilingual`,
+      );
+      check(Boolean(release.newServer.openTime?.trim()), `release ${release.id} active newServer missing openTime`);
+      check(
+        Boolean(release.newServer.note?.vi?.trim() && release.newServer.note?.en?.trim()),
+        `release ${release.id} active newServer note is not bilingual`,
+      );
+    }
+  }
+  walkReleaseText(release, `release.${release.id}`);
+}
+
+const domeRelease = currentReleases[0];
+check(domeRelease?.id === 'dome', 'current release must be Dome');
+check(domeRelease?.slug === 'dome', 'current Dome release slug must be dome');
+check(domeRelease?.status === 'live', 'Dome release must be LIVE');
+check(
+  domeRelease?.title?.vi === 'Bản cập nhật Dome (14/12/2026)',
+  `Dome vi title mismatch: ${domeRelease?.title?.vi}`,
+);
+check(
+  domeRelease?.title?.en === 'Dome Update (Dec 14, 2026)',
+  `Dome en title mismatch: ${domeRelease?.title?.en}`,
+);
+check(domeRelease?.releaseDate === '2026-12-14', `Dome releaseDate mismatch: ${domeRelease?.releaseDate}`);
+check(
+  domeRelease?.stages?.heroTeaser === true &&
+    domeRelease?.stages?.awakeningTeaser === false &&
+    domeRelease?.stages?.patchNotes === true,
+  'Dome stages must be { heroTeaser: true, awakeningTeaser: false, patchNotes: true }',
+);
+check(
+  !domeRelease?.newServer || domeRelease.newServer.active === false,
+  'Dome release must not render a New Server Alert',
+);
+check(
+  !JSON.stringify(releasesFile.releases).toLowerCase().includes('morphling'),
+  'placeholder upcoming Morphling release must be removed from releases.json',
+);
+check((domeRelease?.awakenings || []).length === 0, 'Dome release has no Awakening wave');
+
+const domeBanner = domeRelease?.heroBanner;
+check(Boolean(domeBanner), 'Dome release is missing heroBanner');
+if (domeBanner) {
+  check(domeBanner.heroSlug === 'dome', `Dome banner heroSlug mismatch: ${domeBanner.heroSlug}`);
+  check(domeBanner.heroName === 'Dome', `Dome banner heroName mismatch: ${domeBanner.heroName}`);
+  check(domeBanner.image === 'images/heroes/dome.jpg', `Dome banner image mismatch: ${domeBanner.image}`);
+  check(await fileOk(domeBanner.image), `Dome banner image missing: ${domeBanner.image}`);
+  check(domeBanner.badge === 'LIVE', `Dome banner badge must be LIVE: ${domeBanner.badge}`);
+  check(
+    Boolean(domeBanner.window?.vi?.trim() && domeBanner.window?.en?.trim()),
+    'Dome banner summon window is not bilingual',
+  );
+  check(
+    domeBanner.window?.en?.includes('Dec 15, 2026') && domeBanner.window?.en?.includes('Jan 3, 2027'),
+    `Dome banner EN window mismatch: ${domeBanner.window?.en}`,
+  );
+  check(
+    Boolean(domeBanner.summary?.vi?.trim() && domeBanner.summary?.en?.trim()),
+    'Dome banner summary is not bilingual',
+  );
+  check(
+    Array.isArray(domeBanner.rules) && domeBanner.rules.length >= 5,
+    'Dome banner must list the key summon rules',
+  );
+  check(domeBanner.preview?.attribute === 'intelligence', 'Dome preview attribute must be intelligence');
+  check(domeBanner.preview?.position === 'back', 'Dome preview position must be back');
+  check(domeBanner.preview?.stars === 3, 'Dome preview stars must be 3');
+  check(
+    Boolean(domeBanner.preview?.role?.vi?.trim() && domeBanner.preview?.role?.en?.trim()),
+    'Dome preview role is not bilingual',
+  );
+  check(heroSlugs.has(domeBanner.heroSlug), `Dome banner links to missing hero: ${domeBanner.heroSlug}`);
+}
+
+const balanceChanges = domeRelease?.balanceChanges || [];
+check(balanceChanges.length >= 3, 'Dome release must include at least 3 Hero Balance entries');
+for (const change of balanceChanges) {
+  check(Boolean(change.heroSlug && heroSlugs.has(change.heroSlug)), `balance change links missing hero: ${change.heroSlug}`);
+  check(Boolean(change.heroName?.trim()), `balance change missing heroName: ${change.heroSlug}`);
+  check(
+    !VI_DIACRITIC_RE.test(change.heroName || ''),
+    `balance hero name must stay English: ${change.heroName}`,
+  );
+  check(Array.isArray(change.changes) && change.changes.length > 0, `balance change has no notes: ${change.heroSlug}`);
+  if (change.image) check(await fileOk(change.image), `balance hero image missing: ${change.image}`);
+}
+for (const expected of ['dragon-knight', 'sniper', 'gallant-assassin']) {
+  check(
+    balanceChanges.some((change) => change.heroSlug === expected),
+    `Dome Hero Balance must include ${expected}`,
+  );
+}
+
+const releaseUpdates = domeRelease?.updates || [];
+check(releaseUpdates.length >= 3, 'Dome release must include at least 3 System Updates');
+for (const update of releaseUpdates) {
+  check(Boolean(update.id && update.title?.vi?.trim() && update.title?.en?.trim()), `update ${update.id} title is not bilingual`);
+  check(
+    Boolean(update.description?.vi?.trim() && update.description?.en?.trim()),
+    `update ${update.id} description is not bilingual`,
+  );
+}
+
+const releaseEvents = domeRelease?.events || [];
+check(releaseEvents.length >= 7, `Dome release must include all schedule events, found ${releaseEvents.length}`);
+for (const event of releaseEvents) {
+  check(Boolean(event.id && event.title?.vi?.trim() && event.title?.en?.trim()), `event ${event.id} title is not bilingual`);
+  check(
+    Boolean(event.window?.vi?.trim() && event.window?.en?.trim()),
+    `event ${event.id} window is not bilingual`,
+  );
+  check(
+    Boolean(event.description?.vi?.trim() && event.description?.en?.trim()),
+    `event ${event.id} description is not bilingual`,
+  );
+  check(
+    Boolean(event.rewards?.vi?.trim() && event.rewards?.en?.trim()),
+    `event ${event.id} rewards are not bilingual`,
+  );
+  check(
+    !Number.isNaN(Date.parse(`${event.start || ''}:00`)) && !Number.isNaN(Date.parse(`${event.end || ''}:00`)),
+    `event ${event.id} has invalid start/end timestamps`,
+  );
+}
+for (const expected of [
+  'hero-cultivation-plan',
+  'bartering-exchange-store',
+  'depths-of-illusion',
+  'soul-reverberations',
+  'christmas-drop-event',
+  'summit-arena-season-20',
+  'new-year-check-in',
+]) {
+  check(
+    releaseEvents.some((event) => event.id === expected),
+    `Dome Events & Schedule is missing ${expected}`,
+  );
+}
+
+const bugFixes = domeRelease?.bugFixes || [];
+check(bugFixes.length >= 2, 'Dome release must include the bug fixes');
+for (const fix of bugFixes) {
+  check(Boolean(fix.id && fix.target?.trim()), `bug fix ${fix.id} missing target`);
+  check(
+    !VI_DIACRITIC_RE.test(fix.target || ''),
+    `bug fix target must stay English: ${fix.target}`,
+  );
+  check(
+    Boolean(fix.description?.vi?.trim() && fix.description?.en?.trim()),
+    `bug fix ${fix.id} description is not bilingual`,
+  );
+}
+
 for (const past of pastReleases) {
   check(Boolean(past.name && past.dateLabel), `past release ${past.slug} is missing name/date`);
   check(await fileOk(past.image), `past release image missing: ${past.slug} (${past.image})`);
@@ -436,7 +631,8 @@ const bossSvg = bosses.filter((boss) => boss.image.endsWith('.svg')).length;
 console.log(
   `Data check passed: ${heroes.length} released Global heroes (up to Dome, cutoff ${HERO_CUTOFF_DATE}); ` +
     `${equipment.length} gear items (${uniqueSlugs.length} Unique + ${commonSlugs.length} Common); ` +
-    `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases; ` +
+    `${currentReleases.length} live / ${upcomingReleases.length} upcoming / ${pastReleases.length} past releases ` +
+    '(3-week Release Hub, Dome Dec 14 2026); ' +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `no Divine Staff data; all local artwork present; 0 CJK.`,
 );

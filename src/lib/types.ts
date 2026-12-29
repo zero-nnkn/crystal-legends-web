@@ -132,28 +132,98 @@ export interface ReleaseText {
   en: string;
 }
 
-export interface ReleaseFeatured {
-  type: 'hero';
-  slug: string;
-  name: string;
-  attribute?: AttributeKey;
+export type ReleaseStatus = 'upcoming' | 'live' | 'past';
+
+export interface ReleaseStages {
+  heroTeaser: boolean;
+  awakeningTeaser: boolean;
+  patchNotes: boolean;
+}
+
+export interface ReleaseNewServer {
+  active: boolean;
+  title: ReleaseText;
+  openTime: string;
+  note: ReleaseText;
+}
+
+export interface ReleaseHeroRule extends ReleaseText {
+  id: string;
+}
+
+export interface ReleaseHeroPreview {
+  attribute: AttributeKey;
+  position: HeroPosition;
+  stars: 1 | 2 | 3;
+  role: ReleaseText;
+}
+
+export interface ReleaseHeroBanner {
+  heroSlug: string;
+  heroName: string;
   image: string;
-  sourceId?: string;
+  badge: string;
+  window: ReleaseText;
+  summary: ReleaseText;
+  rules: ReleaseHeroRule[];
+  preview: ReleaseHeroPreview;
+}
+
+export interface ReleaseAwakening {
+  id: string;
+  heroSlug?: string;
+  heroName: string;
+  name: ReleaseText;
+  description: ReleaseText;
+}
+
+export interface ReleaseBalanceChange {
+  heroSlug: string;
+  heroName: string;
+  image?: string;
+  attribute?: AttributeKey;
+  changes: ReleaseText[];
+}
+
+export interface ReleaseUpdate {
+  id: string;
+  icon?: string;
+  title: ReleaseText;
+  description: ReleaseText;
+}
+
+export interface ReleaseEvent {
+  id: string;
+  title: ReleaseText;
+  start: string;
+  end: string;
+  window: ReleaseText;
+  description: ReleaseText;
+  rewards?: ReleaseText;
+}
+
+export interface ReleaseBugFix {
+  id: string;
+  target: string;
+  heroSlug?: string;
+  description: ReleaseText;
 }
 
 export interface ReleaseEntry {
   id: string;
-  kind: 'hero' | 'awakening';
-  status: 'live' | 'upcoming';
+  slug: string;
+  status: ReleaseStatus;
   title: ReleaseText;
-  versionLabel: ReleaseText;
-  timing?: ReleaseText;
-  dateLabel?: string;
-  banner?: string;
-  summary: ReleaseText;
-  highlights?: ReleaseText[];
-  featured: ReleaseFeatured[];
-  gear: string[];
+  releaseDate: string;
+  maintenanceWindow: ReleaseText;
+  stages: ReleaseStages;
+  newServer?: ReleaseNewServer;
+  heroBanner?: ReleaseHeroBanner;
+  awakenings: ReleaseAwakening[];
+  balanceChanges: ReleaseBalanceChange[];
+  updates: ReleaseUpdate[];
+  events: ReleaseEvent[];
+  bugFixes: ReleaseBugFix[];
 }
 
 export interface PastRelease {
@@ -175,9 +245,10 @@ export interface ReleasesFile {
     upcomingCount: number;
     pastCount: number;
     bannerNote: string;
+    schema?: string;
+    cycle?: string;
   };
-  current: ReleaseEntry[];
-  upcoming: ReleaseEntry[];
+  releases: ReleaseEntry[];
   past: PastRelease[];
 }
 

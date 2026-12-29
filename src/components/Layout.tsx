@@ -218,7 +218,7 @@ function LanguageDropdown() {
 
 function Footer() {
   const { t } = useI18n();
-  const releasesCount = releasesFile.current.length + releasesFile.upcoming.length + releasesFile.past.length;
+  const releasesCount = releasesFile.releases.length + releasesFile.past.length;
   const dataNote = interpolate(t.footer.dataNote, {
     heroes: heroesFile.heroes.length,
     gear: equipmentItems.length,
@@ -259,7 +259,10 @@ function Footer() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
+  const previousPathname = useRef(pathname);
   useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname]);
   return null;

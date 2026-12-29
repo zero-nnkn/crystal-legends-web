@@ -291,15 +291,22 @@ export function HomePage() {
             </Link>
           </div>
           {latestRelease && (
-            <article className="panel overflow-hidden" data-testid="home-latest-release">
+            <article
+              className="panel overflow-hidden"
+              data-testid="home-latest-release"
+              data-release-id={latestRelease.id}
+              data-release-status={latestRelease.status}
+            >
               <div className="relative aspect-[16/9] overflow-hidden bg-[#20140b]">
-                <img
-                  src={assetUrl(latestRelease.banner || latestRelease.featured[0]?.image)}
-                  alt={releaseText(latestRelease.title, lang)}
-                  className="h-full w-full object-cover object-[center_22%]"
-                  loading="eager"
-                  decoding="async"
-                />
+                {latestRelease.heroBanner && (
+                  <img
+                    src={assetUrl(latestRelease.heroBanner.image)}
+                    alt={latestRelease.heroBanner.heroName}
+                    className="h-full w-full object-cover object-[center_18%]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                )}
                 <span
                   className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(21,13,7,0.94)_0%,rgba(21,13,7,0.62)_28%,rgba(21,13,7,0.12)_58%,rgba(21,13,7,0.02)_78%)]"
                   aria-hidden="true"
@@ -309,18 +316,23 @@ export function HomePage() {
                   {t.releases.live}
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
-                  <p className="text-[11.5px] font-semibold text-ivory/85">
-                    {releaseText(latestRelease.versionLabel, lang)}
-                    {latestRelease.dateLabel ? ` · ${latestRelease.dateLabel}` : ''}
-                  </p>
-                  <h2 className="mt-0.5 text-[26px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]">
+                  {latestRelease.heroBanner && (
+                    <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11.5px] font-semibold text-ivory/85">
+                      <IconCalendar size={12} className="text-amber" />
+                      {t.releases.limitedSummon} ·{' '}
+                      {releaseText(latestRelease.heroBanner.window, lang)}
+                    </p>
+                  )}
+                  <h2 className="mt-0.5 text-[24px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] sm:text-[26px]">
                     {releaseText(latestRelease.title, lang)}
                   </h2>
                 </div>
               </div>
               <div className="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
                 <p className="min-w-0 flex-1 text-[12.5px] leading-relaxed text-inksoft">
-                  {releaseText(latestRelease.summary, lang)}
+                  {latestRelease.heroBanner
+                    ? releaseText(latestRelease.heroBanner.summary, lang)
+                    : releaseText(latestRelease.maintenanceWindow, lang)}
                 </p>
                 <Link to="/releases" className="btn btn-ink w-full shrink-0 sm:w-auto">
                   {t.home.latestCta}

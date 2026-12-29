@@ -4,137 +4,345 @@
     "standard": "Orange+2 (O2) Full Gear",
     "source": "https://tungtt96.notion.site/",
     "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
-    "syncedAt": "2026-12-28T16:58:43.281Z",
+    "syncedAt": "2026-12-29T07:23:17.071Z",
     "currentVersion": "Dome",
     "currentCount": 1,
-    "upcomingCount": 2,
+    "upcomingCount": 0,
     "pastCount": 37,
-    "bannerNote": "Drop official banner images in public/images/releases/ and point the banner field in src/data/releases.json to that path."
+    "bannerNote": "Each release carries a localized 3-week hub: stages, New Hero banner, Hero Balance, System Updates, Events and Bug Fixes.",
+    "schema": "release-hub-v2",
+    "cycle": "3-week release cycle"
   },
-  "current": [
+  "releases": [
     {
       "id": "dome",
-      "kind": "hero",
+      "slug": "dome",
       "status": "live",
       "title": {
-        "vi": "Dome",
-        "en": "Dome"
+        "vi": "Bản cập nhật Dome (14/12/2026)",
+        "en": "Dome Update (Dec 14, 2026)"
       },
-      "versionLabel": {
-        "vi": "Bản hiện tại",
-        "en": "Current release"
+      "releaseDate": "2026-12-14",
+      "maintenanceWindow": {
+        "vi": "14:00 – 18:00 ngày 14/12/2026 (bảo trì 4 tiếng, có quà đền bù cho tài khoản từ cấp 10)",
+        "en": "Dec 14, 2026, 14:00–18:00 (4h maintenance; Lv.10+ compensation via mail)"
       },
-      "timing": {
-        "vi": "Đang diễn ra",
-        "en": "Live now"
+      "stages": {
+        "heroTeaser": true,
+        "awakeningTeaser": false,
+        "patchNotes": true
       },
-      "dateLabel": "04/11/2025",
-      "banner": "images/heroes/dome.jpg",
-      "summary": {
-        "vi": "Dome — tướng Global mới nhất, khép lại mốc dữ liệu hiện tại với bộ kỹ năng chuẩn O2.",
-        "en": "Dome — the latest Global hero, closing out the current data cutoff with a full O2 skill kit."
-      },
-      "featured": [
-        {
-          "type": "hero",
-          "slug": "dome",
-          "name": "Dome",
-          "attribute": "intelligence",
-          "image": "images/heroes/dome.jpg",
-          "sourceId": "37919b6f-d193-81de-bdd8-f5d885ff18d7"
-        }
-      ],
-      "gear": [
-        "dagon"
-      ]
-    }
-  ],
-  "upcoming": [
-    {
-      "id": "morphling",
-      "kind": "hero",
-      "status": "upcoming",
-      "title": {
-        "vi": "Morphling",
-        "en": "Morphling"
-      },
-      "versionLabel": {
-        "vi": "Bản kế tiếp",
-        "en": "Next release"
-      },
-      "timing": {
-        "vi": "Tuần sau",
-        "en": "Next week"
-      },
-      "dateLabel": "",
-      "banner": "images/heroes/morphling.jpg",
-      "summary": {
-        "vi": "Morphling sẽ ra mắt Global trong tuần tới — chuẩn bị trước khi cửa sổ giới hạn mở.",
-        "en": "Morphling arrives on Global next week — get ready before the limited window opens."
-      },
-      "featured": [
-        {
-          "type": "hero",
-          "slug": "morphling",
-          "name": "Morphling",
-          "attribute": "agility",
-          "image": "images/heroes/morphling.jpg",
-          "sourceId": "37919b6f-d193-80ae-af20-d1ff29a32fb4"
-        }
-      ],
-      "gear": []
-    },
-    {
-      "id": "zeus-doomsday-awakening",
-      "kind": "awakening",
-      "status": "upcoming",
-      "title": {
-        "vi": "Thức tỉnh Zeus & Doomsday Envoy",
-        "en": "Zeus & Doomsday Envoy Awakening"
-      },
-      "versionLabel": {
-        "vi": "Bản kế tiếp",
-        "en": "Next patch"
-      },
-      "timing": {
-        "vi": "Bản kế tiếp",
-        "en": "Next patch"
-      },
-      "dateLabel": "",
-      "banner": "images/heroes/zeus.jpg",
-      "summary": {
-        "vi": "Bản kế tiếp mang tới thức tỉnh cho Zeus và Doomsday Envoy. Xem trước tên thức tỉnh và hướng dẫn chờ bản cập nhật chính thức.",
-        "en": "The next patch brings awakenings for Zeus and Doomsday Envoy. Preview the awakening names while waiting for the official release."
-      },
-      "highlights": [
-        {
-          "vi": "Zeus: Thức Tỉnh - Quyền Năng Thần Sấm (Lv.25)",
-          "en": "Zeus: Awakening - Power of Thunder (Lv.25)"
+      "heroBanner": {
+        "heroSlug": "dome",
+        "heroName": "Dome",
+        "image": "images/heroes/dome.jpg",
+        "badge": "LIVE",
+        "window": {
+          "vi": "15/12/2026 10:00 – 03/01/2027 23:59",
+          "en": "Dec 15, 2026 10:00 – Jan 3, 2027 23:59"
         },
-        {
-          "vi": "Doomsday Envoy: Kỹ năng Thức Tỉnh - Phán Quyết Hỏa Viêm",
-          "en": "Doomsday Envoy: Awakening Skill - Blazing Judgment"
-        }
-      ],
-      "featured": [
-        {
-          "type": "hero",
-          "slug": "zeus",
-          "name": "Zeus",
-          "attribute": "intelligence",
-          "image": "images/heroes/zeus.jpg",
-          "sourceId": "3c819b6f-d193-810a-bea4-d91b9edf4381"
+        "summary": {
+          "vi": "Tướng Trí tuệ 3★ tuyến sau khởi đầu với bộ kỹ năng hồi máu: đòn đánh thường hồi máu đồng đội, Ulti ngắt đòn địch đồng thời tạo khiên và hồi phục cho cả đội.",
+          "en": "An initial 3★ Backline Intelligence healer whose basic attacks heal allies and whose Ultimate interrupts enemies while shielding and restoring the team."
         },
+        "rules": [
+          {
+            "id": "cost",
+            "vi": "200 Kim cương cho mỗi Time Hourglass (vật phẩm vĩnh viễn).",
+            "en": "200 Diamonds per Time Hourglass (permanent item)."
+          },
+          {
+            "id": "rate-up",
+            "vi": "Tỷ lệ xuất hiện 50% cho Dome; nếu không ra 3★, lần 3★ kế tiếp chắc chắn là Dome.",
+            "en": "50% rate-up for Dome; if a 3★ is missed, the next 3★ is guaranteed to be Dome."
+          },
+          {
+            "id": "pity",
+            "vi": "Bảo hiểm 80 lượt triệu hồi: ở 80 lượt đầu tiên, nhận thêm 1× Dome (hoặc 80 Soul Stones nếu đã sở hữu).",
+            "en": "80-pull pity: at the first 80 pulls, receive a bonus 1× Dome (or 80 Soul Stones if already owned)."
+          },
+          {
+            "id": "hero-call",
+            "vi": "Gia nhập Hero Call & Call of Destiny lúc 05:00 ngày 04/01/2027.",
+            "en": "Joins Hero Call & Call of Destiny on Jan 4, 2027 05:00."
+          },
+          {
+            "id": "destiny-souls",
+            "vi": "Gia nhập Destiny Souls III sau 6 tháng kể từ khi banner kết thúc.",
+            "en": "Joins Destiny Souls III 6 months after the banner ends."
+          }
+        ],
+        "preview": {
+          "attribute": "intelligence",
+          "position": "back",
+          "stars": 3,
+          "role": {
+            "vi": "Hồi máu toàn đội + Ulti ngắt đòn",
+            "en": "Team-wide healing + interrupt Ulti"
+          }
+        }
+      },
+      "awakenings": [],
+      "balanceChanges": [
         {
-          "type": "hero",
-          "slug": "doomsday-envoy",
-          "name": "Doomsday Envoy",
+          "heroSlug": "dragon-knight",
+          "heroName": "Dragon Knight",
+          "image": "images/heroes/dragon-knight.jpg",
           "attribute": "strength",
-          "image": "images/heroes/doomsday-envoy.jpg",
-          "sourceId": "37a19b6f-d193-8049-b3b4-c90d39c5b411"
+          "changes": [
+            {
+              "vi": "Hồi chiêu Fire Breath giảm từ 12 giây xuống 6 giây (cả dạng Người và dạng Rồng).",
+              "en": "Fire Breath cooldown reduced from 12s to 6s (both Human & Dragon forms)."
+            },
+            {
+              "vi": "Hồi phục cơ bản dạng Rồng tăng từ 30 lên 50; hồi chiêu dùng chung giữa Fire Breath và Dragon Tail giảm từ 2 giây xuống 1,5 giây.",
+              "en": "Dragon Form base recovery increased from 30 to 50; shared cooldown between Fire Breath and Dragon Tail reduced from 2s to 1.5s."
+            },
+            {
+              "vi": "Sát thương thiêu đốt của Flame Breath ở dạng Rồng: hệ số theo Công vật lý tăng lên 0,2.",
+              "en": "Dragon Form Flame Breath burn damage Physical ATK scaling increased to 0.2."
+            }
+          ]
+        },
+        {
+          "heroSlug": "sniper",
+          "heroName": "Sniper",
+          "image": "images/heroes/sniper.jpg",
+          "attribute": "agility",
+          "changes": [
+            {
+              "vi": "Chỉ số năng lượng và chỉ số cộng thêm của Headshot tăng lên 110.",
+              "en": "Headshot energy/bonus stat raised to 110."
+            },
+            {
+              "vi": "Agile Enhancement: Nhanh nhẹn cấp 1 tăng lên +40, mức cộng thêm Nhanh nhẹn cấp 2 tăng lên +5%.",
+              "en": "Agile Enhancement: Lv.1 Agility increased to +40, Lv.2 Agility bonus increased to +5%."
+            }
+          ]
+        },
+        {
+          "heroSlug": "gallant-assassin",
+          "heroName": "Gallant Assassin",
+          "image": "images/heroes/gallant-assassin.jpg",
+          "attribute": "agility",
+          "changes": [
+            {
+              "vi": "Hệ số của Psionic Blade tăng lên 1,35.",
+              "en": "Psionic Blade scaling increased to 1.35."
+            },
+            {
+              "vi": "Lượng năng lượng hồi thêm của Refraction cấp 1 tăng lên 20.",
+              "en": "Refraction Lv.1 extra energy recovery increased to 20."
+            }
+          ]
         }
       ],
-      "gear": []
+      "updates": [
+        {
+          "id": "auto-push",
+          "icon": "auto",
+          "title": {
+            "vi": "Auto-Push tuyến chính",
+            "en": "Mainline Auto-Push"
+          },
+          "description": {
+            "vi": "Mở khóa sau khi vượt ải 1-9; nhấn Auto-Push ở ải Thường/Elite để bắt đầu đếm ngược 3 giây và tự động tiến qua các ải.",
+            "en": "Unlocked after clearing Stage 1-9; click Auto-Push on Normal/Elite stages for a 3-second countdown to automatically advance through stages."
+          }
+        },
+        {
+          "id": "soul-stone-pool",
+          "icon": "soul",
+          "title": {
+            "vi": "Cập nhật bể Soul Stone",
+            "en": "Soul Stone Pool Update"
+          },
+          "description": {
+            "vi": "Thêm Soul Stones của Beast King vào Destiny Souls III và Mysterious Souls III.",
+            "en": "Beast King Soul Stones added to Destiny Souls III and Mysterious Souls III."
+          }
+        },
+        {
+          "id": "astrolabe-unlocks",
+          "icon": "astrolabe",
+          "title": {
+            "vi": "Mở khóa Astrolabe",
+            "en": "Astrolabe Unlocks"
+          },
+          "description": {
+            "vi": "Astrolabe được mở cho Vulcano và Swordmaster sau bản cập nhật ngày 14/12.",
+            "en": "Astrolabe opened for Vulcano and Swordmaster after the Dec 14 update."
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "hero-cultivation-plan",
+          "title": {
+            "vi": "Kế hoạch bồi dưỡng Dome",
+            "en": "Hero Cultivation Plan"
+          },
+          "start": "2026-12-15T05:00",
+          "end": "2027-01-03T23:59",
+          "window": {
+            "vi": "05:00 15/12/2026 – 23:59 03/01/2027",
+            "en": "Dec 15, 2026 05:00 – Jan 3, 2027 23:59"
+          },
+          "description": {
+            "vi": "Hoàn thành các nhiệm vụ trưởng thành của Dome (nhiệm vụ một lần và nhiệm vụ tuần làm mới lúc 17:00 thứ Hai) để nhận Sun Crowns, Kim cương, trang bị và nguyên liệu kỹ năng.",
+            "en": "Complete Dome growth tasks (one-time tasks plus weekly tasks that refresh Monday 17:00) for Sun Crowns, Diamonds, gear, and skill materials."
+          },
+          "rewards": {
+            "vi": "Sun Crowns, Kim cương, trang bị và nguyên liệu kỹ năng.",
+            "en": "Sun Crowns, Diamonds, gear, and skill materials."
+          }
+        },
+        {
+          "id": "bartering-exchange-store",
+          "title": {
+            "vi": "Cửa hàng trao đổi Sun Crowns",
+            "en": "Bartering Exchange Store"
+          },
+          "start": "2026-12-15T05:00",
+          "end": "2027-01-03T23:59",
+          "window": {
+            "vi": "05:00 15/12/2026 – 23:59 03/01/2027",
+            "en": "Dec 15, 2026 05:00 – Jan 3, 2027 23:59"
+          },
+          "description": {
+            "vi": "Dùng Sun Crowns để đổi Time Hourglass, trang bị tướng và nguyên liệu kỹ năng; tích lũy 2.399 Sun Crowns để nhận emoji độc quyền (Sun Crowns hết hạn lúc 23:59:59 ngày 03/01/2027).",
+            "en": "Redeem Sun Crowns for Time Hourglasses, hero gear, and skill materials; reach 2,399 cumulative Sun Crowns for an exclusive emoji (Sun Crowns expire Jan 3, 2027 23:59:59)."
+          },
+          "rewards": {
+            "vi": "Time Hourglass, trang bị tướng, nguyên liệu kỹ năng và emoji độc quyền.",
+            "en": "Time Hourglasses, hero gear, skill materials, and an exclusive emoji."
+          }
+        },
+        {
+          "id": "depths-of-illusion",
+          "title": {
+            "vi": "Depths of Illusion — Bảo tồn sự sống",
+            "en": "Depths of Illusion — Conservation of Life"
+          },
+          "start": "2026-12-16T10:00",
+          "end": "2027-01-03T22:00",
+          "window": {
+            "vi": "10:00 16/12/2026 – 22:00 03/01/2027",
+            "en": "Dec 16, 2026 10:00 – Jan 3, 2027 22:00"
+          },
+          "description": {
+            "vi": "Thử thách Mirage Tower cấp 60+; hiệu ứng thưởng tăng Cường độ phép hệ INT và kích hoạt sát thương sét thần mỗi khi đồng đội hồi máu. Tối đa 50 lượt/ngày; xếp hạng tốc độ nhận Fate Coupons và nguyên liệu kỹ năng.",
+            "en": "Lv.60+ Mirage Tower challenge; the bonus effect boosts INT Magic Power and triggers divine lightning damage whenever allies heal. Up to 50 attempts/day; speed-run ranking rewards Fate Coupons & skill materials."
+          },
+          "rewards": {
+            "vi": "Fate Coupons và nguyên liệu kỹ năng (xếp hạng tốc độ).",
+            "en": "Fate Coupons & skill materials (speed-run ranking)."
+          }
+        },
+        {
+          "id": "soul-reverberations",
+          "title": {
+            "vi": "Hồi âm linh hồn",
+            "en": "Soul Reverberations"
+          },
+          "start": "2026-12-21T05:00",
+          "end": "2026-12-26T05:00",
+          "window": {
+            "vi": "05:00 21/12 – 05:00 26/12",
+            "en": "Dec 21, 05:00 – Dec 26, 05:00"
+          },
+          "description": {
+            "vi": "Phân giải Soul Stones dư thừa của các tướng đã đạt sao tối đa thành Essence vĩnh viễn (1★ 1:1, 2★ 1:2, 3★ 1:4 Sublimation Essence) để đổi khung avatar và phần thưởng.",
+            "en": "Melt surplus Soul Stones of maxed-star heroes into permanent Essence (1★ 1:1, 2★ 1:2, 3★ 1:4 Sublimation Essence) for avatar frames and rewards."
+          },
+          "rewards": {
+            "vi": "Khung avatar Golden Branch Laurel, Red Dragon Fire và các phần thưởng khác.",
+            "en": "Golden Branch Laurel & Red Dragon Fire avatar frames, plus rewards."
+          }
+        },
+        {
+          "id": "christmas-drop-event",
+          "title": {
+            "vi": "Sự kiện rơi quà Giáng sinh",
+            "en": "Christmas Drop Event"
+          },
+          "start": "2026-12-25T05:00",
+          "end": "2026-12-28T05:00",
+          "window": {
+            "vi": "05:00 25/12 – 05:00 28/12",
+            "en": "Dec 25, 05:00 – Dec 28, 05:00"
+          },
+          "description": {
+            "vi": "Ải Thường/Elite rơi Christmas Cards để nhận phần thưởng ngẫu nhiên, bao gồm Time Hourglass và Summon Coupon (thẻ hết hạn lúc 24:00 ngày 30/12).",
+            "en": "Normal/Elite stages drop Christmas Cards for random rewards including Time Hourglasses & Summon Coupons (cards expire Dec 30, 24:00)."
+          },
+          "rewards": {
+            "vi": "Phần thưởng ngẫu nhiên gồm Time Hourglass và Summon Coupon.",
+            "en": "Random rewards including Time Hourglasses & Summon Coupons."
+          }
+        },
+        {
+          "id": "summit-arena-season-20",
+          "title": {
+            "vi": "Summit Arena Mùa 20",
+            "en": "Summit Arena Season 20"
+          },
+          "start": "2026-12-28T10:00",
+          "end": "2027-01-31T22:00",
+          "window": {
+            "vi": "Chính thức: 10:00 28/12/2026 – 22:00 16/01/2027 · Casual: 17/01 – 31/01/2027",
+            "en": "Official: Dec 28, 2026 10:00 – Jan 16, 2027 22:00 · Casual: Jan 17 – Jan 31, 2027"
+          },
+          "description": {
+            "vi": "Phần thưởng khung avatar toàn cầu cho Top 100 hạng đấu và Top 1.000 Legend+.",
+            "en": "Top 100 division & Top 1,000 Legend+ global avatar frame rewards."
+          },
+          "rewards": {
+            "vi": "Khung avatar toàn cầu Top 100 hạng đấu và Top 1.000 Legend+.",
+            "en": "Top 100 division & Top 1,000 Legend+ global avatar frame."
+          }
+        },
+        {
+          "id": "new-year-check-in",
+          "title": {
+            "vi": "Điểm danh Tết Dương lịch",
+            "en": "New Year's Day Check-in"
+          },
+          "start": "2027-01-01T05:00",
+          "end": "2027-01-10T05:00",
+          "window": {
+            "vi": "05:00 01/01/2027 – 05:00 10/01/2027",
+            "en": "Jan 1, 2027 05:00 – Jan 10, 2027 05:00"
+          },
+          "description": {
+            "vi": "Điểm danh tích lũy 3 ngày để nhận khung avatar Năm Mới, mảnh sao và nguyên liệu nâng cấp.",
+            "en": "3-day cumulative check-in for a New Year avatar frame, star fragments, and upgrade materials."
+          },
+          "rewards": {
+            "vi": "Khung avatar Năm Mới, mảnh sao và nguyên liệu nâng cấp.",
+            "en": "New Year avatar frame, star fragments, and upgrade materials."
+          }
+        }
+      ],
+      "bugFixes": [
+        {
+          "id": "gearwork",
+          "target": "Gearwork",
+          "heroSlug": "gearwork",
+          "description": {
+            "vi": "Sửa mô tả kỹ năng cấp 2 để làm rõ hiệu ứng mù bỏ qua khiên.",
+            "en": "Fixed Lv.2 skill description clarifying the blind effect ignores shields."
+          }
+        },
+        {
+          "id": "butcher",
+          "target": "Butcher",
+          "description": {
+            "vi": "Sửa lỗi sát thương độc cộng thêm của Thức tỉnh cấp 1 không kích hoạt trước khi nâng cấp lên cấp 3.",
+            "en": "Fixed Awakening Lv.1 bonus poison damage not triggering before Lv.3 upgrade."
+          }
+        }
+      ]
     }
   ],
   "past": [

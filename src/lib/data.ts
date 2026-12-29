@@ -36,8 +36,9 @@ export const heroes: Hero[] = heroesFile.heroes;
 export const equipmentItems: EquipmentItem[] = equipmentFile.items;
 export const scheduleEntries: ScheduleEntry[] = scheduleFile.entries;
 export const bosses: Boss[] = bossesFile.bosses;
-export const currentReleases: ReleaseEntry[] = releasesFile.current;
-export const upcomingReleases: ReleaseEntry[] = releasesFile.upcoming;
+export const releases: ReleaseEntry[] = releasesFile.releases;
+export const currentReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'live');
+export const upcomingReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'upcoming');
 export const pastReleases: PastRelease[] = releasesFile.past;
 
 export type { EquipmentCategory };
