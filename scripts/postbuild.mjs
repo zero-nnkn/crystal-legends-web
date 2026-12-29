@@ -52,8 +52,16 @@ await fs.writeFile(notFoundHtml, notFoundPage, 'utf8');
 // GitHub Pages serves static files with a real 200 for directory index pages.
 // Copy the SPA shell into each top-level app route so deep links such as
 // /releases return HTTP 200 directly instead of going through 404.html.
+const releasesJson = JSON.parse(
+  await fs.readFile(path.resolve(__dirname, '..', 'src', 'data', 'releases.json'), 'utf8'),
+);
+const releaseSlugs = (releasesJson.releases ?? [])
+  .map((release) => String(release.slug ?? '').trim())
+  .filter(Boolean);
+
 const STATIC_ROUTES = [
   'releases',
+  ...releaseSlugs.map((slug) => `releases/${slug}`),
   'heroes',
   'gear',
   'tier-list',

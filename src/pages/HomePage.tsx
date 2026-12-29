@@ -292,8 +292,9 @@ export function HomePage() {
             </Link>
           </div>
           {upcomingRelease && (
-            <article
-              className="panel overflow-hidden"
+            <Link
+              to={`/releases/${upcomingRelease.slug}`}
+              className="panel group block overflow-hidden transition-colors hover:border-teal/55 hover:bg-paper"
               data-testid="home-upcoming-release"
               data-release-id={upcomingRelease.id}
               data-release-status={upcomingRelease.status}
@@ -330,20 +331,18 @@ export function HomePage() {
                       </p>
                     </>
                   )}
-                  <Link
-                    to="/releases"
-                    className="btn btn-teal mt-3 w-full justify-center text-[12px] sm:mt-auto sm:w-fit"
-                  >
-                    {t.home.latestCta}
+                  <span className="btn btn-teal mt-3 w-full justify-center text-[12px] sm:mt-auto sm:w-fit">
+                    {t.common.viewDetails}
                     <IconArrowRight size={13} />
-                  </Link>
+                  </span>
                 </div>
               </div>
-            </article>
+            </Link>
           )}
           {latestRelease && (
-            <article
-              className="panel mt-3 flex items-center gap-3 p-3 sm:p-3.5"
+            <Link
+              to={`/releases/${latestRelease.slug}`}
+              className="panel group mt-3 flex items-center gap-3 p-3 transition-colors hover:border-teal/55 hover:bg-paper sm:p-3.5"
               data-testid="home-latest-release"
               data-release-id={latestRelease.id}
               data-release-status={latestRelease.status}
@@ -374,14 +373,13 @@ export function HomePage() {
                   </p>
                 )}
               </div>
-              <Link
-                to="/releases"
-                aria-label={t.home.latestCta}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/50 text-inksoft transition-colors hover:border-teal/50 hover:bg-tealwash hover:text-tealdeep"
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/50 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep"
               >
                 <IconArrowRight size={15} />
-              </Link>
-            </article>
+              </span>
+            </Link>
           )}
         </div>
       </section>

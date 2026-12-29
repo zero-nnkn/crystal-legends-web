@@ -219,6 +219,15 @@ const vi = {
   },
   releases: {
     breadcrumb: 'Bản phát hành',
+    backToList: 'Tất cả bản phát hành',
+    statusUpcoming: 'Sắp ra mắt',
+    statusLive: 'Đang diễn ra',
+    statusPast: 'Đã qua',
+    newServerSection: 'Máy chủ mới',
+    heroBannerLabel: 'Tướng mới',
+    balanceCount: '{count} tướng cân bằng',
+    eventsCount: '{count} sự kiện',
+    updatesCount: '{count} cập nhật',
     title: 'Bản phát hành',
     subtitle:
       'Trung tâm bản phát hành theo chu kỳ 3 tuần của Crystal Legends Global — tướng mới, cân bằng, cập nhật hệ thống, sự kiện và sửa lỗi.',
@@ -545,6 +554,15 @@ const en: typeof vi = {
   },
   releases: {
     breadcrumb: 'Releases',
+    backToList: 'All releases',
+    statusUpcoming: 'Upcoming',
+    statusLive: 'Live',
+    statusPast: 'Past',
+    newServerSection: 'New Server',
+    heroBannerLabel: 'New Hero',
+    balanceCount: '{count} heroes balanced',
+    eventsCount: '{count} events',
+    updatesCount: '{count} updates',
     title: 'Releases',
     subtitle:
       'Crystal Legends Global 3-week release hub — new hero, balance changes, system updates, events and bug fixes.',
