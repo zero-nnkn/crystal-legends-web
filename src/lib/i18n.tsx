@@ -156,7 +156,7 @@ const vi = {
     initialStarsValue: '{n}★',
     tabs: {
       skills: 'Kỹ năng',
-      statsGear: 'O2 Stats & Gear',
+      stats: 'Chỉ số O2',
     },
     skillsTitle: 'Bộ kỹ năng',
     skillsSub: 'Bốn kỹ năng cùng mô tả và các mốc nâng cấp từ Notion.',
@@ -171,8 +171,6 @@ const vi = {
     statsPending: 'Đang cập nhật',
     statsPendingLong:
       'Các ô chỉ số đang để trống và sẽ được điền khi có số liệu Wiki trong game ở chuẩn Orange+2 (O2) Full Gear.',
-    gearTitle: 'Trang bị O2',
-    gearSub: 'Bản Global hiện có 12 trang bị: 7 Unique Gear đến Dagon và 5 Common Gear.',
     gearLink: 'Xem Trang bị',
     roleTags: 'Thẻ & đặc điểm',
     notFound: 'Không tìm thấy tướng này',
@@ -504,7 +502,7 @@ const en: typeof vi = {
     initialStarsValue: '{n}★',
     tabs: {
       skills: 'Skills',
-      statsGear: 'O2 Stats & Gear',
+      stats: 'O2 Stats',
     },
     skillsTitle: 'Skill kit',
     skillsSub: 'Four skills with descriptions and every upgrade tier from Notion.',
@@ -519,8 +517,6 @@ const en: typeof vi = {
     statsPending: 'Pending',
     statsPendingLong:
       'Stat slots are left blank and will be filled once in-game Wiki values are available at Orange+2 (O2) Full Gear.',
-    gearTitle: 'O2 Gear',
-    gearSub: 'Global currently has 12 gear items: 7 Unique Gear up to Dagon and 5 Common Gear.',
     gearLink: 'Open Gear',
     roleTags: 'Tags & traits',
     notFound: 'Hero not found',

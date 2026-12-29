@@ -38,7 +38,7 @@ const STAT_KEYS: Array<keyof BaseStats> = [
   'energy',
 ];
 
-const TAB_IDS = ['skills', 'stats-gear'] as const;
+const TAB_IDS = ['skills', 'stats'] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 function skillTagLabel(tag: string, t: Copy): string {
@@ -246,7 +246,7 @@ export function HeroDetailPage() {
         {(
           [
             ['skills', t.hero.tabs.skills],
-            ['stats-gear', t.hero.tabs.statsGear],
+            ['stats', t.hero.tabs.stats],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -353,53 +353,40 @@ export function HeroDetailPage() {
         )}
       </section>
 
-      {/* O2 Stats & Gear */}
-      <section id="stats-gear" className="section-anchor space-y-3 pt-3">
+      {/* O2 Base Stats */}
+      <section id="stats" className="section-anchor space-y-3 pt-3">
         <div>
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.statsTitle}</h2>
           <p className="mt-1 text-[13px] text-muted">{t.hero.statsSub}</p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-          <div className="panel p-4 sm:p-5">
-            <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3">
-              {STAT_KEYS.map((key) => {
-                const value = hero.baseStats[key];
-                const pending = value === null || value === undefined;
-                return (
-                  <div
-                    key={key}
-                    className="flex items-center justify-between gap-2 border-b border-borderwarm/50 py-2 text-[13px] last:border-b-0"
-                  >
-                    <span className="text-muted">{t.hero.stat[key]}</span>
-                    <span className={cx('font-bold tabular-nums', pending ? 'text-mutedsoft' : 'text-ink')}>
-                      {pending ? '—' : formatNumber(value, lang)}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-            {!hasStats && (
-              <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber/35 bg-amberwash/60 px-3 py-2 text-[12px] leading-relaxed text-[#6e4512]">
-                <IconInfo size={14} className="mt-0.5 shrink-0 text-amber" />
-                <div>
-                  <p className="font-bold">{t.hero.statsPending}</p>
-                  <p className="mt-0.5 text-[#7d5a2c]">{t.hero.statsPendingLong}</p>
+        <div className="panel p-4 sm:p-5">
+          <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3">
+            {STAT_KEYS.map((key) => {
+              const value = hero.baseStats[key];
+              const pending = value === null || value === undefined;
+              return (
+                <div
+                  key={key}
+                  className="flex items-center justify-between gap-2 border-b border-borderwarm/50 py-2 text-[13px] last:border-b-0"
+                >
+                  <span className="text-muted">{t.hero.stat[key]}</span>
+                  <span className={cx('font-bold tabular-nums', pending ? 'text-mutedsoft' : 'text-ink')}>
+                    {pending ? '—' : formatNumber(value, lang)}
+                  </span>
                 </div>
+              );
+            })}
+          </div>
+          {!hasStats && (
+            <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber/35 bg-amberwash/60 px-3 py-2 text-[12px] leading-relaxed text-[#6e4512]">
+              <IconInfo size={14} className="mt-0.5 shrink-0 text-amber" />
+              <div>
+                <p className="font-bold">{t.hero.statsPending}</p>
+                <p className="mt-0.5 text-[#7d5a2c]">{t.hero.statsPendingLong}</p>
               </div>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            <div className="panel p-4">
-              <h3 className="text-[15px] font-extrabold text-ink">{t.hero.gearTitle}</h3>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t.hero.gearSub}</p>
-              <Link to="/gear" className="btn btn-outline-teal mt-3 w-full justify-between">
-                {t.hero.gearLink}
-                <IconArrowRight size={15} />
-              </Link>
             </div>
-          </div>
+          )}
         </div>
       </section>
 
