@@ -182,7 +182,7 @@ export function HomePage() {
     { to: '/heroes', icon: <IconSwords size={17} />, title: t.home.browseHeroesTitle, desc: t.home.browseHeroesDesc },
     { to: '/gear', icon: <IconShield size={17} />, title: t.home.browseGearTitle, desc: t.home.browseGearDesc },
     { to: '/releases', icon: <IconCalendar size={17} />, title: t.home.browseReleasesTitle, desc: t.home.browseReleasesDesc },
-    { to: '/schedule', icon: <IconClock size={17} />, title: t.home.browseScheduleTitle, desc: t.home.browseScheduleDesc },
+    { to: '/forecast', icon: <IconClock size={17} />, title: t.home.browseForecastTitle, desc: t.home.browseForecastDesc },
     { to: '/tier-list/heroes', icon: <IconPodium size={17} />, title: t.home.browseTierTitle, desc: t.home.browseTierDesc },
     {
       to: '/codes',

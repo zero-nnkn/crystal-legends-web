@@ -16,7 +16,15 @@
  *  - schedule.json publishes Global-only order/window/Soul Chest III fields
  *    (Bugsy released before Beast King; both already in Soul Chest III with
  *    Beast King confirmed Dec 14 2026, later entries on a 1-hero-per-release
- *    / 3-week cadence); SchedulePage never reads raw CN schedule dates
+ *    / 3-week cadence); ForecastPage never reads raw CN schedule dates
+ *  - forecast.json publishes the owner-approved 3-tab Release Forecast:
+ *    the 17 CN limited heroes after 2025-11-04 (Weaver -> Black Dragon) with
+ *    predicted Global release dates (+3 weeks after Morphling 2027-01-05)
+ *    and predicted Soul Chest III dates (+6 months); Doomsday Envoy & Zeus
+ *    featured on 2027-01-04 plus the 45 remaining CN-awakened heroes not yet
+ *    on Global (Little excluded, no invented wave dates); the 6 unreleased
+ *    post-Dagon Unique Gear items + Faerie Fire, Yasha, Kaya (Common Gear)
+ *    with local artwork under public/images/forecast/
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
@@ -217,6 +225,70 @@ const BUGSY_CHEST3_DATE = '2026-11-23';
 const BUGSY_ORDER = 28;
 const BEAST_KING_ORDER = 29;
 const CHEST3_CADENCE_DAYS = 21;
+const MORPHLING_GLOBAL_DATE = '2027-01-05';
+const FORECAST_GLOBAL_CADENCE_DAYS = 21;
+const FORECAST_SOUL_CHEST3_MONTHS = 6;
+const EXPECTED_FORECAST_HERO_SLUGS = [
+  'weaver',
+  'abyss-lord',
+  'swordmaster-kenshin-syu',
+  'chen',
+  'earth-spirit',
+  'puppet-butcher-sbut',
+  'jim',
+  'gyrocopter',
+  'naix',
+  'phantom-assassin-reverse-blade-spa',
+  'roshan',
+  'visage',
+  'legion-commander',
+  'batrider',
+  'flame-lizard',
+  'lina-nirvana',
+  'black-dragon',
+];
+const EXPECTED_FORECAST_HERO_NAMES = [
+  'Weaver',
+  'Abyss Lord',
+  'Swordmaster Kenshin',
+  'Chen',
+  'Earth Spirit',
+  'Puppet Butcher',
+  'Jim',
+  'Gyrocopter',
+  'Naix',
+  'Phantom Assassin Reverse Blade',
+  'Roshan',
+  'Visage',
+  'Legion Commander',
+  'Batrider',
+  'Flame Lizard',
+  'Lina Nirvana',
+  'Black Dragon',
+];
+const EXPECTED_FORECAST_FEATURED_AWAKENINGS = ['doomsday-envoy', 'zeus'];
+const EXPECTED_FORECAST_AWAKENING_DATE = '2027-01-04';
+const EXPECTED_FORECAST_PENDING_AWAKENINGS = 45;
+const EXPECTED_FORECAST_UNIQUE_GEAR = [
+  'ghost-scepter',
+  'desolator',
+  'scythe-of-vyse',
+  'orchid-malevolence',
+  'butterfly',
+  'crimson-guard',
+];
+const EXPECTED_FORECAST_COMMON_GEAR = ['faerie-fire', 'yasha', 'kaya'];
+const EXPECTED_FORECAST_GEAR_NAMES = {
+  'ghost-scepter': 'Ghost Scepter',
+  desolator: 'Desolator',
+  'scythe-of-vyse': 'Scythe of Vyse',
+  'orchid-malevolence': 'Orchid Malevolence',
+  butterfly: 'Butterfly',
+  'crimson-guard': 'Crimson Guard',
+  'faerie-fire': 'Faerie Fire',
+  yasha: 'Yasha',
+  kaya: 'Kaya',
+};
 const F2P_GUIDE_SLUG = 'f2p-lv1-80-roadmap';
 const EXPECTED_GUIDE_BLOCKS = {
   'summon-rules': '44119b6f-d193-81c8-97f9-cbd03b19184d',
@@ -282,6 +354,18 @@ function addDays(iso, days) {
   return `${y}-${m}-${d}`;
 }
 
+function addMonths(iso, months) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  if (!match) return '';
+  const year = Number(match[1]);
+  const monthIndex = Number(match[2]) - 1 + months;
+  const day = Number(match[3]);
+  const targetYear = year + Math.floor(monthIndex / 12);
+  const targetMonth = ((monthIndex % 12) + 12) % 12;
+  const lastDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+  return new Date(Date.UTC(targetYear, targetMonth, Math.min(day, lastDay))).toISOString().slice(0, 10);
+}
+
 async function jpegDimensions(relPath) {
   const full = path.join(ROOT, 'public', relPath);
   try {
@@ -316,6 +400,7 @@ async function jpegDimensions(relPath) {
 
 const heroesFile = await readJson('heroes.json');
 const scheduleFile = await readJson('schedule.json');
+const forecastFile = await readJson('forecast.json');
 const equipmentFile = await readJson('equipment.json');
 const bossesFile = await readJson('bosses.json');
 const releasesFile = await readJson('releases.json');
@@ -541,17 +626,53 @@ check(
   schedule.find((entry) => entry.slug === 'dome')?.globalStart === '2026-12-15',
   'Dome Global banner must start Dec 15, 2026',
 );
-const schedulePageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'SchedulePage.tsx'), 'utf8');
+const forecastPageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'ForecastPage.tsx'), 'utf8');
 check(
-  !/\b(?:limitedStart|limitedEnd|soulChest3Status|soulChest3PredictedDate)\b/.test(schedulePageSource),
-  'SchedulePage must never reference raw CN schedule dates',
+  !/\b(?:limitedStart|limitedEnd|soulChest3Status|soulChest3PredictedDate)\b/.test(forecastPageSource),
+  'ForecastPage must never reference raw CN schedule dates',
 );
 check(
-  /globalChest3Status/.test(schedulePageSource) && /globalChest3Date/.test(schedulePageSource),
-  'SchedulePage must render Global Soul Chest III fields',
+  /globalChest3Status/.test(forecastPageSource) && /globalChest3Date/.test(forecastPageSource),
+  'ForecastPage must render Global Soul Chest III fields',
+);
+check(
+  /forecastUpcomingHeroes/.test(forecastPageSource) &&
+    /forecastFeaturedAwakenings/.test(forecastPageSource) &&
+    /forecastPendingAwakenings/.test(forecastPageSource) &&
+    /forecastGear/.test(forecastPageSource),
+  'ForecastPage must render the forecast heroes, awakenings and gear datasets',
 );
 const layoutSource = await fs.readFile(path.join(ROOT, 'src', 'components', 'Layout.tsx'), 'utf8');
 const homePageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'HomePage.tsx'), 'utf8');
+const appSource = await fs.readFile(path.join(ROOT, 'src', 'App.tsx'), 'utf8');
+const postbuildSource = await fs.readFile(path.join(ROOT, 'scripts', 'postbuild.mjs'), 'utf8');
+const i18nSourceEarly = await fs.readFile(path.join(ROOT, 'src', 'lib', 'i18n.tsx'), 'utf8');
+check(
+  /to:\s*['"]\/forecast['"]/.test(layoutSource) && /key:\s*['"]forecast['"]/.test(layoutSource),
+  'Sidebar TIMELINE must point its second item to /forecast',
+);
+check(
+  /path="forecast"/.test(appSource) &&
+    /path="schedule"/.test(appSource) &&
+    /Navigate to="\/forecast"/.test(appSource),
+  'App routes must render ForecastPage at /forecast and redirect /schedule to /forecast',
+);
+check(
+  /to:\s*['"]\/forecast['"]/.test(homePageSource) && !/to:\s*['"]\/schedule['"]/.test(homePageSource),
+  'Home shortcut must point to /forecast',
+);
+check(
+  /['"]forecast['"]/.test(postbuildSource) && /['"]schedule['"]/.test(postbuildSource),
+  'postbuild must generate static shells for both /forecast and /schedule',
+);
+check(
+  !/Lịch tướng & Rương Hồn 3/.test(i18nSourceEarly) &&
+    !/Lịch tướng & Rương Hồn 3/.test(homePageSource) &&
+    !/Lịch tướng & Rương Hồn 3/.test(layoutSource) &&
+    /forecast:\s*'Dự đoán'/.test(i18nSourceEarly) &&
+    /forecast:\s*'Forecast'/.test(i18nSourceEarly),
+  'Sidebar and Home forecast labels must be Dự đoán (VI) / Forecast (EN), replacing the old schedule label',
+);
 check(
   !/['"]\/guides['"]/.test(layoutSource) && !/['"]\/guides['"]/.test(homePageSource),
   'Guides must stay hidden from the sidebar, footer and Home shortcuts',
@@ -569,6 +690,254 @@ check(
   `Bone Archer must start at ${BONE_ARCHER_STARS} stars (found ${boneArcher?.initialStars})`,
 );
 check(heroSlugs.has('zeus') && heroSlugs.has('doomsday-envoy'), 'Zeus and Doomsday Envoy must stay in the released roster');
+
+// ---- Release Forecast (Dự đoán) -------------------------------------------
+const forecastHeroes = forecastFile.upcomingHeroes || [];
+const forecastFeatured = forecastFile.awakenings?.featured || [];
+const forecastPending = forecastFile.awakenings?.pending || [];
+const forecastGearItems = forecastFile.upcomingGear || [];
+check(
+  forecastHeroes.length === EXPECTED_FORECAST_HERO_SLUGS.length,
+  `forecast.json must list ${EXPECTED_FORECAST_HERO_SLUGS.length} upcoming post-Morphling heroes, found ${forecastHeroes.length}`,
+);
+check(
+  JSON.stringify(forecastHeroes.map((hero) => hero.slug)) ===
+    JSON.stringify(EXPECTED_FORECAST_HERO_SLUGS),
+  `forecast.json upcoming hero order/slugs mismatch: ${forecastHeroes.map((hero) => hero.slug).join(', ')}`,
+);
+check(
+  JSON.stringify(forecastHeroes.map((hero) => hero.name)) ===
+    JSON.stringify(EXPECTED_FORECAST_HERO_NAMES),
+  `forecast.json upcoming hero English names mismatch: ${forecastHeroes.map((hero) => hero.name).join(', ')}`,
+);
+check(
+  forecastFile.meta?.morphlingGlobalDate === MORPHLING_GLOBAL_DATE &&
+    forecastFile.meta?.globalCadenceDays === FORECAST_GLOBAL_CADENCE_DAYS &&
+    forecastFile.meta?.heroCutoffDate === HERO_CUTOFF_DATE &&
+    forecastFile.meta?.soulChest3Months === FORECAST_SOUL_CHEST3_MONTHS,
+  'forecast.json meta must document the Morphling 2027-01-05 anchor, 3-week cadence, 2025-11-04 cutoff and +6 months Soul Chest III rule',
+);
+check(
+  forecastFile.meta?.counts?.upcomingHeroes === forecastHeroes.length &&
+    forecastFile.meta?.counts?.featuredAwakenings === EXPECTED_FORECAST_FEATURED_AWAKENINGS.length &&
+    forecastFile.meta?.counts?.pendingAwakenings === EXPECTED_FORECAST_PENDING_AWAKENINGS &&
+    forecastFile.meta?.counts?.gearUnique === EXPECTED_FORECAST_UNIQUE_GEAR.length &&
+    forecastFile.meta?.counts?.gearCommon === EXPECTED_FORECAST_COMMON_GEAR.length &&
+    forecastFile.meta?.counts?.gearTotal ===
+      EXPECTED_FORECAST_UNIQUE_GEAR.length + EXPECTED_FORECAST_COMMON_GEAR.length,
+  'forecast.json meta.counts is stale',
+);
+check(
+  !/"(?:limitedStart|limitedEnd|soulChest3Status|soulChest3PredictedDate)"/.test(
+    JSON.stringify(forecastFile),
+  ),
+  'forecast.json must not carry raw CN schedule date fields',
+);
+const VALID_FORECAST_ATTRIBUTES = ['strength', 'agility', 'intelligence'];
+for (const [index, hero] of forecastHeroes.entries()) {
+  const expectedGlobalDate = addDays(
+    MORPHLING_GLOBAL_DATE,
+    FORECAST_GLOBAL_CADENCE_DAYS * (index + 1),
+  );
+  const expectedChestDate = addMonths(expectedGlobalDate, FORECAST_SOUL_CHEST3_MONTHS);
+  check(hero.cnOrder === index + 1, `forecast hero ${hero.slug}: cnOrder must be ${index + 1}`);
+  check(hero.globalOrder === 40 + index, `forecast hero ${hero.slug}: globalOrder must be ${40 + index}`);
+  check(
+    VALID_FORECAST_ATTRIBUTES.includes(hero.attribute),
+    `forecast hero ${hero.slug}: invalid attribute ${hero.attribute}`,
+  );
+  check(
+    hero.globalReleaseDate === expectedGlobalDate,
+    `forecast hero ${hero.slug}: predicted Global release must be ${expectedGlobalDate}, found ${hero.globalReleaseDate}`,
+  );
+  check(
+    hero.soulChest3Date === expectedChestDate,
+    `forecast hero ${hero.slug}: predicted Soul Chest III must be ${expectedChestDate}, found ${hero.soulChest3Date}`,
+  );
+  check(
+    hero.globalReleaseDate > '2026-12-29' && hero.soulChest3Date > hero.globalReleaseDate,
+    `forecast hero ${hero.slug}: forecast dates must be in the future`,
+  );
+  check(
+    hero.globalReleaseConfirmed === false && hero.soulChest3Confirmed === false,
+    `forecast hero ${hero.slug}: estimates must not be marked confirmed`,
+  );
+  check(hero.status === 'upcoming', `forecast hero ${hero.slug}: status must be upcoming`);
+  check(
+    hero.image === `images/forecast/${hero.slug}.jpg` && (await fileOk(hero.image)),
+    `forecast hero ${hero.slug}: missing forecast portrait ${hero.image}`,
+  );
+  check(
+    !heroSlugs.has(hero.slug),
+    `forecast hero ${hero.slug} must stay out of the released Global heroes.json roster`,
+  );
+}
+
+check(
+  JSON.stringify(forecastFeatured.map((item) => item.slug)) ===
+    JSON.stringify(EXPECTED_FORECAST_FEATURED_AWAKENINGS),
+  `forecast featured awakenings must be ${EXPECTED_FORECAST_FEATURED_AWAKENINGS.join(', ')}`,
+);
+const EXPECTED_FORECAST_FEATURED_NAMES = {
+  'doomsday-envoy': {
+    name: 'Doomsday Envoy',
+    vi: 'Phán Quyết Hỏa Viêm',
+    en: 'Blazing Judgment',
+  },
+  zeus: {
+    name: 'Zeus',
+    vi: 'Quyền Năng Thần Sấm',
+    en: 'Power of Thunder',
+  },
+};
+for (const item of forecastFeatured) {
+  const expected = EXPECTED_FORECAST_FEATURED_NAMES[item.slug];
+  check(Boolean(expected), `unexpected featured awakening: ${item.slug}`);
+  if (!expected) continue;
+  check(item.name === expected.name, `featured awakening ${item.slug}: name mismatch ${item.name}`);
+  check(
+    item.awakeningName?.vi === expected.vi && item.awakeningName?.en === expected.en,
+    `featured awakening ${item.slug}: VI/EN awakening name mismatch`,
+  );
+  check(
+    item.releaseDate === EXPECTED_FORECAST_AWAKENING_DATE,
+    `featured awakening ${item.slug}: releaseDate must be ${EXPECTED_FORECAST_AWAKENING_DATE}`,
+  );
+  check(item.globalHero === true, `featured awakening ${item.slug}: must link to a Global hero`);
+  check(heroSlugs.has(item.slug), `featured awakening ${item.slug}: missing from Global heroes.json`);
+  check(
+    Boolean(item.image) && (await fileOk(item.image)),
+    `featured awakening ${item.slug}: missing portrait ${item.image}`,
+  );
+}
+check(
+  forecastPending.length === EXPECTED_FORECAST_PENDING_AWAKENINGS,
+  `forecast.json must list ${EXPECTED_FORECAST_PENDING_AWAKENINGS} remaining CN-awakened heroes, found ${forecastPending.length}`,
+);
+check(
+  Array.isArray(forecastFile.awakenings?.excludedGlobal) &&
+    forecastFile.awakenings.excludedGlobal.includes('little') &&
+    !forecastPending.some((item) => item.slug === 'little') &&
+    !forecastFeatured.some((item) => item.slug === 'little'),
+  'Little (already awakened on Global) must be excluded from forecast awakenings',
+);
+const seenPendingAwakenings = new Set();
+for (const item of forecastPending) {
+  check(!seenPendingAwakenings.has(item.slug), `duplicate forecast awakening: ${item.slug}`);
+  seenPendingAwakenings.add(item.slug);
+  check(
+    !EXPECTED_FORECAST_FEATURED_AWAKENINGS.includes(item.slug),
+    `forecast awakening duplicate of featured hero: ${item.slug}`,
+  );
+  check(
+    heroSlugs.has(item.slug) && item.globalHero === true,
+    `forecast awakening ${item.slug}: must link to an existing Global hero page`,
+  );
+  validateLocalized(item.awakeningName, `forecast.awakenings/${item.slug}.awakeningName`);
+  check(
+    item.status === 'cn-awakened',
+    `forecast awakening ${item.slug}: status must be cn-awakened`,
+  );
+  check(
+    Boolean(item.image) && (await fileOk(item.image)),
+    `forecast awakening ${item.slug}: missing portrait ${item.image}`,
+  );
+}
+check(
+  forecastPending.find((item) => item.slug === 'slaughterflower')?.awakeningName?.en ===
+    'Soul Splitter Axe',
+  'forecast awakening for Slaughterflower must use the Notion English name Soul Splitter Axe',
+);
+check(
+  forecastPending.find((item) => item.slug === 'sorcerer')?.awakeningName?.en ===
+    'Staff of Malevolence',
+  'forecast awakening for Sorcerer must use the Notion English name Staff of Malevolence',
+);
+check(
+  forecastPending.every((item) =>
+    Boolean(item.awakeningName?.vi?.trim() && item.awakeningName?.en?.trim()),
+  ),
+  'every forecast awakening must include VI and EN item names',
+);
+
+check(
+  JSON.stringify(
+    forecastGearItems.filter((item) => item.category === 'unique').map((item) => item.slug),
+  ) === JSON.stringify(EXPECTED_FORECAST_UNIQUE_GEAR),
+  `forecast Unique Gear must be the 6 post-Dagon items: ${EXPECTED_FORECAST_UNIQUE_GEAR.join(', ')}`,
+);
+check(
+  JSON.stringify(
+    forecastGearItems.filter((item) => item.category === 'common').map((item) => item.slug),
+  ) === JSON.stringify(EXPECTED_FORECAST_COMMON_GEAR),
+  `forecast Common Gear must be ${EXPECTED_FORECAST_COMMON_GEAR.join(', ')}`,
+);
+check(
+  forecastGearItems.length ===
+    EXPECTED_FORECAST_UNIQUE_GEAR.length + EXPECTED_FORECAST_COMMON_GEAR.length,
+  `forecast.json must list ${EXPECTED_FORECAST_UNIQUE_GEAR.length + EXPECTED_FORECAST_COMMON_GEAR.length} upcoming gear items, found ${forecastGearItems.length}`,
+);
+const seenForecastGear = new Set();
+for (const item of forecastGearItems) {
+  check(!seenForecastGear.has(item.slug), `duplicate forecast gear: ${item.slug}`);
+  seenForecastGear.add(item.slug);
+  const expectedName = EXPECTED_FORECAST_GEAR_NAMES[item.slug];
+  check(Boolean(expectedName), `unexpected forecast gear: ${item.slug}`);
+  check(
+    item.name === expectedName && item.nameEn === expectedName,
+    `forecast gear name must be English proper name: ${item.slug}`,
+  );
+  check(
+    (item.category === 'unique' && item.tier === 1) ||
+      (item.category === 'common' && item.tier === 2),
+    `forecast gear category/tier mismatch: ${item.slug}`,
+  );
+  check(
+    item.category === 'unique'
+      ? EXPECTED_FORECAST_UNIQUE_GEAR.includes(item.slug)
+      : EXPECTED_FORECAST_COMMON_GEAR.includes(item.slug),
+    `forecast gear category mismatch: ${item.slug}`,
+  );
+  validateLocalized(item.summary, `forecast.upcomingGear/${item.slug}.summary`);
+  check(
+    item.image === `images/forecast/${item.slug}.jpg` && (await fileOk(item.image)),
+    `forecast gear ${item.slug}: missing local icon ${item.image}`,
+  );
+  check(
+    !equipment.some((equipmentItem) => equipmentItem.slug === item.slug),
+    `forecast gear ${item.slug} must stay out of the released equipment.json`,
+  );
+  check(
+    !equipment.some((equipmentItem) => equipmentItem.slug === item.slug && equipmentItem.image === `images/equipment/${item.slug}.jpg`),
+    `forecast gear ${item.slug} must not reuse a released equipment image`,
+  );
+}
+check(
+  forecastFile.nextCycle?.hero?.slug === 'weaver' &&
+    forecastFile.nextCycle?.hero?.date === '2027-01-26' &&
+    forecastFile.nextCycle?.hero?.soulChest3Date === addMonths('2027-01-26', 6),
+  'forecast nextCycle hero must be Weaver estimated 2027-01-26',
+);
+check(
+  forecastFile.nextCycle?.soulChest3?.slug === 'sanguine' &&
+    forecastFile.nextCycle?.soulChest3?.date === '2027-01-04',
+  'forecast nextCycle Soul Chest III must be Sanguine estimated 2027-01-04',
+);
+check(
+  forecastFile.nextCycle?.awakenings?.date === EXPECTED_FORECAST_AWAKENING_DATE &&
+    JSON.stringify(forecastFile.nextCycle?.awakenings?.names) ===
+      JSON.stringify(['Doomsday Envoy', 'Zeus']),
+  'forecast nextCycle awakenings must be Doomsday Envoy & Zeus on 2027-01-04',
+);
+check(
+  forecastFile.nextCycle?.gear?.uniqueSlugs?.length === EXPECTED_FORECAST_UNIQUE_GEAR.length &&
+    forecastFile.nextCycle?.gear?.commonSlugs?.length === EXPECTED_FORECAST_COMMON_GEAR.length,
+  'forecast nextCycle gear must list the 6 Unique + 3 Common upcoming items',
+);
+check(
+  !CJK_RE.test(JSON.stringify(forecastFile)),
+  'CJK characters found in forecast.json',
+);
 
 // ---- Published upcoming hero + no awakening previews ----------------------
 const releasedHeroes = heroes.filter((hero) => hero.upcoming !== true);
@@ -1455,6 +1824,20 @@ check(
   'README.md must reflect 4 active giftcodes without status badges',
 );
 check(readmeText.includes('**4 codes**'), 'README.md must document 4 active giftcodes');
+check(
+  readmeText.includes('/forecast') &&
+    readmeText.includes('Dự đoán') &&
+    readmeText.includes('forecast.json') &&
+    readmeText.includes('17 heroes') &&
+    readmeText.includes('45 CN-awakened') &&
+    readmeText.includes('9 items'),
+  'README.md must document the Forecast page, /forecast route and forecast.json datasets',
+);
+check(
+  !readmeText.includes('(`/schedule`), Heroes/Gear') &&
+    !readmeText.includes('Hero & Soul Chest III Schedule'),
+  'README.md must describe the upgraded Forecast page instead of the old /schedule page',
+);
 
 const guidesCorpus = foldText(JSON.stringify([guidesFile, codesFile]));
 for (const term of [...FORBIDDEN_GLOBAL_TERMS, ...FORBIDDEN_GLOBAL_TERMS_EN]) {
@@ -1480,7 +1863,7 @@ for (const boss of bosses) {
 
 // ---- Zero CJK in data + filenames ----------------------------------------
 check(
-  !CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, equipmentFile, bossesFile, releasesFile, guidesFile, codesFile])),
+  !CJK_RE.test(JSON.stringify([heroesFile, scheduleFile, forecastFile, equipmentFile, bossesFile, releasesFile, guidesFile, codesFile])),
   'CJK characters found in src/data/*.json',
 );
 async function walk(dir) {
@@ -1507,6 +1890,8 @@ console.log(
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
+    `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Black Dragon, 3-week Global cadence + 6-month Soul Chest III), ` +
+    `${forecastFeatured.length} featured + ${forecastPending.length} pending CN Awakenings (Little excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
     `${awakeningHeroes.length} verified Awakenings (Doomsday Envoy & Zeus upcoming, Little live); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
 );

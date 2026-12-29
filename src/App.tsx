@@ -7,7 +7,7 @@ import { HeroDetailPage } from './pages/HeroDetailPage';
 import { GearPage } from './pages/GearPage';
 import { ReleasesPage } from './pages/ReleasesPage';
 import { ReleaseDetailPage } from './pages/ReleaseDetailPage';
-import { SchedulePage } from './pages/SchedulePage';
+import { ForecastPage } from './pages/ForecastPage';
 import { TierListPage } from './pages/TierListPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
@@ -27,7 +27,8 @@ export default function App() {
             <Route path="equipment" element={<Navigate to="/gear" replace />} />
             <Route path="releases" element={<ReleasesPage />} />
             <Route path="releases/:slug" element={<ReleaseDetailPage />} />
-            <Route path="schedule" element={<SchedulePage />} />
+            <Route path="forecast" element={<ForecastPage />} />
+            <Route path="schedule" element={<Navigate to="/forecast" replace />} />
             <Route path="tier-list" element={<Navigate to="/tier-list/heroes" replace />} />
             <Route path="tier-list/heroes" element={<TierListPage mode="heroes" />} />
             <Route path="tier-list/gear" element={<TierListPage mode="gear" />} />

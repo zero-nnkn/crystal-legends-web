@@ -70,7 +70,8 @@ const heroSlugs = (heroesJson.heroes ?? [])
   .filter(Boolean);
 
 // Guides hub: pre-render shells for /guides, /guides/<slug> and /codes too.
-// The schedule page (/schedule) also gets a static shell alongside /releases.
+// The forecast page (/forecast) and its /schedule redirect alias both get a
+// static shell alongside /releases so deep links return HTTP 200.
 const guidesJson = JSON.parse(
   await fs.readFile(path.resolve(__dirname, '..', 'src', 'data', 'guides.json'), 'utf8'),
 );
@@ -87,6 +88,7 @@ const STATIC_ROUTES = [
   'tier-list',
   'tier-list/heroes',
   'tier-list/gear',
+  'forecast',
   'schedule',
   'guides',
   ...guideSlugs.map((slug) => `guides/${slug}`),

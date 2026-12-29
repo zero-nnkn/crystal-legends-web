@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "sync": "node scripts/sync-notion.mjs",
+    "sync:forecast": "node scripts/sync-forecast.mjs",
     "sync:all": "npm run sync && npm run fetch:images",
     "fetch:initial": "node scripts/fetch-initial-data.mjs",
     "fetch:images": "node scripts/fetch-images.mjs",

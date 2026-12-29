@@ -1,6 +1,7 @@
 import bossesRaw from '../data/bosses.json';
 import codesRaw from '../data/codes.json';
 import equipmentRaw from '../data/equipment.json';
+import forecastRaw from '../data/forecast.json';
 import guidesRaw from '../data/guides.json';
 import heroesRaw from '../data/heroes.json';
 import releasesRaw from '../data/releases.json';
@@ -15,6 +16,10 @@ import type {
   EquipmentFile,
   EquipmentItem,
   EquipmentSection,
+  ForecastAwakening,
+  ForecastFile,
+  ForecastGearItem,
+  ForecastUpcomingHero,
   Giftcode,
   Guide,
   GuideCategory,
@@ -34,6 +39,7 @@ import type { Lang } from './i18n';
 
 export const heroesFile = heroesRaw as unknown as HeroesFile;
 export const equipmentFile = equipmentRaw as unknown as EquipmentFile;
+export const forecastFile = forecastRaw as unknown as ForecastFile;
 export const scheduleFile = scheduleRaw as unknown as ScheduleFile;
 export const bossesFile = bossesRaw as unknown as BossesFile;
 export const releasesFile = releasesRaw as unknown as ReleasesFile;
@@ -45,6 +51,10 @@ export const equipmentItems: EquipmentItem[] = equipmentFile.items;
 export const scheduleEntries: ScheduleEntry[] = scheduleFile.entries;
 export const bosses: Boss[] = bossesFile.bosses;
 export const releases: ReleaseEntry[] = releasesFile.releases;
+export const forecastUpcomingHeroes: ForecastUpcomingHero[] = forecastFile.upcomingHeroes;
+export const forecastFeaturedAwakenings: ForecastAwakening[] = forecastFile.awakenings.featured;
+export const forecastPendingAwakenings: ForecastAwakening[] = forecastFile.awakenings.pending;
+export const forecastGear: ForecastGearItem[] = forecastFile.upcomingGear;
 export const guides: Guide[] = guidesFile.guides;
 export const guideCategories: GuideCategory[] = guidesFile.meta.categories;
 export const giftcodes: Giftcode[] = codesFile.codes;

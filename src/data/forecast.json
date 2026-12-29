@@ -1,0 +1,992 @@
+{
+  "meta": {
+    "game": "Crystal Legends Global",
+    "source": "https://tungtt96.notion.site/",
+    "spaceId": "13bfc716-df88-4f15-8d26-6ef2c417b314",
+    "syncedAt": "2026-12-29T23:45:45.501Z",
+    "asOf": "2026-12-29",
+    "heroCutoffDate": "2025-11-04",
+    "morphlingGlobalDate": "2027-01-05",
+    "globalCadenceDays": 21,
+    "soulChest3Months": 6,
+    "counts": {
+      "upcomingHeroes": 17,
+      "featuredAwakenings": 2,
+      "pendingAwakenings": 45,
+      "gearUnique": 6,
+      "gearCommon": 3,
+      "gearTotal": 9
+    }
+  },
+  "nextCycle": {
+    "hero": {
+      "slug": "weaver",
+      "name": "Weaver",
+      "attribute": "agility",
+      "image": "images/forecast/weaver.jpg",
+      "date": "2027-01-26",
+      "soulChest3Date": "2027-07-26"
+    },
+    "soulChest3": {
+      "slug": "sanguine",
+      "name": "Sanguine",
+      "image": "images/heroes/sanguine.jpg",
+      "date": "2027-01-04",
+      "confirmed": false
+    },
+    "awakenings": {
+      "date": "2027-01-04",
+      "slugs": [
+        "doomsday-envoy",
+        "zeus"
+      ],
+      "names": [
+        "Doomsday Envoy",
+        "Zeus"
+      ]
+    },
+    "gear": {
+      "slugs": [
+        "ghost-scepter",
+        "desolator",
+        "scythe-of-vyse",
+        "orchid-malevolence",
+        "butterfly",
+        "crimson-guard",
+        "faerie-fire",
+        "yasha",
+        "kaya"
+      ],
+      "uniqueSlugs": [
+        "ghost-scepter",
+        "desolator",
+        "scythe-of-vyse",
+        "orchid-malevolence",
+        "butterfly",
+        "crimson-guard"
+      ],
+      "commonSlugs": [
+        "faerie-fire",
+        "yasha",
+        "kaya"
+      ]
+    }
+  },
+  "upcomingHeroes": [
+    {
+      "slug": "weaver",
+      "name": "Weaver",
+      "attribute": "agility",
+      "image": "images/forecast/weaver.jpg",
+      "cnOrder": 1,
+      "globalOrder": 40,
+      "globalReleaseDate": "2027-01-26",
+      "soulChest3Date": "2027-07-26",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "abyss-lord",
+      "name": "Abyss Lord",
+      "attribute": "strength",
+      "image": "images/forecast/abyss-lord.jpg",
+      "cnOrder": 2,
+      "globalOrder": 41,
+      "globalReleaseDate": "2027-02-16",
+      "soulChest3Date": "2027-08-16",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "swordmaster-kenshin-syu",
+      "name": "Swordmaster Kenshin",
+      "attribute": "agility",
+      "image": "images/forecast/swordmaster-kenshin-syu.jpg",
+      "cnOrder": 3,
+      "globalOrder": 42,
+      "globalReleaseDate": "2027-03-09",
+      "soulChest3Date": "2027-09-09",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "chen",
+      "name": "Chen",
+      "attribute": "intelligence",
+      "image": "images/forecast/chen.jpg",
+      "cnOrder": 4,
+      "globalOrder": 43,
+      "globalReleaseDate": "2027-03-30",
+      "soulChest3Date": "2027-09-30",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "earth-spirit",
+      "name": "Earth Spirit",
+      "attribute": "strength",
+      "image": "images/forecast/earth-spirit.jpg",
+      "cnOrder": 5,
+      "globalOrder": 44,
+      "globalReleaseDate": "2027-04-20",
+      "soulChest3Date": "2027-10-20",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "puppet-butcher-sbut",
+      "name": "Puppet Butcher",
+      "attribute": "strength",
+      "image": "images/forecast/puppet-butcher-sbut.jpg",
+      "cnOrder": 6,
+      "globalOrder": 45,
+      "globalReleaseDate": "2027-05-11",
+      "soulChest3Date": "2027-11-11",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "jim",
+      "name": "Jim",
+      "attribute": "agility",
+      "image": "images/forecast/jim.jpg",
+      "cnOrder": 7,
+      "globalOrder": 46,
+      "globalReleaseDate": "2027-06-01",
+      "soulChest3Date": "2027-12-01",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "gyrocopter",
+      "name": "Gyrocopter",
+      "attribute": "agility",
+      "image": "images/forecast/gyrocopter.jpg",
+      "cnOrder": 8,
+      "globalOrder": 47,
+      "globalReleaseDate": "2027-06-22",
+      "soulChest3Date": "2027-12-22",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "naix",
+      "name": "Naix",
+      "attribute": "strength",
+      "image": "images/forecast/naix.jpg",
+      "cnOrder": 9,
+      "globalOrder": 48,
+      "globalReleaseDate": "2027-07-13",
+      "soulChest3Date": "2028-01-13",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "phantom-assassin-reverse-blade-spa",
+      "name": "Phantom Assassin Reverse Blade",
+      "attribute": "agility",
+      "image": "images/forecast/phantom-assassin-reverse-blade-spa.jpg",
+      "cnOrder": 10,
+      "globalOrder": 49,
+      "globalReleaseDate": "2027-08-03",
+      "soulChest3Date": "2028-02-03",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "roshan",
+      "name": "Roshan",
+      "attribute": "strength",
+      "image": "images/forecast/roshan.jpg",
+      "cnOrder": 11,
+      "globalOrder": 50,
+      "globalReleaseDate": "2027-08-24",
+      "soulChest3Date": "2028-02-24",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "visage",
+      "name": "Visage",
+      "attribute": "intelligence",
+      "image": "images/forecast/visage.jpg",
+      "cnOrder": 12,
+      "globalOrder": 51,
+      "globalReleaseDate": "2027-09-14",
+      "soulChest3Date": "2028-03-14",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "legion-commander",
+      "name": "Legion Commander",
+      "attribute": "strength",
+      "image": "images/forecast/legion-commander.jpg",
+      "cnOrder": 13,
+      "globalOrder": 52,
+      "globalReleaseDate": "2027-10-05",
+      "soulChest3Date": "2028-04-05",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "batrider",
+      "name": "Batrider",
+      "attribute": "intelligence",
+      "image": "images/forecast/batrider.jpg",
+      "cnOrder": 14,
+      "globalOrder": 53,
+      "globalReleaseDate": "2027-10-26",
+      "soulChest3Date": "2028-04-26",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "flame-lizard",
+      "name": "Flame Lizard",
+      "attribute": "intelligence",
+      "image": "images/forecast/flame-lizard.jpg",
+      "cnOrder": 15,
+      "globalOrder": 54,
+      "globalReleaseDate": "2027-11-16",
+      "soulChest3Date": "2028-05-16",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "lina-nirvana",
+      "name": "Lina Nirvana",
+      "attribute": "intelligence",
+      "image": "images/forecast/lina-nirvana.jpg",
+      "cnOrder": 16,
+      "globalOrder": 55,
+      "globalReleaseDate": "2027-12-07",
+      "soulChest3Date": "2028-06-07",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    },
+    {
+      "slug": "black-dragon",
+      "name": "Black Dragon",
+      "attribute": "agility",
+      "image": "images/forecast/black-dragon.jpg",
+      "cnOrder": 17,
+      "globalOrder": 56,
+      "globalReleaseDate": "2027-12-28",
+      "soulChest3Date": "2028-06-28",
+      "globalReleaseConfirmed": false,
+      "soulChest3Confirmed": false,
+      "status": "upcoming"
+    }
+  ],
+  "awakenings": {
+    "featured": [
+      {
+        "slug": "doomsday-envoy",
+        "name": "Doomsday Envoy",
+        "attribute": "strength",
+        "image": "images/heroes/doomsday-envoy.jpg",
+        "awakeningName": {
+          "vi": "Phán Quyết Hỏa Viêm",
+          "en": "Blazing Judgment"
+        },
+        "releaseDate": "2027-01-04",
+        "globalHero": true,
+        "featured": true
+      },
+      {
+        "slug": "zeus",
+        "name": "Zeus",
+        "attribute": "intelligence",
+        "image": "images/heroes/zeus.jpg",
+        "awakeningName": {
+          "vi": "Quyền Năng Thần Sấm",
+          "en": "Power of Thunder"
+        },
+        "releaseDate": "2027-01-04",
+        "globalHero": true,
+        "featured": true
+      }
+    ],
+    "pending": [
+      {
+        "slug": "slaughterflower",
+        "name": "Slaughterflower",
+        "attribute": "strength",
+        "image": "images/heroes/slaughterflower.jpg",
+        "awakeningName": {
+          "vi": "Rìu Xé Hồn",
+          "en": "Soul Splitter Axe"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "axe-monarch",
+        "name": "Axe Monarch",
+        "attribute": "strength",
+        "image": "images/heroes/axe-monarch.jpg",
+        "awakeningName": {
+          "vi": "Rìu Xẻ Núi",
+          "en": "Mountain Splitter Axe"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "bone-monarch",
+        "name": "Bone Monarch",
+        "attribute": "strength",
+        "image": "images/heroes/bone-monarch.jpg",
+        "awakeningName": {
+          "vi": "Bất Hủ Vương Nhẫn",
+          "en": "Immortal King’s Ring"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "divine-bull",
+        "name": "Divine Bull",
+        "attribute": "strength",
+        "image": "images/heroes/divine-bull.jpg",
+        "awakeningName": {
+          "vi": "Đại Địa Chi Chùy",
+          "en": "Earthshaker Hammer"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "lil-deer",
+        "name": "Lil' Deer",
+        "attribute": "agility",
+        "image": "images/heroes/lil-deer.jpg",
+        "awakeningName": {
+          "vi": "Trượng Chữa Lành Rừng Sâu",
+          "en": "Deep Forest Healing Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "selena",
+        "name": "Selena",
+        "attribute": "agility",
+        "image": "images/heroes/selena.jpg",
+        "awakeningName": {
+          "vi": "Vòng Trăng Bạc",
+          "en": "Silver Moon Ring"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "phantom-assassin",
+        "name": "Phantom Assassin",
+        "attribute": "agility",
+        "image": "images/heroes/phantom-assassin.jpg",
+        "awakeningName": {
+          "vi": "Liệt Ảnh Song Phong",
+          "en": "Fierce Shadow Twin Blades"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "soul-guard",
+        "name": "Soul Guard",
+        "attribute": "agility",
+        "image": "images/heroes/soul-guard.jpg",
+        "awakeningName": {
+          "vi": "Kính Ngục Ma Phong",
+          "en": "Soul Prison Mirror"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "swordmaster",
+        "name": "Swordmaster",
+        "attribute": "agility",
+        "image": "images/heroes/swordmaster.jpg",
+        "awakeningName": {
+          "vi": "Nanh Lửa",
+          "en": "Flame Fang"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "storm-mage",
+        "name": "Storm Mage",
+        "attribute": "intelligence",
+        "image": "images/heroes/storm-mage.jpg",
+        "awakeningName": {
+          "vi": "Thánh Trượng Trảm Thiên",
+          "en": "Heaven-Slaying Holy Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "sorcerer",
+        "name": "Sorcerer",
+        "attribute": "intelligence",
+        "image": "images/heroes/sorcerer.jpg",
+        "awakeningName": {
+          "vi": "Gậy Phép Tà Niệm",
+          "en": "Staff of Malevolence"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "queen-of-pain",
+        "name": "Queen of Pain",
+        "attribute": "intelligence",
+        "image": "images/heroes/queen-of-pain.jpg",
+        "awakeningName": {
+          "vi": "Đoản Đao Đau Đớn",
+          "en": "Dagger of Pain"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "dark-knight",
+        "name": "Dark Knight",
+        "attribute": "strength",
+        "image": "images/heroes/dark-knight.jpg",
+        "awakeningName": {
+          "vi": "Nỗi Đau Băng Giá",
+          "en": "Frozen Pain"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "storm-bear",
+        "name": "Storm Bear",
+        "attribute": "agility",
+        "image": "images/heroes/storm-bear.jpg",
+        "awakeningName": {
+          "vi": "Vuốt Ánh Kim",
+          "en": "Golden Gleam Claw"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "nemesis",
+        "name": "Nemesis",
+        "attribute": "strength",
+        "image": "images/heroes/nemesis.jpg",
+        "awakeningName": {
+          "vi": "Thương Chiến Thần",
+          "en": "War God Spear"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "shadow-fiend",
+        "name": "Shadow Fiend",
+        "attribute": "agility",
+        "image": "images/heroes/shadow-fiend.jpg",
+        "awakeningName": {
+          "vi": "Sừng Ảnh Ma",
+          "en": "Demon Shadow Horn"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "apespear",
+        "name": "Apespear",
+        "attribute": "agility",
+        "image": "images/heroes/apespear.jpg",
+        "awakeningName": {
+          "vi": "Thương Hầu Vương",
+          "en": "Monkey King Spear"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "undead-lord",
+        "name": "Undead Lord",
+        "attribute": "strength",
+        "image": "images/heroes/undead-lord.jpg",
+        "awakeningName": {
+          "vi": "Khóa Trấn Hồn",
+          "en": "Soul Suppressing Lock"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "dark-raven",
+        "name": "Dark Raven",
+        "attribute": "intelligence",
+        "image": "images/heroes/dark-raven.jpg",
+        "awakeningName": {
+          "vi": "Trượng Trói Hồn",
+          "en": "Soul Binding Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "enchantress",
+        "name": "Enchantress",
+        "attribute": "intelligence",
+        "image": "images/heroes/enchantress.jpg",
+        "awakeningName": {
+          "vi": "Tinh Xoáy",
+          "en": "Star Swirl"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "voodoo-doctor",
+        "name": "Voodoo Doctor",
+        "attribute": "intelligence",
+        "image": "images/heroes/voodoo-doctor.jpg",
+        "awakeningName": {
+          "vi": "Trượng Bí Dược",
+          "en": "Mystic Potion Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "medusa",
+        "name": "Medusa",
+        "attribute": "agility",
+        "image": "images/heroes/medusa.jpg",
+        "awakeningName": {
+          "vi": "Cung Rắn Hoàng Kim",
+          "en": "Golden Serpent Bow"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "phoenix",
+        "name": "Phoenix",
+        "attribute": "strength",
+        "image": "images/heroes/phoenix.jpg",
+        "awakeningName": {
+          "vi": "Kim Quan Bất Diệt",
+          "en": "Immortal Golden Crown"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "mageblade",
+        "name": "Mageblade",
+        "attribute": "agility",
+        "image": "images/heroes/mageblade.jpg",
+        "awakeningName": {
+          "vi": "Khắc Tinh Pháp Sư",
+          "en": "Mage Bane"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "demon-warlock",
+        "name": "Demon Warlock",
+        "attribute": "intelligence",
+        "image": "images/heroes/demon-warlock.jpg",
+        "awakeningName": {
+          "vi": "Pháp Trượng Vịt Đen",
+          "en": "Black Duck Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "lil-naga",
+        "name": "Lil' Naga",
+        "attribute": "agility",
+        "image": "images/heroes/lil-naga.jpg",
+        "awakeningName": {
+          "vi": "Lưỡi Dao Hải Thần",
+          "en": "Sea God’s Blade"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "bone-mage",
+        "name": "Bone Mage",
+        "attribute": "intelligence",
+        "image": "images/heroes/bone-mage.jpg",
+        "awakeningName": {
+          "vi": "Quyền Trượng Bất Hủ",
+          "en": "Immortal Scepter"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "blue-pudge",
+        "name": "Blue Pudge",
+        "attribute": "intelligence",
+        "image": "images/heroes/blue-pudge.jpg",
+        "awakeningName": {
+          "vi": "Huỳnh Quang Trí Tuệ",
+          "en": "Luminescent Wisdom"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "silencer",
+        "name": "Silencer",
+        "attribute": "intelligence",
+        "image": "images/heroes/silencer.jpg",
+        "awakeningName": {
+          "vi": "Lưỡi Dao Vô Ngôn",
+          "en": "Silent Blade"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "brewmaster",
+        "name": "Brewmaster",
+        "attribute": "strength",
+        "image": "images/heroes/brewmaster.jpg",
+        "awakeningName": {
+          "vi": "Nét Bút Thần",
+          "en": "Divine Brush"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "icy",
+        "name": "Icy",
+        "attribute": "intelligence",
+        "image": "images/heroes/icy.jpg",
+        "awakeningName": {
+          "vi": "Quyền Trượng Hoàng Kim",
+          "en": "Golden Scepter"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "captain",
+        "name": "Captain",
+        "attribute": "strength",
+        "image": "images/heroes/captain.jpg",
+        "awakeningName": {
+          "vi": "Đao Chém Chiến Hạm",
+          "en": "Warship Cleaver"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "shadow",
+        "name": "Shadow",
+        "attribute": "agility",
+        "image": "images/heroes/shadow.jpg",
+        "awakeningName": {
+          "vi": "Trường Cung Du Hiệp",
+          "en": "Ranger Longbow"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "dark-prophet",
+        "name": "Dark Prophet",
+        "attribute": "intelligence",
+        "image": "images/heroes/dark-prophet.jpg",
+        "awakeningName": {
+          "vi": "Lời Thì Thầm Cõi Chết",
+          "en": "Whispers of the Dead"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "vulcano",
+        "name": "Vulcano",
+        "attribute": "intelligence",
+        "image": "images/heroes/vulcano.jpg",
+        "awakeningName": {
+          "vi": "Quạt Ráng Chiều",
+          "en": "Sunset Fan"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "white-tiger",
+        "name": "White Tiger",
+        "attribute": "agility",
+        "image": "images/heroes/white-tiger.jpg",
+        "awakeningName": {
+          "vi": "Cung Lướt Gió",
+          "en": "Windstride Bow"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "centaur",
+        "name": "Centaur",
+        "attribute": "strength",
+        "image": "images/heroes/centaur.jpg",
+        "awakeningName": {
+          "vi": "Rìu Xẻ Đất",
+          "en": "Earth Splitter Axe"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "swiftwind",
+        "name": "Swiftwind",
+        "attribute": "intelligence",
+        "image": "images/heroes/swiftwind.jpg",
+        "awakeningName": {
+          "vi": "Cung Đại Bàng",
+          "en": "Eagle Bow"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "electric-soul",
+        "name": "Electric Soul",
+        "attribute": "agility",
+        "image": "images/heroes/electric-soul.jpg",
+        "awakeningName": {
+          "vi": "Tia Chớp",
+          "en": "Lightning Bolt"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "sniper",
+        "name": "Sniper",
+        "attribute": "agility",
+        "image": "images/heroes/sniper.jpg",
+        "awakeningName": {
+          "vi": "Súng Huyền Thoại",
+          "en": "Legendary Gun"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "gallant-assassin",
+        "name": "Gallant Assassin",
+        "attribute": "agility",
+        "image": "images/heroes/gallant-assassin.jpg",
+        "awakeningName": {
+          "vi": "Linh Năng Chiết Quang",
+          "en": "Energy Refraction"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "silver-sting",
+        "name": "Silver Sting",
+        "attribute": "agility",
+        "image": "images/heroes/silver-sting.jpg",
+        "awakeningName": {
+          "vi": "Ngân Sương Tài Quyết",
+          "en": "Silver Frost Judgement"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "troll",
+        "name": "Troll",
+        "attribute": "agility",
+        "image": "images/heroes/troll.jpg",
+        "awakeningName": {
+          "vi": "Song Phủ Săn Đầu",
+          "en": "Twin Headhunter Axes"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "gearwork",
+        "name": "Gearwork",
+        "attribute": "strength",
+        "image": "images/heroes/gearwork.jpg",
+        "awakeningName": {
+          "vi": "Mũi Khoan Lõi Nóng Chảy",
+          "en": "Molten Core Drill"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "venom-dragon",
+        "name": "Venom Dragon",
+        "attribute": "agility",
+        "image": "images/heroes/venom-dragon.jpg",
+        "awakeningName": {
+          "vi": "Cánh Kịch Độc",
+          "en": "Venomous Wings"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      }
+    ],
+    "excludedGlobal": [
+      "little"
+    ]
+  },
+  "upcomingGear": [
+    {
+      "slug": "ghost-scepter",
+      "name": "Ghost Scepter",
+      "nameEn": "Ghost Scepter",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/ghost-scepter.jpg",
+      "summary": {
+        "vi": "Lần đầu máu dưới 40%, vào Dạng Hồn Ma 4 giây: miễn nhiễm sát thương vật lý nhưng chịu thêm 40% sát thương phép.",
+        "en": "First time HP drops below 40%, enter Ghost Form for 4s: immune to physical damage but takes 40% more magic damage."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "desolator",
+      "name": "Desolator",
+      "nameEn": "Desolator",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/desolator.jpg",
+      "summary": {
+        "vi": "Đòn đánh vật lý làm giảm 15% Giáp vật lý của mục tiêu (7.5% với Boss) trong 6 giây.",
+        "en": "Physical attacks reduce the target’s Physical Armor by 15% (7.5% against Bosses) for 6s."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "scythe-of-vyse",
+      "name": "Scythe of Vyse",
+      "nameEn": "Scythe of Vyse",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/scythe-of-vyse.jpg",
+      "summary": {
+        "vi": "Sau 5 giây vào trận, biến một mục tiêu thành thú nhỏ và khiến nó Hoảng Sợ trong 4 giây (hồi chiêu 15 giây).",
+        "en": "After 5s in battle, turns one target into a critter and fears it for 4s (15s cooldown)."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "orchid-malevolence",
+      "name": "Orchid Malevolence",
+      "nameEn": "Orchid Malevolence",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/orchid-malevolence.jpg",
+      "summary": {
+        "vi": "Sau 4 giây vào trận, làm tướng địch có Trí lực cao nhất bị Câm Lặng trong 4 giây (hồi chiêu 15 giây).",
+        "en": "After 4s in battle, silences the enemy hero with the highest Intelligence for 4s (15s cooldown)."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "butterfly",
+      "name": "Butterfly",
+      "nameEn": "Butterfly",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/butterfly.jpg",
+      "summary": {
+        "vi": "Sau 5 giây vào trận, bản thân và triệu hồi nhận +18 Tốc độ hành động và Tốc độ ra đòn trong 5 giây (hồi chiêu 12 giây).",
+        "en": "After 5s in battle, grants the wearer and summons +18 Action Speed and Attack Speed for 5s (12s cooldown)."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "crimson-guard",
+      "name": "Crimson Guard",
+      "nameEn": "Crimson Guard",
+      "category": "unique",
+      "tier": 1,
+      "image": "images/forecast/crimson-guard.jpg",
+      "summary": {
+        "vi": "Khi máu dưới 70% và chịu sát thương, che chắn 1000 + 2% Máu tối đa cho đồng đội xung quanh trước sát thương vật lý trong 7 giây (hồi chiêu 16 giây).",
+        "en": "When below 70% HP and hit, shields nearby allies for 1000 + 2% Max HP against physical damage for 7s (16s cooldown)."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "faerie-fire",
+      "name": "Faerie Fire",
+      "nameEn": "Faerie Fire",
+      "category": "common",
+      "tier": 2,
+      "image": "images/forecast/faerie-fire.jpg",
+      "summary": {
+        "vi": "Lần đầu máu dưới 40%, nuốt Lửa Tiên Linh và hồi ngay 2500 + 12% Máu tối đa của người đeo.",
+        "en": "First time HP drops below 40%, swallows Faerie Fire to instantly heal 2500 + 12% of the wearer’s Max HP."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "yasha",
+      "name": "Yasha",
+      "nameEn": "Yasha",
+      "category": "common",
+      "tier": 2,
+      "image": "images/forecast/yasha.jpg",
+      "summary": {
+        "vi": "Khi vào trận nhận 6 điểm Tốc độ hành động và Tốc độ ra đòn đến hết trận.",
+        "en": "On entering battle, gains 6 Action Speed and Attack Speed for the rest of the battle."
+      },
+      "status": "unreleased"
+    },
+    {
+      "slug": "kaya",
+      "name": "Kaya",
+      "nameEn": "Kaya",
+      "category": "common",
+      "tier": 2,
+      "image": "images/forecast/kaya.jpg",
+      "summary": {
+        "vi": "Khi vào trận nhận Sức mạnh phép thuật bằng 20% Trí lực của mình trong 12 giây.",
+        "en": "On entering battle, gains Magic Power equal to 20% of the wearer’s Intelligence for 12s."
+      },
+      "status": "unreleased"
+    }
+  ]
+}

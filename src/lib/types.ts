@@ -305,6 +305,97 @@ export interface ScheduleFile {
   entries: ScheduleEntry[];
 }
 
+// ---- Release Forecast (Dự đoán) ------------------------------------------
+
+export interface ForecastUpcomingHero {
+  slug: string;
+  name: string;
+  attribute: AttributeKey;
+  image: string;
+  cnOrder: number;
+  globalOrder: number;
+  globalReleaseDate: string;
+  soulChest3Date: string;
+  globalReleaseConfirmed: boolean;
+  soulChest3Confirmed: boolean;
+  status: 'upcoming';
+}
+
+export interface ForecastAwakening {
+  slug: string;
+  name: string;
+  attribute: AttributeKey;
+  image: string;
+  awakeningName: LocalizedText;
+  releaseDate?: string;
+  globalHero: boolean;
+  featured?: boolean;
+  status?: 'cn-awakened';
+}
+
+export interface ForecastGearItem {
+  slug: string;
+  name: string;
+  nameEn: string;
+  category: EquipmentCategory;
+  tier: 1 | 2;
+  image: string;
+  summary: LocalizedText;
+  status: string;
+}
+
+export interface ForecastFile {
+  meta: DataMeta & {
+    asOf: string;
+    heroCutoffDate: string;
+    morphlingGlobalDate: string;
+    globalCadenceDays: number;
+    soulChest3Months: number;
+    counts: {
+      upcomingHeroes: number;
+      featuredAwakenings: number;
+      pendingAwakenings: number;
+      gearUnique: number;
+      gearCommon: number;
+      gearTotal: number;
+    };
+  };
+  nextCycle: {
+    hero: {
+      slug: string;
+      name: string;
+      attribute: AttributeKey;
+      image: string;
+      date: string;
+      soulChest3Date: string;
+    };
+    soulChest3: {
+      slug: string;
+      name: string;
+      image: string;
+      date: string;
+      confirmed: boolean;
+    };
+    awakenings: {
+      date: string;
+      slugs: string[];
+      names: string[];
+    };
+    gear: {
+      slugs: string[];
+      uniqueSlugs: string[];
+      commonSlugs: string[];
+    };
+  };
+  upcomingHeroes: ForecastUpcomingHero[];
+  awakenings: {
+    featured: ForecastAwakening[];
+    pending: ForecastAwakening[];
+    excludedGlobal: string[];
+  };
+  upcomingGear: ForecastGearItem[];
+}
+
 export interface BossNote {
   vi: string;
   en: string;
