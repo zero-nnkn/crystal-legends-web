@@ -305,6 +305,15 @@
     background: rgba(117, 94, 69, 0.4);
   }
 
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   /* ---- Portrait cards (heroes, bosses) ---------------------------------- */
   .portrait-card {
     position: relative;
@@ -542,6 +551,7 @@
     backdrop-filter: blur(8px);
     padding: 0 0.25rem;
     overflow-x: auto;
+    overflow-y: hidden;
   }
 
   .detail-tab {

@@ -453,9 +453,9 @@ export function PromotionGear({ hero }: { hero: Hero }) {
 
   return (
     <section
-      id="promotion-gear"
+      id="promotion"
       data-testid="promotion-gear-section"
-      className="section-anchor space-y-3 pt-3"
+      className="section-anchor scroll-mt-[7rem] space-y-3 pt-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-2">
@@ -504,7 +504,8 @@ export function PromotionGear({ hero }: { hero: Hero }) {
             <div
               role="group"
               aria-label={t.promotion.ranksLabel}
-              className="scroll-slim inline-flex max-w-full gap-1 overflow-x-auto rounded-full border border-borderwarm/70 bg-cream/50 p-1"
+              data-testid="promotion-rank-selector"
+              className="no-scrollbar grid w-full max-w-[560px] grid-cols-5 gap-1 rounded-full border border-borderwarm/70 bg-cream/50 p-1 sm:gap-1.5"
             >
               {PROMOTION_RANK_ORDER.map((rankKey) => {
                 const active = rank === rankKey;
@@ -516,20 +517,22 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     data-testid={`promotion-rank-${rankKey}`}
                     data-rarity={rarity}
                     aria-pressed={active}
+                    aria-label={t.promotion.ranks[rankKey]}
                     onClick={() => setRank(rankKey)}
                     className={cx(
-                      'inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold transition-colors',
+                      'inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1 py-1.5 text-[11.5px] font-bold transition-colors sm:gap-1.5 sm:px-3 sm:text-[12px]',
                       active
                         ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.16)]'
                         : 'text-muted hover:text-ink',
                     )}
                   >
                     <span
-                      className="h-2 w-2 rounded-full"
+                      className="h-2 w-2 shrink-0 rounded-full"
                       style={{ backgroundColor: rarity === 'orange' ? '#E67E22' : '#8E5BC9' }}
                       aria-hidden="true"
                     />
-                    {t.promotion.ranks[rankKey]}
+                    <span className="sm:hidden">{rankKey}</span>
+                    <span className="hidden sm:inline">{t.promotion.ranks[rankKey]}</span>
                   </button>
                 );
               })}
@@ -537,7 +540,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
 
             <div
               data-testid="promotion-detail-grid"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3"
+              className="grid grid-cols-3 gap-2 sm:gap-3"
             >
               {detailItems.map((item) => (
                 <button
@@ -548,23 +551,23 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                   data-rarity={item.rarity}
                   aria-label={interpolate(t.promotion.openItem, { name: item.name })}
                   onClick={() => openItem(item.id)}
-                  className="group flex min-h-[128px] min-w-0 flex-col items-center rounded-xl border border-borderwarm/75 bg-paper/75 px-3 py-3 text-center transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)]"
+                  className="group flex min-w-0 flex-col items-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 text-center transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)] sm:p-3.5"
                 >
                   <PromotionIcon
                     item={item}
-                    size={54}
-                    className="shrink-0 drop-shadow-[0_2px_4px_rgba(21,13,7,0.18)] transition-transform duration-150 group-hover:scale-[1.04]"
+                    size={48}
+                    className="h-10 w-10 shrink-0 drop-shadow-[0_2px_4px_rgba(21,13,7,0.18)] transition-transform duration-150 group-hover:scale-[1.04] sm:h-12 sm:w-12"
                   />
                   <span
                     data-testid="promotion-item-name"
-                    className="mt-2 w-full break-words text-[12.5px] font-bold leading-snug text-ink"
+                    className="mt-1.5 w-full break-normal text-[11px] font-semibold leading-tight text-ink sm:mt-2 sm:text-xs"
                   >
                     {item.name}
                   </span>
                   {item.levelReq !== undefined && (
                     <span
                       data-testid="promotion-item-level"
-                      className="mt-1 text-[10.5px] font-semibold tabular-nums text-muted"
+                      className="mt-1 text-[10px] font-semibold tabular-nums text-muted sm:text-[11px]"
                     >
                       {interpolate(t.promotion.level, { level: item.levelReq })}
                     </span>

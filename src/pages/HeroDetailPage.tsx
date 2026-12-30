@@ -41,7 +41,7 @@ const STAT_KEYS: Array<keyof BaseStats> = [
   'energy',
 ];
 
-type TabId = 'skills' | 'awakening' | 'stats';
+type TabId = 'skills' | 'awakening' | 'promotion' | 'stats';
 
 const AWAKENING_STAT_ORDER: AwakeningStatKey[] = [
   'strength',
@@ -130,22 +130,42 @@ export function HeroDetailPage() {
 
   useEffect(() => {
     if (!hero) return undefined;
-    const ids: TabId[] = hero.awakening ? ['skills', 'awakening', 'stats'] : ['skills', 'stats'];
-    const elements = ids.map((id) => document.getElementById(id)).filter(
-      (element): element is HTMLElement => Boolean(element),
-    );
-    if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]?.target.id) setActiveTab(visible[0].target.id as TabId);
-      },
-      { rootMargin: '-110px 0px -62% 0px', threshold: 0 },
-    );
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    const ids: TabId[] = [
+      'skills',
+      ...(hero.awakening ? (['awakening'] as TabId[]) : []),
+      ...(hasPromotionGear(hero.slug) ? (['promotion'] as TabId[]) : []),
+      'stats',
+    ];
+    if (typeof window === 'undefined') return undefined;
+    let frame = 0;
+    const updateActiveTab = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const atBottom = window.scrollY > 0 && window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+      if (atBottom) {
+        setActiveTab(ids[ids.length - 1]);
+        return;
+      }
+      const threshold = 128;
+      let current: TabId = ids[0];
+      for (const id of ids) {
+        const element = document.getElementById(id);
+        if (element && element.getBoundingClientRect().top <= threshold) current = id;
+      }
+      setActiveTab(current);
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(updateActiveTab);
+    };
+    updateActiveTab();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [hero]);
 
   if (!hero) return <HeroNotFound t={t} />;
@@ -158,6 +178,7 @@ export function HeroDetailPage() {
   const prevHero = heroIndex > 0 ? heroesOrdered[heroIndex - 1] : heroesOrdered[heroesOrdered.length - 1];
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
   const meta = getAttributeMeta(hero.attribute);
+  const hasPromotion = hasPromotionGear(hero.slug);
   const hasStats = STAT_KEYS.some((key) => hero.baseStats[key] !== null && hero.baseStats[key] !== undefined);
   const positionText =
     hero.position === 'front'
@@ -292,11 +313,12 @@ export function HeroDetailPage() {
         </div>
       </header>
 
-      <div className="detail-tabs" role="tablist" aria-label={hero.name}>
+      <div className="detail-tabs no-scrollbar overflow-y-hidden" role="tablist" aria-label={hero.name}>
         {(
           [
             ['skills', t.hero.tabs.skills],
             ...(awakening ? ([['awakening', t.hero.tabs.awakening]] as Array<[TabId, string]>) : []),
+            ...(hasPromotion ? ([['promotion', t.hero.tabs.promotion]] as Array<[TabId, string]>) : []),
             ['stats', t.hero.tabs.stats],
           ] as Array<[TabId, string]>
         ).map(([id, label]) => (
@@ -315,7 +337,7 @@ export function HeroDetailPage() {
       </div>
 
       {/* Skills */}
-      <section id="skills" className="section-anchor space-y-3 pt-1">
+      <section id="skills" className="section-anchor scroll-mt-[7rem] space-y-3 pt-1">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.skillsTitle}</h2>
@@ -406,7 +428,11 @@ export function HeroDetailPage() {
 
       {/* Awakening (only heroes with published awakening data) */}
       {awakening && (
-        <section id="awakening" data-testid="hero-awakening" className="section-anchor space-y-3 pt-3">
+        <section
+          id="awakening"
+          data-testid="hero-awakening"
+          className="section-anchor scroll-mt-[7rem] space-y-3 pt-3"
+        >
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
@@ -505,8 +531,10 @@ export function HeroDetailPage() {
         </section>
       )}
 
+      {hasPromotion && <PromotionGear hero={hero} />}
+
       {/* O2 Base Stats */}
-      <section id="stats" className="section-anchor space-y-3 pt-3">
+      <section id="stats" className="section-anchor scroll-mt-[7rem] space-y-3 pt-3">
         <div>
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.statsTitle}</h2>
         </div>
@@ -541,19 +569,33 @@ export function HeroDetailPage() {
         </div>
       </section>
 
-      {hasPromotionGear(hero.slug) && <PromotionGear hero={hero} />}
-
-      <nav className="flex flex-wrap items-center justify-between gap-2 border-t border-borderwarm/60 pt-4 text-[12.5px]">
-        <Link to={`/heroes/${prevHero.slug}`} className="btn max-w-[48%] justify-start">
-          <IconArrowLeft size={14} />
-          <span className="truncate">{prevHero.name}</span>
-        </Link>
-        <Link to="/heroes" className="inline-flex items-center gap-1 font-semibold text-muted transition hover:text-ink">
+      <nav className="grid grid-cols-2 gap-x-2.5 gap-y-3 border-t border-borderwarm/60 pt-4 text-[12.5px] sm:grid-cols-3 sm:items-center sm:gap-2">
+        {prevHero && (
+          <Link
+            to={`/heroes/${prevHero.slug}`}
+            data-testid="hero-footer-prev"
+            className="btn col-start-1 row-start-1 w-full min-w-0 justify-start sm:w-auto sm:max-w-full sm:justify-self-start"
+          >
+            <IconArrowLeft size={14} className="shrink-0" />
+            <span className="truncate">{prevHero.name}</span>
+          </Link>
+        )}
+        {nextHero && (
+          <Link
+            to={`/heroes/${nextHero.slug}`}
+            data-testid="hero-footer-next"
+            className="btn col-start-2 row-start-1 w-full min-w-0 justify-end text-right sm:col-start-3 sm:w-auto sm:max-w-full sm:justify-self-end"
+          >
+            <span className="truncate">{nextHero.name}</span>
+            <IconArrowRight size={14} className="shrink-0" />
+          </Link>
+        )}
+        <Link
+          to="/heroes"
+          data-testid="hero-footer-back"
+          className="col-span-2 col-start-1 row-start-2 inline-flex items-center justify-center gap-1 justify-self-center font-semibold text-muted transition hover:text-ink sm:col-span-1 sm:col-start-2 sm:row-start-1"
+        >
           {t.hero.back}
-        </Link>
-        <Link to={`/heroes/${nextHero.slug}`} className="btn max-w-[48%] justify-end">
-          <span className="truncate">{nextHero.name}</span>
-          <IconArrowRight size={14} />
         </Link>
       </nav>
     </div>

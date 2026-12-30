@@ -165,6 +165,7 @@ const vi = {
     tabs: {
       skills: 'Kỹ năng',
       awakening: 'Thức tỉnh',
+      promotion: 'Thăng phẩm',
       stats: 'Chỉ số O2',
     },
     skillsTitle: 'Bộ kỹ năng',
@@ -720,6 +721,7 @@ const en: typeof vi = {
     tabs: {
       skills: 'Skills',
       awakening: 'Awakening',
+      promotion: 'Promotion',
       stats: 'O2 Stats',
     },
     skillsTitle: 'Skill kit',
