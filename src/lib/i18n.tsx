@@ -58,7 +58,6 @@ const vi = {
     source: 'Nguồn: Crystal Legends Global',
     notFoundTag: 'Không tìm thấy',
     o2Badge: 'O2',
-    o2Long: 'Orange+2 (O2) Full Gear',
     hero: 'Tướng',
     heroes: 'Tướng',
     items: 'vật phẩm',
@@ -93,8 +92,6 @@ const vi = {
   },
   home: {
     title: 'Crystal Legends Global',
-    subtitle:
-      'Chuẩn Orange+2 (O2) Full Gear · Tướng, trang bị & bản phát hành',
     searchPlaceholder: 'Tìm tướng hoặc trang bị...',
     searchHint: 'Gợi ý',
     searchHeroes: 'Tướng',
@@ -497,7 +494,6 @@ const en: typeof vi = {
     source: 'Source: Crystal Legends Global',
     notFoundTag: 'Not found',
     o2Badge: 'O2',
-    o2Long: 'Orange+2 (O2) Full Gear',
     hero: 'Hero',
     heroes: 'Heroes',
     items: 'items',
@@ -532,8 +528,6 @@ const en: typeof vi = {
   },
   home: {
     title: 'Crystal Legends Global',
-    subtitle:
-      'Orange+2 (O2) Full Gear standard · Heroes, gear & releases',
     searchPlaceholder: 'Search heroes or gear...',
     searchHint: 'Try',
     searchHeroes: 'Heroes',

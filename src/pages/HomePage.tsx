@@ -243,9 +243,6 @@ export function HomePage() {
           <h1 className="text-[28px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[32px]">
             {t.home.title}
           </h1>
-          <p className="mt-1.5 text-[13px] font-medium leading-snug text-muted sm:text-[13.5px]">
-            {t.home.subtitle}
-          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="relative min-w-0" role="search" data-testid="home-search-form">
