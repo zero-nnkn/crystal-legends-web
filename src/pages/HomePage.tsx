@@ -8,6 +8,7 @@ import {
   equipmentDisplayName,
   equipmentItems,
   equipmentMatchesQuery,
+  getAttributeMeta,
   giftcodes,
   guides,
   heroes,
@@ -18,7 +19,7 @@ import {
 import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
-import { AttributeBadge, SearchInput } from '../components/ui';
+import { SearchInput } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
 import {
   IconArrowRight,
@@ -58,7 +59,7 @@ function SearchResultGroup({
   if (count === 0) return null;
   return (
     <div data-testid={testId} className="border-b border-borderwarm/50 last:border-b-0">
-      <div className="flex items-center justify-between bg-cream/45 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-muted">
+      <div className="flex items-center justify-between bg-cream px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-muted">
         <span>{title}</span>
         <span className="tabular-nums">{count}</span>
       </div>
@@ -72,12 +73,13 @@ function HeroResultRow({ hero, match }: HeroResult) {
   const alias = match.viaAlias ? match.matchedAlias : undefined;
   // English mode must never render Vietnamese diacritics: only show ASCII aliases.
   const aliasHint = alias && (lang === 'vi' || isAsciiAlias(alias)) ? alias : undefined;
+  const attributeMeta = getAttributeMeta(hero.attribute);
   return (
     <li>
       <Link
         to={`/heroes/${hero.slug}`}
         data-result-type="hero"
-        className="flex items-center gap-2.5 px-3.5 py-2 transition-colors hover:bg-cream/60"
+        className="flex items-center gap-2.5 bg-[#FFFDF9] px-3.5 py-2 transition-colors hover:bg-cream"
       >
         <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
           <img
@@ -100,10 +102,14 @@ function HeroResultRow({ hero, match }: HeroResult) {
             </span>
           )}
         </span>
-        <span className="rounded border border-borderwarm bg-cream/70 px-1.5 py-0.5 text-[10px] font-bold text-inksoft">
-          {t.common.heroBadge}
+        <span
+          data-testid="home-search-attribute-badge"
+          aria-label={`${attributeMeta.short} · ${attributeMeta.label[lang]}`}
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-borderwarm bg-cream px-2 py-0.5 text-[11px] font-semibold text-inksoft"
+        >
+          <span className="text-[10px] font-extrabold text-[#8a5214]">{attributeMeta.short}</span>
+          <span className="hidden sm:inline">{attributeMeta.label[lang]}</span>
         </span>
-        <AttributeBadge attribute={hero.attribute} />
         <IconArrowRight size={14} className="text-muted" />
       </Link>
     </li>
@@ -111,7 +117,7 @@ function HeroResultRow({ hero, match }: HeroResult) {
 }
 
 function GearResultRow({ item, category }: GearResult) {
-  const { lang } = useI18n();
+  const { t, lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
   const isUnique = category === 'unique';
   return (
@@ -119,7 +125,7 @@ function GearResultRow({ item, category }: GearResult) {
       <Link
         to={`/gear#item-${item.slug}`}
         data-result-type={isUnique ? 'unique-gear' : 'common-gear'}
-        className="flex items-center gap-2.5 px-3.5 py-2 transition-colors hover:bg-cream/60"
+        className="flex items-center gap-2.5 bg-[#FFFDF9] px-3.5 py-2 transition-colors hover:bg-cream"
       >
         <span className="h-9 w-[54px] shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
           <img
@@ -139,7 +145,10 @@ function GearResultRow({ item, category }: GearResult) {
               : 'border-teal/45 bg-tealwash text-tealdeep',
           )}
         >
-          {equipmentCategoryLabel(category, lang)}
+          <span className="sm:hidden">
+            {isUnique ? t.equipment.categoryUniquePill : t.equipment.categoryCommonPill}
+          </span>
+          <span className="hidden sm:inline">{equipmentCategoryLabel(category, lang)}</span>
         </span>
         <IconArrowRight size={14} className="text-muted" />
       </Link>
@@ -245,7 +254,7 @@ export function HomePage() {
           </h1>
         </div>
 
-        <form onSubmit={handleSubmit} className="relative min-w-0" role="search" data-testid="home-search-form">
+        <form onSubmit={handleSubmit} className="relative z-40 min-w-0" role="search" data-testid="home-search-form">
           <SearchInput
             value={query}
             onChange={setQuery}
@@ -271,7 +280,7 @@ export function HomePage() {
 
           {trimmedQuery && (
             <div
-              className="panel absolute inset-x-0 top-full z-30 mt-2 max-h-[min(68vh,520px)] overflow-y-auto"
+              className="absolute inset-x-0 top-full z-50 mt-2 max-h-[min(68vh,520px)] overflow-y-auto rounded-xl border border-[#DFD0AC] bg-[#FFFDF9] shadow-xl"
               data-testid="home-search-results"
             >
               <div className="flex items-center justify-between border-b border-borderwarm/60 px-3.5 py-2 text-[11.5px] font-semibold text-muted">
@@ -313,7 +322,7 @@ export function HomePage() {
               )}
               <Link
                 to={`/heroes?q=${encodeURIComponent(trimmedQuery)}`}
-                className="flex items-center justify-between border-t border-borderwarm/60 px-3.5 py-2 text-[12px] font-bold text-teal transition-colors hover:bg-tealwash/40"
+                className="flex items-center justify-between border-t border-borderwarm/60 bg-[#FFFDF9] px-3.5 py-2 text-[12px] font-bold text-teal transition-colors hover:bg-tealwash"
               >
                 {t.home.searchGo}
                 <IconSearch size={13} />

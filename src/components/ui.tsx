@@ -98,7 +98,9 @@ export function SearchInput({
       <input
         ref={inputRef}
         id={id}
-        type="search"
+        type="text"
+        inputMode="search"
+        enterKeyHint="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}

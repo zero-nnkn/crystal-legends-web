@@ -34,7 +34,13 @@ import type {
   ScheduleFile,
   Skill,
 } from './types';
-import { matchHeroSearch, normalizeSearchText } from './search';
+import {
+  containsExactPhrase,
+  matchHeroSearch,
+  matchesWordPrefixes,
+  normalizeSearchText,
+  normalizedWords,
+} from './search';
 import type { Lang } from './i18n';
 
 export const heroesFile = heroesRaw as unknown as HeroesFile;
@@ -169,8 +175,8 @@ export function normalizeQuery(query: string): string {
 export function matchesSearch(fields: Array<string | null | undefined>, query: string): boolean {
   const q = normalizeQuery(query);
   if (!q) return true;
-  const haystack = normalizeSearchText(fields.filter(Boolean).join(' '));
-  return q.split(/\s+/).every((token) => haystack.includes(token));
+  const haystack = fields.filter(Boolean).join(' ');
+  return matchesWordPrefixes(haystack, q);
 }
 
 function heroMetaSearchFields(hero: Hero): string[] {
@@ -231,24 +237,35 @@ export function equipmentSummary(item: EquipmentItem, lang: Lang): string {
   return item.summary || '';
 }
 
+/** Short search identity fields for gear: name, slug, category/type and status tag. */
+function equipmentCoreSearchFields(item: EquipmentItem): string[] {
+  const categoryText = item.category === 'unique' ? 'Unique Gear unique' : 'Common Gear common';
+  return [item.name, item.nameEn, item.slug, categoryText, item.status];
+}
+
+/** Long-form effect/summary prose, only searched as an exact normalized phrase. */
+function equipmentDescriptionFields(item: EquipmentItem): string[] {
+  return [
+    item.summary,
+    item.summaryEn,
+    ...item.sections.flatMap((section) => [
+      section.title,
+      section.titleEn,
+      ...section.items.flatMap((node) => [node.text, node.textEn]),
+    ]),
+  ];
+}
+
 export function equipmentMatchesQuery(item: EquipmentItem, query: string): boolean {
-  return matchesSearch(
-    [
-      item.name,
-      item.nameEn,
-      item.summary,
-      item.summaryEn,
-      item.slug,
-      item.status,
-      item.category === 'unique' ? 'Unique Gear' : 'Common Gear',
-      ...item.sections.flatMap((section) => [
-        section.title,
-        section.titleEn,
-        ...section.items.flatMap((node) => [node.text, node.textEn]),
-      ]),
-      equipmentSectionsText(item),
-    ],
-    query,
+  const tokens = normalizedWords(query);
+  if (!tokens.length) return true;
+  const coreWords = normalizedWords(equipmentCoreSearchFields(item).filter(Boolean).join(' '));
+  if (tokens.every((token) => coreWords.some((word) => word.startsWith(token)))) {
+    return true;
+  }
+  // Description search must be the exact full normalized phrase, never scattered tokens.
+  return equipmentDescriptionFields(item).some((field) =>
+    containsExactPhrase(field, query),
   );
 }
 

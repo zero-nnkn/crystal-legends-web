@@ -16,6 +16,54 @@ export function normalizeSearchText(input: string): string {
     .trim();
 }
 
+/**
+ * Splits text into normalized words (letters + digits only).
+ * Punctuation and whitespace are word boundaries, so "Shiva's Guard" becomes
+ * ["shiva", "s", "guard"] and "Tóc hồng" becomes ["toc", "hong"].
+ */
+export function normalizedWords(input: string): string[] {
+  return normalizeSearchText(input)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+}
+
+/**
+ * True when every query token matches the START of at least one word in the
+ * haystack. Never matches in the middle of a word ("hong" must not match
+ * "khong"), while still supporting natural partial typing ("slaugh" ->
+ * "Slaughterflower", "mael" -> "Maelstrom").
+ */
+export function matchesWordPrefixes(haystack: string, query: string): boolean {
+  const tokens = normalizedWords(query);
+  if (!tokens.length) return false;
+  const words = normalizedWords(haystack);
+  if (!words.length) return false;
+  return tokens.every((token) => words.some((word) => word.startsWith(token)));
+}
+
+/**
+ * True only when the complete normalized query appears as a contiguous run of
+ * whole words in the haystack. Used for optional long-description search so
+ * scattered tokens across effect paragraphs never produce false positives.
+ */
+export function containsExactPhrase(haystack: string, query: string): boolean {
+  const queryWords = normalizedWords(query);
+  if (!queryWords.length) return false;
+  const words = normalizedWords(haystack);
+  if (queryWords.length > words.length) return false;
+  for (let start = 0; start <= words.length - queryWords.length; start += 1) {
+    let matches = true;
+    for (let offset = 0; offset < queryWords.length; offset += 1) {
+      if (words[start + offset] !== queryWords[offset]) {
+        matches = false;
+        break;
+      }
+    }
+    if (matches) return true;
+  }
+  return false;
+}
+
 /** True only for printable ASCII aliases (safe to render in English mode). */
 export function isAsciiAlias(alias: string): boolean {
   const trimmed = String(alias ?? '').trim();
@@ -59,25 +107,26 @@ export const EMPTY_HERO_SEARCH_MATCH: HeroSearchMatch = {
 
 type FieldMatch = { match: boolean; score: number };
 
-function matchField(field: string, query: string, tokens: string[]): FieldMatch {
+function matchField(field: string, query: string): FieldMatch {
   if (!field) return { match: false, score: 0 };
   if (field === query) return { match: true, score: 105 };
+  const words = normalizedWords(field);
+  if (!words.length) return { match: false, score: 0 };
   if (query.length <= 2) {
     // Short queries (e.g. PA, SK, AM) must match cleanly from the start
     // of a name/slug instead of matching random inner substrings.
     return field.startsWith(query) ? { match: true, score: 92 } : { match: false, score: 0 };
   }
   if (field.startsWith(query)) return { match: true, score: 96 };
-  if (field.includes(query)) return { match: true, score: 88 };
-  if (tokens.length > 1 && tokens.every((token) => field.includes(token))) {
-    return { match: true, score: 82 };
+  if (matchesWordPrefixes(field, query)) {
+    return { match: true, score: words.some((word) => word.startsWith(query)) ? 92 : 84 };
   }
   return { match: false, score: 0 };
 }
 
 type AliasMatch = { match: boolean; exact: boolean; score: number };
 
-function matchAlias(alias: string, query: string, tokens: string[]): AliasMatch {
+function matchAlias(alias: string, query: string): AliasMatch {
   const normalizedAlias = normalizeSearchText(alias);
   if (!normalizedAlias) return { match: false, exact: false, score: 0 };
   if (normalizedAlias === query) return { match: true, exact: true, score: 102 };
@@ -86,9 +135,12 @@ function matchAlias(alias: string, query: string, tokens: string[]): AliasMatch 
     return { match: false, exact: false, score: 0 };
   }
   if (normalizedAlias.startsWith(query)) return { match: true, exact: false, score: 90 };
-  if (normalizedAlias.includes(query)) return { match: true, exact: false, score: 84 };
-  if (tokens.length > 1 && tokens.every((token) => normalizedAlias.includes(token))) {
-    return { match: true, exact: false, score: 80 };
+  if (matchesWordPrefixes(normalizedAlias, query)) {
+    return {
+      match: true,
+      exact: false,
+      score: normalizedWords(normalizedAlias).some((word) => word === query) ? 86 : 80,
+    };
   }
   return { match: false, exact: false, score: 0 };
 }
@@ -108,13 +160,11 @@ export function matchHeroSearch(
 
   const normalizedName = normalizeSearchText(hero.name);
   const normalizedSlug = normalizeSearchText(hero.slug);
-  const nameMatch = matchField(normalizedName, normalizedQuery, tokens);
-  const slugMatch = matchField(normalizedSlug, normalizedQuery, tokens);
+  const nameMatch = matchField(normalizedName, normalizedQuery);
+  const slugMatch = matchField(normalizedSlug, normalizedQuery);
   const combinedDirectMatch =
     tokens.length > 1 &&
-    tokens.every(
-      (token) => normalizedName.includes(token) || normalizedSlug.includes(token),
-    );
+    matchesWordPrefixes(`${normalizedName} ${normalizedSlug}`, normalizedQuery);
   const directScore = Math.max(
     nameMatch.score,
     slugMatch.score,
@@ -125,20 +175,19 @@ export function matchHeroSearch(
   let aliasHit: { alias: string; exact: boolean; score: number } | undefined;
   const aliases = hero.aliases ?? [];
   for (const alias of aliases) {
-    const result = matchAlias(alias, normalizedQuery, tokens);
+    const result = matchAlias(alias, normalizedQuery);
     if (result.match && (!aliasHit || result.score > aliasHit.score)) {
       aliasHit = { alias, exact: result.exact, score: result.score };
     }
   }
   if (!aliasHit && normalizedQuery.length > 2 && aliases.length > 1) {
-    const aliasTokens = aliases.flatMap((alias) =>
-      normalizeSearchText(alias).split(/\s+/).filter(Boolean),
-    );
-    if (tokens.every((token) => aliasTokens.some((aliasToken) => aliasToken.includes(token)))) {
+    const aliasWords = aliases.flatMap((alias) => normalizedWords(alias));
+    if (tokens.every((token) => aliasWords.some((word) => word.startsWith(token)))) {
       const bestAlias =
-        aliases.find((alias) => normalizeSearchText(alias).includes(normalizedQuery)) ??
+        aliases.find((alias) => normalizedWords(alias).join(' ') === tokens.join(' ')) ??
+        aliases.find((alias) => matchesWordPrefixes(alias, normalizedQuery)) ??
         aliases.find((alias) =>
-          tokens.some((token) => normalizeSearchText(alias).includes(token)),
+          tokens.some((token) => normalizedWords(alias).some((word) => word.startsWith(token))),
         ) ??
         aliases[0];
       aliasHit = { alias: bestAlias, exact: false, score: 80 };
@@ -149,7 +198,7 @@ export function matchHeroSearch(
   const metaMatch =
     normalizedQuery.length > 2 &&
     Boolean(metaHaystack) &&
-    tokens.every((token) => metaHaystack.includes(token));
+    matchesWordPrefixes(metaHaystack, normalizedQuery);
 
   const matched = directName || Boolean(aliasHit) || metaMatch;
   const score = Math.max(directScore, aliasHit?.score ?? 0, metaMatch ? 55 : 0);
