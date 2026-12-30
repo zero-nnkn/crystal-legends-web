@@ -15,12 +15,32 @@ export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 export const PVE_TIER_KEYS: PveTierKey[] = ['core', 'frequent', 'situational'];
 
 /**
- * Owner-approved Default Eternal Dream Tier List (14 heroes, O2).
+ * Owner-finalized Default Eternal Dream Tier List (17 heroes, O2).
  *
  * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
  * sorted A -> Z by English display name.
  */
 export const DEFAULT_ETERNAL_DREAM_TIER_SLUGS: Record<PveTierKey, string[]> = {
+  core: ['chaos-knight', 'frost-dragon', 'serpent', 'venom-dragon'],
+  frequent: ['apespear', 'doomsday-envoy', 'electric-soul', 'mecha-racoon', 'sorcerer'],
+  situational: [
+    'beast-king',
+    'dark-knight',
+    'dark-raven',
+    'gemini',
+    'sanguine',
+    'swordmaster',
+    'troll',
+    'zeus',
+  ],
+};
+
+/**
+ * Previous v1 revision of the official Eternal Dream board (14 heroes, O2).
+ * Kept so unmodified saved defaults or empty v1 boards can be refreshed to the
+ * current 17-hero A -> Z default while custom boards survive.
+ */
+export const LEGACY_DEFAULT_ETERNAL_DREAM_TIER_SLUGS: Record<PveTierKey, string[]> = {
   core: [
     'chaos-knight',
     'doomsday-envoy',
@@ -291,6 +311,10 @@ export function defaultEternalDreamAssignments(heroList: Hero[] = heroes): Board
   return assignmentsFromSlugBoard(DEFAULT_ETERNAL_DREAM_TIER_SLUGS, heroList, PVE_TIER_KEYS);
 }
 
+export function legacyDefaultEternalDreamAssignments(heroList: Hero[] = heroes): BoardAssignments {
+  return assignmentsFromSlugBoard(LEGACY_DEFAULT_ETERNAL_DREAM_TIER_SLUGS, heroList, PVE_TIER_KEYS);
+}
+
 export function defaultGearAssignments(
   star: GearStarLevel = '3',
   items: EquipmentItem[] = equipmentItems,
@@ -320,7 +344,15 @@ export function legacyDefaultGearAssignments(
 }
 
 export function matchesTierAssignments(a: TierAssignments, b: TierAssignments): boolean {
-  return TIER_KEYS.every((tier) => {
+  return matchesBoardAssignments(a, b, TIER_KEYS);
+}
+
+export function matchesBoardAssignments(
+  a: BoardAssignments,
+  b: BoardAssignments,
+  tierKeys: readonly BoardTierKey[],
+): boolean {
+  return tierKeys.every((tier) => {
     const left = a[tier] ?? [];
     const right = b[tier] ?? [];
     return left.length === right.length && left.every((id, index) => id === right[index]);

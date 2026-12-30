@@ -32,9 +32,11 @@ import {
   GEAR_STAR_LEVELS,
   isEmptyBoardAssignments,
   isEmptyAssignments,
+  legacyDefaultEternalDreamAssignments,
   legacyDefaultHeroPvpAssignments,
   legacyDefaultGearAssignments,
   legacyV2DefaultGearAssignments,
+  matchesBoardAssignments,
   matchesTierAssignments,
   PVE_TIER_KEYS,
   previousDefaultHeroPvpAssignments,
@@ -58,9 +60,10 @@ type HeroBanner = 'pvp' | 'eternal-dream' | 'illusory-tower';
 const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
 const LEGACY_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
 const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
+const LEGACY_ETERNAL_DREAM_STORAGE_KEY = 'crystal-legends-global:tierlist:eternal-dream:v1';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   pvp: 'crystal-legends-global:tierlist:pvp:v3',
-  'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
+  'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v2',
   'illusory-tower': 'crystal-legends-global:tierlist:illusory-tower:v1',
 };
 const HERO_BANNER_KEYS: HeroBanner[] = ['pvp', 'eternal-dream', 'illusory-tower'];
@@ -342,7 +345,7 @@ function HeroTile({
           </span>
         )}
       </button>
-      <span className="line-clamp-2 w-full break-words text-center text-[11px] font-semibold leading-tight text-inksoft">
+      <span className="line-clamp-2 w-full break-normal text-center text-[10px] font-semibold leading-[1.2] tracking-[-0.01em] text-inksoft sm:text-[11px]">
         {hero.name}
       </span>
     </div>
@@ -441,12 +444,33 @@ export function TierListPage({ mode }: { mode: Mode }) {
             : legacy;
       }
     }
-    const eternalDream = sanitize(
-      readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}),
-      validIds,
-      undefined,
-      PVE_TIER_KEYS,
+    const currentEternalDreamRaw = readStorage<unknown>(
+      HERO_STORAGE_KEYS['eternal-dream'],
+      null,
     );
+    let eternalDream: BoardAssignments;
+    if (currentEternalDreamRaw !== null) {
+      const current = sanitize(currentEternalDreamRaw, validIds, undefined, PVE_TIER_KEYS);
+      eternalDream = isEmptyBoardAssignments(current, PVE_TIER_KEYS)
+        ? defaultEternalDreamAssignments()
+        : current;
+    } else {
+      const legacyEternalDreamRaw = readStorage<unknown>(LEGACY_ETERNAL_DREAM_STORAGE_KEY, null);
+      if (legacyEternalDreamRaw !== null) {
+        const legacy = sanitize(legacyEternalDreamRaw, validIds, undefined, PVE_TIER_KEYS);
+        eternalDream =
+          isEmptyBoardAssignments(legacy, PVE_TIER_KEYS) ||
+          matchesBoardAssignments(
+            legacy,
+            legacyDefaultEternalDreamAssignments(),
+            PVE_TIER_KEYS,
+          )
+            ? defaultEternalDreamAssignments()
+            : legacy;
+      } else {
+        eternalDream = defaultEternalDreamAssignments();
+      }
+    }
     const illusoryTower = sanitize(
       readStorage<unknown>(HERO_STORAGE_KEYS['illusory-tower'], {}),
       validIds,
@@ -455,9 +479,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     );
     return {
       pvp,
-      'eternal-dream': isEmptyBoardAssignments(eternalDream, PVE_TIER_KEYS)
-        ? defaultEternalDreamAssignments()
-        : eternalDream,
+      'eternal-dream': eternalDream,
       'illusory-tower': isEmptyBoardAssignments(illusoryTower, PVE_TIER_KEYS)
         ? {}
         : illusoryTower,
@@ -542,6 +564,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
       window.localStorage.removeItem(PREVIOUS_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_ETERNAL_DREAM_STORAGE_KEY);
     } catch {
       // Storage can be unavailable (private mode / quota); the UI stays usable in memory.
     }
@@ -768,6 +791,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const pickHint = selectedItem
     ? interpolate(t.tierList.pickHint, { name: selectedItem.name })
     : t.tierList.pickHintIdle;
+  // Only boards without an official default (Illusory Tower) show the
+  // "no official tier list yet" placeholder; Gear keeps its own default note.
+  const toolbarNote = !isHeroes
+    ? t.tierList.gearNote
+    : heroBanner === 'illusory-tower'
+      ? t.tierList.note
+      : null;
 
   return (
     <div className="space-y-4">
@@ -988,11 +1018,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
       </div>
 
       <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5"
+          data-testid="tierlist-action-toolbar"
+        >
           <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
             <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
             <span>
-              {isHeroes ? t.tierList.note : t.tierList.gearNote}{' '}
+              {toolbarNote && <>{toolbarNote} </>}
               <span className="font-semibold text-ink">{pickHint}</span>
             </span>
           </p>
