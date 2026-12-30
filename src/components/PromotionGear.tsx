@@ -5,7 +5,11 @@ import { interpolate, useI18n } from '../lib/i18n';
 import { assetUrl, cx, formatNumber } from '../lib/utils';
 import { IconChevronRight, IconDownload, IconX } from './Icons';
 import { PromotionIcon } from './promotion/PromotionIcon';
-import { RANK_BADGE_COLORS, RANK_DOT_COLORS } from './promotion/promotionIconPaths';
+import {
+  PROMOTION_RANK_TIER_THEME,
+  RANK_BADGE_COLORS,
+  RANK_DOT_COLORS,
+} from './promotion/promotionIconPaths';
 import { exportPromotionPosterPng } from './promotion/promotionPoster';
 import {
   PROMOTION_ITEMS,
@@ -105,6 +109,67 @@ export function PromotionGear({ hero }: { hero: Hero }) {
     const item = PROMOTION_ITEMS[itemId];
     if (!canOpenItem(item)) return;
     setTrail((previous) => (previous ? [...previous, itemId] : [itemId]));
+  };
+  const activeRarity = PROMOTION_RANK_RARITY[activeRank];
+  const tierTheme = PROMOTION_RANK_TIER_THEME[activeRarity];
+  const renderArenaSlot = (item: PromotionItem | undefined, slotIndex: number) => {
+    if (!item) return null;
+    const openable = (item.recipe?.length ?? 0) > 0;
+    const slotContent = (
+      <>
+        <img
+          data-testid="promotion-item-image"
+          src={assetUrl(item.image)}
+          alt=""
+          width={112}
+          height={112}
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+        {openable && (
+          <span
+            data-testid="promotion-craft-badge"
+            aria-hidden="true"
+            className="absolute bottom-0.5 right-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-black/55 text-[9px] leading-none text-[#F8E7C4] shadow-sm"
+          >
+            {'\u2726'}
+          </span>
+        )}
+      </>
+    );
+    const slotClass =
+      'relative block h-[60px] w-[60px] shrink-0 overflow-hidden rounded-[10px] shadow-md sm:h-[68px] sm:w-[68px]';
+    return openable ? (
+      <button
+        key={`${activeRank}-${slotIndex}-${item.id}`}
+        type="button"
+        data-testid="promotion-item-card"
+        data-item-id={item.id}
+        data-rarity={item.rarity}
+        data-slot-index={slotIndex}
+        data-icon-only="true"
+        data-craftable="true"
+        aria-label={t.promotion.openRecipe}
+        onClick={() => openItem(item.id)}
+        className={cx(slotClass, 'cursor-pointer transition-transform duration-150 hover:scale-105')}
+      >
+        {slotContent}
+      </button>
+    ) : (
+      <div
+        key={`${activeRank}-${slotIndex}-${item.id}`}
+        data-testid="promotion-item-card"
+        data-item-id={item.id}
+        data-rarity={item.rarity}
+        data-slot-index={slotIndex}
+        data-icon-only="true"
+        data-craftable="false"
+        className={cx(slotClass, 'cursor-default')}
+      >
+        {slotContent}
+      </div>
+    );
   };
   const openPoster = () => {
     setDownloadError(false);
@@ -594,7 +659,10 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                   <p className="mt-1.5 text-[20px] font-extrabold leading-tight text-[#FAF6EE]">
                     {hero.name}
                   </p>
-                  <p className="mt-0.5 text-[10.5px] font-medium text-[#B7C8CF]">
+                  <p
+                    data-testid="promotion-poster-subtitle"
+                    className="mt-0.5 text-[10.5px] font-medium text-[#B7C8CF]"
+                  >
                     {t.promotion.poster.subtitle}
                   </p>
                   <p className="mt-1.5 text-[13px] font-extrabold leading-tight text-[#E6B34A]">
@@ -658,8 +726,11 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                 <span className="text-[9.5px] font-semibold text-[#8FA4AE]">
                   {t.promotion.poster.watermark}
                 </span>
-                <span className="text-[9px] font-medium text-[#6F858F]">
-                  {`${hero.name} \u00B7 Full \u2192 O2`}
+                <span
+                  data-testid="promotion-poster-footer-hero"
+                  className="text-[9px] font-medium text-[#6F858F]"
+                >
+                  {hero.name}
                 </span>
               </div>
             </div>
@@ -782,59 +853,62 @@ export function PromotionGear({ hero }: { hero: Hero }) {
 
             {iconOnly ? (
               <div
-                data-testid="promotion-detail-grid"
-                className="grid grid-cols-3 gap-2.5 sm:gap-3"
+                data-testid="promotion-arena-card"
+                data-rank-rarity={activeRarity}
+                className="relative overflow-hidden rounded-xl border border-[#E5DCC9] bg-white p-3 sm:p-6"
               >
-                {detailItems.map((item, index) => {
-                  const openable = (item.recipe?.length ?? 0) > 0;
-                  const inner = (
-                    <div className="aspect-square w-full max-w-[96px] sm:max-w-[120px]">
+                <div
+                  data-testid="promotion-arena-aura"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background: `radial-gradient(circle at 50% 42%, ${tierTheme.aura} 0%, rgba(255,255,255,0) 70%)`,
+                  }}
+                />
+                <div
+                  data-testid="promotion-detail-grid"
+                  className="relative mx-auto grid w-full max-w-[460px] grid-cols-[60px_minmax(124px,164px)_60px] items-center justify-center gap-x-3.5 sm:grid-cols-[68px_minmax(150px,186px)_68px] sm:gap-x-6"
+                >
+                  <div className="flex flex-col items-center gap-3">
+                    {[0, 2, 4].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
+                  </div>
+                  <div className="flex min-w-0 flex-col items-center gap-2.5">
+                    <div
+                      data-testid="promotion-arena-portrait-frame"
+                      className="relative w-full overflow-hidden rounded-xl shadow-[0_14px_30px_-18px_rgba(58,38,22,0.55)]"
+                      style={{ aspectRatio: '3 / 4', border: `2.5px solid ${tierTheme.color}` }}
+                    >
                       <img
-                        data-testid="promotion-item-image"
-                        src={assetUrl(item.image)}
-                        alt=""
-                        width={112}
-                        height={112}
+                        data-testid="promotion-arena-portrait"
+                        src={assetUrl(hero.image)}
+                        alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+                        width={328}
+                        height={526}
                         loading="eager"
                         decoding="async"
-                        className="h-full w-full rounded-lg object-cover"
+                        className="h-full w-full object-cover object-top"
                       />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                      <span
+                        data-testid="promotion-arena-hero-name"
+                        className="absolute inset-x-0 bottom-0 truncate px-1.5 pb-1.5 text-center text-[12px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[13px]"
+                      >
+                        {hero.name}
+                      </span>
                     </div>
-                  );
-                  const baseClass =
-                    'flex min-w-0 items-center justify-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 sm:p-3.5';
-                  return openable ? (
-                    <button
-                      key={`${activeRank}-${index}-${item.id}`}
-                      type="button"
-                      data-testid="promotion-item-card"
-                      data-item-id={item.id}
-                      data-rarity={item.rarity}
-                      data-icon-only="true"
-                      data-craftable="true"
-                      aria-label={t.promotion.openRecipe}
-                      onClick={() => openItem(item.id)}
-                      className={cx(
-                        baseClass,
-                        'cursor-pointer transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)]',
-                      )}
+                    <span
+                      data-testid="promotion-arena-rank-pill"
+                      data-rarity={activeRarity}
+                      className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11.5px] font-extrabold leading-none text-white shadow-sm sm:text-[12.5px]"
+                      style={{ backgroundColor: tierTheme.color }}
                     >
-                      {inner}
-                    </button>
-                  ) : (
-                    <div
-                      key={`${activeRank}-${index}-${item.id}`}
-                      data-testid="promotion-item-card"
-                      data-item-id={item.id}
-                      data-rarity={item.rarity}
-                      data-icon-only="true"
-                      data-craftable="false"
-                      className={cx(baseClass, 'cursor-default')}
-                    >
-                      {inner}
-                    </div>
-                  );
-                })}
+                      {t.promotion.ranks[activeRank]}
+                    </span>
+                  </div>
+                  <div className="flex flex-col items-center gap-3">
+                    {[1, 3, 5].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
+                  </div>
+                </div>
               </div>
             ) : (
               <div

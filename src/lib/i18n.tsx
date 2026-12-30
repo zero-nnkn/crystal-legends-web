@@ -249,7 +249,7 @@ const vi = {
     poster: {
       previewLabel: 'Xem trước ảnh xuất',
       close: 'Đóng ảnh',
-      subtitle: 'Crystal Legends Wiki · Full → O2',
+      subtitle: 'Crystal Legends Wiki',
       download: 'Tải ảnh PNG',
       downloading: 'Đang tạo ảnh...',
       error: 'Không thể tạo ảnh PNG. Vui lòng thử lại.',
@@ -795,7 +795,7 @@ const en: typeof vi = {
     poster: {
       previewLabel: 'Export preview',
       close: 'Close poster',
-      subtitle: 'Crystal Legends Wiki · Full → O2',
+      subtitle: 'Crystal Legends Wiki',
       download: 'Download PNG',
       downloading: 'Rendering image...',
       error: 'Could not create the PNG image. Please try again.',

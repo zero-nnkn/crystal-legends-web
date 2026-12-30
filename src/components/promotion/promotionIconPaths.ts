@@ -71,6 +71,18 @@ export const RANK_DOT_COLORS: Record<PromotionRarity, string> = {
   white: '#94A3B8',
 };
 
+/** Mock 2 (Light Parchment) rank-tier theme: portrait border / rank pill + radial aura. */
+export const PROMOTION_RANK_TIER_THEME: Record<
+  PromotionRarity,
+  { color: string; aura: string }
+> = {
+  orange: { color: '#D96B16', aura: 'rgba(217,107,22,0.15)' },
+  purple: { color: '#8B5CF6', aura: 'rgba(139,92,246,0.14)' },
+  blue: { color: '#3B82F6', aura: 'rgba(59,130,246,0.13)' },
+  green: { color: '#22C55E', aura: 'rgba(34,197,94,0.13)' },
+  white: { color: '#64748B', aura: 'rgba(100,116,139,0.12)' },
+};
+
 export const RANK_BADGE_COLORS: Record<number, string | null> = {
   1: '#E0532C',
   2: '#E67E22',

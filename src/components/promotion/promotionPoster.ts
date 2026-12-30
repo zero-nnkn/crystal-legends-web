@@ -456,7 +456,7 @@ export async function renderPromotionPosterToCanvas(
   ctx.textAlign = 'right';
   ctx.fillStyle = '#6F858F';
   ctx.font = `500 13px ${fontFamily}`;
-  ctx.fillText(`${options.heroName} \u00B7 Full \u2192 O2`, POSTER_WIDTH - marginX, posterHeight - 28);
+  ctx.fillText(options.heroName, POSTER_WIDTH - marginX, posterHeight - 28);
 }
 
 export async function exportPromotionPosterPng(
