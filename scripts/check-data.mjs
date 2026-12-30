@@ -53,6 +53,10 @@
  *    Vietnamese diacritics in EN.
  *  - Divine Staffs are not released Global, so no staff data/tags/images ship
  *  - every hero, equipment item, release hero and boss has a local image file
+ *  - every hero carries a Fire / Ice / Lightning element mapped from the
+ *    in-game Heroes sheet plus the 19 confirmed overrides/additions, with
+ *    only Enchanter and Morphling kept at element: null; the 3 real element
+ *    icons ship locally under public/images/elements/ as 64x64 JPEGs
  *  - Giftcodes are limited to the 4 active Global codes (randomdraft,
  *    showmethemoney, greedisgood, whosyourdaddy), all marked active; /codes
  *    renders clean code rows with no status badges, status legend, subtitle or
@@ -78,6 +82,154 @@ const UNRELEASED_HERO_SLUGS = [
 const UNRELEASED_HERO_NAMES = ['Eye of Watcher', 'Golem', 'Thorn', 'Spider Maiden'];
 const BONE_ARCHER_SLUG = 'bone-archer';
 const BONE_ARCHER_STARS = 3;
+// Elements extracted from column G of the Heroes sheet plus the 19 confirmed
+// overrides/additions. Only Enchanter (no element in game design) and
+// Morphling (pending, listed as Aquatic in the sheet) keep element: null.
+const VALID_HERO_ELEMENTS = ['fire', 'ice', 'lightning'];
+const EXPECTED_ELEMENT_SLUGS = {
+  fire: [
+    'mammoth',
+    'chaos-knight',
+    'doomsday-envoy',
+    'crimson-mars',
+    'axe-monarch',
+    'alchemist',
+    'branco-bull',
+    'bone-monarch',
+    'sanguine',
+    'valkyrie',
+    'spirit-of-ashes',
+    'phantom-assassin',
+    'soul-guard',
+    'sorcerer',
+    'necromancer',
+    'queen-of-pain',
+    'bounty-hunter',
+    'storm-bear',
+    'nemesis',
+    'shadow-fiend',
+    'grim',
+    'void-nemesis',
+    'bone-archer',
+    'the-witcher',
+    'sand-lord',
+    'dual-dragon',
+    'phoenix',
+    'minotaur',
+    'divine-guard',
+    'mageblade',
+    'beast-king',
+    'crimson-count',
+    'timbernatic',
+    'night-overlord',
+    'bone-mage',
+    'blue-pudge',
+    'stoutback',
+    'brewmaster',
+    'ronin-blade',
+    'vulcano',
+    'centaur',
+    'swiftwind',
+    'sniper',
+    'dragon-knight',
+    'silver-sting',
+    'troll',
+  ],
+  ice: [
+    'slaughterflower',
+    'little',
+    'versatile-knight',
+    'python',
+    'serpent',
+    'lil-deer',
+    'selena',
+    'frost-dragon',
+    'gemini',
+    'lich-queen',
+    'bryrona',
+    'dark-knight',
+    'apespear',
+    'undead-lord',
+    'enchantress',
+    'voodoo-doctor',
+    'wavehunter',
+    'tidal-wave',
+    'medusa',
+    'echidna',
+    'blue-doom',
+    'frost-spirit',
+    'misty-shaman',
+    'lil-naga',
+    'dark-shepherd',
+    'seafarer',
+    'fishfolk',
+    'guardian-treant',
+    'icy',
+    'captain',
+    'shadow',
+    'dark-prophet',
+    'white-tiger',
+    'venom-dragon',
+  ],
+  lightning: [
+    'divine-bull',
+    'swordmaster',
+    'storm-mage',
+    'dome',
+    'zeus',
+    'explosive-expert',
+    'fantasy-venerable',
+    'dark-savant',
+    'mecha-racoon',
+    'sorceress-dragon',
+    'dark-raven',
+    'storm-spirit',
+    'wolfy',
+    'matron-spider',
+    'bugsy',
+    'alice',
+    'pixie-sprite',
+    'jammer',
+    'ancient-stag',
+    'spectre',
+    'demon-warlock',
+    'silencer',
+    'light-mage',
+    'warrior-monk',
+    'tinker',
+    'prophet',
+    'electric-soul',
+    'gallant-assassin',
+    'gearwork',
+  ],
+};
+const EXPECTED_NULL_ELEMENT_SLUGS = ['enchanter', 'morphling'];
+const EXPECTED_ELEMENT_OVERRIDES = {
+  alchemist: 'fire',
+  'beast-king': 'fire',
+  'bounty-hunter': 'fire',
+  'chaos-knight': 'fire',
+  'crimson-count': 'fire',
+  mammoth: 'fire',
+  'sand-lord': 'fire',
+  sanguine: 'fire',
+  'the-witcher': 'fire',
+  echidna: 'ice',
+  gemini: 'ice',
+  python: 'ice',
+  serpent: 'ice',
+  alice: 'lightning',
+  bugsy: 'lightning',
+  dome: 'lightning',
+  'explosive-expert': 'lightning',
+  'fantasy-venerable': 'lightning',
+  'mecha-racoon': 'lightning',
+};
+const ELEMENT_ICON_PATHS = {
+  fire: 'images/elements/fire.jpg',
+  ice: 'images/elements/ice.jpg',
+  lightning: 'images/elements/lightning.jpg',
+};
 const REMOVED_HERO_SLUGS = [
   'weaver',
   'abyss-lord',
@@ -1468,6 +1620,77 @@ check(
 check(
   starCounts[1] + starCounts[2] + starCounts[3] === heroes.length,
   'every hero must have a valid initial star tier',
+);
+
+// ---- Hero elements (Fire / Ice / Lightning) -------------------------------
+const expectedElementBySlug = new Map();
+for (const element of VALID_HERO_ELEMENTS) {
+  for (const slug of EXPECTED_ELEMENT_SLUGS[element]) {
+    check(!expectedElementBySlug.has(slug), `duplicate hero in element expectations: ${slug}`);
+    expectedElementBySlug.set(slug, element);
+  }
+}
+for (const slug of EXPECTED_NULL_ELEMENT_SLUGS) {
+  check(!expectedElementBySlug.has(slug), `hero listed as both element and null: ${slug}`);
+  expectedElementBySlug.set(slug, null);
+}
+check(
+  expectedElementBySlug.size === heroes.length,
+  `element expectation map must cover all ${heroes.length} heroes, found ${expectedElementBySlug.size}`,
+);
+for (const hero of heroes) {
+  check(
+    Object.prototype.hasOwnProperty.call(hero, 'element'),
+    `missing element field on hero: ${hero.name}`,
+  );
+  check(
+    hero.element === null || VALID_HERO_ELEMENTS.includes(hero.element),
+    `invalid element on hero ${hero.name}: ${JSON.stringify(hero.element)}`,
+  );
+  check(
+    expectedElementBySlug.has(hero.slug),
+    `hero missing from element expectation map: ${hero.slug}`,
+  );
+  check(
+    expectedElementBySlug.get(hero.slug) === hero.element,
+    `element mismatch on hero ${hero.name} (${hero.slug}): expected ${JSON.stringify(expectedElementBySlug.get(hero.slug))}, found ${JSON.stringify(hero.element)}`,
+  );
+}
+for (const [slug, element] of Object.entries(EXPECTED_ELEMENT_OVERRIDES)) {
+  const hero = heroes.find((item) => item.slug === slug);
+  check(Boolean(hero), `confirmed element override hero missing from heroes.json: ${slug}`);
+  check(
+    hero?.element === element,
+    `confirmed element override mismatch for ${slug}: expected ${element}, found ${hero?.element}`,
+  );
+}
+const nullElementHeroes = heroes.filter((hero) => hero.element === null);
+check(
+  nullElementHeroes.length === EXPECTED_NULL_ELEMENT_SLUGS.length &&
+    EXPECTED_NULL_ELEMENT_SLUGS.every((slug) =>
+      nullElementHeroes.some((hero) => hero.slug === slug),
+    ),
+  `only ${EXPECTED_NULL_ELEMENT_SLUGS.join(', ')} may keep element null, found ${nullElementHeroes.map((hero) => hero.slug).join(', ') || 'none'}`,
+);
+check(
+  !heroes.some((hero) => hero.slug === 'golem'),
+  'Golem is unreleased and must not be present in heroes.json',
+);
+for (const [element, relPath] of Object.entries(ELEMENT_ICON_PATHS)) {
+  const full = path.join(ROOT, 'public', relPath);
+  check(await fileExists(full), `missing element icon file: ${relPath}`);
+  check(await fileOk(relPath), `element icon file is empty or missing: ${relPath}`);
+  const dims = await jpegDimensions(relPath);
+  check(
+    dims?.width === 64 && dims?.height === 64,
+    `element icon ${element} must be a 64x64 JPEG, found ${dims?.width}x${dims?.height}`,
+  );
+}
+check(
+  JSON.stringify(
+    VALID_HERO_ELEMENTS.map((element) => heroes.filter((hero) => hero.element === element).length),
+  ) === JSON.stringify(VALID_HERO_ELEMENTS.map((element) => EXPECTED_ELEMENT_SLUGS[element].length)),
+  'hero element counts do not match the sheet + override expectations',
 );
 
 // ---- Releases -------------------------------------------------------------

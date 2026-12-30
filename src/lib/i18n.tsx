@@ -84,6 +84,12 @@ const vi = {
       unknown: '—',
     },
   },
+  elements: {
+    filterLabel: 'Nguyên tố',
+    fire: 'Hệ Lửa',
+    ice: 'Hệ Băng',
+    lightning: 'Hệ Sét',
+  },
   tags: {
     anniversary: 'Tướng kỷ niệm',
   },
@@ -621,6 +627,12 @@ const en: typeof vi = {
       intelligence: 'INT',
       unknown: '—',
     },
+  },
+  elements: {
+    filterLabel: 'Element',
+    fire: 'Fire Element',
+    ice: 'Ice Element',
+    lightning: 'Lightning Element',
   },
   tags: {
     anniversary: 'Anniversary Hero',

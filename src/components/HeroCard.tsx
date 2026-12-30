@@ -3,6 +3,7 @@ import { useI18n } from '../lib/i18n';
 import { getAttributeMeta } from '../lib/data';
 import type { Hero } from '../lib/types';
 import { assetUrl } from '../lib/utils';
+import { ElementBadge } from './ElementBadge';
 
 export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean }) {
   const { t } = useI18n();
@@ -12,6 +13,7 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
     <Link
       to={`/heroes/${hero.slug}`}
       data-hero={hero.slug}
+      data-element={hero.element ?? undefined}
       data-badge-kind="o2"
       data-upcoming={hero.upcoming ? 'true' : undefined}
       className="portrait-card aspect-[328/526]"
@@ -26,7 +28,10 @@ export function HeroCard({ hero, eager = false }: { hero: Hero; eager?: boolean 
         decoding="async"
       />
       <span className="portrait-vignette" aria-hidden="true" />
-      <span className="portrait-attr">{t.attributes.short[meta.key]}</span>
+      <span className="portrait-meta">
+        <span className="portrait-attr">{t.attributes.short[meta.key]}</span>
+        <ElementBadge element={hero.element} size="sm" />
+      </span>
       {hero.upcoming ? (
         <span className="portrait-badge-stack">
           <span className="portrait-badge portrait-badge--portal" data-testid="hero-upcoming-badge">

@@ -22,6 +22,7 @@ import type {
   EquipmentCategory,
   EquipmentItem,
   Hero,
+  HeroElement,
   HeroPosition,
 } from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
@@ -339,6 +340,8 @@ function HeroTile({
         aria-label={removable ? interpolate(t.tierList.removeFromTier, { name: hero.name }) : hero.name}
         aria-pressed={selected}
         title={hero.name}
+        data-hero={hero.slug}
+        data-element={hero.element ?? undefined}
         className={cx(
           'relative aspect-[328/526] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
           selected ? 'border-teal ring-2 ring-teal/30' : 'border-amber/70 hover:border-teal',
@@ -580,6 +583,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [heroAttribute, setHeroAttribute] = useState<AttributeKey | 'all'>('all');
+  const [heroElement, setHeroElement] = useState<HeroElement | 'all'>('all');
   const [heroPosition, setHeroPosition] = useState<HeroPosition | 'all'>('all');
   const [heroStars, setHeroStars] = useState<1 | 2 | 3 | 'all'>('all');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
@@ -625,6 +629,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setSelectedGearId(null);
     setQuery('');
     setHeroAttribute('all');
+    setHeroElement('all');
     setHeroPosition('all');
     setHeroStars('all');
     setGearFilter('all');
@@ -663,11 +668,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const heroFilterActive =
     Boolean(query.trim()) ||
     heroAttribute !== 'all' ||
+    heroElement !== 'all' ||
     heroPosition !== 'all' ||
     heroStars !== 'all';
 
   const heroMatchesFilters = (hero: Hero) => {
     if (heroAttribute !== 'all' && hero.attribute !== heroAttribute) return false;
+    if (heroElement !== 'all' && hero.element !== heroElement) return false;
     if (heroPosition !== 'all' && hero.position !== heroPosition) return false;
     if (heroStars !== 'all' && hero.initialStars !== heroStars) return false;
     if (query.trim() && !heroMatchesQuery(hero, query)) return false;
@@ -680,7 +687,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
         if (placedIds.has(hero.id)) return false;
         return heroMatchesFilters(hero);
       }),
-    [placedIds, query, heroAttribute, heroPosition, heroStars],
+    [placedIds, query, heroAttribute, heroElement, heroPosition, heroStars],
   );
 
   const unrankedGear = useMemo(
@@ -855,6 +862,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setQuery('');
     if (isHeroes) {
       setHeroAttribute('all');
+      setHeroElement('all');
       setHeroPosition('all');
       setHeroStars('all');
     } else {
@@ -898,6 +906,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
           onQueryChange={setQuery}
           attribute={heroAttribute}
           onAttributeChange={setHeroAttribute}
+          element={heroElement}
+          onElementChange={setHeroElement}
           position={heroPosition}
           onPositionChange={setHeroPosition}
           stars={heroStars}

@@ -384,10 +384,17 @@
     overflow-wrap: anywhere;
   }
 
-  .portrait-attr {
+  .portrait-meta {
     position: absolute;
     top: 0.45rem;
     left: 0.45rem;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .portrait-attr {
     display: inline-flex;
     align-items: center;
     border-radius: 5px;

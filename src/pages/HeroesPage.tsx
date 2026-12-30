@@ -2,13 +2,15 @@ import { useDeferredValue, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import { HERO_POSITIONS, heroesOrdered, heroMatchesQuery } from '../lib/data';
-import type { AttributeKey, HeroPosition } from '../lib/types';
+import type { AttributeKey, HeroElement, HeroPosition } from '../lib/types';
 import { Breadcrumbs, EmptyState, PageHeader } from '../components/ui';
 import { HeroFilterBar } from '../components/Filters';
 import { HeroCard } from '../components/HeroCard';
+import { HERO_ELEMENTS } from '../components/ElementBadge';
 import { IconSwords } from '../components/Icons';
 
 const VALID_ATTRIBUTES = new Set<string>(['strength', 'agility', 'intelligence']);
+const VALID_ELEMENTS = new Set<string>(HERO_ELEMENTS);
 const VALID_POSITIONS = new Set<string>(HERO_POSITIONS);
 const VALID_STARS = new Set<string>(['1', '2', '3']);
 
@@ -20,6 +22,10 @@ export function HeroesPage() {
   const attributeParam = searchParams.get('attribute') ?? '';
   const attributeFilter: AttributeKey | 'all' = VALID_ATTRIBUTES.has(attributeParam)
     ? (attributeParam as AttributeKey)
+    : 'all';
+  const elementParam = searchParams.get('element') ?? '';
+  const elementFilter: HeroElement | 'all' = VALID_ELEMENTS.has(elementParam)
+    ? (elementParam as HeroElement)
     : 'all';
   const positionParam = searchParams.get('position') ?? '';
   const positionFilter: HeroPosition | 'all' = VALID_POSITIONS.has(positionParam)
@@ -49,6 +55,7 @@ export function HeroesPage() {
         const next = new URLSearchParams(prev);
         next.delete('q');
         next.delete('attribute');
+        next.delete('element');
         next.delete('position');
         next.delete('stars');
         return next;
@@ -61,12 +68,13 @@ export function HeroesPage() {
     () =>
       heroesOrdered.filter((hero) => {
         if (attributeFilter !== 'all' && hero.attribute !== attributeFilter) return false;
+        if (elementFilter !== 'all' && hero.element !== elementFilter) return false;
         if (positionFilter !== 'all' && hero.position !== positionFilter) return false;
         if (starsFilter !== 'all' && hero.initialStars !== starsFilter) return false;
         if (deferredQuery.trim() && !heroMatchesQuery(hero, deferredQuery)) return false;
         return true;
       }),
-    [attributeFilter, positionFilter, starsFilter, deferredQuery],
+    [attributeFilter, elementFilter, positionFilter, starsFilter, deferredQuery],
   );
 
   return (
@@ -86,6 +94,8 @@ export function HeroesPage() {
           onQueryChange={(value) => updateParam('q', value)}
           attribute={attributeFilter}
           onAttributeChange={(value) => updateParam('attribute', value)}
+          element={elementFilter}
+          onElementChange={(value) => updateParam('element', value)}
           position={positionFilter}
           onPositionChange={(value) => updateParam('position', value)}
           stars={starsFilter}

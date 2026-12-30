@@ -1,6 +1,7 @@
 import type { Lang } from './i18n';
 
 export type AttributeKey = 'strength' | 'agility' | 'intelligence' | 'unknown';
+export type HeroElement = 'fire' | 'ice' | 'lightning';
 export type HeroPosition = 'front' | 'mid' | 'back';
 
 export type DetailKind = 'heading' | 'text' | 'bullet' | 'numbered';
@@ -71,6 +72,8 @@ export interface Hero {
   /** Verified Vietnamese & Dota community nicknames (search-only; optional). */
   aliases?: string[];
   attribute: AttributeKey;
+  /** Element icon from the game sheet; null only when the game has no element (Enchanter) or data is pending (Morphling). */
+  element: HeroElement | null;
   /** Optional verified placement (not fabricated when absent). */
   position?: HeroPosition | null;
   /** Optional verified initial star tier (1-3). */

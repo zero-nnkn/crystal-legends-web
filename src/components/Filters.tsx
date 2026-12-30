@@ -6,8 +6,9 @@ import {
   heroInitialStarOptions,
   heroPositionOptions,
 } from '../lib/data';
-import type { AttributeKey, EquipmentCategory, HeroPosition } from '../lib/types';
-import { cx } from '../lib/utils';
+import type { AttributeKey, EquipmentCategory, HeroElement, HeroPosition } from '../lib/types';
+import { assetUrl, cx } from '../lib/utils';
+import { ELEMENT_ICON, HERO_ELEMENTS } from './ElementBadge';
 import {
   IconAgility,
   IconCrown,
@@ -48,6 +49,24 @@ const TINT_CLASS: Record<FilterTint, { idle: string; active: string }> = {
   common: {
     idle: 'border-teal/45 bg-tealwash/75 text-tealdeep hover:border-teal hover:bg-tealwash',
     active: 'border-amber bg-amberwash text-tealdeep ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
+  },
+};
+
+const ELEMENT_FILTER_CLASS: Record<HeroElement, { idle: string; active: string }> = {
+  fire: {
+    idle: 'border-[#EAB38A] bg-[#FFF3E6] hover:border-[#D9642B] hover:bg-[#FDE8D6]',
+    active:
+      'border-[#D9642B] bg-[#FFF1E6] ring-2 ring-[#D9642B]/40 shadow-[0_0_0_1px_rgba(217,100,43,0.35)]',
+  },
+  ice: {
+    idle: 'border-[#A9D7EC] bg-[#E9F6FC] hover:border-[#2F8FBF] hover:bg-[#DDF1FA]',
+    active:
+      'border-[#2F8FBF] bg-[#E9F6FC] ring-2 ring-[#2F8FBF]/40 shadow-[0_0_0_1px_rgba(47,143,191,0.35)]',
+  },
+  lightning: {
+    idle: 'border-[#EAD98A] bg-[#FFF8DC] hover:border-[#C9A227] hover:bg-[#FFF2C2]',
+    active:
+      'border-[#C9A227] bg-[#FFF8DC] ring-2 ring-[#C9A227]/45 shadow-[0_0_0_1px_rgba(201,162,39,0.35)]',
   },
 };
 
@@ -136,6 +155,8 @@ export function HeroFilterBar({
   onQueryChange,
   attribute,
   onAttributeChange,
+  element,
+  onElementChange,
   position,
   onPositionChange,
   stars,
@@ -148,6 +169,8 @@ export function HeroFilterBar({
   onQueryChange: (value: string) => void;
   attribute: AttributeKey | 'all';
   onAttributeChange: (value: AttributeKey | 'all') => void;
+  element: HeroElement | 'all';
+  onElementChange: (value: HeroElement | 'all') => void;
   position: HeroPosition | 'all';
   onPositionChange: (value: HeroPosition | 'all') => void;
   stars: 1 | 2 | 3 | 'all';
@@ -160,6 +183,7 @@ export function HeroFilterBar({
   const hasActiveFilters =
     Boolean(query.trim()) ||
     attribute !== 'all' ||
+    element !== 'all' ||
     (heroPositionOptions.length > 0 && position !== 'all') ||
     (heroInitialStarOptions.length > 0 && stars !== 'all');
 
@@ -203,6 +227,40 @@ export function HeroFilterBar({
             {attributeIcons[key]}
           </IconFilterButton>
         ))}
+      </FilterGroup>
+
+      <FilterGroup group="element" label={t.elements.filterLabel}>
+        {HERO_ELEMENTS.map((key) => {
+          const active = element === key;
+          const label = t.elements[key];
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => onElementChange(active ? 'all' : key)}
+              aria-pressed={active}
+              aria-label={label}
+              title={label}
+              data-filter={key}
+              data-testid={`element-filter-${key}`}
+              className={cx(
+                'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border p-[3px] transition-colors',
+                active ? ELEMENT_FILTER_CLASS[key].active : ELEMENT_FILTER_CLASS[key].idle,
+              )}
+            >
+              <img
+                src={assetUrl(ELEMENT_ICON[key])}
+                alt=""
+                width={64}
+                height={64}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+                className="h-full w-full rounded-full object-cover"
+              />
+            </button>
+          );
+        })}
       </FilterGroup>
 
       {heroPositionOptions.length > 0 && (

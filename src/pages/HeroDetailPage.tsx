@@ -13,6 +13,7 @@ import {
 import type { AwakeningStatKey } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
+import { ElementBadge } from '../components/ElementBadge';
 import { PromotionGear } from '../components/PromotionGear';
 import { hasPromotionGear } from '../data/promotionGear';
 import {
@@ -236,6 +237,7 @@ export function HeroDetailPage() {
                 <span className="font-extrabold text-[#8a5214]">{meta.short}</span>
                 {meta.label[lang]}
               </span>
+              <ElementBadge element={hero.element} size="md" />
               <span className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash px-2 py-0.5 text-[11.5px] font-bold text-[#8a5214]">
                 <IconShield size={12} />
                 {t.common.o2Badge}
