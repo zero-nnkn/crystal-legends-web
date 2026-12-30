@@ -506,8 +506,6 @@ export interface GuideMeta {
   credit: LocalizedText;
   /** Content patch stamp, e.g. "12/2026 · Patch Dome (O2)". */
   patch: LocalizedText;
-  /** Target audience, e.g. "F2P & Monthly Pass". */
-  audience: LocalizedText;
 }
 
 export interface Guide {

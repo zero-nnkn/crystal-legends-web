@@ -10,7 +10,6 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBook,
-  IconCrown,
   IconInfo,
   IconList,
   IconSearch,
@@ -445,13 +444,6 @@ function GuideArticle({ guide }: { guide: Guide }) {
             >
               <IconSparkles size={12} className="shrink-0" />
               {guide.meta.patch[lang]}
-            </span>
-            <span
-              data-testid="guide-meta-audience"
-              className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream/70 px-2 py-1 text-[11px] font-semibold leading-tight text-inksoft"
-            >
-              <IconCrown size={12} className="shrink-0 text-amber" />
-              {guide.meta.audience[lang]}
             </span>
           </div>
         )}

@@ -911,6 +911,15 @@ check(
   'GuideDetailPage must resolve guide slugs only through visible guideBySlug',
 );
 check(
+  !/meta\.audience/.test(guidesPageSource) &&
+    !/meta\.audience/.test(guideDetailSource) &&
+    !/meta\.audience/.test(homePageSource) &&
+    !/guide-card-audience|guide-meta-audience/.test(
+      `${guidesPageSource}\n${guideDetailSource}\n${homePageSource}`,
+    ),
+  'Guide pages must not render an F2P audience pill/tag',
+);
+check(
   /filter\(\(guide\) => guide && guide\.published !== false\)/.test(postbuildSource),
   'postbuild must only pre-render static shells for published guides',
 );
@@ -2002,7 +2011,10 @@ for (const guide of guides) {
   if (guide.meta !== undefined) {
     validateLocalized(guide.meta?.credit, `${label}.meta.credit`);
     validateLocalized(guide.meta?.patch, `${label}.meta.patch`);
-    validateLocalized(guide.meta?.audience, `${label}.meta.audience`);
+    check(
+      guide.meta?.audience === undefined,
+      `${label}: F2P audience metadata must not be exposed`,
+    );
   }
   if (guide.slug === F2P_GUIDE_SLUG) {
     check(guide.category === 'progression', `${label}: must be in the progression category`);
@@ -2019,9 +2031,11 @@ for (const guide of guides) {
       `${label}: patch badge mismatch`,
     );
     check(
-      guide.meta?.audience?.vi === 'F2P & Thẻ Tháng' &&
-        guide.meta?.audience?.en === 'F2P & Monthly Pass',
-      `${label}: audience badge mismatch`,
+      guide.summary?.vi ===
+        'Kinh nghiệm thực chiến gần 2 năm, trùng sinh gần 20 server của anh Nguyễn Tuấn Phong: lộ trình chi tiết từ đầu game đến LV80 cho người chơi F2P và Thẻ Tháng.' &&
+        guide.summary?.en ===
+          'Nearly 2 years of hands-on experience across nearly 20 fresh servers by Nguyen Tuan Phong: a detailed progression roadmap from early game to LV80 for F2P and Monthly Pass players.',
+      `${label}: summary copy mismatch`,
     );
     check(
       guide.sections.length === 5,

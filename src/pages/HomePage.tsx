@@ -25,7 +25,6 @@ import {
   IconBook,
   IconCalendar,
   IconClock,
-  IconCrown,
   IconPodium,
   IconSearch,
   IconShield,
@@ -530,10 +529,6 @@ export function HomePage() {
                   <span className="inline-flex items-center gap-1.5">
                     <IconBook size={13} className="shrink-0 text-amber" />
                     {featuredGuide.meta.credit[lang]}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <IconCrown size={13} className="shrink-0 text-amber" />
-                    {featuredGuide.meta.audience[lang]}
                   </span>
                 </div>
               )}

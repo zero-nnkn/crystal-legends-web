@@ -226,12 +226,6 @@ export function GuidesPage() {
                     >
                       {guide.meta.patch[lang]}
                     </span>
-                    <span
-                      data-testid="guide-card-audience"
-                      className="inline-flex items-center rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11px] font-semibold leading-tight text-inksoft"
-                    >
-                      {guide.meta.audience[lang]}
-                    </span>
                   </span>
                 )}
                 <span

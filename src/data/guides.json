@@ -2176,8 +2176,8 @@
         "en": "LV1–80 Roadmap for F2P & Monthly Pass"
       },
       "summary": {
-        "vi": "Kinh nghiệm thực chiến gần 2 năm, trùng sinh gần 20 server của Nguyễn Tuấn Phong: 35 điểm chi tiết từ đầu game đến LV80 cho người chơi F2P và Thẻ Tháng.",
-        "en": "Nearly 2 years of hands-on experience and rebirths across nearly 20 servers by Nguyen Tuan Phong: 35 detailed points from early game to Lv.80 for F2P and Monthly Pass players."
+        "vi": "Kinh nghiệm thực chiến gần 2 năm, trùng sinh gần 20 server của anh Nguyễn Tuấn Phong: lộ trình chi tiết từ đầu game đến LV80 cho người chơi F2P và Thẻ Tháng.",
+        "en": "Nearly 2 years of hands-on experience across nearly 20 fresh servers by Nguyen Tuan Phong: a detailed progression roadmap from early game to LV80 for F2P and Monthly Pass players."
       },
       "meta": {
         "credit": {
@@ -2187,10 +2187,6 @@
         "patch": {
           "vi": "Patch 12/2026 · Patch Dome (O2)",
           "en": "Patch 12/2026 · Patch Dome (O2)"
-        },
-        "audience": {
-          "vi": "F2P & Thẻ Tháng",
-          "en": "F2P & Monthly Pass"
         }
       },
       "sections": [
