@@ -9,8 +9,8 @@ import { RANK_BADGE_COLORS, RANK_DOT_COLORS } from './promotion/promotionIconPat
 import { exportPromotionPosterPng } from './promotion/promotionPoster';
 import {
   PROMOTION_ITEMS,
-  PROMOTION_RANK_ORDER,
   PROMOTION_RANK_RARITY,
+  VISIBLE_PROMOTION_RANK_ORDER,
   computePromotionMaterialRanking,
   getHeroPromotionData,
   isIconOnlyPromotionHero,
@@ -82,7 +82,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
 
   if (!ranks) return null;
 
-  const availableRanks = PROMOTION_RANK_ORDER.filter(
+  const availableRanks = VISIBLE_PROMOTION_RANK_ORDER.filter(
     (rankKey) => (ranks[rankKey]?.length ?? 0) > 0,
   );
   const activeRank =
@@ -91,17 +91,19 @@ export function PromotionGear({ hero }: { hero: Hero }) {
     .map((itemId) => PROMOTION_ITEMS[itemId])
     .filter((item): item is PromotionItem => Boolean(item));
 
+  const canOpenItem = (item: PromotionItem | undefined): boolean => {
+    if (!item) return false;
+    return iconOnly ? (item.recipe?.length ?? 0) > 0 : Boolean(item.name);
+  };
   const openItem = (itemId: string) => {
-    if (iconOnly) return;
     const item = PROMOTION_ITEMS[itemId];
-    if (!item || !item.name) return;
+    if (!canOpenItem(item)) return;
     setTrail([itemId]);
   };
   const closeItemModal = () => setTrail(null);
   const drillInto = (itemId: string) => {
-    if (iconOnly) return;
     const item = PROMOTION_ITEMS[itemId];
-    if (!item || !item.name) return;
+    if (!canOpenItem(item)) return;
     setTrail((previous) => (previous ? [...previous, itemId] : [itemId]));
   };
   const openPoster = () => {
@@ -134,9 +136,187 @@ export function PromotionGear({ hero }: { hero: Hero }) {
   const modalSources = modalItem?.sources ?? [];
   const modalName = modalItem?.name ?? '';
 
+  const modalHasRecipe = (modalItem?.recipe?.length ?? 0) > 0;
   const itemModal =
-    !iconOnly && trail && modalItem
+    trail && modalItem && (iconOnly ? modalHasRecipe : true)
       ? createPortal(
+          iconOnly ? (
+            <div
+              data-testid="promotion-item-modal"
+              data-icon-only="true"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.promotion.modal.recipe}
+              onClick={(event) => {
+                if (event.target === event.currentTarget) closeItemModal();
+              }}
+            >
+              <div className="panel relative my-auto w-full max-w-[520px] overflow-hidden bg-paper shadow-[0_26px_70px_-24px_rgba(21,13,7,0.85)]">
+                <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5">
+                  <nav
+                    aria-label={t.promotion.modal.breadcrumbLabel}
+                    data-testid="promotion-breadcrumb"
+                    className="scroll-slim flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+                  >
+                    {trail.map((crumbId, index) => {
+                      const crumb = PROMOTION_ITEMS[crumbId];
+                      if (!crumb || !crumb.image) return null;
+                      const isCurrent = index === trail.length - 1;
+                      return (
+                        <Fragment key={`${crumbId}-${index}`}>
+                          {index > 0 && (
+                            <IconChevronRight
+                              size={13}
+                              className="shrink-0 text-[#B9A27B]"
+                              aria-hidden="true"
+                            />
+                          )}
+                          <button
+                            type="button"
+                            data-testid="promotion-breadcrumb-item"
+                            data-item-id={crumbId}
+                            data-breadcrumb-index={index}
+                            data-rarity={crumb.rarity}
+                            aria-label={t.promotion.modal.currentItem}
+                            aria-current={isCurrent ? 'true' : undefined}
+                            onClick={() => setTrail(trail.slice(0, index + 1))}
+                            className={cx(
+                              'inline-flex shrink-0 items-center justify-center rounded-lg border p-1 transition-colors',
+                              isCurrent
+                                ? 'border-amber/60 bg-paper'
+                                : 'border-transparent hover:border-borderwarm hover:bg-paper',
+                            )}
+                          >
+                            <img
+                              data-testid="promotion-breadcrumb-image"
+                              src={assetUrl(crumb.image)}
+                              alt=""
+                              width={112}
+                              height={112}
+                              loading="eager"
+                              decoding="async"
+                              className="h-9 w-9 rounded-md object-cover"
+                            />
+                          </button>
+                        </Fragment>
+                      );
+                    })}
+                  </nav>
+                  <button
+                    type="button"
+                    data-testid="promotion-modal-close"
+                    aria-label={t.promotion.modal.close}
+                    title={t.promotion.modal.close}
+                    onClick={closeItemModal}
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-cream hover:text-ink"
+                  >
+                    <IconX size={17} />
+                  </button>
+                </div>
+
+                <div className="space-y-4 p-4 sm:p-5">
+                  <div className="flex items-center gap-3.5">
+                    <div className="aspect-square w-[84px] shrink-0 sm:w-[96px]">
+                      <img
+                        data-testid="promotion-modal-parent-image"
+                        src={assetUrl(modalItem.image)}
+                        alt=""
+                        width={112}
+                        height={112}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full rounded-xl object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-[14px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                        {t.promotion.modal.recipe}
+                      </h3>
+                      <span
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream/60 px-2 py-0.5 text-[11px] font-bold text-inksoft"
+                        aria-hidden="true"
+                      >
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: RANK_DOT_COLORS[modalItem.rarity] }}
+                        />
+                        <span className="tabular-nums">{`×${modalRecipe.reduce((sum, entry) => sum + entry.qty, 0)}`}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  {modalRecipe.length > 0 && (
+                    <section className="space-y-2">
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                        {modalRecipe.map((entry, index) => {
+                          const ingredient = PROMOTION_ITEMS[entry.itemId];
+                          if (!ingredient || !ingredient.image) return null;
+                          const ingredientHasRecipe = (ingredient.recipe?.length ?? 0) > 0;
+                          const content = (
+                            <>
+                              <div className="aspect-square w-12 shrink-0 sm:w-14">
+                                <img
+                                  data-testid="promotion-recipe-ingredient-image"
+                                  src={assetUrl(ingredient.image)}
+                                  alt=""
+                                  width={112}
+                                  height={112}
+                                  loading="eager"
+                                  decoding="async"
+                                  className="h-full w-full rounded-lg object-cover"
+                                />
+                              </div>
+                              <span
+                                data-testid="promotion-recipe-qty"
+                                className="ml-auto shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                              >
+                                {`×${entry.qty}`}
+                              </span>
+                              {ingredientHasRecipe && (
+                                <IconChevronRight
+                                  size={14}
+                                  className="shrink-0 text-mutedsoft"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </>
+                          );
+                          return ingredientHasRecipe ? (
+                            <button
+                              key={`${entry.itemId}-${index}`}
+                              type="button"
+                              data-testid="promotion-recipe-ingredient"
+                              data-item-id={ingredient.id}
+                              data-qty={entry.qty}
+                              data-has-recipe="true"
+                              data-rarity={ingredient.rarity}
+                              onClick={() => drillInto(ingredient.id)}
+                              className="flex items-center gap-2 rounded-xl border border-borderwarm/70 bg-cream/35 p-2 text-left transition hover:border-amber/65 hover:bg-amberwash/35"
+                            >
+                              {content}
+                            </button>
+                          ) : (
+                            <div
+                              key={`${entry.itemId}-${index}`}
+                              data-testid="promotion-recipe-ingredient"
+                              data-item-id={ingredient.id}
+                              data-qty={entry.qty}
+                              data-has-recipe="false"
+                              data-rarity={ingredient.rarity}
+                              className="flex items-center gap-2 rounded-xl border border-borderwarm/70 bg-cream/35 p-2"
+                            >
+                              {content}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : (
           <div
             data-testid="promotion-item-modal"
             className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
@@ -338,7 +518,8 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                 )}
               </div>
             </div>
-          </div>,
+          </div>
+          ),
           document.body,
         )
       : null;
@@ -604,15 +785,9 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                 data-testid="promotion-detail-grid"
                 className="grid grid-cols-3 gap-2.5 sm:gap-3"
               >
-                {detailItems.map((item, index) => (
-                  <div
-                    key={`${activeRank}-${index}-${item.id}`}
-                    data-testid="promotion-item-card"
-                    data-item-id={item.id}
-                    data-rarity={item.rarity}
-                    data-icon-only="true"
-                    className="flex min-w-0 cursor-default items-center justify-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 sm:p-3.5"
-                  >
+                {detailItems.map((item, index) => {
+                  const openable = (item.recipe?.length ?? 0) > 0;
+                  const inner = (
                     <div className="aspect-square w-full max-w-[96px] sm:max-w-[120px]">
                       <img
                         data-testid="promotion-item-image"
@@ -625,8 +800,41 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                         className="h-full w-full rounded-lg object-cover"
                       />
                     </div>
-                  </div>
-                ))}
+                  );
+                  const baseClass =
+                    'flex min-w-0 items-center justify-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 sm:p-3.5';
+                  return openable ? (
+                    <button
+                      key={`${activeRank}-${index}-${item.id}`}
+                      type="button"
+                      data-testid="promotion-item-card"
+                      data-item-id={item.id}
+                      data-rarity={item.rarity}
+                      data-icon-only="true"
+                      data-craftable="true"
+                      aria-label={t.promotion.openRecipe}
+                      onClick={() => openItem(item.id)}
+                      className={cx(
+                        baseClass,
+                        'cursor-pointer transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)]',
+                      )}
+                    >
+                      {inner}
+                    </button>
+                  ) : (
+                    <div
+                      key={`${activeRank}-${index}-${item.id}`}
+                      data-testid="promotion-item-card"
+                      data-item-id={item.id}
+                      data-rarity={item.rarity}
+                      data-icon-only="true"
+                      data-craftable="false"
+                      className={cx(baseClass, 'cursor-default')}
+                    >
+                      {inner}
+                    </div>
+                  );
+                })}
               </div>
             ) : (
               <div
@@ -708,56 +916,86 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                 data-testid="promotion-summary-grid"
                 className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-5"
               >
-                {ranking.map((row) => (
-                  <div
-                    key={row.item.id}
-                    data-testid="promotion-ranked-row"
-                    data-rank={row.rank}
-                    data-item-id={row.item.id}
-                    data-count={row.count}
-                    data-rarity={row.item.rarity}
-                    aria-label={`${interpolate(t.promotion.rankBadge, {
-                      rank: row.rank,
-                    })}: \u00D7${row.count}`}
-                    className="flex min-w-0 cursor-default flex-col items-center gap-1.5 rounded-xl border border-borderwarm/70 bg-paper/75 p-2 text-center sm:p-2.5"
-                  >
-                    <span
-                      data-testid="promotion-rank-badge"
+                {ranking.map((row) => {
+                  const openable = (row.item.recipe?.length ?? 0) > 0;
+                  const inner = (
+                    <>
+                      <span
+                        data-testid="promotion-rank-badge"
+                        data-rank={row.rank}
+                        className={cx(
+                          'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
+                          row.rank <= 3
+                            ? 'text-white'
+                            : 'border border-borderwarm/70 bg-cream/40 text-muted',
+                        )}
+                        style={
+                          row.rank <= 3
+                            ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
+                            : undefined
+                        }
+                      >
+                        {`#${row.rank}`}
+                      </span>
+                      <div className="aspect-square w-full max-w-[68px] sm:max-w-[76px]">
+                        <img
+                          data-testid="promotion-ranked-image"
+                          src={assetUrl(row.item.image)}
+                          alt=""
+                          width={112}
+                          height={112}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full rounded-lg object-cover"
+                        />
+                      </div>
+                      <span
+                        data-testid="promotion-ranked-count"
+                        className="inline-flex items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                      >
+                        {`\u00D7${row.count}`}
+                      </span>
+                    </>
+                  );
+                  const baseClass =
+                    'flex min-w-0 flex-col items-center gap-1.5 rounded-xl border border-borderwarm/70 bg-paper/75 p-2 text-center sm:p-2.5';
+                  return openable ? (
+                    <button
+                      key={row.item.id}
+                      type="button"
+                      data-testid="promotion-ranked-row"
                       data-rank={row.rank}
+                      data-item-id={row.item.id}
+                      data-count={row.count}
+                      data-rarity={row.item.rarity}
+                      aria-label={`${interpolate(t.promotion.rankBadge, {
+                        rank: row.rank,
+                      })}: \u00D7${row.count}`}
+                      onClick={() => openItem(row.item.id)}
                       className={cx(
-                        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
-                        row.rank <= 3
-                          ? 'text-white'
-                          : 'border border-borderwarm/70 bg-cream/40 text-muted',
+                        baseClass,
+                        'cursor-pointer transition hover:border-amber/65 hover:bg-paper hover:shadow-[0_8px_18px_-15px_rgba(58,38,22,0.55)]',
                       )}
-                      style={
-                        row.rank <= 3
-                          ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
-                          : undefined
-                      }
                     >
-                      {`#${row.rank}`}
-                    </span>
-                    <div className="aspect-square w-full max-w-[68px] sm:max-w-[76px]">
-                      <img
-                        data-testid="promotion-ranked-image"
-                        src={assetUrl(row.item.image)}
-                        alt=""
-                        width={112}
-                        height={112}
-                        loading="eager"
-                        decoding="async"
-                        className="h-full w-full rounded-lg object-cover"
-                      />
+                      {inner}
+                    </button>
+                  ) : (
+                    <div
+                      key={row.item.id}
+                      data-testid="promotion-ranked-row"
+                      data-rank={row.rank}
+                      data-item-id={row.item.id}
+                      data-count={row.count}
+                      data-rarity={row.item.rarity}
+                      aria-label={`${interpolate(t.promotion.rankBadge, {
+                        rank: row.rank,
+                      })}: \u00D7${row.count}`}
+                      className={cx(baseClass, 'cursor-default')}
+                    >
+                      {inner}
                     </div>
-                    <span
-                      data-testid="promotion-ranked-count"
-                      className="inline-flex items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
-                    >
-                      {`\u00D7${row.count}`}
-                    </span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div

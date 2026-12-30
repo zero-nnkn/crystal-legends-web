@@ -206,6 +206,7 @@ const vi = {
     },
     ranksLabel: 'Chọn mốc thăng phẩm',
     ranks: {
+      O3: 'Cam+3',
       O2: 'Cam+2',
       O1: 'Cam+1',
       O0: 'Cam 0',
@@ -226,6 +227,7 @@ const vi = {
     saveImage: 'Xuất ảnh',
     rankBadge: 'Hạng {rank}',
     openItem: 'Xem chi tiết {name}',
+    openRecipe: 'Xem công thức chế tạo',
     modal: {
       close: 'Đóng',
       breadcrumbLabel: 'Đường dẫn vật phẩm',
@@ -750,6 +752,7 @@ const en: typeof vi = {
     },
     ranksLabel: 'Select promotion rank',
     ranks: {
+      O3: 'Orange+3',
       O2: 'Orange+2',
       O1: 'Orange+1',
       O0: 'Orange',
@@ -770,6 +773,7 @@ const en: typeof vi = {
     saveImage: 'Save Image',
     rankBadge: 'Rank {rank}',
     openItem: 'View details for {name}',
+    openRecipe: 'View crafting recipe',
     modal: {
       close: 'Close',
       breadcrumbLabel: 'Item breadcrumb trail',

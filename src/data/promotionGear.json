@@ -1,8 +1,9 @@
 {
   "meta": {
     "hero": "tidal-wave",
-    "rankCount": 14,
-    "itemCount": 53,
+    "rankCount": 15,
+    "itemCount": 91,
+    "recipeCount": 19,
     "imageSize": 112
   },
   "items": {
@@ -194,7 +195,25 @@
     "promo-38": {
       "id": "promo-38",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-38.jpg"
+      "image": "images/promotion-items/promo-38.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-39",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-34",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-33",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-10",
+          "qty": 1
+        }
+      ]
     },
     "promo-39": {
       "id": "promo-39",
@@ -204,7 +223,21 @@
     "promo-40": {
       "id": "promo-40",
       "rarity": "purple",
-      "image": "images/promotion-items/promo-40.jpg"
+      "image": "images/promotion-items/promo-40.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-90",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-91",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-13",
+          "qty": 1
+        }
+      ]
     },
     "promo-41": {
       "id": "promo-41",
@@ -214,67 +247,507 @@
     "promo-42": {
       "id": "promo-42",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-42.jpg"
+      "image": "images/promotion-items/promo-42.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-89",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-84",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-67",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-61",
+          "qty": 1
+        }
+      ]
     },
     "promo-43": {
       "id": "promo-43",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-43.jpg"
+      "image": "images/promotion-items/promo-43.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-67",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-86",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-88",
+          "qty": 1
+        }
+      ]
     },
     "promo-44": {
       "id": "promo-44",
       "rarity": "purple",
-      "image": "images/promotion-items/promo-44.jpg"
+      "image": "images/promotion-items/promo-44.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-84",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-90",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-33",
+          "qty": 1
+        }
+      ]
     },
     "promo-45": {
       "id": "promo-45",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-45.jpg"
+      "image": "images/promotion-items/promo-45.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-87",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-66",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-83",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-61",
+          "qty": 1
+        }
+      ]
     },
     "promo-46": {
       "id": "promo-46",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-46.jpg"
+      "image": "images/promotion-items/promo-46.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-66",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-85",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-86",
+          "qty": 1
+        }
+      ]
     },
     "promo-47": {
       "id": "promo-47",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-47.jpg"
+      "image": "images/promotion-items/promo-47.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-83",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-84",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-33",
+          "qty": 1
+        }
+      ]
     },
     "promo-48": {
       "id": "promo-48",
       "rarity": "purple",
-      "image": "images/promotion-items/promo-48.jpg"
+      "image": "images/promotion-items/promo-48.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-79",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-80",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-81",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-82",
+          "qty": 1
+        }
+      ]
     },
     "promo-49": {
       "id": "promo-49",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-49.jpg"
+      "image": "images/promotion-items/promo-49.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-78",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-69",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-70",
+          "qty": 1
+        }
+      ]
     },
     "promo-50": {
       "id": "promo-50",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-50.jpg"
+      "image": "images/promotion-items/promo-50.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-72",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-37",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-73",
+          "qty": 1
+        }
+      ]
     },
     "promo-51": {
       "id": "promo-51",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-51.jpg"
+      "image": "images/promotion-items/promo-51.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-77",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-66",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-67",
+          "qty": 1
+        }
+      ]
     },
     "promo-52": {
       "id": "promo-52",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-52.jpg"
+      "image": "images/promotion-items/promo-52.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-71",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-61",
+          "qty": 1
+        }
+      ]
     },
     "promo-53": {
       "id": "promo-53",
       "rarity": "orange",
-      "image": "images/promotion-items/promo-53.jpg"
+      "image": "images/promotion-items/promo-53.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-74",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-75",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-76",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-54": {
+      "id": "promo-54",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-54.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-68",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-69",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-70",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-55": {
+      "id": "promo-55",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-55.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-60",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-61",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-56": {
+      "id": "promo-56",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-56.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-65",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-66",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-67",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-57": {
+      "id": "promo-57",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-57.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-59",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-34",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-33",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-58": {
+      "id": "promo-58",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-58.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-62",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-63",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-64",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-59": {
+      "id": "promo-59",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-59.jpg"
+    },
+    "promo-60": {
+      "id": "promo-60",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-60.jpg"
+    },
+    "promo-61": {
+      "id": "promo-61",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-61.jpg"
+    },
+    "promo-62": {
+      "id": "promo-62",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-62.jpg"
+    },
+    "promo-63": {
+      "id": "promo-63",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-63.jpg"
+    },
+    "promo-64": {
+      "id": "promo-64",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-64.jpg"
+    },
+    "promo-65": {
+      "id": "promo-65",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-65.jpg"
+    },
+    "promo-66": {
+      "id": "promo-66",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-66.jpg"
+    },
+    "promo-67": {
+      "id": "promo-67",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-67.jpg"
+    },
+    "promo-68": {
+      "id": "promo-68",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-68.jpg"
+    },
+    "promo-69": {
+      "id": "promo-69",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-69.jpg"
+    },
+    "promo-70": {
+      "id": "promo-70",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-70.jpg"
+    },
+    "promo-71": {
+      "id": "promo-71",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-71.jpg"
+    },
+    "promo-72": {
+      "id": "promo-72",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-72.jpg"
+    },
+    "promo-73": {
+      "id": "promo-73",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-73.jpg"
+    },
+    "promo-74": {
+      "id": "promo-74",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-74.jpg"
+    },
+    "promo-75": {
+      "id": "promo-75",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-75.jpg"
+    },
+    "promo-76": {
+      "id": "promo-76",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-76.jpg"
+    },
+    "promo-77": {
+      "id": "promo-77",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-77.jpg"
+    },
+    "promo-78": {
+      "id": "promo-78",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-78.jpg"
+    },
+    "promo-79": {
+      "id": "promo-79",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-79.jpg"
+    },
+    "promo-80": {
+      "id": "promo-80",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-80.jpg"
+    },
+    "promo-81": {
+      "id": "promo-81",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-81.jpg"
+    },
+    "promo-82": {
+      "id": "promo-82",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-82.jpg"
+    },
+    "promo-83": {
+      "id": "promo-83",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-83.jpg"
+    },
+    "promo-84": {
+      "id": "promo-84",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-84.jpg"
+    },
+    "promo-85": {
+      "id": "promo-85",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-85.jpg"
+    },
+    "promo-86": {
+      "id": "promo-86",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-86.jpg"
+    },
+    "promo-87": {
+      "id": "promo-87",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-87.jpg"
+    },
+    "promo-88": {
+      "id": "promo-88",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-88.jpg"
+    },
+    "promo-89": {
+      "id": "promo-89",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-89.jpg"
+    },
+    "promo-90": {
+      "id": "promo-90",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-90.jpg"
+    },
+    "promo-91": {
+      "id": "promo-91",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-91.jpg"
     }
   },
   "heroes": {
     "tidal-wave": {
       "ranks": {
+        "O3": [
+          "promo-54",
+          "promo-55",
+          "promo-56",
+          "promo-57",
+          "promo-58",
+          "promo-48"
+        ],
         "O2": [
           "promo-49",
           "promo-50",

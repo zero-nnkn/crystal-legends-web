@@ -20,6 +20,7 @@ export type PromotionRarity = 'orange' | 'purple' | 'blue' | 'green' | 'white';
 export type PromotionSourceType = 'elite' | 'normal' | 'shop' | 'trial';
 
 export type PromotionRankKey =
+  | 'O3'
   | 'O2'
   | 'O1'
   | 'O0'
@@ -73,6 +74,7 @@ export interface PromotionMaterialRow {
 }
 
 export const PROMOTION_RANK_ORDER: PromotionRankKey[] = [
+  'O3',
   'O2',
   'O1',
   'O0',
@@ -90,6 +92,7 @@ export const PROMOTION_RANK_ORDER: PromotionRankKey[] = [
 ];
 
 export const PROMOTION_RANK_RARITY: Record<PromotionRankKey, PromotionRarity> = {
+  O3: 'orange',
   O2: 'orange',
   O1: 'orange',
   O0: 'orange',
@@ -105,6 +108,20 @@ export const PROMOTION_RANK_RARITY: Record<PromotionRankKey, PromotionRarity> = 
   G0: 'green',
   W: 'white',
 };
+
+/**
+ * Single Global unlock gate for Promotion ranks.
+ *
+ * O3 (Cam+3 / Orange+3) is already extracted and stored in promotionGear.json,
+ * but Global has not unlocked it yet. Flip this single constant to 'O3' when
+ * Global unlocks Orange+3 and the rank pills, details grid and Summary/pre-farm
+ * ranking (and poster export) will expose O3 automatically everywhere.
+ */
+export const MAX_GLOBAL_PROMOTION_RANK: PromotionRankKey = 'O2';
+
+/** Ranks visible in the Global UI, derived from MAX_GLOBAL_PROMOTION_RANK. */
+export const VISIBLE_PROMOTION_RANK_ORDER: PromotionRankKey[] =
+  PROMOTION_RANK_ORDER.slice(PROMOTION_RANK_ORDER.indexOf(MAX_GLOBAL_PROMOTION_RANK));
 
 const RARITY_SORT_ORDER: Record<PromotionRarity, number> = {
   orange: 0,
@@ -181,7 +198,6 @@ export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
       item &&
         item.image &&
         !item.name &&
-        !(item.recipe?.length) &&
         !(item.sources?.length) &&
         !(item.stats?.length),
     );
@@ -189,13 +205,15 @@ export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
 }
 
 /**
- * Material ranking for the Summary tab.
+ * Material ranking for the Summary tab (Full -> O2 Global pre-farm list).
  *
  * - Sample hero (Blue Pudge): recursive recipe expansion, identical to the
  *   original prototype behavior (counts Orange/Purple leaves, A -> Z ties).
- * - Real hero (Tide): every Orange/Purple item equipped across all 14 ranks
- *   counted directly, sorted by count descending, then Orange before Purple,
- *   then item id.
+ * - Real hero (Tide): walks only VISIBLE_PROMOTION_RANK_ORDER (W..O2 while O3
+ *   is gated by MAX_GLOBAL_PROMOTION_RANK). Crafted items (items with a
+ *   recipe) are recursively unpacked into their Orange/Purple base materials
+ *   and scrolls; non-crafted items count themselves. Sorted by count
+ *   descending, then Orange before Purple, then item id.
  */
 export function computePromotionMaterialRanking(slug: string): PromotionMaterialRow[] {
   const heroData = HERO_PROMOTION_DATA[slug];
@@ -212,11 +230,27 @@ export function computePromotionMaterialRanking(slug: string): PromotionMaterial
   }
 
   const counts = new Map<string, number>();
-  for (const rank of PROMOTION_RANK_ORDER) {
+
+  const collectLeaves = (itemId: string, multiplier: number, trail: Set<string>): void => {
+    const item = PROMOTION_ITEMS[itemId];
+    if (!item) return;
+    const recipe = item.recipe ?? [];
+    if (recipe.length > 0 && !trail.has(itemId)) {
+      const nextTrail = new Set(trail);
+      nextTrail.add(itemId);
+      for (const entry of recipe) {
+        collectLeaves(entry.itemId, multiplier * entry.qty, nextTrail);
+      }
+      return;
+    }
+    if (item.rarity === 'orange' || item.rarity === 'purple') {
+      counts.set(itemId, (counts.get(itemId) ?? 0) + multiplier);
+    }
+  };
+
+  for (const rank of VISIBLE_PROMOTION_RANK_ORDER) {
     for (const itemId of heroData.ranks[rank] ?? []) {
-      const item = PROMOTION_ITEMS[itemId];
-      if (!item || (item.rarity !== 'orange' && item.rarity !== 'purple')) continue;
-      counts.set(itemId, (counts.get(itemId) ?? 0) + 1);
+      collectLeaves(itemId, 1, new Set());
     }
   }
 
