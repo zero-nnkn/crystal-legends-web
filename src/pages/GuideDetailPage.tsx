@@ -496,14 +496,11 @@ function GuideArticle({ guide }: { guide: Guide }) {
             </section>
           ))}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-borderwarm/70 pt-4">
+          <div className="border-t border-borderwarm/70 pt-4">
             <Link to="/guides" className="btn btn-ink">
               <IconArrowLeft size={14} />
               {t.guides.back}
             </Link>
-            <p className="max-w-md text-right text-[11.5px] leading-relaxed text-muted">
-              {t.guides.sourceNote}
-            </p>
           </div>
         </article>
 

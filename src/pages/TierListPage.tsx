@@ -347,7 +347,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
         continue;
       }
 
-      // v2 boards: refresh unmodified defaults to the current owner ranking,
+      // v2 boards: refresh unmodified defaults to the current default ranking,
       // while preserving any custom board saved by returning visitors.
       const previousRaw = readStorage<unknown>(PREVIOUS_GEAR_STORAGE_KEYS[star], null);
       if (previousRaw !== null) {

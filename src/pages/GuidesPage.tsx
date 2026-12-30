@@ -6,7 +6,7 @@ import type { Guide, GuideBlock, GuideCategoryId } from '../lib/types';
 import { cx, normalizeText } from '../lib/utils';
 import { Breadcrumbs, EmptyState, PageHeader, SearchInput } from '../components/ui';
 import { GuideCategoryPill } from '../components/GuidePill';
-import { IconArrowRight, IconBook, IconSearch } from '../components/Icons';
+import { IconArrowRight, IconSearch } from '../components/Icons';
 
 function localizedPair(vi: string, en: string): string {
   return `${vi} ${en}`;
@@ -252,10 +252,6 @@ export function GuidesPage() {
         </div>
       )}
 
-      <p className="flex items-center gap-1.5 pt-2 text-[11.5px] leading-relaxed text-muted">
-        <IconBook size={13} className="shrink-0 text-amber" />
-        {t.guides.sourceNote}
-      </p>
     </div>
   );
 }

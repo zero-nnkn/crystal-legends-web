@@ -8996,7 +8996,7 @@
           ],
           "nameEn": "Bat Possession",
           "descriptionEn": [
-            "Cast a spell that causes the weakest enemy to be Stun and take 720 damage over time per second, lasting 6 seconds. If the target dies while Stun will turn into a bat that inherits 25% of Crimson Count's Basic Stats. The bat's attack deals (1*Physical Attack of the bat) Physical Damage; Each time the bat takes direct damage, its owner heals for the same amount. The accuracy level of Stun increases with skill level."
+            "Cast a spell that causes the weakest enemy to be Stun and take 720 damage over time per second, lasting 6 seconds. If the target dies while Stun will turn into a bat that inherits 25% of Crimson Count's Basic Stats. The bat's attack deals (1*Physical Attack of the bat) Physical Damage; Each time the bat takes direct damage, Crimson Count heals for the same amount. The accuracy level of Stun increases with skill level."
           ],
           "upgradesEn": [
             "Stun duration increased by 1 second",

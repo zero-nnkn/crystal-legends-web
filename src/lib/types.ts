@@ -71,9 +71,9 @@ export interface Hero {
   /** Verified Vietnamese & Dota community nicknames (search-only; optional). */
   aliases?: string[];
   attribute: AttributeKey;
-  /** Optional owner-verified placement (not fabricated when absent). */
+  /** Optional verified placement (not fabricated when absent). */
   position?: HeroPosition | null;
-  /** Optional owner-verified initial star tier (1-3). */
+  /** Optional verified initial star tier (1-3). */
   initialStars?: 1 | 2 | 3 | null;
   /** True for a spoiled/published hero that is not released yet. */
   upcoming?: boolean;
@@ -272,7 +272,7 @@ export interface ScheduleEntry {
   slug: string;
   name: string;
   attribute: AttributeKey;
-  /** Raw Notion banner dates (never rendered as Global dates). */
+  /** Raw source banner dates (never rendered as Global dates). */
   limitedStart: string;
   limitedEnd: string;
   days: number | null;

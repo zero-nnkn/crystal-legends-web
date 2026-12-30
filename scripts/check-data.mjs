@@ -914,6 +914,21 @@ check(
   /filter\(\(guide\) => guide && guide\.published !== false\)/.test(postbuildSource),
   'postbuild must only pre-render static shells for published guides',
 );
+check(
+  !/Notion|owner|chữ Hán|chữ Trung|Chinese|CJK|stripped/i.test(i18nSourceEarly),
+  'i18n UI copy must not mention Notion, owner, or stripped Chinese/CJK provenance',
+);
+for (const dir of ['pages', 'components']) {
+  for (const entry of await fs.readdir(path.join(ROOT, 'src', dir), { withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(tsx?|jsx?)$/.test(entry.name)) continue;
+    const rel = `src/${dir}/${entry.name}`;
+    const text = await fs.readFile(path.join(ROOT, rel), 'utf8');
+    check(
+      !/Notion|owner|chữ Hán|chữ Trung|Chinese|CJK|stripped/i.test(text),
+      `public UI source must not mention Notion/owner/Chinese provenance: ${rel}`,
+    );
+  }
+}
 check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
 const boneArcher = heroes.find((hero) => hero.slug === BONE_ARCHER_SLUG);
 check(Boolean(boneArcher), 'Bone Archer must be in the released heroes roster');
@@ -2245,6 +2260,41 @@ for (const term of [...FORBIDDEN_GLOBAL_TERMS, ...FORBIDDEN_GLOBAL_TERMS_EN]) {
     `forbidden Global exclusion term found in guides.json / codes.json: ${term}`,
   );
 }
+
+// ---- Clean player-facing data copy (no dev/provenance mentions) ------------
+const PROVENANCE_UI_RE = /Notion|owner|chữ Hán|chữ Trung|Chinese|CJK|stripped/i;
+const INTERNAL_DATA_KEYS = new Set(['source', 'spaceId', 'notionBlockId', 'notionPortrait', 'syncedAt']);
+function findProvenanceStrings(value, key, file, out) {
+  if (value && typeof value === 'object') {
+    if (Array.isArray(value)) {
+      for (const item of value) findProvenanceStrings(item, key, file, out);
+    } else {
+      for (const [childKey, childValue] of Object.entries(value)) {
+        if (INTERNAL_DATA_KEYS.has(childKey)) continue;
+        findProvenanceStrings(childValue, childKey, file, out);
+      }
+    }
+  } else if (typeof value === 'string' && PROVENANCE_UI_RE.test(value)) {
+    out.push(`${file}${key ? `.${key}` : ''}: ${value.slice(0, 90)}`);
+  }
+}
+const provenanceHits = [];
+for (const [file, data] of Object.entries({
+  heroesFile,
+  equipmentFile,
+  forecastFile,
+  scheduleFile,
+  bossesFile,
+  releasesFile,
+  guidesFile,
+  codesFile,
+})) {
+  findProvenanceStrings(data, '', file, provenanceHits);
+}
+check(
+  provenanceHits.length === 0,
+  `data rendered strings must not mention Notion/owner/Chinese provenance: ${provenanceHits.join(' | ')}`,
+);
 
 // ---- Artwork --------------------------------------------------------------
 for (const hero of heroes) {

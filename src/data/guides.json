@@ -572,8 +572,8 @@
             {
               "kind": "paragraph",
               "text": {
-                "vi": "Bảy Phúc Lành dưới đây là các mốc hiển thị ở cấp tối đa Lv.20 trong Notion của owner.",
-                "en": "The seven Blessings below are the Lv.20 values shown in the owner's Notion."
+                "vi": "Bảy Phúc Lành dưới đây là các mốc hiển thị ở cấp tối đa Lv.20.",
+                "en": "The seven Blessings below are the Lv.20 values shown at maximum level."
               }
             },
             {
@@ -1183,8 +1183,8 @@
                 "en": "Season note"
               },
               "text": {
-                "vi": "Nội dung phe phái theo mùa S30 trong Notion của owner; hiệu ứng và danh sách phe có thể thay đổi theo mùa giải.",
-                "en": "Faction content reflects season S30 in the owner Notion; effects and faction rosters may change each season."
+                "vi": "Nội dung phe phái theo mùa S30; hiệu ứng và danh sách phe có thể thay đổi theo mùa giải.",
+                "en": "Faction content reflects season S30; effects and faction rosters may change each season."
               }
             }
           ]
@@ -2050,8 +2050,8 @@
             {
               "kind": "paragraph",
               "text": {
-                "vi": "Bản Cam 3 bổ sung thêm nhiều thành tựu ẩn. Ghi chú nguồn từ Notion tóm tắt các nhóm chính bằng ảnh chụp trong game có chứa chữ Trung, nên cẩm nang này giữ lại nội dung dưới dạng văn bản sạch, không nhúng ảnh chụp. Hãy dùng mục Thành tựu trong game để xem tiến độ chi tiết từng mục.",
-                "en": "The Orange 3 version adds many hidden achievements. The Notion source summarizes the main groups with in-game screenshots that contain Chinese text, so this guide keeps the content as clean text without embedding those screenshots. Use the in-game Achievements menu to track each entry's exact progress."
+                "vi": "Bản Cam 3 bổ sung thêm nhiều thành tựu ẩn. Cẩm nang này tóm tắt các nhóm chính dưới dạng văn bản; hãy dùng mục Thành tựu trong game để xem tiến độ chi tiết từng mục.",
+                "en": "The Orange 3 version adds many hidden achievements. This guide summarizes the main groups as text; use the in-game Achievements menu to track each entry's exact progress."
               }
             },
             {

@@ -10,7 +10,7 @@ export const GEAR_STAR_LEVELS = ['3', '4', '5'] as const;
 export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
 
 /**
- * Official owner-approved Default Gear Tier Lists (PvP O2 — 12 items) for each
+ * Official Default Gear Tier Lists (PvP O2 — 12 items) for each
  * Unique Gear star breakpoint. Common Gear is always evaluated at 5★.
  *
  * Slugs match src/data/equipment.json exactly. Within each tier, items are
@@ -42,7 +42,7 @@ export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierK
 
 /**
  * Previous v2 revision of the official boards, kept so unmodified saved
- * defaults can be refreshed to the current v3 owner rankings while custom
+ * defaults can be refreshed to the current v3 rankings while custom
  * boards survive.
  */
 export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
