@@ -4,31 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#FAF3DF" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <meta
       name="description"
       content="Crystal Legends Global — cơ sở dữ liệu tướng, trang bị Unique & Common Gear, bản phát hành và bảng xếp hạng. Chuẩn Orange+2 (O2) Full Gear, song ngữ Tiếng Việt / English."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <title>Crystal Legends Global — O2 Wiki</title>
-    <script>
-      // Restore the original deep link after GitHub Pages' 404.html redirect.
-      // Runs before the app bundle so React Router sees the real pathname.
-      (function () {
-        var search = window.location.search;
-        var prefix = '?redirect=';
-        if (search.indexOf(prefix) !== 0) return;
-        var target = decodeURIComponent(search.slice(prefix.length));
-        if (!target || target.charAt(0) !== '/' || target.charAt(1) === '/') return;
-        var base = window.location.pathname.replace(/\/$/, '');
-        window.history.replaceState(null, '', base + target);
-      })();
-    </script>
+    <script src="%BASE_URL%spa-redirect.js"></script>
   </head>
   <body>
     <div id="root"></div>

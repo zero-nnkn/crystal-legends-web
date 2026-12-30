@@ -224,12 +224,21 @@ function sanitize<T extends BoardTierKey = TierKey>(
   };
 
   // New-format keys take precedence when both formats are present.
-  for (const tier of tierKeys) collect(record[tier], tier);
+  // Use own-property lookups so inherited keys (`__proto__`, `constructor`, etc.) are ignored.
+  for (const tier of tierKeys) {
+    if (Object.prototype.hasOwnProperty.call(record, tier)) {
+      collect(record[tier], tier);
+    }
+  }
 
   // Backwards-compatible migration from S+/S/A/B/C, S/A/B/C/D and S/A/B/C boards
   // applies only to the T0..T3 boards (PvP and Gear), never to PvE boards.
   if ((tierKeys as readonly BoardTierKey[]).includes('T0')) {
-    for (const [legacyKey, tier] of legacyTierMap(record)) collect(record[legacyKey], tier);
+    for (const [legacyKey, tier] of legacyTierMap(record)) {
+      if (Object.prototype.hasOwnProperty.call(record, legacyKey)) {
+        collect(record[legacyKey], tier);
+      }
+    }
   }
 
   const out: Partial<Record<T, string[]>> = {};
@@ -764,18 +773,58 @@ export function TierListPage({ mode }: { mode: Mode }) {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
+    const MAX_IMPORT_BYTES = 256 * 1024;
+    if (file.size > MAX_IMPORT_BYTES) {
+      setImportNotice(t.tierList.importError);
+      return;
+    }
     try {
-      const parsed = JSON.parse(await file.text()) as unknown;
-      const source =
-        parsed && typeof parsed === 'object' && !Array.isArray(parsed) && 'tiers' in parsed
-          ? (parsed as { tiers: unknown }).tiers
-          : parsed;
+      const text = await file.text();
+      if (text.length > MAX_IMPORT_BYTES) {
+        setImportNotice(t.tierList.importError);
+        return;
+      }
+      const parsed = JSON.parse(text) as unknown;
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        setImportNotice(t.tierList.importError);
+        return;
+      }
+      const parsedRecord = parsed as Record<string, unknown>;
+      const expectedMode = isHeroes ? 'heroes' : 'gear';
+      if (
+        Object.prototype.hasOwnProperty.call(parsedRecord, 'mode') &&
+        parsedRecord.mode !== expectedMode
+      ) {
+        setImportNotice(t.tierList.importError);
+        return;
+      }
+      const source = Object.prototype.hasOwnProperty.call(parsedRecord, 'tiers')
+        ? parsedRecord.tiers
+        : parsedRecord;
+      if (!source || typeof source !== 'object' || Array.isArray(source)) {
+        setImportNotice(t.tierList.importError);
+        return;
+      }
+      const sourceRecord = source as Record<string, unknown>;
+      const acceptedKeys: string[] = [...activeTierKeys];
+      if ((activeTierKeys as readonly BoardTierKey[]).includes('T0')) {
+        acceptedKeys.push('S+', 'S', 'A', 'B', 'C', 'D');
+      }
+      const hasRecognizedKey = acceptedKeys.some(
+        (key) =>
+          Object.prototype.hasOwnProperty.call(sourceRecord, key) &&
+          Array.isArray(sourceRecord[key]),
+      );
+      if (!hasRecognizedKey) {
+        setImportNotice(t.tierList.importError);
+        return;
+      }
       const validIds = isHeroes ? new Set(heroesById.keys()) : new Set(gearById.keys());
       const resolveId = isHeroes
         ? undefined
         : (rawId: string) =>
             GEAR_ID_BY_SLUG.get(rawId) ?? (validIds.has(rawId) ? rawId : undefined);
-      const next = sanitize(source, validIds, resolveId, activeTierKeys);
+      const next = sanitize(sourceRecord, validIds, resolveId, activeTierKeys);
       setAssignments(next);
       setSelectedId(null);
       setImportNotice(t.tierList.importSuccess);

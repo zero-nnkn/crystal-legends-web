@@ -27,21 +27,14 @@ const notFoundPage = `<!doctype html>
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="app-base" content="${normalizedBase.replace(/"/g, '&quot;')}" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; base-uri 'self'"
+    />
     <title>Redirecting…</title>
-    <script>
-      // GitHub Pages serves this file (with HTTP 404) for unknown paths.
-      // Encode the requested route as ?redirect=... on the app base URL;
-      // the inline script in index.html restores it before React mounts.
-      (function () {
-        var base = ${JSON.stringify(normalizedBase)};
-        var pathname = window.location.pathname;
-        var rel = pathname.indexOf(base) === 0
-          ? pathname.slice(base.length)
-          : pathname.replace(/^\\/+/, '');
-        var target = '/' + rel + window.location.search + window.location.hash;
-        window.location.replace(base + '?redirect=' + encodeURIComponent(target));
-      })();
-    </script>
+    <script src="${normalizedBase.replace(/"/g, '&quot;')}spa-404.js"></script>
   </head>
   <body></body>
 </html>
