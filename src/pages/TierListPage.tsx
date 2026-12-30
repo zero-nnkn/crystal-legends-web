@@ -21,6 +21,7 @@ import {
   defaultGearAssignments,
   GEAR_STAR_LEVELS,
   isEmptyAssignments,
+  legacyDefaultGearAssignments,
   matchesGearAssignments,
   previousDefaultGearAssignments,
   TIER_KEYS,
@@ -45,11 +46,16 @@ const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
 const LEGACY_GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 const GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+  '3': 'crystal-legends-global:tierlist:gear:3:v3',
+  '4': 'crystal-legends-global:tierlist:gear:4:v3',
+  '5': 'crystal-legends-global:tierlist:gear:5:v3',
+};
+const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v2',
   '4': 'crystal-legends-global:tierlist:gear:4:v2',
   '5': 'crystal-legends-global:tierlist:gear:5:v2',
 };
-const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+const LEGACY_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v1',
   '4': 'crystal-legends-global:tierlist:gear:4:v1',
   '5': 'crystal-legends-global:tierlist:gear:5:v1',
@@ -340,17 +346,29 @@ export function TierListPage({ mode }: { mode: Mode }) {
         continue;
       }
 
-      // Refresh unmodified v1/legacy defaults to the current owner ranking,
+      // v2 boards: refresh unmodified defaults to the current owner ranking,
       // while preserving any custom board saved by returning visitors.
-      const previousRaw =
-        readStorage<unknown>(PREVIOUS_GEAR_STORAGE_KEYS[star], null) ??
+      const previousRaw = readStorage<unknown>(PREVIOUS_GEAR_STORAGE_KEYS[star], null);
+      if (previousRaw !== null) {
+        const previous = sanitize(previousRaw, validIds, resolveId);
+        boards[star] =
+          !isEmptyAssignments(previous) &&
+          !matchesGearAssignments(previous, previousDefaultGearAssignments(star))
+            ? previous
+            : defaultGearAssignments(star);
+        continue;
+      }
+
+      // v1 / pre-star-level boards: same refresh-or-preserve rule.
+      const legacyRaw =
+        readStorage<unknown>(LEGACY_GEAR_STORAGE_KEYS[star], null) ??
         (star === '4' ? readStorage<unknown>(LEGACY_GEAR_STORAGE_KEY, null) : null);
-      const previous = sanitize(previousRaw, validIds, resolveId);
+      const legacy = sanitize(legacyRaw, validIds, resolveId);
       if (
-        !isEmptyAssignments(previous) &&
-        !matchesGearAssignments(previous, previousDefaultGearAssignments(star))
+        !isEmptyAssignments(legacy) &&
+        !matchesGearAssignments(legacy, legacyDefaultGearAssignments(star))
       ) {
-        boards[star] = previous;
+        boards[star] = legacy;
       } else {
         boards[star] = defaultGearAssignments(star);
       }
@@ -381,6 +399,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (typeof window === 'undefined') return;
     try {
       for (const key of Object.values(PREVIOUS_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
+      for (const key of Object.values(LEGACY_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       window.localStorage.removeItem(LEGACY_GEAR_STORAGE_KEY);
     } catch {
       // Storage can be unavailable (private mode / quota); the UI stays usable in memory.

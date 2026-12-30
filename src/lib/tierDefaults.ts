@@ -19,6 +19,35 @@ export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
 export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
+    'T0.5': ['oblivion-staff', 'falcon-blade', 'manta-style', 'blade-mail'],
+    T1: ['heart-of-tarrasque', 'dagon', 'shiva-s-guard', 'sange'],
+    T2: ['vanguard'],
+    T3: ['radiance', 'veil-of-discord'],
+  },
+  '4': {
+    T0: ['maelstrom'],
+    'T0.5': ['dagon', 'heart-of-tarrasque', 'manta-style'],
+    T1: ['oblivion-staff', 'falcon-blade', 'shiva-s-guard', 'blade-mail', 'sange'],
+    T2: ['vanguard', 'radiance'],
+    T3: ['veil-of-discord'],
+  },
+  '5': {
+    T0: ['maelstrom', 'dagon', 'manta-style'],
+    'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['oblivion-staff', 'falcon-blade', 'radiance', 'sange'],
+    T2: ['blade-mail', 'vanguard'],
+    T3: ['veil-of-discord'],
+  },
+};
+
+/**
+ * Previous v2 revision of the official boards, kept so unmodified saved
+ * defaults can be refreshed to the current v3 owner rankings while custom
+ * boards survive.
+ */
+export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+  '3': {
+    T0: ['maelstrom'],
     'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
     T1: ['oblivion-staff', 'falcon-blade', 'dagon', 'sange', 'vanguard'],
     T2: ['manta-style', 'blade-mail'],
@@ -41,10 +70,10 @@ export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierK
 };
 
 /**
- * Previous revision of the official boards, kept so unmodified saved defaults
- * can be refreshed to the current owner rankings while custom boards survive.
+ * Older v1 revision of the official boards (also the original 4★ default
+ * before per-star keys existed), kept for the same refresh-on-load migration.
  */
-export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+export const LEGACY_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
     'T0.5': ['heart-of-tarrasque', 'oblivion-staff', 'falcon-blade'],
@@ -98,6 +127,13 @@ export function previousDefaultGearAssignments(
   items: EquipmentItem[] = equipmentItems,
 ): TierAssignments {
   return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
+}
+
+export function legacyDefaultGearAssignments(
+  star: GearStarLevel = '3',
+  items: EquipmentItem[] = equipmentItems,
+): TierAssignments {
+  return assignmentsFromSlugBoard(LEGACY_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
 }
 
 export function matchesGearAssignments(a: TierAssignments, b: TierAssignments): boolean {
