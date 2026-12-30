@@ -1,4 +1,4 @@
-import type { PromotionRarity } from '../../data/promotionGearMock';
+import type { PromotionRarity } from '../../data/promotionGear';
 
 export interface PromotionGlyph {
   fill?: string[];
@@ -36,6 +36,39 @@ export const RARITY_THEME: Record<
     bgTo: '#14101B',
     accent: '#B48BFF',
   },
+  blue: {
+    border: '#4A90D9',
+    glyphFrom: '#DCEBFF',
+    glyphTo: '#4A90D9',
+    bgFrom: '#1F2E3E',
+    bgTo: '#101820',
+    accent: '#6FA8DC',
+  },
+  green: {
+    border: '#65A30D',
+    glyphFrom: '#E4F5C4',
+    glyphTo: '#65A30D',
+    bgFrom: '#23301A',
+    bgTo: '#111A0C',
+    accent: '#8BC34A',
+  },
+  white: {
+    border: '#94A3B8',
+    glyphFrom: '#F1F5F9',
+    glyphTo: '#94A3B8',
+    bgFrom: '#2A2E35',
+    bgTo: '#15181C',
+    accent: '#CBD5E1',
+  },
+};
+
+/** Colored dot per icon/rank rarity used by rank pills. */
+export const RANK_DOT_COLORS: Record<PromotionRarity, string> = {
+  orange: '#E67E22',
+  purple: '#8E5BC9',
+  blue: '#3B82F6',
+  green: '#65A30D',
+  white: '#94A3B8',
 };
 
 export const RANK_BADGE_COLORS: Record<number, string | null> = {

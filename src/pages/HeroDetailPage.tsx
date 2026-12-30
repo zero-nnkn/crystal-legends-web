@@ -14,7 +14,7 @@ import type { AwakeningStatKey } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { PromotionGear } from '../components/PromotionGear';
-import { hasPromotionGear } from '../data/promotionGearMock';
+import { hasPromotionGear } from '../data/promotionGear';
 import {
   IconArrowLeft,
   IconArrowRight,

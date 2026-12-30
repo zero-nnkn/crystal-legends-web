@@ -5,18 +5,19 @@ import { interpolate, useI18n } from '../lib/i18n';
 import { assetUrl, cx, formatNumber } from '../lib/utils';
 import { IconChevronRight, IconDownload, IconX } from './Icons';
 import { PromotionIcon } from './promotion/PromotionIcon';
-import { RANK_BADGE_COLORS } from './promotion/promotionIconPaths';
+import { RANK_BADGE_COLORS, RANK_DOT_COLORS } from './promotion/promotionIconPaths';
 import { exportPromotionPosterPng } from './promotion/promotionPoster';
 import {
   PROMOTION_ITEMS,
   PROMOTION_RANK_ORDER,
   PROMOTION_RANK_RARITY,
   computePromotionMaterialRanking,
-  getHeroPromotionRanks,
+  getHeroPromotionData,
+  isIconOnlyPromotionHero,
   type PromotionItem,
   type PromotionRankKey,
   type PromotionSourceType,
-} from '../data/promotionGearMock';
+} from '../data/promotionGear';
 
 type PromotionView = 'details' | 'summary';
 
@@ -29,7 +30,10 @@ const SOURCE_PILL_CLASS: Record<PromotionSourceType, string> = {
 
 export function PromotionGear({ hero }: { hero: Hero }) {
   const { t, lang } = useI18n();
-  const ranks = getHeroPromotionRanks(hero.slug);
+  const heroData = getHeroPromotionData(hero.slug);
+  const ranks = heroData?.ranks ?? null;
+  const isSample = heroData?.isSample === true;
+  const iconOnly = isIconOnlyPromotionHero(hero.slug);
 
   const [view, setView] = useState<PromotionView>('details');
   const [rank, setRank] = useState<PromotionRankKey>('O2');
@@ -49,7 +53,8 @@ export function PromotionGear({ hero }: { hero: Hero }) {
     setDownloadError(false);
   }, [hero.slug]);
 
-  const modalItem = trail && trail.length > 0 ? PROMOTION_ITEMS[trail[trail.length - 1]] : undefined;
+  const modalItemId = trail && trail.length > 0 ? trail[trail.length - 1] : null;
+  const modalItem = modalItemId ? PROMOTION_ITEMS[modalItemId] : undefined;
   const anyModalOpen = Boolean(trail) || posterOpen;
 
   useEffect(() => {
@@ -77,13 +82,26 @@ export function PromotionGear({ hero }: { hero: Hero }) {
 
   if (!ranks) return null;
 
-  const detailItems = (ranks[rank] ?? [])
+  const availableRanks = PROMOTION_RANK_ORDER.filter(
+    (rankKey) => (ranks[rankKey]?.length ?? 0) > 0,
+  );
+  const activeRank =
+    (ranks[rank]?.length ?? 0) > 0 ? rank : (availableRanks[0] ?? 'O2');
+  const detailItems = (ranks[activeRank] ?? [])
     .map((itemId) => PROMOTION_ITEMS[itemId])
     .filter((item): item is PromotionItem => Boolean(item));
 
-  const openItem = (itemId: string) => setTrail([itemId]);
+  const openItem = (itemId: string) => {
+    if (iconOnly) return;
+    const item = PROMOTION_ITEMS[itemId];
+    if (!item || !item.name) return;
+    setTrail([itemId]);
+  };
   const closeItemModal = () => setTrail(null);
   const drillInto = (itemId: string) => {
+    if (iconOnly) return;
+    const item = PROMOTION_ITEMS[itemId];
+    if (!item || !item.name) return;
     setTrail((previous) => (previous ? [...previous, itemId] : [itemId]));
   };
   const openPoster = () => {
@@ -102,6 +120,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
         heading: t.promotion.summaryTitle,
         subtitle: t.promotion.poster.subtitle,
         rows: ranking,
+        filename: `${hero.slug}-o2-prefarm.png`,
       });
     } catch {
       setDownloadError(true);
@@ -110,201 +129,219 @@ export function PromotionGear({ hero }: { hero: Hero }) {
     }
   };
 
-  const itemModal = trail && modalItem
-    ? createPortal(
-        <div
-          data-testid="promotion-item-modal"
-          className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label={modalItem.name}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) closeItemModal();
-          }}
-        >
-          <div className="panel relative my-auto w-full max-w-[580px] overflow-hidden bg-paper shadow-[0_26px_70px_-24px_rgba(21,13,7,0.85)]">
-            <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5">
-              <nav
-                aria-label={t.promotion.modal.breadcrumbLabel}
-                data-testid="promotion-breadcrumb"
-                className="scroll-slim flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
-              >
-                {trail.map((crumbId, index) => {
-                  const crumb = PROMOTION_ITEMS[crumbId];
-                  if (!crumb) return null;
-                  const isCurrent = index === trail.length - 1;
-                  return (
-                    <Fragment key={`${crumbId}-${index}`}>
-                      {index > 0 && (
-                        <IconChevronRight size={13} className="shrink-0 text-[#B9A27B]" aria-hidden="true" />
-                      )}
-                      <button
-                        type="button"
-                        data-testid="promotion-breadcrumb-item"
-                        data-item-id={crumbId}
-                        data-breadcrumb-index={index}
-                        aria-label={
-                          isCurrent
-                            ? crumb.name
-                            : interpolate(t.promotion.modal.backTo, { name: crumb.name })
-                        }
-                        title={crumb.name}
-                        aria-current={isCurrent ? 'true' : undefined}
-                        onClick={() => setTrail(trail.slice(0, index + 1))}
-                        className={cx(
-                          'inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left transition-colors',
-                          isCurrent
-                            ? 'border-amber/60 bg-paper text-ink'
-                            : 'border-transparent text-muted hover:border-borderwarm hover:bg-paper hover:text-ink',
-                        )}
-                      >
-                        <PromotionIcon item={crumb} size={26} className="shrink-0" />
-                        <span className="max-w-[132px] break-words text-[10.5px] font-bold leading-tight">
-                          {crumb.name}
-                        </span>
-                      </button>
-                    </Fragment>
-                  );
-                })}
-              </nav>
-              <button
-                type="button"
-                data-testid="promotion-modal-close"
-                aria-label={t.promotion.modal.close}
-                title={t.promotion.modal.close}
-                onClick={closeItemModal}
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-cream hover:text-ink"
-              >
-                <IconX size={17} />
-              </button>
-            </div>
+  const modalStats = modalItem?.stats ?? [];
+  const modalRecipe = modalItem?.recipe ?? [];
+  const modalSources = modalItem?.sources ?? [];
+  const modalName = modalItem?.name ?? '';
 
-            <div className="space-y-4 p-4 sm:p-5">
-              <div className="flex items-start gap-3.5">
-                <PromotionIcon item={modalItem} size={76} className="shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <h3
-                    data-testid="promotion-modal-item-name"
-                    className="text-[19px] font-extrabold leading-tight tracking-tight text-ink sm:text-[21px]"
-                  >
-                    {modalItem.name}
-                  </h3>
-                  {modalItem.levelReq !== undefined && (
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                      <span
-                        data-testid="promotion-modal-level"
-                        className="inline-flex items-center rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11px] font-bold tabular-nums text-inksoft"
-                      >
-                        {interpolate(t.promotion.level, { level: modalItem.levelReq })}
-                      </span>
-                    </div>
-                  )}
-                  {modalItem.stats.length > 0 && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5" data-testid="promotion-stat-chips">
-                      {modalItem.stats.map((stat) => (
-                        <span
-                          key={stat}
-                          data-testid="promotion-stat-chip"
-                          className="inline-flex items-center rounded-md border border-amber/40 bg-amberwash/55 px-2 py-1 text-[11.5px] font-semibold text-[#6e4512]"
-                        >
-                          {stat}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {modalItem.recipe.length > 0 && (
-                <section className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h4 className="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
-                      {t.promotion.modal.recipe}
-                    </h4>
-                    {modalItem.gold !== undefined && (
-                      <span
-                        data-testid="promotion-gold-cost"
-                        className="inline-flex items-center gap-1.5 rounded-md border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
-                      >
-                        <span className="inline-block h-2 w-2 rounded-full bg-amber" aria-hidden="true" />
-                        {interpolate(t.promotion.modal.goldValue, {
-                          value: formatNumber(modalItem.gold, lang),
-                        })}
-                      </span>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {modalItem.recipe.map((entry, index) => {
-                      const ingredient = PROMOTION_ITEMS[entry.itemId];
-                      if (!ingredient) return null;
-                      return (
-                        <button
-                          key={`${entry.itemId}-${index}`}
-                          type="button"
-                          data-testid="promotion-recipe-ingredient"
-                          data-item-id={ingredient.id}
-                          data-qty={entry.qty}
-                          onClick={() => drillInto(ingredient.id)}
-                          className="group flex items-center gap-2.5 rounded-xl border border-borderwarm/70 bg-cream/35 p-2 text-left transition hover:border-amber/65 hover:bg-amberwash/35"
-                        >
-                          <PromotionIcon item={ingredient} size={38} className="shrink-0" />
-                          <span className="min-w-0 flex-1 break-words text-[12.5px] font-bold leading-snug text-ink">
-                            {ingredient.name}
-                          </span>
-                          <span
-                            data-testid="promotion-recipe-qty"
-                            className="shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
-                          >
-                            {`\u00D7${entry.qty}`}
-                          </span>
+  const itemModal =
+    !iconOnly && trail && modalItem
+      ? createPortal(
+          <div
+            data-testid="promotion-item-modal"
+            className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={modalName}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closeItemModal();
+            }}
+          >
+            <div className="panel relative my-auto w-full max-w-[580px] overflow-hidden bg-paper shadow-[0_26px_70px_-24px_rgba(21,13,7,0.85)]">
+              <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5">
+                <nav
+                  aria-label={t.promotion.modal.breadcrumbLabel}
+                  data-testid="promotion-breadcrumb"
+                  className="scroll-slim flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+                >
+                  {trail.map((crumbId, index) => {
+                    const crumb = PROMOTION_ITEMS[crumbId];
+                    if (!crumb) return null;
+                    const crumbName = crumb.name ?? '';
+                    const isCurrent = index === trail.length - 1;
+                    return (
+                      <Fragment key={`${crumbId}-${index}`}>
+                        {index > 0 && (
                           <IconChevronRight
-                            size={14}
-                            className="shrink-0 text-mutedsoft transition group-hover:translate-x-0.5 group-hover:text-amber"
+                            size={13}
+                            className="shrink-0 text-[#B9A27B]"
                             aria-hidden="true"
                           />
-                        </button>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
-              {modalItem.sources.length > 0 && (
-                <section className="space-y-2">
-                  <h4 className="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
-                    {t.promotion.modal.sources}
-                  </h4>
-                  <ul className="space-y-1.5" data-testid="promotion-sources">
-                    {modalItem.sources.map((source, index) => (
-                      <li
-                        key={`${source.label}-${index}`}
-                        data-testid="promotion-source-row"
-                        className="flex items-center justify-between gap-2 rounded-lg border border-borderwarm/65 bg-paper/80 px-3 py-2"
-                      >
-                        <span className="min-w-0 break-words text-[12.5px] font-semibold text-inksoft">
-                          {source.label}
-                        </span>
-                        <span
-                          data-testid="promotion-source-pill"
-                          data-source-type={source.type}
+                        )}
+                        <button
+                          type="button"
+                          data-testid="promotion-breadcrumb-item"
+                          data-item-id={crumbId}
+                          data-breadcrumb-index={index}
+                          aria-label={
+                            isCurrent
+                              ? crumbName
+                              : interpolate(t.promotion.modal.backTo, { name: crumbName })
+                          }
+                          title={crumbName}
+                          aria-current={isCurrent ? 'true' : undefined}
+                          onClick={() => setTrail(trail.slice(0, index + 1))}
                           className={cx(
-                            'inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-[10.5px] font-bold leading-tight',
-                            SOURCE_PILL_CLASS[source.type],
+                            'inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-1.5 py-1 text-left transition-colors',
+                            isCurrent
+                              ? 'border-amber/60 bg-paper text-ink'
+                              : 'border-transparent text-muted hover:border-borderwarm hover:bg-paper hover:text-ink',
                           )}
                         >
-                          {t.promotion.sourceTypes[source.type]}
+                          <PromotionIcon item={crumb} size={26} className="shrink-0" />
+                          <span className="max-w-[132px] break-words text-[10.5px] font-bold leading-tight">
+                            {crumbName}
+                          </span>
+                        </button>
+                      </Fragment>
+                    );
+                  })}
+                </nav>
+                <button
+                  type="button"
+                  data-testid="promotion-modal-close"
+                  aria-label={t.promotion.modal.close}
+                  title={t.promotion.modal.close}
+                  onClick={closeItemModal}
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-cream hover:text-ink"
+                >
+                  <IconX size={17} />
+                </button>
+              </div>
+
+              <div className="space-y-4 p-4 sm:p-5">
+                <div className="flex items-start gap-3.5">
+                  <PromotionIcon item={modalItem} size={76} className="shrink-0" />
+                  <div className="min-w-0 flex-1">
+                    <h3
+                      data-testid="promotion-modal-item-name"
+                      className="text-[19px] font-extrabold leading-tight tracking-tight text-ink sm:text-[21px]"
+                    >
+                      {modalName}
+                    </h3>
+                    {modalItem.levelReq !== undefined && (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        <span
+                          data-testid="promotion-modal-level"
+                          className="inline-flex items-center rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11px] font-bold tabular-nums text-inksoft"
+                        >
+                          {interpolate(t.promotion.level, { level: modalItem.levelReq })}
                         </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
+                      </div>
+                    )}
+                    {modalStats.length > 0 && (
+                      <div
+                        className="mt-2.5 flex flex-wrap gap-1.5"
+                        data-testid="promotion-stat-chips"
+                      >
+                        {modalStats.map((stat) => (
+                          <span
+                            key={stat}
+                            data-testid="promotion-stat-chip"
+                            className="inline-flex items-center rounded-md border border-amber/40 bg-amberwash/55 px-2 py-1 text-[11.5px] font-semibold text-[#6e4512]"
+                          >
+                            {stat}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {modalRecipe.length > 0 && (
+                  <section className="space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h4 className="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                        {t.promotion.modal.recipe}
+                      </h4>
+                      {modalItem.gold !== undefined && (
+                        <span
+                          data-testid="promotion-gold-cost"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                        >
+                          <span
+                            className="inline-block h-2 w-2 rounded-full bg-amber"
+                            aria-hidden="true"
+                          />
+                          {interpolate(t.promotion.modal.goldValue, {
+                            value: formatNumber(modalItem.gold, lang),
+                          })}
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {modalRecipe.map((entry, index) => {
+                        const ingredient = PROMOTION_ITEMS[entry.itemId];
+                        if (!ingredient) return null;
+                        const ingredientName = ingredient.name ?? '';
+                        return (
+                          <button
+                            key={`${entry.itemId}-${index}`}
+                            type="button"
+                            data-testid="promotion-recipe-ingredient"
+                            data-item-id={ingredient.id}
+                            data-qty={entry.qty}
+                            onClick={() => drillInto(ingredient.id)}
+                            className="group flex items-center gap-2.5 rounded-xl border border-borderwarm/70 bg-cream/35 p-2 text-left transition hover:border-amber/65 hover:bg-amberwash/35"
+                          >
+                            <PromotionIcon item={ingredient} size={38} className="shrink-0" />
+                            <span className="min-w-0 flex-1 break-words text-[12.5px] font-bold leading-snug text-ink">
+                              {ingredientName}
+                            </span>
+                            <span
+                              data-testid="promotion-recipe-qty"
+                              className="shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                            >
+                              {`\u00D7${entry.qty}`}
+                            </span>
+                            <IconChevronRight
+                              size={14}
+                              className="shrink-0 text-mutedsoft transition group-hover:translate-x-0.5 group-hover:text-amber"
+                              aria-hidden="true"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
+
+                {modalSources.length > 0 && (
+                  <section className="space-y-2">
+                    <h4 className="text-[11.5px] font-extrabold uppercase tracking-[0.06em] text-muted">
+                      {t.promotion.modal.sources}
+                    </h4>
+                    <ul className="space-y-1.5" data-testid="promotion-sources">
+                      {modalSources.map((source, index) => (
+                        <li
+                          key={`${source.label}-${index}`}
+                          data-testid="promotion-source-row"
+                          className="flex items-center justify-between gap-2 rounded-lg border border-borderwarm/65 bg-paper/80 px-3 py-2"
+                        >
+                          <span className="min-w-0 break-words text-[12.5px] font-semibold text-inksoft">
+                            {source.label}
+                          </span>
+                          <span
+                            data-testid="promotion-source-pill"
+                            data-source-type={source.type}
+                            className={cx(
+                              'inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-[10.5px] font-bold leading-tight',
+                              SOURCE_PILL_CLASS[source.type],
+                            )}
+                          >
+                            {t.promotion.sourceTypes[source.type]}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
             </div>
-          </div>
-        </div>,
-        document.body,
-      )
-    : null;
+          </div>,
+          document.body,
+        )
+      : null;
 
   const posterModal = posterOpen
     ? createPortal(
@@ -391,6 +428,8 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     key={row.item.id}
                     data-testid="promotion-poster-preview-row"
                     data-rank={row.rank}
+                    data-item-id={row.item.id}
+                    data-count={row.count}
                     className="flex min-w-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.045] px-1.5 py-1.5"
                   >
                     <span
@@ -403,11 +442,31 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     >
                       {`#${row.rank}`}
                     </span>
-                    <PromotionIcon item={row.item} size={26} className="shrink-0" />
-                    <span className="min-w-0 flex-1 break-words text-[8.5px] font-bold leading-[1.15] text-[#F2F5F6]">
-                      {row.item.name}
-                    </span>
-                    <span className="shrink-0 text-[9px] font-extrabold tabular-nums text-[#F2A24B]">
+                    {row.item.image ? (
+                      <img
+                        data-testid="promotion-poster-item-image"
+                        src={assetUrl(row.item.image)}
+                        alt=""
+                        width={112}
+                        height={112}
+                        loading="eager"
+                        decoding="async"
+                        className="h-[30px] w-[30px] shrink-0 rounded-md object-cover"
+                      />
+                    ) : (
+                      <PromotionIcon item={row.item} size={26} className="shrink-0" />
+                    )}
+                    {row.item.name && (
+                      <span className="min-w-0 flex-1 break-words text-[8.5px] font-bold leading-[1.15] text-[#F2F5F6]">
+                        {row.item.name}
+                      </span>
+                    )}
+                    <span
+                      className={cx(
+                        'shrink-0 text-[9px] font-extrabold tabular-nums text-[#F2A24B]',
+                        row.item.image && !row.item.name && 'ml-auto',
+                      )}
+                    >
                       {`\u00D7${row.count}`}
                     </span>
                   </div>
@@ -462,12 +521,14 @@ export function PromotionGear({ hero }: { hero: Hero }) {
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             {t.promotion.title}
           </h2>
-          <span
-            data-testid="promotion-sample-pill"
-            className="inline-flex items-center rounded-full border border-borderwarm/80 bg-paper/60 px-2 py-0.5 text-[10.5px] font-semibold leading-tight text-muted"
-          >
-            {t.promotion.sampleData}
-          </span>
+          {isSample && (
+            <span
+              data-testid="promotion-sample-pill"
+              className="inline-flex items-center rounded-full border border-borderwarm/80 bg-paper/60 px-2 py-0.5 text-[10.5px] font-semibold leading-tight text-muted"
+            >
+              {t.promotion.sampleData}
+            </span>
+          )}
         </div>
         <div
           role="tablist"
@@ -505,10 +566,10 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               role="group"
               aria-label={t.promotion.ranksLabel}
               data-testid="promotion-rank-selector"
-              className="no-scrollbar grid w-full max-w-[560px] grid-cols-5 gap-1 rounded-full border border-borderwarm/70 bg-cream/50 p-1 sm:gap-1.5"
+              className="no-scrollbar flex w-full max-w-full items-center gap-1 overflow-x-auto rounded-full border border-borderwarm/70 bg-cream/50 p-1 sm:gap-1.5"
             >
-              {PROMOTION_RANK_ORDER.map((rankKey) => {
-                const active = rank === rankKey;
+              {availableRanks.map((rankKey) => {
+                const active = activeRank === rankKey;
                 const rarity = PROMOTION_RANK_RARITY[rankKey];
                 return (
                   <button
@@ -520,7 +581,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     aria-label={t.promotion.ranks[rankKey]}
                     onClick={() => setRank(rankKey)}
                     className={cx(
-                      'inline-flex min-w-0 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1 py-1.5 text-[11.5px] font-bold transition-colors sm:gap-1.5 sm:px-3 sm:text-[12px]',
+                      'inline-flex min-w-0 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 text-[11.5px] font-bold transition-colors sm:gap-1.5 sm:px-3 sm:text-[12px]',
                       active
                         ? 'bg-paper text-ink shadow-[0_1px_3px_rgba(58,38,22,0.16)]'
                         : 'text-muted hover:text-ink',
@@ -528,7 +589,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                   >
                     <span
                       className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: rarity === 'orange' ? '#E67E22' : '#8E5BC9' }}
+                      style={{ backgroundColor: RANK_DOT_COLORS[rarity] }}
                       aria-hidden="true"
                     />
                     <span className="sm:hidden">{rankKey}</span>
@@ -538,43 +599,92 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               })}
             </div>
 
-            <div
-              data-testid="promotion-detail-grid"
-              className="grid grid-cols-3 gap-2 sm:gap-3"
-            >
-              {detailItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  data-testid="promotion-item-card"
-                  data-item-id={item.id}
-                  data-rarity={item.rarity}
-                  aria-label={interpolate(t.promotion.openItem, { name: item.name })}
-                  onClick={() => openItem(item.id)}
-                  className="group flex min-w-0 flex-col items-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 text-center transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)] sm:p-3.5"
-                >
-                  <PromotionIcon
-                    item={item}
-                    size={48}
-                    className="h-10 w-10 shrink-0 drop-shadow-[0_2px_4px_rgba(21,13,7,0.18)] transition-transform duration-150 group-hover:scale-[1.04] sm:h-12 sm:w-12"
-                  />
-                  <span
-                    data-testid="promotion-item-name"
-                    className="mt-1.5 w-full break-normal text-[11px] font-semibold leading-tight text-ink sm:mt-2 sm:text-xs"
+            {iconOnly ? (
+              <div
+                data-testid="promotion-detail-grid"
+                className="grid grid-cols-3 gap-2.5 sm:gap-3"
+              >
+                {detailItems.map((item, index) => (
+                  <div
+                    key={`${activeRank}-${index}-${item.id}`}
+                    data-testid="promotion-item-card"
+                    data-item-id={item.id}
+                    data-rarity={item.rarity}
+                    data-icon-only="true"
+                    className="flex min-w-0 cursor-default items-center justify-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 sm:p-3.5"
                   >
-                    {item.name}
-                  </span>
-                  {item.levelReq !== undefined && (
-                    <span
-                      data-testid="promotion-item-level"
-                      className="mt-1 text-[10px] font-semibold tabular-nums text-muted sm:text-[11px]"
-                    >
-                      {interpolate(t.promotion.level, { level: item.levelReq })}
-                    </span>
-                  )}
-                </button>
-              ))}
-            </div>
+                    <div className="aspect-square w-full max-w-[96px] sm:max-w-[120px]">
+                      <img
+                        data-testid="promotion-item-image"
+                        src={assetUrl(item.image)}
+                        alt=""
+                        width={112}
+                        height={112}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full rounded-lg object-cover"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                data-testid="promotion-detail-grid"
+                className="grid grid-cols-3 gap-2 sm:gap-3"
+              >
+                {detailItems.map((item, index) => (
+                  <button
+                    key={`${activeRank}-${index}-${item.id}`}
+                    type="button"
+                    data-testid="promotion-item-card"
+                    data-item-id={item.id}
+                    data-rarity={item.rarity}
+                    aria-label={interpolate(t.promotion.openItem, {
+                      name: item.name ?? item.id,
+                    })}
+                    onClick={() => openItem(item.id)}
+                    className="group flex min-w-0 flex-col items-center rounded-xl border border-borderwarm/75 bg-paper/75 p-2.5 text-center transition duration-150 hover:-translate-y-0.5 hover:border-amber/70 hover:bg-paper hover:shadow-[0_10px_22px_-16px_rgba(58,38,22,0.6)] sm:p-3.5"
+                  >
+                    {item.image ? (
+                      <div className="aspect-square w-full max-w-[72px] shrink-0 sm:max-w-[84px]">
+                        <img
+                          src={assetUrl(item.image)}
+                          alt=""
+                          width={112}
+                          height={112}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full rounded-lg object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <PromotionIcon
+                        item={item}
+                        size={48}
+                        className="h-10 w-10 shrink-0 drop-shadow-[0_2px_4px_rgba(21,13,7,0.18)] transition-transform duration-150 group-hover:scale-[1.04] sm:h-12 sm:w-12"
+                      />
+                    )}
+                    {item.name && (
+                      <span
+                        data-testid="promotion-item-name"
+                        className="mt-1.5 w-full break-normal text-[11px] font-semibold leading-tight text-ink sm:mt-2 sm:text-xs"
+                      >
+                        {item.name}
+                      </span>
+                    )}
+                    {item.levelReq !== undefined && (
+                      <span
+                        data-testid="promotion-item-level"
+                        className="mt-1 text-[10px] font-semibold tabular-nums text-muted sm:text-[11px]"
+                      >
+                        {interpolate(t.promotion.level, { level: item.levelReq })}
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="space-y-3" role="tabpanel" data-testid="promotion-summary-panel">
@@ -593,57 +703,131 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               </button>
             </div>
 
-            <div
-              data-testid="promotion-summary-grid"
-              className="grid grid-cols-2 gap-2 lg:grid-cols-3"
-            >
-              {ranking.map((row) => (
-                <button
-                  key={row.item.id}
-                  type="button"
-                  data-testid="promotion-ranked-row"
-                  data-rank={row.rank}
-                  data-item-id={row.item.id}
-                  data-count={row.count}
-                  aria-label={`${interpolate(t.promotion.rankBadge, { rank: row.rank })}: ${row.item.name} \u00D7${row.count}`}
-                  onClick={() => openItem(row.item.id)}
-                  className="flex min-w-0 items-center gap-2 rounded-xl border border-borderwarm/70 bg-paper/75 px-2 py-2 text-left transition hover:border-amber/65 hover:bg-paper hover:shadow-[0_8px_18px_-15px_rgba(58,38,22,0.55)]"
-                >
-                  <span
-                    data-testid="promotion-rank-badge"
+            {iconOnly ? (
+              <div
+                data-testid="promotion-summary-grid"
+                className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-5"
+              >
+                {ranking.map((row) => (
+                  <div
+                    key={row.item.id}
+                    data-testid="promotion-ranked-row"
                     data-rank={row.rank}
-                    className={cx(
-                      'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
-                      row.rank <= 3
-                        ? 'text-white'
-                        : 'border border-borderwarm/70 bg-cream/40 text-muted',
-                    )}
-                    style={
-                      row.rank <= 3
-                        ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
-                        : undefined
-                    }
+                    data-item-id={row.item.id}
+                    data-count={row.count}
+                    data-rarity={row.item.rarity}
+                    aria-label={`${interpolate(t.promotion.rankBadge, {
+                      rank: row.rank,
+                    })}: \u00D7${row.count}`}
+                    className="flex min-w-0 cursor-default flex-col items-center gap-1.5 rounded-xl border border-borderwarm/70 bg-paper/75 p-2 text-center sm:p-2.5"
                   >
-                    {`#${row.rank}`}
-                  </span>
-                  <PromotionIcon item={row.item} size={34} className="shrink-0" />
-                  <span className="flex min-w-0 flex-1 flex-col">
                     <span
-                      data-testid="promotion-ranked-name"
-                      className="break-words text-[11.5px] font-bold leading-tight text-ink"
+                      data-testid="promotion-rank-badge"
+                      data-rank={row.rank}
+                      className={cx(
+                        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
+                        row.rank <= 3
+                          ? 'text-white'
+                          : 'border border-borderwarm/70 bg-cream/40 text-muted',
+                      )}
+                      style={
+                        row.rank <= 3
+                          ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
+                          : undefined
+                      }
                     >
-                      {row.item.name}
+                      {`#${row.rank}`}
                     </span>
+                    <div className="aspect-square w-full max-w-[68px] sm:max-w-[76px]">
+                      <img
+                        data-testid="promotion-ranked-image"
+                        src={assetUrl(row.item.image)}
+                        alt=""
+                        width={112}
+                        height={112}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full rounded-lg object-cover"
+                      />
+                    </div>
                     <span
                       data-testid="promotion-ranked-count"
-                      className="mt-0.5 text-[12px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                      className="inline-flex items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
                     >
                       {`\u00D7${row.count}`}
                     </span>
-                  </span>
-                </button>
-              ))}
-            </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div
+                data-testid="promotion-summary-grid"
+                className="grid grid-cols-2 gap-2 lg:grid-cols-3"
+              >
+                {ranking.map((row) => (
+                  <button
+                    key={row.item.id}
+                    type="button"
+                    data-testid="promotion-ranked-row"
+                    data-rank={row.rank}
+                    data-item-id={row.item.id}
+                    data-count={row.count}
+                    aria-label={`${interpolate(t.promotion.rankBadge, {
+                      rank: row.rank,
+                    })}: ${row.item.name ?? row.item.id} \u00D7${row.count}`}
+                    onClick={() => openItem(row.item.id)}
+                    className="flex min-w-0 items-center gap-2 rounded-xl border border-borderwarm/70 bg-paper/75 px-2 py-2 text-left transition hover:border-amber/65 hover:bg-paper hover:shadow-[0_8px_18px_-15px_rgba(58,38,22,0.55)]"
+                  >
+                    <span
+                      data-testid="promotion-rank-badge"
+                      data-rank={row.rank}
+                      className={cx(
+                        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
+                        row.rank <= 3
+                          ? 'text-white'
+                          : 'border border-borderwarm/70 bg-cream/40 text-muted',
+                      )}
+                      style={
+                        row.rank <= 3
+                          ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
+                          : undefined
+                      }
+                    >
+                      {`#${row.rank}`}
+                    </span>
+                    {row.item.image ? (
+                      <div className="aspect-square w-9 shrink-0">
+                        <img
+                          src={assetUrl(row.item.image)}
+                          alt=""
+                          width={112}
+                          height={112}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full rounded-lg object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <PromotionIcon item={row.item} size={34} className="shrink-0" />
+                    )}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span
+                        data-testid="promotion-ranked-name"
+                        className="break-words text-[11.5px] font-bold leading-tight text-ink"
+                      >
+                        {row.item.name ?? ''}
+                      </span>
+                      <span
+                        data-testid="promotion-ranked-count"
+                        className="mt-0.5 text-[12px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                      >
+                        {`\u00D7${row.count}`}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
       </div>

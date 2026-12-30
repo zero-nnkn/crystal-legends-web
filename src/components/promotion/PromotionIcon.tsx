@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { PromotionItem } from '../../data/promotionGearMock';
+import type { PromotionItem } from '../../data/promotionGear';
 import { getPromotionGlyph, RARITY_THEME } from './promotionIconPaths';
 
 export function PromotionIcon({
@@ -13,8 +13,9 @@ export function PromotionIcon({
 }) {
   const rawId = useId();
   const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
-  const glyph = getPromotionGlyph(item.iconKey);
-  const theme = RARITY_THEME[item.rarity];
+  const iconKey = item.iconKey ?? 'orb';
+  const glyph = getPromotionGlyph(iconKey);
+  const theme = RARITY_THEME[item.rarity] ?? RARITY_THEME.orange;
   const bgId = `promo-bg-${uid}`;
   const glyphId = `promo-glyph-${uid}`;
 
@@ -28,7 +29,7 @@ export function PromotionIcon({
       focusable="false"
       data-testid="promotion-item-icon"
       data-rarity={item.rarity}
-      data-icon-key={item.iconKey}
+      data-icon-key={iconKey}
     >
       <defs>
         <linearGradient id={bgId} x1="0" y1="0" x2="0" y2="1">

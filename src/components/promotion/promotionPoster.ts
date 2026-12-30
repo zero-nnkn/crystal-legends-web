@@ -1,4 +1,5 @@
-import type { PromotionItem, PromotionMaterialRow } from '../../data/promotionGearMock';
+import type { PromotionItem, PromotionMaterialRow } from '../../data/promotionGear';
+import { assetUrl } from '../../lib/utils';
 import {
   getPromotionGlyph,
   RANK_BADGE_COLORS,
@@ -17,6 +18,7 @@ export interface PromotionPosterOptions {
   heading: string;
   subtitle: string;
   rows: PromotionMaterialRow[];
+  filename?: string;
 }
 
 const imageCache = new Map<string, Promise<HTMLImageElement>>();
@@ -164,8 +166,8 @@ export function drawPromotionIconOnCanvas(
   y: number,
   size: number,
 ): void {
-  const theme = RARITY_THEME[item.rarity];
-  const glyph = getPromotionGlyph(item.iconKey);
+  const theme = RARITY_THEME[item.rarity] ?? RARITY_THEME.orange;
+  const glyph = getPromotionGlyph(item.iconKey ?? 'orb');
   const scale = size / 40;
   ctx.save();
   ctx.translate(x, y);
@@ -238,21 +240,48 @@ export async function renderPromotionPosterToCanvas(
     image = null;
   }
 
+  const itemImages = new Map<string, HTMLImageElement>();
+  await Promise.all(
+    options.rows
+      .filter((row) => Boolean(row.item.image))
+      .map(async (row) => {
+        const imagePath = row.item.image;
+        if (!imagePath) return;
+        const src = assetUrl(imagePath);
+        if (!src) return;
+        try {
+          const loaded = await loadImage(src);
+          itemImages.set(imagePath, loaded);
+        } catch {
+          // Missing item artwork falls back to the vector glyph if present.
+        }
+      }),
+  );
+
+  const rows = options.rows;
+  const hasNames = rows.some((row) => Boolean(row.item.name));
+  const cardH = hasNames ? 96 : 84;
+  const gapY = 12;
+  const gridStartY = 344;
+  const rowCount = Math.max(1, Math.ceil(rows.length / 3));
+  const contentBottom = gridStartY + rowCount * cardH + (rowCount - 1) * gapY;
+  const posterHeight = Math.max(POSTER_HEIGHT, contentBottom + 76);
+
   const scale = POSTER_EXPORT_SCALE;
   canvas.width = POSTER_WIDTH * scale;
-  canvas.height = POSTER_HEIGHT * scale;
+  canvas.height = posterHeight * scale;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context is unavailable');
   ctx.setTransform(scale, 0, 0, scale, 0, 0);
   ctx.textBaseline = 'alphabetic';
 
   // Dark-slate base gradient.
-  const base = ctx.createLinearGradient(0, 0, 0, POSTER_HEIGHT);
+  const base = ctx.createLinearGradient(0, 0, 0, posterHeight);
   base.addColorStop(0, '#1C2E39');
   base.addColorStop(0.36, '#142026');
   base.addColorStop(1, '#0B1318');
   ctx.fillStyle = base;
-  ctx.fillRect(0, 0, POSTER_WIDTH, POSTER_HEIGHT);
+  ctx.fillRect(0, 0, POSTER_WIDTH, posterHeight);
 
   // Subtle atmospheric hero artwork across the top.
   if (image) {
@@ -331,11 +360,7 @@ export async function renderPromotionPosterToCanvas(
   // Ranked 3-column material grid.
   const marginX = 38;
   const gapX = 12;
-  const gapY = 12;
   const cardW = (POSTER_WIDTH - marginX * 2 - gapX * 2) / 3;
-  const cardH = 96;
-  const gridStartY = 344;
-  const rows = options.rows;
 
   rows.forEach((row, index) => {
     const col = index % 3;
@@ -351,7 +376,7 @@ export async function renderPromotionPosterToCanvas(
     ctx.stroke();
 
     // Rank badge.
-    const badgeCx = x + 24;
+    const badgeCx = x + (hasNames ? 24 : 28);
     const badgeCy = y + cardH / 2;
     const badgeColor = RANK_BADGE_COLORS[row.rank] ?? null;
     ctx.beginPath();
@@ -371,53 +396,73 @@ export async function renderPromotionPosterToCanvas(
     ctx.font = `800 ${row.rank > 9 ? 11.5 : 12.5}px ${fontFamily}`;
     ctx.fillText(`#${row.rank}`, badgeCx, badgeCy + 4.3);
 
-    // Crisp vector item icon.
-    drawPromotionIconOnCanvas(ctx, row.item, x + 46, y + (cardH - 44) / 2, 44);
+    // Item artwork: real cropped game icon when available, vector glyph otherwise.
+    const loadedItemImage = row.item.image ? itemImages.get(row.item.image) : null;
+    if (loadedItemImage) {
+      const iconSize = hasNames ? 44 : 48;
+      const iconX = hasNames ? x + 46 : x + cardW / 2 - iconSize / 2;
+      const iconY = y + (cardH - iconSize) / 2;
+      ctx.save();
+      roundedRectPath(ctx, iconX, iconY, iconSize, iconSize, 8);
+      ctx.clip();
+      ctx.drawImage(loadedItemImage, iconX, iconY, iconSize, iconSize);
+      ctx.restore();
+    } else if (row.item.iconKey) {
+      drawPromotionIconOnCanvas(ctx, row.item, x + 46, y + (cardH - 44) / 2, 44);
+    }
 
-    // Item name (fits up to 2 lines, never clipped).
-    const textX = x + 100;
-    const maxTextWidth = cardW - 100 - 12;
-    const fitted = fitWrappedText(ctx, row.item.name, maxTextWidth, 2, 13.5, 700, 9.5);
-    ctx.fillStyle = '#F2F5F6';
-    ctx.textAlign = 'left';
-    ctx.font = `700 ${fitted.size}px ${fontFamily}`;
-    if (fitted.lines.length <= 1) {
-      ctx.fillText(fitted.lines[0] ?? row.item.name, textX, y + 43);
-    } else {
-      const lineHeight = fitted.size + 3;
-      const firstBaseline = y + 38;
-      fitted.lines.slice(0, 2).forEach((line, lineIndex) => {
-        ctx.fillText(line, textX, firstBaseline + lineIndex * lineHeight);
-      });
+    if (row.item.name) {
+      // Item name (fits up to 2 lines, never clipped).
+      const textX = x + 100;
+      const maxTextWidth = cardW - 100 - 12;
+      const fitted = fitWrappedText(ctx, row.item.name, maxTextWidth, 2, 13.5, 700, 9.5);
+      ctx.fillStyle = '#F2F5F6';
+      ctx.textAlign = 'left';
+      ctx.font = `700 ${fitted.size}px ${fontFamily}`;
+      if (fitted.lines.length <= 1) {
+        ctx.fillText(fitted.lines[0] ?? row.item.name, textX, y + 43);
+      } else {
+        const lineHeight = fitted.size + 3;
+        const firstBaseline = y + 38;
+        fitted.lines.slice(0, 2).forEach((line, lineIndex) => {
+          ctx.fillText(line, textX, firstBaseline + lineIndex * lineHeight);
+        });
+      }
     }
 
     // Warm orange quantity.
     ctx.textAlign = 'right';
     ctx.fillStyle = '#F2A24B';
-    ctx.font = `800 15.5px ${fontFamily}`;
-    ctx.fillText(`\u00D7${row.count}`, x + cardW - 14, y + 79);
+    if (hasNames) {
+      ctx.font = `800 15.5px ${fontFamily}`;
+      ctx.fillText(`\u00D7${row.count}`, x + cardW - 14, y + 79);
+    } else {
+      ctx.font = `800 19px ${fontFamily}`;
+      ctx.fillText(`\u00D7${row.count}`, x + cardW - 18, y + cardH / 2 + 6.5);
+    }
   });
 
   // Footer watermark.
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(marginX, 902);
-  ctx.lineTo(POSTER_WIDTH - marginX, 902);
+  ctx.moveTo(marginX, posterHeight - 58);
+  ctx.lineTo(POSTER_WIDTH - marginX, posterHeight - 58);
   ctx.stroke();
   ctx.textAlign = 'left';
   ctx.fillStyle = '#8FA4AE';
   ctx.font = `600 13.5px ${fontFamily}`;
-  ctx.fillText('crystal-legends-wiki', marginX, 932);
+  ctx.fillText('crystal-legends-wiki', marginX, posterHeight - 28);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#6F858F';
   ctx.font = `500 13px ${fontFamily}`;
-  ctx.fillText(`${options.heroName} \u00B7 Full \u2192 O2`, POSTER_WIDTH - marginX, 932);
+  ctx.fillText(`${options.heroName} \u00B7 Full \u2192 O2`, POSTER_WIDTH - marginX, posterHeight - 28);
 }
 
 export async function exportPromotionPosterPng(
   options: PromotionPosterOptions,
 ): Promise<{ filename: string; width: number; height: number }> {
+  const filename = options.filename?.trim() || POSTER_FILENAME;
   const canvas = document.createElement('canvas');
   await renderPromotionPosterToCanvas(canvas, options);
   const blob = await new Promise<Blob | null>((resolve) => {
@@ -428,7 +473,7 @@ export async function exportPromotionPosterPng(
   try {
     const link = document.createElement('a');
     link.href = url;
-    link.download = POSTER_FILENAME;
+    link.download = filename;
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
@@ -437,7 +482,7 @@ export async function exportPromotionPosterPng(
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
   return {
-    filename: POSTER_FILENAME,
+    filename,
     width: canvas.width,
     height: canvas.height,
   };
