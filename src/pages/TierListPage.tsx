@@ -31,15 +31,17 @@ const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
 };
 const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
-type TierKey = 'S' | 'A' | 'B' | 'C';
-const TIER_KEYS: TierKey[] = ['S', 'A', 'B', 'C'];
+type TierKey = 'T0' | 'T0.5' | 'T1' | 'T2' | 'T3';
+const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 type Assignments = Partial<Record<TierKey, string[]>>;
+type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
 const TIER_STYLE: Record<TierKey, { tile: string; zone: string }> = {
-  S: { tile: 'border-amber bg-amber text-[#2b1a0e]', zone: 'border-amber/50 bg-amberwash/35' },
-  A: { tile: 'border-teal bg-teal text-ivory', zone: 'border-teal/45 bg-tealwash/35' },
-  B: { tile: 'border-ink bg-ink text-ivory', zone: 'border-borderwarm bg-cream/45' },
-  C: { tile: 'border-borderwarm bg-cream text-inksoft', zone: 'border-borderwarm bg-paper/60' },
+  T0: { tile: 'border-amber bg-amber text-[#2b1a0e]', zone: 'border-amber/50 bg-amberwash/35' },
+  'T0.5': { tile: 'border-amberdeep bg-amberwash text-ink', zone: 'border-amberdeep/40 bg-amberwash/25' },
+  T1: { tile: 'border-teal bg-teal text-ivory', zone: 'border-teal/45 bg-tealwash/35' },
+  T2: { tile: 'border-ink bg-ink text-ivory', zone: 'border-borderwarm bg-cream/45' },
+  T3: { tile: 'border-borderwarm bg-cream text-inksoft', zone: 'border-borderwarm bg-paper/60' },
 };
 
 const HERO_BANNERS: Array<{ key: HeroBanner; labelKey: 'bannerPvp' | 'bannerEternalDream'; image: string }> = [
@@ -47,28 +49,65 @@ const HERO_BANNERS: Array<{ key: HeroBanner; labelKey: 'bannerPvp' | 'bannerEter
   { key: 'eternal-dream', labelKey: 'bannerEternalDream', image: 'images/bosses/frenzy-warlock.jpg' },
 ];
 
-function tierDesc(tier: TierKey, t: Copy): string {
-  if (tier === 'S') return t.tierList.tierSDesc;
-  if (tier === 'A') return t.tierList.tierADesc;
-  if (tier === 'B') return t.tierList.tierBDesc;
-  return t.tierList.tierCDesc;
+function legacyTierMap(input: Record<string, unknown>): Array<[LegacyTierKey, TierKey]> {
+  const has = (key: LegacyTierKey) => Object.prototype.hasOwnProperty.call(input, key);
+  if (has('S+')) {
+    return [
+      ['S+', 'T0'],
+      ['S', 'T0.5'],
+      ['A', 'T1'],
+      ['B', 'T2'],
+      ['C', 'T3'],
+      ['D', 'T3'],
+    ];
+  }
+  if (has('D')) {
+    return [
+      ['S', 'T0'],
+      ['A', 'T0.5'],
+      ['B', 'T1'],
+      ['C', 'T2'],
+      ['D', 'T3'],
+    ];
+  }
+  return [
+    ['S', 'T0'],
+    ['A', 'T0.5'],
+    ['B', 'T1'],
+    ['C', 'T2'],
+  ];
 }
 
 function sanitize(input: unknown, validIds: Set<string>): Assignments {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
-  const out: Assignments = {};
+  const record = input as Record<string, unknown>;
+  const buckets: Record<TierKey, string[]> = {
+    T0: [],
+    'T0.5': [],
+    T1: [],
+    T2: [],
+    T3: [],
+  };
   const seen = new Set<string>();
-  for (const tier of TIER_KEYS) {
-    const raw = (input as Record<string, unknown>)[tier];
-    if (!Array.isArray(raw)) continue;
-    const list: string[] = [];
+  const collect = (raw: unknown, tier: TierKey) => {
+    if (!Array.isArray(raw)) return;
     for (const id of raw) {
       if (typeof id === 'string' && validIds.has(id) && !seen.has(id)) {
         seen.add(id);
-        list.push(id);
+        buckets[tier].push(id);
       }
     }
-    if (list.length > 0) out[tier] = list;
+  };
+
+  // New-format keys take precedence when both formats are present.
+  for (const tier of TIER_KEYS) collect(record[tier], tier);
+
+  // Backwards-compatible migration from S+/S/A/B/C, S/A/B/C/D and S/A/B/C boards.
+  for (const [legacyKey, tier] of legacyTierMap(record)) collect(record[legacyKey], tier);
+
+  const out: Assignments = {};
+  for (const tier of TIER_KEYS) {
+    if (buckets[tier].length > 0) out[tier] = buckets[tier];
   }
   return out;
 }
@@ -476,17 +515,15 @@ export function TierListPage({ mode }: { mode: Mode }) {
               onDragOver={(event) => event.preventDefault()}
               onDrop={(event) => handleDrop(event, tier)}
             >
-              <div className="flex w-[58px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border sm:w-[72px]">
+              <div className="flex w-[64px] shrink-0 flex-col items-center justify-center rounded-md border px-1 py-2 sm:w-[84px]">
                 <span
+                  data-testid="tier-row-label"
                   className={cx(
-                    'flex h-9 w-9 items-center justify-center rounded-md border text-[17px] font-extrabold',
+                    'flex h-9 min-w-[48px] items-center justify-center whitespace-nowrap rounded-md border px-1.5 text-[14px] font-extrabold leading-none sm:min-w-[58px] sm:text-[16px]',
                     style.tile,
                   )}
                 >
                   {tier}
-                </span>
-                <span className="text-center text-[9.5px] font-semibold leading-tight text-muted">
-                  {tierDesc(tier, t)}
                 </span>
               </div>
               <div className="flex min-h-[84px] flex-1 flex-wrap items-start gap-2">
