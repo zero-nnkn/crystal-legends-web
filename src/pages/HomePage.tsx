@@ -540,10 +540,6 @@ export function HomePage() {
           </Link>
         </section>
       )}
-
-      <p className="text-[11.5px] leading-relaxed text-muted">
-        {t.common.gameStandard}
-      </p>
     </div>
   );
 }

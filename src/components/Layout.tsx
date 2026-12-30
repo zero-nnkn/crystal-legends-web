@@ -137,10 +137,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ))}
       </nav>
-
-      <div className="border-t border-borderwarm/70 px-5 py-4 text-[11px] leading-relaxed text-muted">
-        <p>{t.footer.standardNote}</p>
-      </div>
     </div>
   );
 }

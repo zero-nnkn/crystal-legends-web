@@ -56,7 +56,6 @@ const vi = {
     hideDetails: 'Thu gọn',
     synced: 'Đã cập nhật',
     source: 'Nguồn: Crystal Legends Global',
-    gameStandard: 'Chuẩn dữ liệu: Crystal Legends Global · Orange+2 (O2) Full Gear',
     notFoundTag: 'Không tìm thấy',
     o2Badge: 'O2',
     o2Long: 'Orange+2 (O2) Full Gear',
@@ -442,7 +441,6 @@ const vi = {
   footer: {
     communityNote:
       'Wiki cộng đồng do fan thực hiện · Không liên kết với Farlight Games.',
-    standardNote: 'Chuẩn tham chiếu: Orange+2 (O2) Full Gear · Bản Global.',
     navigate: 'Điều hướng',
     rights: 'Crystal Legends Global Wiki · Dự án phi lợi nhuận.',
   },
@@ -497,7 +495,6 @@ const en: typeof vi = {
     hideDetails: 'Collapse',
     synced: 'Updated',
     source: 'Source: Crystal Legends Global',
-    gameStandard: 'Data standard: Crystal Legends Global · Orange+2 (O2) Full Gear',
     notFoundTag: 'Not found',
     o2Badge: 'O2',
     o2Long: 'Orange+2 (O2) Full Gear',
@@ -882,7 +879,6 @@ const en: typeof vi = {
   },
   footer: {
     communityNote: 'Fan-made community wiki · Not affiliated with Farlight Games.',
-    standardNote: 'Reference standard: Orange+2 (O2) Full Gear · Global build.',
     navigate: 'Navigate',
     rights: 'Crystal Legends Global Wiki · Non-profit project.',
   },
