@@ -22,6 +22,7 @@ import {
   defaultGearAssignments,
   GEAR_STAR_LEVELS,
   isEmptyAssignments,
+  legacyDefaultHeroPvpAssignments,
   legacyDefaultGearAssignments,
   legacyV2DefaultGearAssignments,
   matchesTierAssignments,
@@ -42,9 +43,10 @@ import type { Copy } from '../lib/i18n';
 type Mode = 'heroes' | 'gear';
 type HeroBanner = 'pvp' | 'eternal-dream';
 const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
-const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
+const LEGACY_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
+const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
-  pvp: 'crystal-legends-global:tierlist:pvp:v2',
+  pvp: 'crystal-legends-global:tierlist:pvp:v3',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
 };
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
@@ -369,15 +371,25 @@ export function TierListPage({ mode }: { mode: Mode }) {
       const current = sanitize(currentPvpRaw, validIds);
       pvp = isEmptyAssignments(current) ? defaultHeroPvpAssignments() : current;
     } else {
-      const previousRaw =
-        readStorage<unknown>(PREVIOUS_HERO_PVP_STORAGE_KEY, null) ??
-        readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
-      const previous = sanitize(previousRaw, validIds);
-      pvp =
-        isEmptyAssignments(previous) ||
-        matchesTierAssignments(previous, previousDefaultHeroPvpAssignments())
-          ? defaultHeroPvpAssignments()
-          : previous;
+      const previousRaw = readStorage<unknown>(PREVIOUS_HERO_PVP_STORAGE_KEY, null);
+      if (previousRaw !== null) {
+        const previous = sanitize(previousRaw, validIds);
+        pvp =
+          isEmptyAssignments(previous) ||
+          matchesTierAssignments(previous, previousDefaultHeroPvpAssignments())
+            ? defaultHeroPvpAssignments()
+            : previous;
+      } else {
+        const legacyRaw =
+          readStorage<unknown>(LEGACY_HERO_PVP_STORAGE_KEY, null) ??
+          readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
+        const legacy = sanitize(legacyRaw, validIds);
+        pvp =
+          isEmptyAssignments(legacy) ||
+          matchesTierAssignments(legacy, legacyDefaultHeroPvpAssignments())
+            ? defaultHeroPvpAssignments()
+            : legacy;
+      }
     }
     return {
       pvp,
@@ -458,6 +470,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.removeItem(PREVIOUS_HERO_PVP_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_STORAGE_KEY);
     } catch {
       // Storage can be unavailable (private mode / quota); the UI stays usable in memory.

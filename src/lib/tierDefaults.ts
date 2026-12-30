@@ -7,13 +7,51 @@ export type TierAssignments = Partial<Record<TierKey, string[]>>;
 export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 
 /**
- * Owner-finalized Default Hero PvP Tier List (39 meta heroes, O2).
+ * Owner-finalized Default Hero PvP Tier List (41 meta heroes, O2).
  *
  * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
  * sorted A -> Z by English display name. Every other hero (including
  * upcoming Morphling) stays in the unranked pool below the board.
  */
 export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+  T0: ['dark-raven', 'frost-dragon', 'phantom-assassin', 'slaughterflower'],
+  'T0.5': ['doomsday-envoy', 'little', 'sanguine', 'sorcerer', 'vulcano', 'white-tiger'],
+  T1: ['axe-monarch', 'centaur', 'chaos-knight', 'dark-savant', 'dome', 'gemini', 'mammoth', 'spectre'],
+  T2: [
+    'bone-monarch',
+    'branco-bull',
+    'bugsy',
+    'dark-prophet',
+    'electric-soul',
+    'enchantress',
+    'explosive-expert',
+    'medusa',
+    'sand-lord',
+    'selena',
+    'serpent',
+    'shadow',
+  ],
+  T3: [
+    'blue-doom',
+    'bounty-hunter',
+    'brewmaster',
+    'dark-knight',
+    'grim',
+    'icy',
+    'necromancer',
+    'queen-of-pain',
+    'storm-bear',
+    'swiftwind',
+    'valkyrie',
+  ],
+};
+
+/**
+ * Previous v2 revision of the official Hero PvP board (39 heroes, A -> Z).
+ * Kept so unmodified saved defaults can be refreshed to the current 41-hero
+ * A -> Z board while custom boards survive.
+ */
+export const PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
   T0: ['dark-raven', 'frost-dragon', 'phantom-assassin', 'slaughterflower'],
   'T0.5': ['doomsday-envoy', 'little', 'sanguine', 'sorcerer', 'vulcano', 'white-tiger'],
   T1: ['axe-monarch', 'centaur', 'chaos-knight', 'dark-savant', 'dome', 'gemini', 'mammoth', 'spectre'],
@@ -45,11 +83,10 @@ export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
 };
 
 /**
- * Previous v1 revision of the official Hero PvP board (40 heroes, strongest
- * first). Kept so unmodified saved defaults can be refreshed to the finalized
- * 39-hero A -> Z board while custom boards survive.
+ * Older v1 revision of the official Hero PvP board (40 heroes, strongest
+ * first). Kept for the same refresh-on-load migration.
  */
-export const PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+export const LEGACY_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
   T0: ['sorcerer', 'dark-raven', 'slaughterflower', 'frost-dragon', 'sanguine', 'phantom-assassin'],
   'T0.5': ['centaur', 'white-tiger', 'mammoth', 'doomsday-envoy', 'vulcano', 'dome', 'little'],
   T1: ['dark-savant', 'sand-lord', 'chaos-knight', 'spectre', 'axe-monarch', 'bounty-hunter'],
@@ -216,6 +253,10 @@ export function defaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssign
 
 export function previousDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
   return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
+}
+
+export function legacyDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
+  return assignmentsFromSlugBoard(LEGACY_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
 }
 
 export function defaultGearAssignments(
