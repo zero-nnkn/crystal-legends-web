@@ -6,12 +6,10 @@ import {
   equipmentByCategory,
   equipmentCategoryLabel,
   equipmentDisplayName,
-  equipmentItems,
   equipmentMatchesQuery,
   getAttributeMeta,
   giftcodes,
   guides,
-  heroes,
   heroesOrdered,
   heroSearchMatch,
   upcomingReleases,
@@ -205,16 +203,8 @@ export function HomePage() {
     if (trimmedQuery) navigate(`/heroes?q=${encodeURIComponent(trimmedQuery)}`);
   };
 
-  const releasesCount = currentReleases.length + upcomingReleases.length;
   const featuredGuide =
     guides.find((guide) => guide.slug === 'f2p-lv1-80-roadmap') ?? guides[0];
-
-  const stats = [
-    { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },
-    { to: '/gear', value: equipmentItems.length, label: t.home.statGear, sub: t.home.statGearSub },
-    { to: '/releases', value: releasesCount, label: t.home.statReleases, sub: t.home.statReleasesSub },
-    { to: '/tier-list/heroes', value: 2, label: t.home.statTier, sub: t.home.statTierSub },
-  ];
 
   const shortcuts = [
     { to: '/heroes', icon: <IconSwords size={17} />, title: t.home.browseHeroesTitle, desc: t.home.browseHeroesDesc },
@@ -433,60 +423,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Clickable KPI strip */}
-      <section
-        aria-label={t.home.title}
-        data-testid="home-kpi-strip"
-        className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-borderwarm/80 bg-borderwarm/50 lg:grid-cols-4"
-      >
-        {stats.map((stat) => (
-          <Link
-            key={stat.to + stat.label}
-            to={stat.to}
-            data-testid="home-kpi-link"
-            className="bg-paper/80 px-4 py-3 transition-colors hover:bg-cream/70"
-          >
-            <span className="block text-[26px] font-extrabold leading-none tabular-nums text-ink">{stat.value}</span>
-            <span className="mt-1.5 block text-[12.5px] font-bold text-ink">{stat.label}</span>
-            <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">{stat.sub}</span>
-          </Link>
-        ))}
-      </section>
-
-      {/* Shortcuts */}
-      <section aria-labelledby="home-shortcuts" data-testid="home-shortcuts">
-        <div className="mb-3 border-b border-borderwarm/70 pb-2">
-          <h2 id="home-shortcuts" className="text-[19px] font-extrabold tracking-tight text-ink sm:text-[21px]">
-            {t.home.browseTitle}
-          </h2>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="home-shortcuts-grid">
-          {shortcuts.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              data-testid="home-shortcut-card"
-              data-shortcut={item.to}
-              className="panel group flex h-full items-start gap-3 p-4 transition-colors hover:border-teal/55 hover:bg-paper"
-            >
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/70 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep">
-                {item.icon}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-start justify-between gap-2">
-                  <span className="text-[14.5px] font-extrabold leading-snug text-ink">{item.title}</span>
-                  <IconArrowRight
-                    size={14}
-                    className="mt-0.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal"
-                  />
-                </span>
-                <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">{item.desc}</span>
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* Featured Guide */}
       {featuredGuide && (
         <section
@@ -513,10 +449,21 @@ export function HomePage() {
             to={`/guides/${featuredGuide.slug}`}
             data-testid="home-featured-guide-card"
             data-guide-slug={featuredGuide.slug}
-            className="panel group flex w-full flex-col gap-3 p-4 transition-colors hover:border-teal/55 hover:bg-paper sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:p-5"
+            className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFB97A]/80 bg-gradient-to-br from-[#FFFDF9] to-[#FBF3E4] p-5 pl-6 shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition hover:border-[#C98A2E] hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6 sm:pl-7"
           >
-            <div className="min-w-0 flex-1 space-y-2">
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#E7B65F] via-[#D48622] to-[#C98A2E]"
+            />
+            <div className="min-w-0 flex-1 space-y-2.5">
               <div className="flex flex-wrap items-center gap-2">
+                <span
+                  data-testid="home-featured-guide-badge"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB97A] bg-[#F6E3C4]/80 px-2.5 py-0.5 text-[11px] font-extrabold leading-snug text-[#8a5214]"
+                >
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#D48622]" />
+                  {t.home.featuredGuideBadge}
+                </span>
                 <GuideCategoryPill category={featuredGuide.category} />
                 {featuredGuide.meta && (
                   <span className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[10.5px] font-semibold leading-tight text-tealdeep">
@@ -524,28 +471,73 @@ export function HomePage() {
                   </span>
                 )}
               </div>
-              <p className="text-[17px] font-extrabold leading-snug tracking-tight text-ink group-hover:text-tealdeep sm:text-[19px]">
+              <p
+                data-testid="home-featured-guide-title"
+                className="text-[19px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-[#8a5214] sm:text-[22px]"
+              >
                 {featuredGuide.title[lang]}
               </p>
-              <p className="max-w-[78ch] text-[12.5px] leading-relaxed text-muted sm:text-[13px]">
+              <p
+                data-testid="home-featured-guide-summary"
+                className="max-w-[78ch] text-[13px] leading-relaxed text-inksoft sm:text-[13.5px]"
+              >
                 {featuredGuide.summary[lang]}
               </p>
               {featuredGuide.meta && (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] font-semibold text-inksoft">
-                  <span className="inline-flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-semibold text-inksoft">
+                  <span
+                    data-testid="home-featured-guide-credit"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#DFB97A]/70 bg-[#FFFDF9]/80 px-2 py-1"
+                  >
                     <IconBook size={13} className="shrink-0 text-amber" />
                     {featuredGuide.meta.credit[lang]}
                   </span>
                 </div>
               )}
             </div>
-            <span className="btn btn-teal w-full shrink-0 justify-center text-[12.5px] sm:w-fit">
-              {t.guides.openGuide}
-              <IconArrowRight size={13} />
+            <span
+              data-testid="home-featured-guide-cta"
+              className="btn btn-amber w-full shrink-0 justify-center text-[13px] sm:w-fit"
+            >
+              {t.home.featuredGuideRead} →
             </span>
           </Link>
         </section>
       )}
+
+      {/* Shortcuts */}
+      <section aria-labelledby="home-shortcuts" data-testid="home-shortcuts">
+        <div className="mb-3 border-b border-borderwarm/70 pb-2">
+          <h2 id="home-shortcuts" className="text-[19px] font-extrabold tracking-tight text-ink sm:text-[21px]">
+            {t.home.browseTitle}
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3" data-testid="home-shortcuts-grid">
+          {shortcuts.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              data-testid="home-shortcut-card"
+              data-shortcut={item.to}
+              className="panel group flex h-full min-w-0 items-start gap-2.5 p-3.5 transition-colors hover:border-teal/55 hover:bg-paper sm:gap-3 sm:p-4"
+            >
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-cream/70 text-inksoft transition-colors group-hover:border-teal/50 group-hover:bg-tealwash group-hover:text-tealdeep">
+                {item.icon}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-start justify-between gap-2">
+                  <span className="text-[14.5px] font-extrabold leading-snug text-ink">{item.title}</span>
+                  <IconArrowRight
+                    size={14}
+                    className="mt-0.5 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-teal"
+                  />
+                </span>
+                <span className="mt-0.5 block text-[12.5px] leading-relaxed text-muted">{item.desc}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
