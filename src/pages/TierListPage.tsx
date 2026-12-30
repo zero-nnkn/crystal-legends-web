@@ -29,6 +29,7 @@ import {
   defaultEternalDreamAssignments,
   defaultHeroPvpAssignments,
   defaultGearAssignments,
+  defaultIllusoryTowerAssignments,
   GEAR_STAR_LEVELS,
   isEmptyBoardAssignments,
   isEmptyAssignments,
@@ -61,10 +62,11 @@ const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
 const LEGACY_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
 const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
 const LEGACY_ETERNAL_DREAM_STORAGE_KEY = 'crystal-legends-global:tierlist:eternal-dream:v1';
+const LEGACY_ILLUSORY_TOWER_STORAGE_KEY = 'crystal-legends-global:tierlist:illusory-tower:v1';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   pvp: 'crystal-legends-global:tierlist:pvp:v3',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v2',
-  'illusory-tower': 'crystal-legends-global:tierlist:illusory-tower:v1',
+  'illusory-tower': 'crystal-legends-global:tierlist:illusory-tower:v2',
 };
 const HERO_BANNER_KEYS: HeroBanner[] = ['pvp', 'eternal-dream', 'illusory-tower'];
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
@@ -471,18 +473,30 @@ export function TierListPage({ mode }: { mode: Mode }) {
         eternalDream = defaultEternalDreamAssignments();
       }
     }
-    const illusoryTower = sanitize(
-      readStorage<unknown>(HERO_STORAGE_KEYS['illusory-tower'], {}),
-      validIds,
-      undefined,
-      PVE_TIER_KEYS,
+    const currentIllusoryTowerRaw = readStorage<unknown>(
+      HERO_STORAGE_KEYS['illusory-tower'],
+      null,
     );
+    let illusoryTower: BoardAssignments;
+    if (currentIllusoryTowerRaw !== null) {
+      const current = sanitize(currentIllusoryTowerRaw, validIds, undefined, PVE_TIER_KEYS);
+      illusoryTower = isEmptyBoardAssignments(current, PVE_TIER_KEYS)
+        ? defaultIllusoryTowerAssignments()
+        : current;
+    } else {
+      // v1 Illusory Tower boards had no official default: empty boards receive
+      // the 15-hero default while any non-empty custom board is preserved.
+      const legacyRaw = readStorage<unknown>(LEGACY_ILLUSORY_TOWER_STORAGE_KEY, null);
+      const legacy = sanitize(legacyRaw, validIds, undefined, PVE_TIER_KEYS);
+      illusoryTower =
+        !isEmptyBoardAssignments(legacy, PVE_TIER_KEYS)
+          ? legacy
+          : defaultIllusoryTowerAssignments();
+    }
     return {
       pvp,
       'eternal-dream': eternalDream,
-      'illusory-tower': isEmptyBoardAssignments(illusoryTower, PVE_TIER_KEYS)
-        ? {}
-        : illusoryTower,
+      'illusory-tower': illusoryTower,
     };
   });
   const [gearBoards, setGearBoards] = useState<Record<GearStarLevel, Assignments>>(() => {
@@ -565,6 +579,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
       window.localStorage.removeItem(LEGACY_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_ETERNAL_DREAM_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_ILLUSORY_TOWER_STORAGE_KEY);
     } catch {
       // Storage can be unavailable (private mode / quota); the UI stays usable in memory.
     }
@@ -716,7 +731,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
           ? defaultHeroPvpAssignments()
           : heroBanner === 'eternal-dream'
             ? defaultEternalDreamAssignments()
-            : {},
+            : defaultIllusoryTowerAssignments(),
       );
     } else {
       setAssignments(defaultGearAssignments(gearStar));
@@ -791,13 +806,9 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const pickHint = selectedItem
     ? interpolate(t.tierList.pickHint, { name: selectedItem.name })
     : t.tierList.pickHintIdle;
-  // Only boards without an official default (Illusory Tower) show the
-  // "no official tier list yet" placeholder; Gear keeps its own default note.
-  const toolbarNote = !isHeroes
-    ? t.tierList.gearNote
-    : heroBanner === 'illusory-tower'
-      ? t.tierList.note
-      : null;
+  // Every Hero board (PvP, Eternal Dream, Illusory Tower) now has an official
+  // default, so only Gear keeps its own default note.
+  const toolbarNote = !isHeroes ? t.tierList.gearNote : null;
 
   return (
     <div className="space-y-4">

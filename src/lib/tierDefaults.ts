@@ -36,6 +36,28 @@ export const DEFAULT_ETERNAL_DREAM_TIER_SLUGS: Record<PveTierKey, string[]> = {
 };
 
 /**
+ * Owner-finalized Default Illusory Tower Tier List (15 heroes, O2).
+ *
+ * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
+ * sorted A -> Z by English display name.
+ */
+export const DEFAULT_ILLUSORY_TOWER_TIER_SLUGS: Record<PveTierKey, string[]> = {
+  core: ['sand-lord', 'spectre', 'white-tiger'],
+  frequent: [
+    'grim',
+    'lich-queen',
+    'mecha-racoon',
+    'selena',
+    'shadow',
+    'shadow-fiend',
+    'swiftwind',
+    'vulcano',
+    'zeus',
+  ],
+  situational: ['phantom-assassin', 'queen-of-pain', 'swordmaster'],
+};
+
+/**
  * Previous v1 revision of the official Eternal Dream board (14 heroes, O2).
  * Kept so unmodified saved defaults or empty v1 boards can be refreshed to the
  * current 17-hero A -> Z default while custom boards survive.
@@ -313,6 +335,10 @@ export function defaultEternalDreamAssignments(heroList: Hero[] = heroes): Board
 
 export function legacyDefaultEternalDreamAssignments(heroList: Hero[] = heroes): BoardAssignments {
   return assignmentsFromSlugBoard(LEGACY_DEFAULT_ETERNAL_DREAM_TIER_SLUGS, heroList, PVE_TIER_KEYS);
+}
+
+export function defaultIllusoryTowerAssignments(heroList: Hero[] = heroes): BoardAssignments {
+  return assignmentsFromSlugBoard(DEFAULT_ILLUSORY_TOWER_TIER_SLUGS, heroList, PVE_TIER_KEYS);
 }
 
 export function defaultGearAssignments(
