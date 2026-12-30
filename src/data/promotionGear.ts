@@ -197,8 +197,9 @@ export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
  * MAX_GLOBAL_PROMOTION_RANK). Crafted items (items with a recipe) are
  * recursively unpacked into their Orange/Purple/Blue base materials and
  * scrolls; non-crafted items count themselves. Green and White are excluded.
- * Sorted by count descending, then Orange before Purple before Blue, then item
- * id.
+ * Sorted with Orange/Purple in group 0 and Blue always after them in group 1.
+ * Within Orange/Purple: count descending, then Orange before Purple, then item
+ * id; within Blue: count descending, then item id.
  */
 const SUMMARY_RARITIES: ReadonlySet<PromotionItem['rarity']> = new Set([
   'orange',
@@ -239,6 +240,9 @@ export function computePromotionMaterialRanking(slug: string): PromotionMaterial
     .map(([itemId, count]) => ({ item: PROMOTION_ITEMS[itemId], count }))
     .filter((entry): entry is { item: PromotionItem; count: number } => Boolean(entry.item))
     .sort((a, b) => {
+      const aGroup = a.item.rarity === 'blue' ? 1 : 0;
+      const bGroup = b.item.rarity === 'blue' ? 1 : 0;
+      if (aGroup !== bGroup) return aGroup - bGroup;
       if (b.count !== a.count) return b.count - a.count;
       const rarityDiff =
         RARITY_SORT_ORDER[a.item.rarity] - RARITY_SORT_ORDER[b.item.rarity];
