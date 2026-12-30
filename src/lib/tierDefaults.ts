@@ -7,13 +7,49 @@ export type TierAssignments = Partial<Record<TierKey, string[]>>;
 export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 
 /**
- * Owner-approved Default Hero PvP Tier List (40 meta heroes, O2).
+ * Owner-finalized Default Hero PvP Tier List (39 meta heroes, O2).
  *
  * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
- * listed strongest first from left to right. Every other hero (including
+ * sorted A -> Z by English display name. Every other hero (including
  * upcoming Morphling) stays in the unranked pool below the board.
  */
 export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+  T0: ['dark-raven', 'frost-dragon', 'phantom-assassin', 'slaughterflower'],
+  'T0.5': ['doomsday-envoy', 'little', 'sanguine', 'sorcerer', 'vulcano', 'white-tiger'],
+  T1: ['axe-monarch', 'centaur', 'chaos-knight', 'dark-savant', 'dome', 'gemini', 'mammoth', 'spectre'],
+  T2: [
+    'bone-monarch',
+    'branco-bull',
+    'bugsy',
+    'dark-prophet',
+    'electric-soul',
+    'enchantress',
+    'explosive-expert',
+    'medusa',
+    'sand-lord',
+    'selena',
+    'serpent',
+    'shadow',
+  ],
+  T3: [
+    'blue-doom',
+    'bounty-hunter',
+    'brewmaster',
+    'dark-knight',
+    'grim',
+    'icy',
+    'queen-of-pain',
+    'swiftwind',
+    'valkyrie',
+  ],
+};
+
+/**
+ * Previous v1 revision of the official Hero PvP board (40 heroes, strongest
+ * first). Kept so unmodified saved defaults can be refreshed to the finalized
+ * 39-hero A -> Z board while custom boards survive.
+ */
+export const PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
   T0: ['sorcerer', 'dark-raven', 'slaughterflower', 'frost-dragon', 'sanguine', 'phantom-assassin'],
   'T0.5': ['centaur', 'white-tiger', 'mammoth', 'doomsday-envoy', 'vulcano', 'dome', 'little'],
   T1: ['dark-savant', 'sand-lord', 'chaos-knight', 'spectre', 'axe-monarch', 'bounty-hunter'],
@@ -45,9 +81,38 @@ export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
  * Unique Gear star breakpoint. Common Gear is always evaluated at 5★.
  *
  * Slugs match src/data/equipment.json exactly. Within each tier, items are
- * listed strongest first from left to right.
+ * sorted A -> Z by English name.
  */
 export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+  '3': {
+    T0: ['maelstrom'],
+    'T0.5': ['blade-mail', 'falcon-blade', 'manta-style', 'oblivion-staff'],
+    T1: ['dagon', 'heart-of-tarrasque', 'sange', 'shiva-s-guard'],
+    T2: ['vanguard'],
+    T3: ['radiance', 'veil-of-discord'],
+  },
+  '4': {
+    T0: ['maelstrom'],
+    'T0.5': ['dagon', 'heart-of-tarrasque', 'manta-style'],
+    T1: ['blade-mail', 'falcon-blade', 'oblivion-staff', 'sange', 'shiva-s-guard'],
+    T2: ['radiance', 'vanguard'],
+    T3: ['veil-of-discord'],
+  },
+  '5': {
+    T0: ['dagon', 'maelstrom', 'manta-style'],
+    'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['falcon-blade', 'oblivion-staff', 'radiance', 'sange'],
+    T2: ['blade-mail', 'vanguard'],
+    T3: ['veil-of-discord'],
+  },
+};
+
+/**
+ * Previous v3 revision of the official boards, kept so unmodified saved
+ * defaults can be refreshed to the current v4 A -> Z rankings while custom
+ * boards survive.
+ */
+export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
     'T0.5': ['oblivion-staff', 'falcon-blade', 'manta-style', 'blade-mail'],
@@ -72,11 +137,10 @@ export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierK
 };
 
 /**
- * Previous v2 revision of the official boards, kept so unmodified saved
- * defaults can be refreshed to the current v3 rankings while custom
- * boards survive.
+ * Older v2 revision of the official boards, kept for the same
+ * refresh-on-load migration.
  */
-export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+export const LEGACY_V2_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
     'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
@@ -150,6 +214,10 @@ export function defaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssign
   return assignmentsFromSlugBoard(DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
 }
 
+export function previousDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
+  return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
+}
+
 export function defaultGearAssignments(
   star: GearStarLevel = '3',
   items: EquipmentItem[] = equipmentItems,
@@ -164,6 +232,13 @@ export function previousDefaultGearAssignments(
   return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
 }
 
+export function legacyV2DefaultGearAssignments(
+  star: GearStarLevel = '3',
+  items: EquipmentItem[] = equipmentItems,
+): TierAssignments {
+  return assignmentsFromSlugBoard(LEGACY_V2_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
+}
+
 export function legacyDefaultGearAssignments(
   star: GearStarLevel = '3',
   items: EquipmentItem[] = equipmentItems,
@@ -171,13 +246,16 @@ export function legacyDefaultGearAssignments(
   return assignmentsFromSlugBoard(LEGACY_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
 }
 
-export function matchesGearAssignments(a: TierAssignments, b: TierAssignments): boolean {
+export function matchesTierAssignments(a: TierAssignments, b: TierAssignments): boolean {
   return TIER_KEYS.every((tier) => {
     const left = a[tier] ?? [];
     const right = b[tier] ?? [];
     return left.length === right.length && left.every((id, index) => id === right[index]);
   });
 }
+
+/** Backwards-compatible alias for gear board comparisons. */
+export const matchesGearAssignments = matchesTierAssignments;
 
 export function isEmptyAssignments(assignments: TierAssignments): boolean {
   return TIER_KEYS.every((tier) => !(assignments[tier]?.length));

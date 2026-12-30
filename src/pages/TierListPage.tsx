@@ -23,7 +23,9 @@ import {
   GEAR_STAR_LEVELS,
   isEmptyAssignments,
   legacyDefaultGearAssignments,
-  matchesGearAssignments,
+  legacyV2DefaultGearAssignments,
+  matchesTierAssignments,
+  previousDefaultHeroPvpAssignments,
   previousDefaultGearAssignments,
   TIER_KEYS,
   type GearStarLevel,
@@ -40,18 +42,24 @@ import type { Copy } from '../lib/i18n';
 type Mode = 'heroes' | 'gear';
 type HeroBanner = 'pvp' | 'eternal-dream';
 const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
+const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
-  pvp: 'crystal-legends-global:tierlist:pvp:v1',
+  pvp: 'crystal-legends-global:tierlist:pvp:v2',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
 };
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
 const LEGACY_GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 const GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+  '3': 'crystal-legends-global:tierlist:gear:3:v4',
+  '4': 'crystal-legends-global:tierlist:gear:4:v4',
+  '5': 'crystal-legends-global:tierlist:gear:5:v4',
+};
+const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v3',
   '4': 'crystal-legends-global:tierlist:gear:4:v3',
   '5': 'crystal-legends-global:tierlist:gear:5:v3',
 };
-const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+const LEGACY_V2_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v2',
   '4': 'crystal-legends-global:tierlist:gear:4:v2',
   '5': 'crystal-legends-global:tierlist:gear:5:v2',
@@ -282,7 +290,7 @@ function HeroTile({
           </span>
         )}
       </button>
-      <span className="w-full truncate text-center text-[9.5px] font-semibold leading-tight text-inksoft">
+      <span className="line-clamp-2 w-full break-words text-center text-[11px] font-semibold leading-tight text-inksoft">
         {hero.name}
       </span>
     </div>
@@ -355,13 +363,24 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const { t, lang } = useI18n();
   const [heroBoards, setHeroBoards] = useState<Record<HeroBanner, Assignments>>(() => {
     const validIds = new Set(heroesById.keys());
-    const legacy = readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
-    const savedPvp = sanitize(
-      readStorage<unknown>(HERO_STORAGE_KEYS.pvp, legacy ?? {}),
-      validIds,
-    );
+    const currentPvpRaw = readStorage<unknown>(HERO_STORAGE_KEYS.pvp, null);
+    let pvp: Assignments;
+    if (currentPvpRaw !== null) {
+      const current = sanitize(currentPvpRaw, validIds);
+      pvp = isEmptyAssignments(current) ? defaultHeroPvpAssignments() : current;
+    } else {
+      const previousRaw =
+        readStorage<unknown>(PREVIOUS_HERO_PVP_STORAGE_KEY, null) ??
+        readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
+      const previous = sanitize(previousRaw, validIds);
+      pvp =
+        isEmptyAssignments(previous) ||
+        matchesTierAssignments(previous, previousDefaultHeroPvpAssignments())
+          ? defaultHeroPvpAssignments()
+          : previous;
+    }
     return {
-      pvp: isEmptyAssignments(savedPvp) ? defaultHeroPvpAssignments() : savedPvp,
+      pvp,
       'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
     };
   });
@@ -378,15 +397,27 @@ export function TierListPage({ mode }: { mode: Mode }) {
         continue;
       }
 
-      // v2 boards: refresh unmodified defaults to the current default ranking,
+      // v3 boards: refresh unmodified defaults to the sorted A -> Z ranking,
       // while preserving any custom board saved by returning visitors.
       const previousRaw = readStorage<unknown>(PREVIOUS_GEAR_STORAGE_KEYS[star], null);
       if (previousRaw !== null) {
         const previous = sanitize(previousRaw, validIds, resolveId);
         boards[star] =
           !isEmptyAssignments(previous) &&
-          !matchesGearAssignments(previous, previousDefaultGearAssignments(star))
+          !matchesTierAssignments(previous, previousDefaultGearAssignments(star))
             ? previous
+            : defaultGearAssignments(star);
+        continue;
+      }
+
+      // v2 boards: same refresh-or-preserve rule.
+      const legacyV2Raw = readStorage<unknown>(LEGACY_V2_GEAR_STORAGE_KEYS[star], null);
+      if (legacyV2Raw !== null) {
+        const legacyV2 = sanitize(legacyV2Raw, validIds, resolveId);
+        boards[star] =
+          !isEmptyAssignments(legacyV2) &&
+          !matchesTierAssignments(legacyV2, legacyV2DefaultGearAssignments(star))
+            ? legacyV2
             : defaultGearAssignments(star);
         continue;
       }
@@ -398,7 +429,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
       const legacy = sanitize(legacyRaw, validIds, resolveId);
       if (
         !isEmptyAssignments(legacy) &&
-        !matchesGearAssignments(legacy, legacyDefaultGearAssignments(star))
+        !matchesTierAssignments(legacy, legacyDefaultGearAssignments(star))
       ) {
         boards[star] = legacy;
       } else {
@@ -424,6 +455,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
   useEffect(() => {
     writeStorage(HERO_STORAGE_KEYS.pvp, heroBoards.pvp);
     writeStorage(HERO_STORAGE_KEYS['eternal-dream'], heroBoards['eternal-dream']);
+    if (typeof window === 'undefined') return;
+    try {
+      window.localStorage.removeItem(PREVIOUS_HERO_PVP_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_HERO_STORAGE_KEY);
+    } catch {
+      // Storage can be unavailable (private mode / quota); the UI stays usable in memory.
+    }
   }, [heroBoards]);
 
   useEffect(() => {
@@ -431,6 +469,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (typeof window === 'undefined') return;
     try {
       for (const key of Object.values(PREVIOUS_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
+      for (const key of Object.values(LEGACY_V2_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       for (const key of Object.values(LEGACY_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       window.localStorage.removeItem(LEGACY_GEAR_STORAGE_KEY);
     } catch {
