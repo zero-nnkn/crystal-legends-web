@@ -17,6 +17,13 @@ import type {
   HeroPosition,
 } from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
+import {
+  defaultGearAssignments,
+  isEmptyAssignments,
+  TIER_KEYS,
+  type TierAssignments,
+  type TierKey,
+} from '../lib/tierDefaults';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, PageHeader, Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
@@ -31,10 +38,11 @@ const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
 };
 const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
-type TierKey = 'T0' | 'T0.5' | 'T1' | 'T2' | 'T3';
-const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
-type Assignments = Partial<Record<TierKey, string[]>>;
+type Assignments = TierAssignments;
 type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
+
+const GEAR_ITEMS_BY_ID = new Map(equipmentItems.map((item) => [item.id, item]));
+const GEAR_ID_BY_SLUG = new Map(equipmentItems.map((item) => [item.slug, item.id]));
 
 const TIER_STYLE: Record<TierKey, { tile: string; zone: string }> = {
   T0: { tile: 'border-amber bg-amber text-[#2b1a0e]', zone: 'border-amber/50 bg-amberwash/35' },
@@ -78,7 +86,11 @@ function legacyTierMap(input: Record<string, unknown>): Array<[LegacyTierKey, Ti
   ];
 }
 
-function sanitize(input: unknown, validIds: Set<string>): Assignments {
+function sanitize(
+  input: unknown,
+  validIds: Set<string>,
+  resolveId?: (raw: string) => string | undefined,
+): Assignments {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
   const record = input as Record<string, unknown>;
   const buckets: Record<TierKey, string[]> = {
@@ -92,9 +104,11 @@ function sanitize(input: unknown, validIds: Set<string>): Assignments {
   const collect = (raw: unknown, tier: TierKey) => {
     if (!Array.isArray(raw)) return;
     for (const id of raw) {
-      if (typeof id === 'string' && validIds.has(id) && !seen.has(id)) {
-        seen.add(id);
-        buckets[tier].push(id);
+      if (typeof id !== 'string') continue;
+      const canonical = resolveId ? resolveId(id) : id;
+      if (canonical && validIds.has(canonical) && !seen.has(canonical)) {
+        seen.add(canonical);
+        buckets[tier].push(canonical);
       }
     }
   };
@@ -305,12 +319,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
       'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
     };
   });
-  const [gearAssignments, setGearAssignments] = useState<Assignments>(() =>
-    sanitize(
-      readStorage<unknown>(GEAR_STORAGE_KEY, {}),
-      new Set(equipmentItems.map((item) => item.id)),
-    ),
-  );
+  const [gearAssignments, setGearAssignments] = useState<Assignments>(() => {
+    const validIds = new Set(GEAR_ITEMS_BY_ID.keys());
+    const stored = sanitize(readStorage<unknown>(GEAR_STORAGE_KEY, null), validIds, (raw) =>
+      GEAR_ID_BY_SLUG.get(raw) ?? (validIds.has(raw) ? raw : undefined),
+    );
+    return isEmptyAssignments(stored) ? defaultGearAssignments() : stored;
+  });
   const [heroBanner, setHeroBanner] = useState<HeroBanner>('pvp');
   const [selectedHeroId, setSelectedHeroId] = useState<string | null>(null);
   const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
@@ -321,7 +336,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
 
   const isHeroes = mode === 'heroes';
-  const gearById = useMemo(() => new Map(equipmentItems.map((item) => [item.id, item])), []);
+  const gearById = GEAR_ITEMS_BY_ID;
 
   useEffect(() => {
     writeStorage(HERO_STORAGE_KEYS.pvp, heroBoards.pvp);
@@ -436,10 +451,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (id) placeItem(id, tier);
   };
 
-  const clearAll = () => {
-    if (placedIds.size === 0) return;
-    if (!window.confirm(t.tierList.clearConfirm)) return;
-    setAssignments({});
+  const resetBoard = () => {
+    setAssignments(isHeroes ? {} : defaultGearAssignments());
     setSelectedId(null);
   };
 
@@ -497,6 +510,10 @@ export function TierListPage({ mode }: { mode: Mode }) {
           testId="tierlist-gear-filter-bar"
         />
       )}
+
+      <p className="text-[11.5px] leading-snug text-muted" data-testid="tier-order-note">
+        {t.tierList.orderNote}
+      </p>
 
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {TIER_KEYS.map((tier) => {
@@ -579,13 +596,18 @@ export function TierListPage({ mode }: { mode: Mode }) {
           <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
             <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
             <span>
-              {t.tierList.note}{' '}
+              {isHeroes ? t.tierList.note : t.tierList.gearNote}{' '}
               <span className="font-semibold text-ink">{pickHint}</span>
             </span>
           </p>
-          <button type="button" onClick={clearAll} disabled={total === 0} className="btn px-2.5 py-1.5 text-[11.5px]">
+          <button
+            type="button"
+            onClick={resetBoard}
+            data-testid="tierlist-reset"
+            className="btn px-2.5 py-1.5 text-[11.5px]"
+          >
             <IconTrash size={13} />
-            {t.tierList.clearAll}
+            {t.tierList.reset}
           </button>
         </div>
 
