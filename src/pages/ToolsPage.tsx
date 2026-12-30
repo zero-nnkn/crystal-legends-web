@@ -22,7 +22,7 @@ interface ToolDefinition {
 const TOOLS: ToolDefinition[] = [
   {
     id: 'crypt-stamina',
-    label: { vi: 'Máy tính thể lực Thám Hiểm Địa Cung', en: 'Crypt Exploration Stamina Calculator' },
+    label: { vi: 'Máy tính thể lực Hầm Thức Tỉnh', en: 'Underworld Trek Stamina Calculator' },
     component: CryptStaminaTool,
   },
 ];

@@ -380,7 +380,7 @@ const vi = {
     heroArtAlt: 'Hình {name}',
     heroPortrait: 'Chân dung {name}',
     openHero: 'Mở chi tiết {name}',
-    toolsLink: 'Tính thể lực Địa Cung →',
+    toolsLink: 'Tính thể lực Hầm Thức Tỉnh →',
   },
   tierList: {
     breadcrumb: 'Tier List',
@@ -479,8 +479,8 @@ const vi = {
   },
   tools: {
     breadcrumb: 'Công cụ',
-    eyebrow: 'Công cụ · Sự kiện Thức Tỉnh',
-    title: 'Thám Hiểm Địa Cung',
+    eyebrow: 'Công cụ · Hầm Thức Tỉnh',
+    title: 'Hầm Thức Tỉnh',
     subtitle: 'Tính số lượt mua thể lực, kim cương và ngày dừng mua tối ưu.',
     inputsTitle: 'Thông số của bạn',
     inputsSub: 'Nhập số liệu hiện tại để tính phương án mua tối ưu.',
@@ -915,7 +915,7 @@ const en: typeof vi = {
     heroArtAlt: '{name} artwork',
     heroPortrait: '{name} portrait',
     openHero: 'Open {name} details',
-    toolsLink: 'Crypt Stamina Calculator →',
+    toolsLink: 'Underworld Trek Calculator →',
   },
   tierList: {
     breadcrumb: 'Tier List',
@@ -1014,8 +1014,8 @@ const en: typeof vi = {
   },
   tools: {
     breadcrumb: 'Tools',
-    eyebrow: 'Tool · Awakening Event',
-    title: 'Crypt Exploration',
+    eyebrow: 'Tool · Underworld Trek',
+    title: 'Underworld Trek',
     subtitle: 'Calculate optimal stamina purchases, gems, and your stop-buying date.',
     inputsTitle: 'Your numbers',
     inputsSub: 'Enter your current progress to plan the optimal purchases.',
