@@ -66,12 +66,38 @@ type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 const GEAR_ITEMS_BY_ID = new Map(equipmentItems.map((item) => [item.id, item]));
 const GEAR_ID_BY_SLUG = new Map(equipmentItems.map((item) => [item.slug, item.id]));
 
-const TIER_STYLE: Record<TierKey, { tile: string; zone: string }> = {
-  T0: { tile: 'border-amber bg-amber text-[#2b1a0e]', zone: 'border-amber/50 bg-amberwash/35' },
-  'T0.5': { tile: 'border-amberdeep bg-amberwash text-ink', zone: 'border-amberdeep/40 bg-amberwash/25' },
-  T1: { tile: 'border-teal bg-teal text-ivory', zone: 'border-teal/45 bg-tealwash/35' },
-  T2: { tile: 'border-ink bg-ink text-ivory', zone: 'border-borderwarm bg-cream/45' },
-  T3: { tile: 'border-borderwarm bg-cream text-inksoft', zone: 'border-borderwarm bg-paper/60' },
+// Palette 1 (Prydwen Heat Scale): solid tier label fills on both hero and gear boards.
+const TIER_STYLE: Record<TierKey, { fill: string; text: string; zone: string; pick: string }> = {
+  T0: {
+    fill: '#C4362C',
+    text: '#FFFDF7',
+    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
+    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
+  },
+  'T0.5': {
+    fill: '#DD6E24',
+    text: '#FFFDF7',
+    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
+    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
+  },
+  T1: {
+    fill: '#E3B23C',
+    text: '#2E1D10',
+    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
+    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
+  },
+  T2: {
+    fill: '#4D8B5B',
+    text: '#FFFDF7',
+    zone: 'border-[#4D8B5B]/40 bg-[#4D8B5B]/5',
+    pick: 'hover:border-[#4D8B5B] hover:bg-[#4D8B5B]/10',
+  },
+  T3: {
+    fill: '#8B8073',
+    text: '#FFFDF7',
+    zone: 'border-[#8B8073]/45 bg-[#8B8073]/5',
+    pick: 'hover:border-[#8B8073] hover:bg-[#8B8073]/10',
+  },
 };
 
 const HERO_BANNERS: Array<{ key: HeroBanner; labelKey: 'bannerPvp' | 'bannerEternalDream'; image: string }> = [
@@ -629,28 +655,27 @@ export function TierListPage({ mode }: { mode: Mode }) {
               key={tier}
               data-tier={tier}
               className={cx(
-                'flex items-stretch gap-2.5 rounded-lg border px-2.5 py-3 transition-colors',
+                'flex items-stretch overflow-hidden rounded-lg border transition-colors',
                 style.zone,
-                selectedId && 'cursor-pointer hover:border-teal',
+                selectedId && cx('cursor-pointer', style.pick),
               )}
               onClick={() => handleTierClick(tier)}
               onDragOver={(event) => event.preventDefault()}
               onDrop={(event) => handleDrop(event, tier)}
             >
-              <div className="flex w-[64px] shrink-0 flex-col items-center justify-center rounded-md border px-1 py-1.5 sm:w-[84px]">
-                <span
-                  data-testid="tier-row-label"
-                  className={cx(
-                    'flex h-9 min-w-[48px] items-center justify-center whitespace-nowrap rounded-md border px-1.5 text-[14px] font-extrabold leading-none sm:min-w-[58px] sm:text-[16px]',
-                    style.tile,
-                  )}
-                >
+              <div
+                data-testid="tier-row-label"
+                data-tier-label={tier}
+                style={{ backgroundColor: style.fill, color: style.text }}
+                className="flex w-[72px] shrink-0 items-center justify-center px-1 text-center sm:w-[80px]"
+              >
+                <span className="whitespace-nowrap text-[14px] font-black leading-none sm:text-[16px]">
                   {tier}
                 </span>
               </div>
               <div
                 className={cx(
-                  'flex flex-1 flex-wrap items-start gap-2',
+                  'flex flex-1 flex-wrap items-start gap-2 px-2.5 py-3',
                   ids.length === 0 && 'min-h-[64px]',
                 )}
               >
