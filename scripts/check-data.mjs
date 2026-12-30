@@ -8,11 +8,14 @@
  *    attribute agility, position mid, 3 initial stars and `awakening: null`;
  *    the 17 CN-future heroes and the 4 unreleased heroes (Eye of Watcher,
  *    Golem, Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
- *  - no pre-release badge tags on hero records; only the three verified
- *    Awakenings (Doomsday Envoy, Zeus, Little) carry awakening data:
- *    Doomsday Envoy and Zeus are the two upcoming Morphling-patch awakenings
- *    (`upcoming: true`, `releaseDate: 2027-01-04`) while Little's Echo Staff
- *    Awakening is already live (`upcoming: false`, no `releaseDate`)
+ *  - no pre-release badge tags on hero records; Awakenings follow the owner
+ *    Global rule: Doomsday Envoy and Zeus carry spoiled upcoming Awakenings
+ *    (`upcoming: true`, `releaseDate: 2027-01-04`); the 8 unspoiled upcoming
+ *    heroes (Storm Mage, Lil' Deer, Phantom Assassin, Bone Monarch, Troll,
+ *    Gearwork, Gallant Assassin, Silver Sting) keep `awakening: null`; every
+ *    other Global hero whose Notion page carries Awakening data (38 heroes,
+ *    including Little, Blue Pudge and Slaughterflower) exposes a verified
+ *    Lv.25 live Awakening (`upcoming: false`, no `releaseDate`)
  *  - schedule.json publishes Global-only order/window/Soul Chest III fields
  *    (Bugsy released before Beast King; both already in Soul Chest III with
  *    Beast King confirmed Dec 14 2026, later entries on a 1-hero-per-release
@@ -23,11 +26,12 @@
  *    after Morphling (Weaver -> Batrider) with predicted Global release
  *    dates (+3 weeks after Morphling 2027-01-05) and predicted Soul Chest
  *    III dates (+6 months); 10 pending Global limited heroes for Soul Chest
- *    III (Sanguine -> Morphling); 8 upcoming Awakenings = Doomsday Envoy &
- *    Zeus featured on 2027-01-04 plus the 6 remaining owner-reference
- *    Awakenings (Storm Mage, Lil' Deer, Phantom Assassin, Bone Monarch,
- *    Troll, Gearwork; Little and Pudge / blue-pudge excluded, all other
- *    CN-awakened heroes removed); the 5 unreleased post-Dagon Unique Gear
+ *    III (Sanguine -> Morphling); 10 upcoming Awakenings = Doomsday Envoy &
+ *    Zeus featured on 2027-01-04 plus the 8 pending Awakenings (Storm Mage,
+ *    Lil' Deer, Phantom Assassin, Bone Monarch, Troll, Gearwork, Gallant
+ *    Assassin, Silver Sting); Little and Pudge / blue-pudge are already
+ *    awakened on Global and excluded from the forecast list; the 5
+ *    unreleased post-Dagon Unique Gear
  *    items (Ghost Scepter, Desolator, Scythe of Vyse, Orchid Malevolence,
  *    Butterfly) + Faerie Fire, Yasha (Common Gear) with local artwork under
  *    public/images/forecast/
@@ -172,50 +176,99 @@ const EXPECTED_GUIDES = {
 };
 const EXPECTED_GUIDE_CATEGORIES = ['newbie', 'modes', 'achievements', 'progression'];
 const EXPECTED_AWAKENING_HEROES = {
-  'doomsday-envoy': {
-    vi: 'Phán Quyết Hỏa Viêm',
-    en: 'Blazing Judgment',
-    upcoming: true,
-    releaseDate: '2027-01-04',
-  },
-  zeus: {
-    vi: 'Quyền Năng Thần Sấm',
-    en: 'Power of Thunder',
-    upcoming: true,
-    releaseDate: '2027-01-04',
-  },
-  little: {
-    vi: 'Gậy Hồi Âm',
-    en: 'Echo Staff',
-    upcoming: false,
-  },
+  'doomsday-envoy': { vi: "Phán Quyết Hỏa Viêm", en: "Blazing Judgment", upcoming: true, releaseDate: '2027-01-04' },
+  'zeus': { vi: "Quyền Năng Thần Sấm", en: "Power of Thunder", upcoming: true, releaseDate: '2027-01-04' },
+  'slaughterflower': { vi: "Rìu Xé Hồn", en: "Soul Splitter Axe", upcoming: false },
+  'little': { vi: "Gậy Hồi Âm", en: "Echo Staff", upcoming: false },
+  'axe-monarch': { vi: "Rìu Xẻ Núi", en: "Mountain Splitter Axe", upcoming: false },
+  'divine-bull': { vi: "Đại Địa Chi Chùy", en: "Earthshaker Hammer", upcoming: false },
+  'selena': { vi: "Vòng Trăng Bạc", en: "Silver Moon Ring", upcoming: false },
+  'soul-guard': { vi: "Kính Ngục Ma Phong", en: "Soul Prison Mirror", upcoming: false },
+  'swordmaster': { vi: "Nanh Lửa", en: "Flame Fang", upcoming: false },
+  'sorcerer': { vi: "Gậy Phép Tà Niệm", en: "Staff of Malevolence", upcoming: false },
+  'queen-of-pain': { vi: "Đoản Đao Đau Đớn", en: "Dagger of Pain", upcoming: false },
+  'dark-knight': { vi: "Nỗi Đau Băng Giá", en: "Frozen Pain", upcoming: false },
+  'storm-bear': { vi: "Vuốt Ánh Kim", en: "Golden Gleam Claw", upcoming: false },
+  'nemesis': { vi: "Thương Chiến Thần", en: "War God Spear", upcoming: false },
+  'shadow-fiend': { vi: "Sừng Ảnh Ma", en: "Demon Shadow Horn", upcoming: false },
+  'apespear': { vi: "Thương Hầu Vương", en: "Monkey King Spear", upcoming: false },
+  'undead-lord': { vi: "Khóa Trấn Hồn", en: "Soul Suppressing Lock", upcoming: false },
+  'dark-raven': { vi: "Trượng Trói Hồn", en: "Soul Binding Staff", upcoming: false },
+  'enchantress': { vi: "Tinh Xoáy", en: "Star Swirl", upcoming: false },
+  'voodoo-doctor': { vi: "Trượng Bí Dược", en: "Mystic Potion Staff", upcoming: false },
+  'medusa': { vi: "Cung Rắn Hoàng Kim", en: "Golden Serpent Bow", upcoming: false },
+  'phoenix': { vi: "Kim Quan Bất Diệt", en: "Immortal Golden Crown", upcoming: false },
+  'mageblade': { vi: "Khắc Tinh Pháp Sư", en: "Mage Bane", upcoming: false },
+  'demon-warlock': { vi: "Pháp Trượng Vịt Đen", en: "Black Duck Staff", upcoming: false },
+  'lil-naga': { vi: "Lưỡi Dao Hải Thần", en: "Sea God’s Blade", upcoming: false },
+  'bone-mage': { vi: "Quyền Trượng Bất Hủ", en: "Immortal Scepter", upcoming: false },
+  'blue-pudge': { vi: "Huỳnh Quang Trí Tuệ", en: "Luminescent Wisdom", upcoming: false },
+  'silencer': { vi: "Lưỡi Dao Vô Ngôn", en: "Silent Blade", upcoming: false },
+  'brewmaster': { vi: "Nét Bút Thần", en: "Divine Brush", upcoming: false },
+  'icy': { vi: "Quyền Trượng Hoàng Kim", en: "Golden Scepter", upcoming: false },
+  'captain': { vi: "Đao Chém Chiến Hạm", en: "Warship Cleaver", upcoming: false },
+  'shadow': { vi: "Trường Cung Du Hiệp", en: "Ranger Longbow", upcoming: false },
+  'dark-prophet': { vi: "Lời Thì Thầm Cõi Chết", en: "Whispers of the Dead", upcoming: false },
+  'vulcano': { vi: "Quạt Ráng Chiều", en: "Sunset Fan", upcoming: false },
+  'white-tiger': { vi: "Cung Lướt Gió", en: "Windstride Bow", upcoming: false },
+  'centaur': { vi: "Rìu Xẻ Đất", en: "Earth Splitter Axe", upcoming: false },
+  'swiftwind': { vi: "Cung Đại Bàng", en: "Eagle Bow", upcoming: false },
+  'electric-soul': { vi: "Tia Chớp", en: "Lightning Bolt", upcoming: false },
+  'sniper': { vi: "Súng Huyền Thoại", en: "Legendary Gun", upcoming: false },
+  'venom-dragon': { vi: "Cánh Kịch Độc", en: "Venomous Wings", upcoming: false },
 };
+const EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS = [
+  'storm-mage',
+  'lil-deer',
+  'phantom-assassin',
+  'bone-monarch',
+  'troll',
+  'gearwork',
+  'gallant-assassin',
+  'silver-sting',
+];
 const EXPECTED_UPCOMING_AWAKENING_SLUGS = ['doomsday-envoy', 'zeus'];
 const EXPECTED_AWAKENING_STATS = {
-  'doomsday-envoy': {
-    strength: 27,
-    agility: 15,
-    intelligence: 20,
-    hp: 840,
-    physicalAttack: 70,
-    magicPower: 47,
-  },
-  zeus: {
-    strength: 20,
-    agility: 15,
-    intelligence: 27,
-    hp: 570,
-    physicalAttack: 67,
-    magicPower: 185,
-  },
-  little: {
-    strength: 27,
-    agility: 15,
-    intelligence: 20,
-    hp: 840,
-    physicalAttack: 70,
-    magicPower: 47,
-  },
+  'doomsday-envoy': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'zeus': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'slaughterflower': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'little': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'axe-monarch': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'divine-bull': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'selena': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'soul-guard': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'swordmaster': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'sorcerer': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'queen-of-pain': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'dark-knight': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'storm-bear': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'nemesis': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'shadow-fiend': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'apespear': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'undead-lord': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'dark-raven': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'enchantress': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'voodoo-doctor': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'medusa': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'phoenix': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'mageblade': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'demon-warlock': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'lil-naga': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'bone-mage': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'blue-pudge': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'silencer': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'brewmaster': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'icy': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'captain': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'shadow': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'dark-prophet': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'vulcano': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'white-tiger': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'centaur': { strength: 27, agility: 15, intelligence: 20, hp: 840, physicalAttack: 70, magicPower: 47 },
+  'swiftwind': { strength: 20, agility: 15, intelligence: 27, hp: 570, physicalAttack: 67, magicPower: 185 },
+  'electric-soul': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'sniper': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'venom-dragon': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
 };
 const AWAKENING_STAT_KEYS = ['strength', 'agility', 'intelligence', 'hp', 'physicalAttack', 'magicPower'];
 const RELEASE_BANNER_IMAGES = {
@@ -268,7 +321,7 @@ const EXPECTED_FORECAST_HERO_NAMES = [
 ];
 const EXPECTED_FORECAST_FEATURED_AWAKENINGS = ['doomsday-envoy', 'zeus'];
 const EXPECTED_FORECAST_AWAKENING_DATE = '2027-01-04';
-const EXPECTED_FORECAST_PENDING_AWAKENINGS = 6;
+const EXPECTED_FORECAST_PENDING_AWAKENINGS = 8;
 const EXPECTED_FORECAST_AWAKENING_PRIORITY = [
   'storm-mage',
   'lil-deer',
@@ -276,6 +329,8 @@ const EXPECTED_FORECAST_AWAKENING_PRIORITY = [
   'bone-monarch',
   'troll',
   'gearwork',
+  'gallant-assassin',
+  'silver-sting',
 ];
 const EXPECTED_FORECAST_PENDING_AWAKENING_NAMES = [
   'Storm Mage',
@@ -284,6 +339,8 @@ const EXPECTED_FORECAST_PENDING_AWAKENING_NAMES = [
   'Bone Monarch',
   'Troll',
   'Gearwork',
+  'Gallant Assassin',
+  'Silver Sting',
 ];
 const EXPECTED_FORECAST_PENDING_AWAKENING_EN = [
   'Heaven-Slaying Holy Staff',
@@ -292,6 +349,8 @@ const EXPECTED_FORECAST_PENDING_AWAKENING_EN = [
   'Immortal King’s Ring',
   'Twin Headhunter Axes',
   'Molten Core Drill',
+  'Energy Refraction',
+  'Silver Frost Judgement',
 ];
 const EXCLUDED_FORECAST_AWAKENING_SLUGS = ['little', 'blue-pudge', 'pudge'];
 const EXPECTED_FORECAST_UNIQUE_GEAR = [
@@ -893,6 +952,10 @@ for (const item of forecastPending) {
     Boolean(item.image) && (await fileOk(item.image)),
     `forecast awakening ${item.slug}: missing portrait ${item.image}`,
   );
+  check(
+    heroes.find((hero) => hero.slug === item.slug)?.awakening === null,
+    `forecast upcoming awakening ${item.slug} must keep awakening: null until spoiled or live`,
+  );
 }
 check(
   JSON.stringify(forecastPending.map((item) => item.name)) ===
@@ -1039,10 +1102,15 @@ for (const hero of heroes) {
   }
   const allowedTags = hero.tags.filter((tag) => tag === 'anniversary');
   check(allowedTags.length === hero.tags.length, `unexpected hero tags on ${hero.name}: ${hero.tags.join(', ')}`);
-  if (!(hero.slug in EXPECTED_AWAKENING_HEROES)) {
+  if (EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS.includes(hero.slug)) {
     check(
       hero.awakening === null,
-      `awakening must be null on heroes without a verified Morphling-patch awakening: ${hero.name}`,
+      `unspoiled upcoming awakening hero must keep awakening null: ${hero.name}`,
+    );
+  } else if (!(hero.slug in EXPECTED_AWAKENING_HEROES)) {
+    check(
+      hero.awakening === null,
+      `awakening must be null on heroes without verified Notion Awakening data: ${hero.name}`,
     );
   }
   check(!VI_DIACRITIC_RE.test(hero.name), `hero proper name must stay English: ${hero.name}`);
@@ -1070,6 +1138,14 @@ for (const hero of heroes) {
 const awakeningHeroes = heroes.filter(
   (hero) => hero.awakening !== null && hero.awakening !== undefined,
 );
+for (const slug of EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS) {
+  const hero = heroes.find((item) => item.slug === slug);
+  check(Boolean(hero), `unspoiled upcoming awakening hero missing from heroes.json: ${slug}`);
+  check(
+    hero?.awakening === null,
+    `unspoiled upcoming awakening hero must have awakening: null: ${slug}`,
+  );
+}
 check(
   awakeningHeroes.length === Object.keys(EXPECTED_AWAKENING_HEROES).length,
   `expected ${Object.keys(EXPECTED_AWAKENING_HEROES).length} heroes with Awakening data, found ${awakeningHeroes.length}`,
@@ -1880,7 +1956,7 @@ check(
     readmeText.includes('Dự đoán') &&
     readmeText.includes('forecast.json') &&
     readmeText.includes('15 heroes') &&
-    readmeText.includes('8 Awakenings') &&
+    readmeText.includes('10 Awakenings') &&
     readmeText.includes('7 items') &&
     readmeText.includes('single-page') &&
     readmeText.includes('Pudge'),
@@ -1951,6 +2027,6 @@ console.log(
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
     `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Batrider, 3-week Global cadence + 6-month Soul Chest III), ` +
     `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
-    `${awakeningHeroes.length} verified Awakenings (Doomsday Envoy & Zeus upcoming, Little live); 2 official 16:9 JPG release banners; ` +
+    `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 38 live incl. Little & Blue Pudge, 8 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
 );

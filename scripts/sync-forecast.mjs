@@ -8,11 +8,11 @@
  *    after Morphling (Weaver through Batrider) in reference order, with
  *    predicted Global release dates (+3 weeks per hero after Morphling
  *    2027-01-05) and predicted Soul Chest III dates (+6 months);
- *  - 8 upcoming Awakenings = Doomsday Envoy & Zeus (Morphling patch,
- *    2027-01-04) plus the 6 remaining owner-reference heroes (Storm Mage,
- *    Lil' Deer, Phantom Assassin, Bone Monarch, Troll, Gearwork); Little
- *    and Pudge (blue-pudge) are excluded because their Awakenings are
- *    already live on Global and all other CN-awakened heroes are removed;
+ *  - 10 upcoming Awakenings = Doomsday Envoy & Zeus (Morphling patch,
+ *    2027-01-04) plus the 8 remaining owner-reference heroes (Storm Mage,
+ *    Lil' Deer, Phantom Assassin, Bone Monarch, Troll, Gearwork, Gallant
+ *    Assassin, Silver Sting); Little and Pudge (blue-pudge) are excluded
+ *    because their Awakenings are already live on Global;
  *  - the 5 unreleased post-Dagon Unique Gear items (Ghost Scepter,
  *    Desolator, Scythe of Vyse, Orchid Malevolence, Butterfly) and the 2
  *    unreleased Common Gear items (Faerie Fire, Yasha).
@@ -89,7 +89,7 @@ const OWNER_REFERENCE_HERO_SLUGS = [
   'batrider',
 ];
 const EXPECTED_FEATURED_AWAKENINGS = 2;
-const EXPECTED_PENDING_AWAKENINGS = 6;
+const EXPECTED_PENDING_AWAKENINGS = 8;
 const EXPECTED_UNIQUE_GEAR = 5;
 const EXPECTED_COMMON_GEAR = 2;
 
@@ -242,6 +242,8 @@ const OWNER_AWAKENING_PRIORITY = [
   'bone-monarch',
   'troll',
   'gearwork',
+  'gallant-assassin',
+  'silver-sting',
 ];
 
 const HERO_CROP = { w: 328, h: 526, x: 10, y: 6, srcW: 1123, srcH: 609 };

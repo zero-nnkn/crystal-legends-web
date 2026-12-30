@@ -9,7 +9,7 @@
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
     "count": 111,
     "withSkills": 111,
-    "withAwakening": 3,
+    "withAwakening": 40,
     "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
@@ -367,7 +367,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Rìu Xé Hồn",
+          "en": "Soul Splitter Axe"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Lần thi triển đầu tiên của Sương Mù Ăn Mòn được kích hoạt sớm hơn, đồng thời gây thêm sát thương trúng độc bằng 1% Máu tối đa của Slaughterflower, tối đa gây thêm 1000 Sát thương trúng độc.",
+            "en": "The first cast of Corrosive Fog activates earlier and also deals bonus poison damage equal to 1% of Slaughterflower's Max HP, up to a maximum of 1000 bonus poison damage."
+          },
+          {
+            "vi": "Sương Mù Ăn Mòn hiện kéo dài thêm 5 giây.",
+            "en": "Corrosive Fog now lasts 5 seconds longer."
+          },
+          {
+            "vi": "Mọi sát thương trực tiếp mà Slaughterflower phải chịu sẽ được giảm đi một lượng bằng 0.5 × Sức mạnh.",
+            "en": "All direct damage Slaughterflower takes is reduced by an amount equal to 0.5 × Strength."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1037,7 +1066,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Rìu Xẻ Núi",
+          "en": "Mountain Splitter Axe"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Cơn Khát Chiến Tranh\" mỗi giây gây thêm sát thương chảy máu bằng 1 × Giáp vật lý, và thời gian hồi chiêu giảm xuống còn 9 giây.",
+            "en": "\"Thirst for War\" deals additional Bleed Damage equal to 1 × Physical Armor each second, and its Cooldown is reduced to 9 seconds."
+          },
+          {
+            "vi": "Axe Monarch được giảm 50% sát thương bạo kích vật lý phải chịu, \"Xoáy Phản Công\" không còn khoảng cách kích hoạt ngắn nhất và uy lực tăng thêm 2.5 × Giáp vật lý.",
+            "en": "Axe Monarch takes 50% less Physical Crit damage, \"Vortex Counterattack\" no longer has a minimum activation distance, and its power increases by an additional 2.5 × Physical Armor."
+          },
+          {
+            "vi": "Axe Monarch giờ đây thực sự sẽ gầm rống! Axe Monarch phát ra tiếng gầm khiến kẻ địch xung quanh bị [Khiêu khích] và [Tận Thế] trong 3 giây, buộc phải tấn công Axe Monarch, và Giáp vật lý của Axe Monarch trong khoảng thời gian này sẽ được nhân đôi.",
+            "en": "Axe Monarch will now truly roar! Axe Monarch lets out a roar that inflicts [Taunt] and [Doomsday] on nearby enemies for 3 seconds, forcing them to attack Axe Monarch, and Axe Monarch's Physical Armor is doubled during this time."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -1497,7 +1555,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Đại Địa Chi Chùy",
+          "en": "Earthshaker Hammer"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Sát thương cộng thêm của Dư Chấn tăng lên 0.4 × Sức mạnh phép thuật.",
+            "en": "Aftershock's bonus damage increases to 0.4 × Magic Power."
+          },
+          {
+            "vi": "Divine Bull tăng thêm 20% Sức mạnh.",
+            "en": "Divine Bull gains an additional 20% Strength."
+          },
+          {
+            "vi": "Phạm vi ảnh hưởng của Dư Chấn được mở rộng, đồng thời mỗi lần kích hoạt Dư Chấn có thể cộng dồn 20 điểm Giáp vật lý và Kháng phép, duy trì đến khi kết thúc trận chiến.",
+            "en": "Aftershock's area of effect is expanded, and each Aftershock trigger stacks 20 Physical Armor and Magic Resist, lasting until the end of battle."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -2130,7 +2217,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Vòng Trăng Bạc",
+          "en": "Silver Moon Ring"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Lưỡi Trăng\" số lần nảy tăng lên thành 5 lần.",
+            "en": "\"Moon Blade\"'s number of bounces increases to 5."
+          },
+          {
+            "vi": "\"Lời Cầu Trăng\" tăng thêm cho toàn đội lượng Công vật lý tương đương 3% Công vật lý của Selena.",
+            "en": "\"Moon Prayer\" grants the entire team bonus Physical Attack equal to 3% of Selena's Physical Attack."
+          },
+          {
+            "vi": "Sau khi thi triển \"Ánh Trăng\" hoặc \"Nguyệt Thực\" sẽ nhận được 3 giây không thể bị [Giải trừ] của 50% miễn giảm Sát thương vật lý cuối cùng, miễn giảm Sát thương phép cuối cùng và 30% kháng sát thương duy trì, đồng thời mỗi giây gây 1.2 × Công vật lý Sát thương vật lý cho khu vực xung quanh.",
+            "en": "After casting \"Moonlight\" or \"Lunar Eclipse\", Selena gains 3 seconds of [Unpurgeable] Final Physical Damage Reduction and Final Magic Damage Reduction (50%) and 30% damage-over-time resistance, and deals 1.2 × Physical Attack Physical Damage to the surrounding area each second."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -2590,7 +2706,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Kính Ngục Ma Phong",
+          "en": "Soul Prison Mirror"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Thời gian tung khi vào sân của \"Ảo Ảnh\" được đẩy sớm, đồng thời giảm thời gian hồi chiêu. Khi ảo ảnh ở trên sân, Soul Guard nhận 25% giảm sát thương vật lý cuối cùng và giảm sát thương phép cuối cùng.",
+            "en": "\"Illusion\"'s entry cast is moved earlier, and its Cooldown is reduced. While the Illusion is on the field, Soul Guard gains 25% Final Physical Damage Reduction and Final Magic Damage Reduction."
+          },
+          {
+            "vi": "\"Ngăn Cách Linh Hồn\" khi hoán đổi linh hồn nhận [Không thể bị chọn làm mục tiêu] và [Miễn khống chế], đồng thời trộm 100 điểm Mẫn tiệp và toàn bộ Năng lượng của kẻ địch.",
+            "en": "\"Soul Separation\" grants [Untargetable] and [Control Immunity] when swapping souls, and additionally steals 100 Agility and all Energy from the enemy."
+          },
+          {
+            "vi": "Ở trạng thái ác ma, Năng lượng nhận được từ đòn đánh thường không còn bị giảm, đồng thời lập tức sục sôi 3 tầng Máu Ác Ma.",
+            "en": "In demon form, Energy gained from Basic Attacks is no longer reduced, and Soul Guard immediately surges with 3 stacks of Demon Blood."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -2705,7 +2850,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Nanh Lửa",
+          "en": "Flame Fang"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Swordmaster nhận thêm 10% Mẫn tiệp, đồng thời hiệu ứng Miễn khống chế và Giảm sát thương phép cuối cùng của \"Cơn Lốc Kiếm\" sẽ duy trì thêm 2 giây sau khi \"Cơn Lốc Kiếm\" kết thúc.",
+            "en": "Swordmaster gains an additional 10% Agility, and the Control Immunity and Final Magic Damage Reduction effects of \"Sword Storm\" last 2 additional seconds after \"Sword Storm\" ends."
+          },
+          {
+            "vi": "\"Cột Hồi Máu\" mỗi giây đính kèm thêm lượng hồi phục bằng 3% Máu tối đa của mục tiêu.",
+            "en": "\"Healing Pillar\" additionally restores an amount equal to 3% of the target's Max HP each second."
+          },
+          {
+            "vi": "\"Chém Vô Địch\" mỗi nhát chém chuyển thành sát thương phạm vi.",
+            "en": "Each slash of \"Invincible Slash\" becomes area damage."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -3723,7 +3897,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Gậy Phép Tà Niệm",
+          "en": "Staff of Malevolence"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Lời Nguyền Bóng Tối sẽ có hiệu lực với toàn bộ đơn vị trong một phạm vi lấy mục tiêu làm trung tâm.",
+            "en": "Dark Curse takes effect on all units within a range centered on the target."
+          },
+          {
+            "vi": "Sorcerer giờ đây sẽ triệu hồi cùng lúc 2 Địa Ngục Hỏa, đồng thời có thể tồn tại nhiều Địa Ngục Hỏa cùng lúc, nhưng Máu của mỗi Địa Ngục Hỏa chỉ còn 66% so với ban đầu.",
+            "en": "Sorcerer now summons 2 Hellfires at once, and multiple Hellfires can exist simultaneously, but each Hellfire's HP is only 66% of its original value."
+          },
+          {
+            "vi": "Mỗi con trong 2 Địa Ngục Hỏa được triệu hồi nhận 33% Miễn giảm sát thương phép cuối cùng và 33% Miễn giảm sát thương vật lý cuối cùng.",
+            "en": "Each of the 2 summoned Hellfires gains 33% Final Magic Damage Reduction and 33% Final Physical Damage Reduction."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -4068,7 +4271,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Đoản Đao Đau Đớn",
+          "en": "Dagger of Pain"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "\"Phi Tiêu Độc\" sẽ phóng thêm vào 1 mục tiêu.",
+            "en": "\"Poison Dart\" launches at 1 additional target."
+          },
+          {
+            "vi": "Sau khi thi triển \"Tiếng Thét\" kết thúc sẽ nhận được 20% Né tránh phép thuật, duy trì 5 giây.",
+            "en": "After \"Scream\" ends, Queen of Pain gains 20% Magic Dodge for 5 seconds."
+          },
+          {
+            "vi": "Tướng nam tấn công trực tiếp trúng Queen of Pain có 10% xác suất bị [Mê Hoặc] trong 3 giây.",
+            "en": "Male heroes that directly attack Queen of Pain have a 10% chance to be inflicted with [Charm] for 3 seconds."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -4433,7 +4665,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Nỗi Đau Băng Giá",
+          "en": "Frozen Pain"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Sát thương chuyển hóa tối đa của \"Khiên Hồi Máu\" tăng thêm 0.2*Máu tối đa của Dark Knight",
+            "en": "\"Healing Shield\"'s maximum converted damage increases by an additional 0.2*Dark Knight's Max HP."
+          },
+          {
+            "vi": "Khi Dark Knight trên sân, hiệu quả hồi máu và hút máu của địch giảm 20%",
+            "en": "While Dark Knight is on the field, enemies' Healing and Lifesteal effects are reduced by 20%."
+          },
+          {
+            "vi": "Khi Máu của Dark Knight dưới 30%, tiêu hao 500 năng lượng để nhận hiệu ứng \"Khiên Hồi Máu\", nhưng chỉ có 40% sát thương chuyển hóa tối đa; mỗi trận 1 lần",
+            "en": "When Dark Knight's HP drops below 30%, consumes 500 Energy to gain the \"Healing Shield\" effect, but only converts up to 40% of the maximum damage; 1 time per battle."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -4905,7 +5166,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Vuốt Ánh Kim",
+          "en": "Golden Gleam Claw"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Năng lượng nhận từ đánh thường và \"Vả Đất\" đổi thành 150 điểm.",
+            "en": "Energy gained from Basic Attacks and \"Ground Slam\" changes to 150 points."
+          },
+          {
+            "vi": "Mỗi lần gây sát thương kỹ năng hoặc đánh thường, Storm Bear đặt 1 tầng \"Vết Rách\" lên địch. Khi đánh địch có \"Vết Rách\", uy lực đòn đó tăng (0.2*số tầng)*Công vật lý. Cộng tối đa 5 tầng.",
+            "en": "Whenever Storm Bear deals skill damage or Basic Attack damage, he applies 1 stack of \"Tear\" to the enemy. When attacking an enemy with \"Tear\", that hit's power increases by (0.2*number of stacks)*Physical Attack. Stacks up to 5 times."
+          },
+          {
+            "vi": "Trong 3 giây sau khi tung \"Vả Đất\", Storm Bear giảm 70% mọi sát thương phải nhận và được 70% kháng trạng thái.",
+            "en": "For 3 seconds after casting \"Ground Slam\", Storm Bear reduces all damage taken by 70% and gains 70% status resistance."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5157,7 +5447,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Thương Chiến Thần",
+          "en": "War God Spear"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Thúc Quân Tấn Công\" kèm hiệu ứng Giải trừ.",
+            "en": "\"Urge the Army Forward\" also applies Dispel."
+          },
+          {
+            "vi": "Trong lúc \"Xung Phong Dũng Cảm\" nhận hiệu ứng Miễn khống chế.",
+            "en": "During \"Courageous Charge\", Nemesis gains Control Immunity."
+          },
+          {
+            "vi": "\"Thúc Quân Tấn Công\" đổi thành kỹ năng diện rộng lấy mục tiêu làm tâm.",
+            "en": "\"Urge the Army Forward\" becomes an area skill centered on the target."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5272,7 +5591,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Sừng Ảnh Ma",
+          "en": "Demon Shadow Horn"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Đòn đánh thường trúng đích có (10*số linh hồn tướng đã hút+10)% tỷ lệ gây Sợ Hãi mục tiêu 1 giây.",
+            "en": "Basic Attacks that hit have a (10*number of absorbed hero souls+10)% chance to inflict Fear on the target for 1 second."
+          },
+          {
+            "vi": "\"Ma Vương Giáng Lâm\" giảm thêm (0.03*Mẫn tiệp của Shadow Fiend) điểm giáp vật lý của địch.",
+            "en": "\"Demon King Descends\" additionally reduces the enemy's Physical Armor by (0.03*Shadow Fiend's Agility) points."
+          },
+          {
+            "vi": "\"Đòn Bóng Tối\" nay chỉ tung 1 đòn vào nơi địch tập trung đông nhất, kèm một đòn đánh thường có 80% uy lực lên đơn vị trúng chiêu; thời gian hồi chiêu giảm còn 10 giây.",
+            "en": "\"Shadow Strike\" now casts only 1 strike at the area where enemies are most concentrated, accompanied by a Basic Attack with 80% power against the hit unit; its Cooldown is reduced to 10 seconds."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5387,7 +5735,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Thương Hầu Vương",
+          "en": "Monkey King Spear"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Giáo Băng\" sẽ nảy thêm 1 lần.",
+            "en": "\"Ice Spear\" bounces 1 additional time."
+          },
+          {
+            "vi": "Apespear tăng công vật lý theo (số ảo ảnh của mình trên sân *8)%.",
+            "en": "Apespear gains Physical Attack equal to (number of his Illusions on the field*8)%."
+          },
+          {
+            "vi": "Đòn đánh thường của bản thể và ảo ảnh khi gây sát thương sẽ phá hủy 20 năng lượng của mục tiêu.",
+            "en": "Basic Attacks from Apespear and his Illusions destroy 20 Energy from the target when they deal damage."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5617,7 +5994,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Khóa Trấn Hồn",
+          "en": "Soul Suppressing Lock"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Vua Bầy Xác\": mức máu tối đa cần mất để gọi Tiểu Cương Thi giảm 10%.",
+            "en": "\"King of Corpses\": the Max HP loss required to summon Little Jiangshi is reduced by 10%."
+          },
+          {
+            "vi": "\"Bia Mộ Bất Hủ\": gọi Tiểu Cương Thi không còn làm bia mất máu, và máu của bia tăng lên 7 điểm.",
+            "en": "\"Immortal Tombstone\": summoning Little Jiangshi no longer costs tombstone HP, and the tombstone's HP increases by 7 points."
+          },
+          {
+            "vi": "\"Vua Xác Sống Giáng Lâm\": tăng 30% máu tối đa của Undead Lord, sau đó hồi 30% máu tối đa.",
+            "en": "\"Zombie King Descends\": increases Undead Lord's Max HP by 30%, then restores 30% Max HP."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5732,7 +6138,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Trượng Trói Hồn",
+          "en": "Soul Binding Staff"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Uy lực của \"Thần Thực\" tăng 7*chênh lệch Trí lực giữa Dark Raven và mục tiêu (thấp nhất là 0), đồng thời gây 3 lần sát thương lên vật triệu hồi và ảo ảnh.",
+            "en": "\"Mind Devour\"'s power increases by 7*the Intelligence difference between Dark Raven and the target (minimum 0), and also deals 3 instances of damage to summons and Illusions."
+          },
+          {
+            "vi": "\"Giam Cầm\" cướp thêm 20% Trí lực của mục tiêu, thời gian cướp kéo dài cả trận.",
+            "en": "\"Imprisonment\" steals an additional 20% of the target's Intelligence, and the stolen amount lasts for the entire battle."
+          },
+          {
+            "vi": "\"Giam Cầm\" khi vào trận được thi triển sớm hơn và cướp thêm 50 điểm năng lượng.",
+            "en": "\"Imprisonment\" is cast earlier when entering battle and steals an additional 50 Energy."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -5847,7 +6282,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Tinh Xoáy",
+          "en": "Star Swirl"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "\"Bữa Tiệc Trái Tim\": sau khi tim vỡ còn làm mục tiêu bị giảm 30% giảm sát thương vật lý cuối và giảm sát thương phép cuối.",
+            "en": "\"Feast of Hearts\": after the heart breaks, it also reduces the target's Final Physical Damage Reduction and Final Magic Damage Reduction by 30%."
+          },
+          {
+            "vi": "\"Người Cổ Vũ\": tăng thêm cho toàn đội 20% giáp vật lý, giảm sát thương vật lý cuối, kháng phép, giảm sát thương phép cuối cùng 10% ngưỡng ngắt chiêu.",
+            "en": "\"Cheerleader\": grants the entire team an additional 20% Physical Armor, Final Physical Damage Reduction, Magic Resist, and Final Magic Damage Reduction, plus 10% interrupt threshold."
+          },
+          {
+            "vi": "\"Tiễn Bạn Một Đoạn\": cấp 200 điểm năng lượng cho đồng đội được đưa vào trận địch, và hủy 200 điểm năng lượng của kẻ địch bị gửi đi.",
+            "en": "\"Send You Off\": grants 200 Energy to allies sent into the enemy team, and removes 200 Energy from enemies sent away."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -6192,7 +6656,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Trượng Bí Dược",
+          "en": "Mystic Potion Staff"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Hồi chiêu của \"Bí Thuật Vu Độc\", \"Thuốc Tê Liệt\" và \"Lời Nguyền\" giảm 3 giây, đồng thời lần thi triển đầu tiên của \"Bí Thuật Vu Độc\" được đẩy sớm hơn.",
+            "en": "The Cooldowns of \"Voodoo Secret Art\", \"Paralysis Potion\", and \"Curse\" are reduced by 3 seconds, and the first cast of \"Voodoo Secret Art\" is moved earlier."
+          },
+          {
+            "vi": "Trong lúc thi triển \"Lính Canh Tử Thần\", Voodoo Doctor ở trạng thái Miễn khống chế.",
+            "en": "While casting \"Death Guard\", Voodoo Doctor is in a Control Immunity state."
+          },
+          {
+            "vi": "Sát thương của \"Lính Canh Tử Thần\" chuyển thành sát thương chuẩn và có thể nảy 1 lần.",
+            "en": "\"Death Guard\"'s damage is converted to True Damage and can bounce 1 time."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -7112,7 +7605,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Cung Rắn Hoàng Kim",
+          "en": "Golden Serpent Bow"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Rắn Bí Thuật kèm thêm sát thương vật lý bằng lượng Năng lượng cướp được *70",
+            "en": "\"Serpent Secret Art\" deals additional Physical Damage equal to the amount of Energy stolen *70."
+          },
+          {
+            "vi": "Mũi Tên Phân Tách cướp 8 Năng lượng của mục tiêu",
+            "en": "\"Splitting Arrow\" steals 8 Energy from the target."
+          },
+          {
+            "vi": "Mỗi khi nhận 250 Năng lượng, Medusa nhận khiên chặn mọi sát thương bằng 1*Sức mạnh phép thuật",
+            "en": "Each time Medusa gains 250 Energy, she gains a shield that blocks all damage equal to 1*Magic Power."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -7457,7 +7979,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Kim Quan Bất Diệt",
+          "en": "Immortal Golden Crown"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Siêu Tân Tinh: phạm vi sát thương và Choáng khi tái sinh rộng hơn, số lần chịu đòn tối đa của cầu lửa tăng 1",
+            "en": "Supernova: the damage range and Stun on rebirth are wider, and the fireball's maximum hit count increases by 1."
+          },
+          {
+            "vi": "Thái Dương Thiêu Đốt hồi máu cho đồng đội chạm vào lửa, lượng hồi bằng uy lực sát thương",
+            "en": "Solar Blaze heals allies who touch the fire, with the healing amount equal to the damage power."
+          },
+          {
+            "vi": "Mỗi 1% Máu đã mất nhận thêm 1% sức mạnh phép thuật",
+            "en": "For every 1% HP lost, Phoenix gains 1% additional Magic Power."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -7917,7 +8468,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Khắc Tinh Pháp Sư",
+          "en": "Mage Bane"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Hư Không Năng Lượng\" làm kẻ địch Choáng 1 giây",
+            "en": "\"Void Energy\" Stuns enemies for 1 second."
+          },
+          {
+            "vi": "Giảm sát thương phép cuối của Mageblade tăng 20%",
+            "en": "Mageblade's Final Magic Damage Reduction increases by 20%."
+          },
+          {
+            "vi": "Kẻ địch trúng \"Đốt Năng Lượng\" không hồi được Năng lượng trong 2 giây",
+            "en": "Enemies hit by \"Energy Burn\" cannot recover Energy for 2 seconds."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9418,7 +9998,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Pháp Trượng Vịt Đen",
+          "en": "Black Duck Staff"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Gai Đâm Xuyên gây 5 lần sát thương lên vật triệu hồi và ảo ảnh",
+            "en": "\"Piercing Thorns\" deals damage 5 times to summons and Illusions."
+          },
+          {
+            "vi": "Ngón Tay Tử Thần nảy thêm 1 lần",
+            "en": "\"Finger of Death\" bounces 1 additional time."
+          },
+          {
+            "vi": "Yêu Thuật trở thành hiệu ứng diện rộng",
+            "en": "\"Enchantment\" becomes an area-of-effect ability."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9533,7 +10142,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Lưỡi Dao Hải Thần",
+          "en": "Sea God’s Blade"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Khi né đòn sẽ gọi 1 ảo ảnh (hồi 6 giây). Cấp ảo ảnh bằng cấp Bậc Thầy Võ Nghệ, kế thừa 60% thuộc tính cơ bản, tồn tại tối đa 15 giây",
+            "en": "When dodging an attack, Lil' Naga summons 1 Illusion (6-second Cooldown). The Illusion's level equals Martial Arts Master's level, inherits 60% of Basic Stats, and lasts up to 15 seconds."
+          },
+          {
+            "vi": "Cứ 12 giây gọi 2 ảo ảnh, và gọi ngay 2 ảo ảnh khi vào trận",
+            "en": "Every 12 seconds, summons 2 Illusions, and immediately summons 2 Illusions when entering battle."
+          },
+          {
+            "vi": "Ảo ảnh biết dùng Chém Dòng Xiết, cấp kỹ năng bằng cấp Bậc Thầy Võ Nghệ",
+            "en": "The Illusions can use Slash the Stream, with skill level equal to Martial Arts Master's level."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9648,7 +10286,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Quyền Trượng Bất Hủ",
+          "en": "Immortal Scepter"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Khi Bone Mage còn trên sân, giảm 15% năng lượng hồi khi bị đánh và năng lượng hồi từ kỹ năng của toàn bộ kẻ địch",
+            "en": "While Bone Mage is on the field, all enemies have their Energy gained when hit and Energy gained from skills reduced by 15%."
+          },
+          {
+            "vi": "Máu hồi từ Hút Sinh Mệnh vượt Máu tối đa được đổi thành Năng lượng: mỗi 1% Máu tối đa vượt hồi 10 Năng lượng, tối đa 100 mỗi lần",
+            "en": "Healing from Life Drain that exceeds Max HP is converted into Energy: every 1% of Max HP overhealed restores 10 Energy, up to a maximum of 100 per instance."
+          },
+          {
+            "vi": "Khi sắp chết, đặt máu về 1, tự vào trạng thái Hư Vô 6 giây (không tăng sát thương phép phải chịu) và làm mới hồi chiêu Nổ Hư Vô; tối đa 1 lần mỗi trận",
+            "en": "When about to die, sets HP to 1, enters a Void state for 6 seconds (without increasing Magic Damage taken), and refreshes Void Explosion's Cooldown; up to 1 time per battle."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9878,7 +10545,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Huỳnh Quang Trí Tuệ",
+          "en": "Luminescent Wisdom"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Sau khi thi triển Nổ Tung có 20% nhận ngay 1000 Năng lượng",
+            "en": "After casting Explode, there is a 20% chance to immediately gain 1000 Energy."
+          },
+          {
+            "vi": "Khi vào trận nhận một khiên lửa, giảm 80% sát thương của 5 lần sát thương trực tiếp đầu tiên, duy trì tối đa 10 giây",
+            "en": "When entering battle, gains a fire shield that reduces damage from the first 5 direct hits by 80%, lasting up to 10 seconds."
+          },
+          {
+            "vi": "Khi vào trận nhận sức mạnh phép thuật từ Sức mạnh: mỗi điểm Sức mạnh cho 1 sức mạnh phép thuật",
+            "en": "When entering battle, gains Magic Power from Strength: each point of Strength grants 1 Magic Power."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -9993,7 +10689,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Lưỡi Dao Vô Ngôn",
+          "en": "Silent Blade"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Lời Trăn Trối gây thêm 2 giây Phong Ấn",
+            "en": "\"Last Words\" inflicts an additional 2 seconds of Seal."
+          },
+          {
+            "vi": "Lời Trăn Trối trở thành kỹ năng diện rộng",
+            "en": "\"Last Words\" becomes an area skill."
+          },
+          {
+            "vi": "Lời Nguyền Câm Lặng giúp Silencer hồi Năng lượng bằng 20% lượng Năng lượng kẻ địch mất",
+            "en": "\"Curse of Silence\" restores Energy to Silencer equal to 20% of the Energy the enemy lost."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -10574,7 +11299,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Nét Bút Thần",
+          "en": "Divine Brush"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Túy Quyền\" không thể bị né tránh, mỗi đòn gây thêm 0.65*Công vật lý sát thương phép",
+            "en": "\"Drunken Fist\" cannot be dodged, and each hit deals an additional 0.65*Physical Attack Magic Damage."
+          },
+          {
+            "vi": "Kẻ địch bị \"Nguyên Tố Ưu Ái\" thổi bay sẽ bị Choáng thay vì Giam Cầm; Choáng này không thể bị Giải trừ và mục tiêu còn bị gắn hiệu ứng Kiên Định",
+            "en": "Enemies knocked away by \"Element of Favor\" are Stunned instead of Imprisoned; this Stun cannot be dispelled and also applies Steadfast to the target."
+          },
+          {
+            "vi": "Khi bắt đầu thi triển mọi kỹ năng, Brewmaster nhận 2 giây Miễn khống chế",
+            "en": "When starting to cast any skill, Brewmaster gains 2 seconds of Control Immunity."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11264,7 +12018,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Quyền Trượng Hoàng Kim",
+          "en": "Golden Scepter"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Thời gian hồi Phong Ấn Băng giảm còn 9 giây",
+            "en": "Ice Seal's Cooldown is reduced to 9 seconds."
+          },
+          {
+            "vi": "Khi máu dưới 30%, tự đóng băng mình 3 giây, nhận Đóng băng và Bất Tử, mỗi giây hồi 10% máu tối đa. Mỗi trận 1 lần",
+            "en": "When HP is below 30%, Icy freezes herself for 3 seconds, gains Freeze and Immortal, and restores 10% Max HP each second. 1 time per battle."
+          },
+          {
+            "vi": "Sau mỗi lần dùng Băng Nổ và Phong Ấn Băng, hồi 25 năng lượng cho toàn bộ tướng đồng minh (trừ bản thân)",
+            "en": "After each use of Ice Explosion and Ice Seal, restores 25 Energy to all allied heroes (except herself)."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11379,7 +12162,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Đao Chém Chiến Hạm",
+          "en": "Warship Cleaver"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Đao Nước giảm (30+0.02*Công vật lý) giáp vật lý của đơn vị trúng đòn trong 6 giây (bỏ qua Miễn khống chế)",
+            "en": "\"Water Blade\" reduces the Physical Armor of hit units by (30+0.02*Physical Attack) for 6 seconds (ignores Control Immunity)."
+          },
+          {
+            "vi": "Cột Nước tác dụng thêm lên 1 kẻ địch nữa; cột nước bổ sung không kế thừa hiệu ứng đột phá kỹ năng",
+            "en": "\"Water Column\" affects 1 additional enemy; the additional water column does not inherit skill breakthrough effects."
+          },
+          {
+            "vi": "Sau khi hiệu ứng Choáng của Thuyền Ma kết thúc, kẻ địch bị ảnh hưởng bị giảm 200 công vật lý và 400 sức mạnh phép thuật trong 5 giây",
+            "en": "After Ghost Ship's Stun effect ends, affected enemies lose 200 Physical Attack and 400 Magic Power for 5 seconds."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11494,7 +12306,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Trường Cung Du Hiệp",
+          "en": "Ranger Longbow"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Tên Băng trở thành đòn đánh thường của Shadow",
+            "en": "\"Ice Arrow\" becomes Shadow's Basic Attack."
+          },
+          {
+            "vi": "Khi Shadow có mặt trên sân, toàn đội được tăng 9 điểm tốc độ hành động và tốc độ ra đòn",
+            "en": "While Shadow is on the field, the entire team gains 9 Action Speed and Attack Speed."
+          },
+          {
+            "vi": "Sát thương của Shadow có 50% tỉ lệ bỏ qua 75% giáp vật lý của mục tiêu",
+            "en": "Shadow's damage has a 50% chance to ignore 75% of the target's Physical Armor."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11609,7 +12450,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Lời Thì Thầm Cõi Chết",
+          "en": "Whispers of the Dead"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Câm Lặng còn giảm 50 điểm tốc độ hành động và tốc độ ra đòn của mục tiêu",
+            "en": "\"Silence\" also reduces the target's Action Speed and Attack Speed by 50 points."
+          },
+          {
+            "vi": "Hệ số sức mạnh phép thuật của Triệu Hồi Vong Linh thành 0.6, số lần gây sát thương tăng lên 33 và mỗi lần lấy cắp 10 năng lượng của mục tiêu",
+            "en": "\"Summon Undead\"'s Magic Power coefficient becomes 0.6, the number of damage instances increases to 33, and each instance steals 10 Energy from the target."
+          },
+          {
+            "vi": "44% sát thương trực tiếp Dark Prophet phải chịu sẽ được hồi dần trong 5 giây sau đó",
+            "en": "44% of direct damage Dark Prophet takes is gradually restored over the following 5 seconds."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11724,7 +12594,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Quạt Ráng Chiều",
+          "en": "Sunset Fan"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Sau khi kỹ năng gây sát thương, Vulcano nhận khiên chặn mọi loại sát thương bằng 30% sát thương gây ra. Khiên không thể bị Giải trừ",
+            "en": "After a skill deals damage, Vulcano gains a shield that blocks all damage equal to 30% of the damage dealt. The shield cannot be dispelled."
+          },
+          {
+            "vi": "Đòn đánh thường chuyển thành gây (1*Sức mạnh phép thuật) sát thương phép",
+            "en": "Basic Attacks are converted to deal (1*Magic Power) Magic Damage."
+          },
+          {
+            "vi": "Giảm thời gian hồi chiêu của Sóng Lửa Rồng và Cột Lửa. Sau mỗi kỹ năng chủ động, Vulcano cộng 1 tầng Hồn Lửa (tối đa 5); mỗi tầng giảm thời gian hồi đòn đánh thường và tăng 10 điểm tốc độ hành động",
+            "en": "Reduces the Cooldowns of Dragon Fire Wave and Pillar of Fire. After each active skill, Vulcano gains 1 stack of Fire Soul (maximum 5); each stack reduces Basic Attack Cooldown and increases Action Speed by 10 points."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11839,7 +12738,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Cung Lướt Gió",
+          "en": "Windstride Bow"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Khi Tên Nguyệt Thần chạm mục tiêu, tạo một lần Mưa Sao Băng lên mục tiêu và kẻ địch trong phạm vi nhỏ xung quanh (không chịu ảnh hưởng của đột phá kỹ năng)",
+            "en": "When Moon Goddess Arrow hits a target, it triggers Meteor Shower once on the target and nearby enemies in a small area (unaffected by skill breakthroughs)."
+          },
+          {
+            "vi": "Khi White Tiger có mặt trên sân, sát thương vật lý và sát thương phép do đồng đội gây ra tăng 7%",
+            "en": "While White Tiger is on the field, Physical Damage and Magic Damage dealt by teammates increase by 7%."
+          },
+          {
+            "vi": "Hổ Nhảy còn tăng 60 năng lượng cho toàn đội",
+            "en": "Tiger Leap also grants 60 Energy to the entire team."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -11954,7 +12882,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Rìu Xẻ Đất",
+          "en": "Earth Splitter Axe"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 27,
+          "agility": 15,
+          "intelligence": 20,
+          "hp": 840,
+          "physicalAttack": 70,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Khiên của Xung Phong Chiến Trận kéo dài tối đa tới 10 giây",
+            "en": "Battlefield Charge's shield lasts up to 10 seconds."
+          },
+          {
+            "vi": "Khiên của Xung Phong Chiến Trận hấp thụ thêm lượng sát thương bằng 10% máu tối đa của Centaur",
+            "en": "Battlefield Charge's shield absorbs additional damage equal to 10% of Centaur's Max HP."
+          },
+          {
+            "vi": "Centaur nhận thêm 15% Sức mạnh, và khi bị đòn đánh thường sẽ phản lại sát thương vật lý bằng 1*Sức mạnh của Centaur",
+            "en": "Centaur gains an additional 15% Strength, and when hit by a Basic Attack, retaliates with Physical Damage equal to 1*Centaur's Strength."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12069,7 +13026,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Cung Đại Bàng",
+          "en": "Eagle Bow"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 15,
+          "intelligence": 27,
+          "hp": 570,
+          "physicalAttack": 67,
+          "magicPower": 185
+        },
+        "effects": [
+          {
+            "vi": "Loại sát thương của \"Dồn Hỏa Lực\" chuyển thành sát thương phép, vẫn có thể kích hoạt hiệu ứng hút máu.",
+            "en": "\"Concentrated Firepower\"'s damage type changes to Magic Damage, and it can still trigger Lifesteal effects."
+          },
+          {
+            "vi": "Mỗi lần tấn công, \"Dồn Hỏa Lực\" tìm thêm 1 mục tiêu ngẫu nhiên.",
+            "en": "Each time it attacks, \"Concentrated Firepower\" finds 1 additional random target."
+          },
+          {
+            "vi": "Khi chịu sát thương trực tiếp, Swiftwind có 30% xác suất bỏ qua lần sát thương đó.",
+            "en": "When taking direct damage, Swiftwind has a 30% chance to ignore that damage."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12184,7 +13170,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Tia Chớp",
+          "en": "Lightning Bolt"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Vòng Điện\" không thể bị Né tránh và giảm 20 điểm Tốc độ hành động và Tốc độ ra đòn của mục tiêu trong 6 giây.",
+            "en": "\"Electric Ring\" cannot be dodged and reduces the target's Action Speed and Attack Speed by 20 for 6 seconds."
+          },
+          {
+            "vi": "\"Liên Kết Điện\" cướp thêm 33% Công vật lý của mục tiêu, mỗi lần tối đa không vượt quá 66%*Công vật lý ban đầu của Electric Soul.",
+            "en": "\"Electric Link\" steals an additional 33% of the target's Physical Attack, up to a maximum of 66%*Electric Soul's initial Physical Attack per instance."
+          },
+          {
+            "vi": "Khi Electric Soul chịu sát thương tấn công trực tiếp, có 33% xác suất triệu hồi một tia sét đánh xuống mục tiêu, gây (1.66*Công vật lý) sát thương vật lý không thể bị Né tránh.",
+            "en": "When Electric Soul takes direct attack damage, there is a 33% chance to summon a lightning bolt that strikes the target, dealing (1.66*Physical Attack) Physical Damage that cannot be dodged."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12299,7 +13314,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Súng Huyền Thoại",
+          "en": "Legendary Gun"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Khi đòn đánh thường hoặc kỹ năng của Sniper gây bạo kích, sẽ cộng dồn 1 tầng hiệu ứng Tay Súng Nhanh, mỗi tầng cung cấp 2 điểm Tốc độ hành động và Tốc độ ra đòn.",
+            "en": "When Sniper's Basic Attack or skill scores a critical hit, 1 stack of Fast Gunman is gained, each stack granting 2 Action Speed and Attack Speed."
+          },
+          {
+            "vi": "Bắn Vỡ Đầu có 50% xác suất chắc chắn bạo kích.",
+            "en": "Headshot has a 50% chance to be a guaranteed critical hit."
+          },
+          {
+            "vi": "Mỗi trận chiến một lần, Sniper sẽ bắn một phát cực mạnh vào anh hùng địch đến quá gần, gây (500+0.5*Công vật lý) sát thương vật lý và Cấm đánh thường 2 giây, đồng thời đẩy lùi mục tiêu.",
+            "en": "Once per battle, Sniper fires a powerful shot at an enemy hero that comes too close, dealing (500+0.5*Physical Attack) Physical Damage, inflicting [Disarm] for 2 seconds, and knocking the target back."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
@@ -12989,7 +14033,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Cánh Kịch Độc",
+          "en": "Venomous Wings"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "Kẻ địch gây sát thương vật lý lên Venom Dragon ở cự ly gần bị giảm 10% Công vật lý và 10% Giáp vật lý trong 3 giây.",
+            "en": "Enemies that deal Physical Damage to Venom Dragon at close range have their Physical Attack reduced by 10% and their Physical Armor reduced by 10% for 3 seconds."
+          },
+          {
+            "vi": "\"Cú Cắn Kịch Độc\" kèm thêm Cấm đánh thường 5 giây.",
+            "en": "\"Deadly Bite\" also inflicts [Disarm] for 5 seconds."
+          },
+          {
+            "vi": "Đòn đánh thường biến thành \"Quả Cầu Độc Dịch\", và \"Quả Cầu Độc Dịch\" được tính là đòn đánh thường.",
+            "en": "Basic Attacks are converted into \"Venom Orb\", and \"Venom Orb\" counts as a Basic Attack."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,

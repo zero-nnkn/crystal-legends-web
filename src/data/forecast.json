@@ -12,7 +12,7 @@
     "counts": {
       "upcomingHeroes": 14,
       "featuredAwakenings": 2,
-      "pendingAwakenings": 6,
+      "pendingAwakenings": 8,
       "gearUnique": 5,
       "gearCommon": 2,
       "gearTotal": 7
@@ -350,6 +350,30 @@
         "awakeningName": {
           "vi": "Mũi Khoan Lõi Nóng Chảy",
           "en": "Molten Core Drill"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "gallant-assassin",
+        "name": "Gallant Assassin",
+        "attribute": "agility",
+        "image": "images/heroes/gallant-assassin.jpg",
+        "awakeningName": {
+          "vi": "Linh Năng Chiết Quang",
+          "en": "Energy Refraction"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "silver-sting",
+        "name": "Silver Sting",
+        "attribute": "agility",
+        "image": "images/heroes/silver-sting.jpg",
+        "awakeningName": {
+          "vi": "Ngân Sương Tài Quyết",
+          "en": "Silver Frost Judgement"
         },
         "globalHero": true,
         "status": "cn-awakened"
