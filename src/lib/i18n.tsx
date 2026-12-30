@@ -544,6 +544,7 @@ const vi = {
     tabsLabel: 'Danh sách công cụ',
   },
   footer: {
+    creditPrefix: 'Thực hiện bởi',
     communityNote:
       'Wiki cộng đồng do fan thực hiện · Không liên kết với Farlight Games.',
     navigate: 'Điều hướng',
@@ -1088,6 +1089,7 @@ const en: typeof vi = {
     tabsLabel: 'Tools',
   },
   footer: {
+    creditPrefix: 'Built by',
     communityNote: 'Fan-made community wiki · Not affiliated with Farlight Games.',
     navigate: 'Navigate',
     rights: 'Crystal Legends Global Wiki · Non-profit project.',

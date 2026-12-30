@@ -245,9 +245,18 @@ function Footer() {
         <div>
           <p className="text-[15px] font-extrabold tracking-tight text-ink">{t.brand}</p>
           <p className="text-[12px] font-medium text-muted">{t.brandSub}</p>
-          <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted">
-            {t.footer.communityNote}
-          </p>
+          <div className="mt-3 space-y-1">
+            <p className="text-xs text-[#786B5C]">
+              {t.footer.creditPrefix}{' '}
+              <span className="font-semibold text-[#2C241B]">🇻🇳 Zero</span>{' '}
+              <span>(S135)</span> &amp;{' '}
+              <span className="font-semibold text-[#2C241B]">Stitch Tee🇻🇳</span>{' '}
+              <span>(S134)</span>
+            </p>
+            <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
+              {t.footer.communityNote}
+            </p>
+          </div>
         </div>
         <div>
           <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.navigate}</p>
