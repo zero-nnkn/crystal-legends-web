@@ -13,6 +13,8 @@ import {
 import type { AwakeningStatKey, BaseStats } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
+import { PromotionGear } from '../components/PromotionGear';
+import { hasPromotionGear } from '../data/promotionGearMock';
 import {
   IconArrowLeft,
   IconArrowRight,
@@ -538,6 +540,8 @@ export function HeroDetailPage() {
           )}
         </div>
       </section>
+
+      {hasPromotionGear(hero.slug) && <PromotionGear hero={hero} />}
 
       <nav className="flex flex-wrap items-center justify-between gap-2 border-t border-borderwarm/60 pt-4 text-[12.5px]">
         <Link to={`/heroes/${prevHero.slug}`} className="btn max-w-[48%] justify-start">
