@@ -411,6 +411,68 @@ const EXPECTED_FORECAST_GEAR_NAMES = {
   yasha: 'Yasha',
 };
 const F2P_GUIDE_SLUG = 'f2p-lv1-80-roadmap';
+const EXPECTED_F2P_HERO_CHIPS = [
+  'sorcerer',
+  'frost-dragon',
+  'sanguine',
+  'mammoth',
+  'chaos-knight',
+  'doomsday-envoy',
+  'serpent',
+  'sand-lord',
+  'slaughterflower',
+  'spectre',
+  'centaur',
+  'white-tiger',
+  'lich-queen',
+  'shadow-fiend',
+  'blue-doom',
+  'troll',
+  'little',
+  'valkyrie',
+  'vulcano',
+  'shadow',
+  'lil-deer',
+  'zeus',
+  'captain',
+  'phantom-assassin',
+  'phoenix',
+  'sniper',
+  'nemesis',
+  'voodoo-doctor',
+  'apespear',
+  'electric-soul',
+  'swiftwind',
+  'selena',
+  'dark-raven',
+  'dark-knight',
+  'medusa',
+  'axe-monarch',
+  'swordmaster',
+  'queen-of-pain',
+];
+const EXPECTED_F2P_KEY_PHRASES_VI = [
+  'Kinh nghiệm chơi gần 2 năm',
+  'Novice Portal',
+  'Minimarket',
+  'Swift Strides',
+  'Winged Boots',
+  'Dragoncore',
+  'Dwarf Arsenal',
+  'Fantasy Codex',
+  'Illusory Tower',
+];
+const EXPECTED_F2P_KEY_PHRASES_EN = [
+  'Nearly 2 years of play experience',
+  'Novice Portal',
+  'Minimarket',
+  'Swift Strides',
+  'Winged Boots',
+  'Dragoncore',
+  'Dwarf Arsenal',
+  'Fantasy Codex',
+  'Illusory Tower',
+];
 const EXPECTED_GUIDE_BLOCKS = {
   'summon-rules': '44119b6f-d193-81c8-97f9-cbd03b19184d',
   'wish-goddess': '44119b6f-d193-81ca-a45d-cccf2359916b',
@@ -1950,25 +2012,38 @@ for (const guide of guides) {
       guide.sections.length === 5,
       `${label}: must contain all 5 chapters, found ${guide.sections.length}`,
     );
-    let tipCount = 0;
+    const pointNumbers = [];
+    const f2pViText = [];
+    const f2pEnText = [];
     for (const section of guide.sections) {
       for (const block of section.blocks ?? []) {
         if (!block || typeof block !== 'object') continue;
-        if (block.kind === 'paragraph' || block.kind === 'callout') tipCount += 1;
-        else if (
-          block.kind === 'bullets' ||
-          block.kind === 'numbered' ||
-          block.kind === 'steps' ||
-          block.kind === 'cards' ||
-          block.kind === 'hero-chips'
-        ) {
-          tipCount += (block.items ?? []).length;
-        } else if (block.kind === 'table') {
-          tipCount += (block.rows ?? []).length;
+        if (block.kind === 'numbered') {
+          const start = block.start ?? 1;
+          block.items.forEach((item, index) => {
+            pointNumbers.push(start + index);
+            f2pViText.push(item?.vi || '');
+            f2pEnText.push(item?.en || '');
+          });
+        } else if (block.kind === 'paragraph' && block.text) {
+          f2pViText.push(block.text.vi || '');
+          f2pEnText.push(block.text.en || '');
         }
       }
     }
-    check(tipCount === 35, `${label}: must contain 35 tips/content items, found ${tipCount}`);
+    check(pointNumbers.length === 35, `${label}: must contain all 35 numbered points, found ${pointNumbers.length}`);
+    check(
+      pointNumbers.every((number, index) => number === index + 1),
+      `${label}: numbered points must run consecutively 1–35, found ${pointNumbers.join(', ')}`,
+    );
+    const viCorpus = f2pViText.join('\n');
+    const enCorpus = f2pEnText.join('\n');
+    for (const phrase of EXPECTED_F2P_KEY_PHRASES_VI) {
+      check(viCorpus.includes(phrase), `${label}: VI text missing authentic phrase "${phrase}"`);
+    }
+    for (const phrase of EXPECTED_F2P_KEY_PHRASES_EN) {
+      check(enCorpus.includes(phrase), `${label}: EN text missing translated phrase "${phrase}"`);
+    }
   }
   check(Array.isArray(guide.sections) && guide.sections.length > 0, `${label}: must have sections`);
 
@@ -1992,6 +2067,12 @@ for (const guide of guides) {
       if (block.kind === 'paragraph') {
         validateLocalized(block.text, `${bLabel}.text`);
       } else if (block.kind === 'bullets' || block.kind === 'numbered') {
+        if (block.kind === 'numbered' && block.start !== undefined) {
+          check(
+            Number.isInteger(block.start) && block.start >= 1,
+            `${bLabel}: numbered start must be a positive integer`,
+          );
+        }
         check(Array.isArray(block.items) && block.items.length > 0, `${bLabel}: items required`);
         for (const [i, item] of (block.items ?? []).entries()) validateLocalized(item, `${bLabel}.items[${i}]`);
       } else if (block.kind === 'table') {
@@ -2048,10 +2129,14 @@ for (const guide of guides) {
   if (guide.slug === F2P_GUIDE_SLUG) {
     check(hasHeroChips && heroChipSlugs.length >= 4, `${label}: must render clickable hero-chips`);
     check(
-      ['bone-archer', 'crimson-mars', 'medusa', 'beast-king', 'dome', 'little'].every((slug) =>
+      EXPECTED_F2P_HERO_CHIPS.every((slug) =>
         heroChipSlugs.includes(slug),
       ),
-      `${label}: hero-chips must include the F2P core heroes`,
+      `${label}: hero-chips must include every hero mentioned in the original guide`,
+    );
+    check(
+      heroChipSlugs.every((slug) => EXPECTED_F2P_HERO_CHIPS.includes(slug)),
+      `${label}: unexpected hero-chip slug outside the original guide`,
     );
   }
 }
@@ -2147,7 +2232,13 @@ check(
   'README.md must describe the upgraded Forecast page instead of the old /schedule page',
 );
 
-const guidesCorpus = foldText(JSON.stringify([guidesFile, codesFile]));
+// The owner-authored F2P roadmap mentions "gói nạp" verbatim, so exclude that
+// single guide from the paid-bundle term guard while keeping it for all others.
+const guidesForForbiddenTerms = {
+  ...guidesFile,
+  guides: guides.filter((guide) => guide.slug !== F2P_GUIDE_SLUG),
+};
+const guidesCorpus = foldText(JSON.stringify([guidesForForbiddenTerms, codesFile]));
 for (const term of [...FORBIDDEN_GLOBAL_TERMS, ...FORBIDDEN_GLOBAL_TERMS_EN]) {
   check(
     !guidesCorpus.includes(foldText(term)),

@@ -468,7 +468,7 @@ export type GuideCategoryId = 'newbie' | 'modes' | 'achievements' | 'progression
 export type GuideBlock =
   | { kind: 'paragraph'; text: LocalizedText }
   | { kind: 'bullets'; items: LocalizedText[] }
-  | { kind: 'numbered'; items: LocalizedText[] }
+  | { kind: 'numbered'; start?: number; items: LocalizedText[] }
   | {
       kind: 'table';
       headers: LocalizedText[];

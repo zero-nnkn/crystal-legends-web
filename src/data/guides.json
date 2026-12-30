@@ -2176,8 +2176,8 @@
         "en": "LV1–80 Roadmap for F2P & Monthly Pass"
       },
       "summary": {
-        "vi": "Lộ trình tiết kiệm tài nguyên cho người chơi F2P và Thẻ Tháng: chọn tướng, dồn tài nguyên đúng chỗ, mốc 80/160 triệu hồi và con đường trang bị O2 đến Lv.80.",
-        "en": "A resource-efficient roadmap for F2P and Monthly Pass players: hero picks, where to invest, the 80/160 summon milestones and the O2 gear path to Lv.80."
+        "vi": "Kinh nghiệm thực chiến gần 2 năm, trùng sinh gần 20 server của Nguyễn Tuấn Phong: 35 điểm chi tiết từ đầu game đến LV80 cho người chơi F2P và Thẻ Tháng.",
+        "en": "Nearly 2 years of hands-on experience and rebirths across nearly 20 servers by Nguyen Tuan Phong: 35 detailed points from early game to Lv.80 for F2P and Monthly Pass players."
       },
       "meta": {
         "credit": {
@@ -2195,338 +2195,445 @@
       },
       "sections": [
         {
-          "id": "early-game-lv-1-30",
+          "id": "summon-and-pick-heroes",
           "heading": {
-            "vi": "Giai đoạn đầu Lv.1–30",
-            "en": "Early game Lv.1–30"
+            "vi": "Chương 1: Triệu hồi & chọn tướng",
+            "en": "Chapter 1: Summoning & hero selection"
           },
           "blocks": [
             {
               "kind": "paragraph",
               "text": {
-                "vi": "Mục tiêu của 30 cấp đầu là mở khóa đủ hệ thống và dựng một đội hình lõi thật chắc, không phải sở hữu thật nhiều tướng. Chỉ nâng cấp 5 tướng chính và giữ mọi tài nguyên có thể quy đổi cho chủ lực.",
-                "en": "The goal of the first 30 levels is to unlock every system and build one solid core team, not to own as many heroes as possible. Level only your five main heroes and save every resource that can be converted into your carry."
+                "vi": "Kinh nghiệm chơi gần 2 năm, trùng sinh gần 20 server. Hôm nay anh lên bài viết chia sẻ chi tiết nhất có thể. Chủ yếu dành cho người chơi free và nạp thẻ tháng, pass.",
+                "en": "Nearly 2 years of play experience, with rebirths across nearly 20 servers. Today I am writing this post to share as much detail as possible. It is mainly for free-to-play players and those who buy the monthly card and pass."
               }
             },
             {
-              "kind": "bullets",
+              "kind": "numbered",
+              "start": 1,
               "items": [
                 {
-                  "vi": "Hoàn thành nhiệm vụ chính và nhiệm vụ hằng ngày trước khi đăng xuất; đây là nguồn kinh nghiệm và tài nguyên ổn định nhất cho người chơi F2P.",
-                  "en": "Finish the main quest and daily tasks before logging out; they are the most reliable source of experience and resources for F2P players."
+                  "vi": "Đầu game quay 10 vé vàng ra con nào cũng được (lợi nhất là Warlock).",
+                  "en": "Early game, spend 10 gold tickets on summoning; any hero is fine (Warlock is the most beneficial)."
                 },
                 {
-                  "vi": "Chốt 3 Anh hùng Ước Nguyện ngay khi mở Triệu Hồi Tân Thủ Định Hướng và dùng hết Phiếu Triệu Hồi Định Hướng trước khi hồ kết thúc.",
-                  "en": "Lock your 3 Wish Heroes as soon as Beginner Directed Summon opens and spend every Beginner Directed Summon Ticket before the pool closes."
+                  "vi": "Quay Novice Portal ước nguyện được 3 con: Frost Dragon, Sanguine, Mammoth, Chaos Knight tùy ae chọn. Quay đủ 80 vòng để lấy thưởng 80 rương vàng tướng 3s. (Trong quá trình nổ tướng trước 30 vòng ae có thể hỏi ý kiến để quay tiếp hay không).",
+                  "en": "Summon on the Novice Portal and make 3 wishes: Frost Dragon, Sanguine, Mammoth or Chaos Knight, your choice. Do the full 80 pulls to claim the 80-pull reward gold chest with a 3-star hero. (If you hit a hero within the first 30 pulls, you can ask for advice on whether to keep summoning.)"
                 },
                 {
-                  "vi": "Tích Đồng Hồ Cát Thời Gian và Vé Triệu Hồi cho đến khi có 80 lượt; chỉ đổi ở banner giới hạn có tướng bạn thật sự muốn nâng sao.",
-                  "en": "Stockpile Time Hourglasses and Summon Tickets until you can reach 80 pulls; only spend on a limited banner whose hero you truly plan to star up."
+                  "vi": "Vé vàng ae free tuyệt đối không bỏ kc ra mua để quay, thưởng bao nhiêu thì dùng bấy nhiêu. Ước nguyện 2 con thì nên ước nguyện Doom với 1 con phía trên không ước nguyện (Frost Dragon, Sanguine, Mammoth, Chaos Knight).",
+                  "en": "Free players must never spend diamonds to buy gold tickets for summoning; use only as many as you are given. If you wish for 2 heroes, pick Doom plus one of the heroes above that you did not wish for (Frost Dragon, Sanguine, Mammoth, Chaos Knight)."
                 },
                 {
-                  "vi": "Nhận giftcode Global ở mục Giftcode mỗi khi có mã mới, đổi quà ngay trong game và không bỏ lỡ phần thưởng sự kiện tân thủ.",
-                  "en": "Claim new Global giftcodes from the Codes page, redeem them in game right away and never skip beginner event rewards."
+                  "vi": "Chơi sau 2 tuần sẽ tích được 16k kc thì ae quay tướng mới (tính đồng hồ với kc phải đủ 80 lần thì mới được quay nhé).",
+                  "en": "After 2 weeks of play you will have saved 16k diamonds, then summon for the new hero (count your hourglasses together with diamonds; you must have enough for 80 pulls before summoning)."
+                },
+                {
+                  "vi": "Lấy được mấy con cơ bản rồi thì ae lấy dần Serpent, Sand Lord, Slaughterflower, Spectre.",
+                  "en": "Once you have the basic heroes, gradually pick up Serpent, Sand Lord, Slaughterflower and Spectre."
+                },
+                {
+                  "vi": "Centaur nếu ai nạp gói đầu tiên thì đổi luôn lấy 2s chơi. Còn free thì đợi đủ 3k3 điểm Arena đổi lấy 30 hồn.",
+                  "en": "If you bought the first pack, exchange for Centaur right away to get a 2-star copy to play. Free players should wait until 3.3k Arena points to exchange for 30 soulstones."
+                },
+                {
+                  "vi": "Những tướng 2s cần có hiện tại: Centaur, White Tiger, Lich, Shadow Fiend, Blue Doom, Troll, Tiny, Valkyrie.",
+                  "en": "The 2-star heroes you need right now: Centaur, White Tiger, Lich, Shadow Fiend, Blue Doom, Troll, Tiny, Valkyrie."
+                },
+                {
+                  "vi": "Tướng 1s all in mở hòm cho Vulcano lên 5s nhanh nhất có thể.",
+                  "en": "Go all in on 1-star heroes and open chests to get Vulcano to 5 stars as fast as possible."
                 }
               ]
             },
             {
-              "kind": "callout",
-              "tone": "amber",
-              "title": {
-                "vi": "Mốc 80 và 160 triệu hồi",
-                "en": "The 80 and 160 summon milestones"
+              "kind": "hero-chips",
+              "label": {
+                "vi": "Tướng nhắc đến trong chương",
+                "en": "Heroes mentioned in this chapter"
               },
-              "text": {
-                "vi": "Bảo hiểm 80 lần chắc chắn ra tướng 3★; nếu lần 3★ đó không phải tướng mới, lần 3★ kế tiếp chắc chắn là tướng mới (tệ nhất 160 lượt). Đừng rải vé sang nhiều banner khi chưa đủ 80 lượt.",
-                "en": "The 80-pull pity guarantees a 3★ hero; if that 3★ is not the new hero, the next 3★ is guaranteed to be the new hero (160 pulls worst case). Do not spread tickets across banners before you can reach 80 pulls."
-              }
+              "items": [
+                {
+                  "name": "Sorcerer",
+                  "slug": "sorcerer"
+                },
+                {
+                  "name": "Frost Dragon",
+                  "slug": "frost-dragon"
+                },
+                {
+                  "name": "Sanguine",
+                  "slug": "sanguine"
+                },
+                {
+                  "name": "Mammoth",
+                  "slug": "mammoth"
+                },
+                {
+                  "name": "Chaos Knight",
+                  "slug": "chaos-knight"
+                },
+                {
+                  "name": "Doomsday Envoy",
+                  "slug": "doomsday-envoy"
+                },
+                {
+                  "name": "Serpent",
+                  "slug": "serpent"
+                },
+                {
+                  "name": "Sand Lord",
+                  "slug": "sand-lord"
+                },
+                {
+                  "name": "Slaughterflower",
+                  "slug": "slaughterflower"
+                },
+                {
+                  "name": "Spectre",
+                  "slug": "spectre"
+                },
+                {
+                  "name": "Centaur",
+                  "slug": "centaur"
+                },
+                {
+                  "name": "White Tiger",
+                  "slug": "white-tiger"
+                },
+                {
+                  "name": "Lich Queen",
+                  "slug": "lich-queen"
+                },
+                {
+                  "name": "Shadow Fiend",
+                  "slug": "shadow-fiend"
+                },
+                {
+                  "name": "Blue Doom",
+                  "slug": "blue-doom"
+                },
+                {
+                  "name": "Troll",
+                  "slug": "troll"
+                },
+                {
+                  "name": "Little",
+                  "slug": "little"
+                },
+                {
+                  "name": "Valkyrie",
+                  "slug": "valkyrie"
+                },
+                {
+                  "name": "Vulcano",
+                  "slug": "vulcano"
+                }
+              ]
             }
           ]
         },
         {
-          "id": "f2p-core-team",
+          "id": "shop-chest-trial-before-80",
           "heading": {
-            "vi": "Đội hình lõi F2P",
-            "en": "F2P core team"
+            "vi": "Chương 2: Quản lý Shop, Rương & Hero Trial trước LV80",
+            "en": "Chapter 2: Shop, Chest & Hero Trial management before Lv.80"
           },
           "blocks": [
             {
-              "kind": "paragraph",
-              "text": {
-                "vi": "Một đội hình 5 tướng cân bằng gồm 1–2 tướng tuyến trước chịu đòn, 1–2 tướng sát thương chính và 1 tướng hỗ trợ/khống chế. Ưu tiên tướng dễ kiếm mảnh, dễ nâng sao và dùng được lâu dài thay vì chạy theo từng banner giới hạn.",
-                "en": "A balanced five-hero team has 1–2 front-line tanks, 1–2 main damage dealers and 1 support/control hero. Prioritise heroes with accessible shards, easy star-ups and long-term value instead of chasing every limited banner."
-              }
+              "kind": "numbered",
+              "start": 9,
+              "items": [
+                {
+                  "vi": "Minimarket shop mua các mảnh đồ bằng vàng.",
+                  "en": "Buy gear shards with gold from the Minimarket shop."
+                },
+                {
+                  "vi": "Arena Store, Expedition Store, Dream Store: tích điểm không mua bất kì cái món đồ nào dù thiếu (tướng thiếu đồ mặc thì farm ở ải chứ không mua) trước LV80.",
+                  "en": "Arena Store, Expedition Store, Dream Store: save points and do not buy any gear piece even if you are short (if a hero lacks gear, farm stages instead of buying) before Lv.80."
+                },
+                {
+                  "vi": "Guild Store: mua 10 đôi giày nhỏ (Swift Strides), 6 đôi giày to (Winged Boots), mua Dragoncore hàng tuần 2 cái. Trước LV80.",
+                  "en": "Guild Store: buy 10 small boots (Swift Strides), 6 large boots (Winged Boots), and buy 2 Dragoncores every week. Before Lv.80."
+                },
+                {
+                  "vi": "Apex Store: trước LV80 tập trung mua hết đồ trước. Sau LV80 thì ưu tiên mua rương vàng 3s và vé vàng trước.",
+                  "en": "Apex Store: before Lv.80 focus on buying all the gear first. After Lv.80 prioritise the 3-star gold chest and gold tickets first."
+                },
+                {
+                  "vi": "Trước LV80 tất cả rương đồ, sách đỏ không được mở ra mặc cho tướng. Luôn luôn thiếu thì farm ải rồi mới mặc vào.",
+                  "en": "Before Lv.80 do not open any gear chests or red books to equip heroes. Always wait until you are short, farm stages first, then equip."
+                },
+                {
+                  "vi": "Hero Trial chỉ quét ải vàng (Dwarf Arsenal), đến LV80 mới được quét ải đỏ (ải đỏ trước 80 chỉ đánh 1 lần để nâng cấp LV độ khó thôi).",
+                  "en": "Hero Trial: only sweep the gold stage (Dwarf Arsenal); only at Lv.80 should you sweep the red stage (before Lv.80, fight the red stage just once to raise its difficulty level)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lv1-70-roadmap-awakening",
+          "heading": {
+            "vi": "Chương 3: Lộ trình LV1–LV70 & Thức tỉnh",
+            "en": "Chapter 3: Lv.1–Lv.70 roadmap & Awakenings"
+          },
+          "blocks": [
+            {
+              "kind": "numbered",
+              "start": 15,
+              "items": [
+                {
+                  "vi": "Hướng dẫn chi tiết chơi từng giai đoạn.",
+                  "en": "Detailed guide to playing each stage."
+                }
+              ]
+            },
+            {
+              "kind": "numbered",
+              "start": 16,
+              "items": [
+                {
+                  "vi": "Từ LV1–80 hàng ngày mua full thể lực 8/8.",
+                  "en": "From Lv.1–80, buy full stamina 8/8 every day."
+                },
+                {
+                  "vi": "Mẹo nhỏ 3 ngày đầu tiên làm nv thắng ở Arena bằng team 5 con (Shadow, Vulcano, Lil Deer, Zeus, Captain) tổng 50 trận nhận được 10 vé tím + 12,5M vàng. Không leo lên top 1 sớm. Mỗi ngày đánh 15 trận (đánh ở rank 1000 trở lên để thắng), sau 3 ngày mới leo lên top 1 (lưu ý đầu game bất kể đội hình gì đều có thể lên được top 1). Nếu leo luôn top 1 ngày đầu tiên thì nv này phải rủ ae cùng sv làm dàn chéo nhau.",
+                  "en": "Small tip for the first 3 days: complete the Arena win quest with a 5-hero team (Shadow, Vulcano, Lil Deer, Zeus, Captain) for 50 wins total to receive 10 purple tickets + 12.5M gold. Do not climb to top 1 too early. Play 15 matches per day (fight at rank 1000 or higher to win), and only climb to top 1 after 3 days (note that early game any lineup can reach top 1). If you climb straight to top 1 on the first day, you must ask server mates to set crisscross defense formations for this quest."
+                },
+                {
+                  "vi": "Từ LV1 đến LV50 ae có thể nuôi tầm 15–20 tướng. Hiện tại team Arena đầu game phải có là Sanguine, Rồng Băng, Mammoth, Cen.",
+                  "en": "From Lv.1 to Lv.50 you can raise around 15–20 heroes. For now, the early-game Arena team must include Sanguine, Frost Dragon, Mammoth and Cen."
+                },
+                {
+                  "vi": "Từ LV50 đến LV60 ae nên nuôi tầm 15 tướng.",
+                  "en": "From Lv.50 to Lv.60 you should raise around 15 heroes."
+                },
+                {
+                  "vi": "LV60 mở Apex. Anh em hàng ngày mua thêm 2 lượt để đánh lấy điểm mua đồ đến hết sk.",
+                  "en": "Apex opens at Lv.60. Buy 2 extra attempts every day to earn points for gear until the event ends."
+                },
+                {
+                  "vi": "Từ LV60 đến 70 ae cần tích vé vàng là 80 vé để quay sk LV70. Sk này ae chọn PA để quay và mở rương vàng cho PA lên 4s.",
+                  "en": "From Lv.60 to 70 you need to save 80 gold tickets to summon in the Lv.70 event. In this event, choose PA to summon and open gold chests to get PA to 4 stars."
+                },
+                {
+                  "vi": "LV70 sẽ có gói nạp đá thức tỉnh. 1 gói 5$ 2000 rương và 1 gói 10$ 4000 rương. Nên nạp hết cả 2, rất cần thiết.",
+                  "en": "At Lv.70 there will be purchase packs for awakening stones. One $5 pack gives 2000 chests and one $10 pack gives 4000 chests. You should buy both; they are very necessary."
+                },
+                {
+                  "vi": "Shop Minimarket lúc này ngày reset 4 lần để mua đá thức tỉnh (những đá tt sẽ tạm thời không mua nữa để không tốn vàng vì các con này hiện giờ phế, nên khi mua ae xem đá đó không mua: Phoenix, Sniper, Nemesis, Voodoo Doctor, Apespear).",
+                  "en": "At this point the Minimarket shop resets 4 times a day to buy awakening stones (for now do not buy awakening stones for these heroes so you do not waste gold, because they are currently weak; when buying, skip stones for: Phoenix, Sniper, Nemesis, Voodoo Doctor, Apespear)."
+                },
+                {
+                  "vi": "Thức tỉnh ưu tiên Cen LV10, Slaughterflower, PA, Sorcerer, White Tiger (lưu ý chỉ up lên khi tướng sử dụng, còn chưa sử dụng không up vội đỡ tốn vàng).",
+                  "en": "Awakening priority: Cen to Lv.10, Slaughterflower, PA, Sorcerer, White Tiger (note: only upgrade heroes you use; do not rush to upgrade unused heroes to avoid wasting gold)."
+                }
+              ]
             },
             {
               "kind": "hero-chips",
               "label": {
-                "vi": "Tướng F2P nên ưu tiên",
-                "en": "F2P heroes to prioritise"
+                "vi": "Tướng nhắc đến trong chương",
+                "en": "Heroes mentioned in this chapter"
               },
               "items": [
                 {
-                  "name": "Bone Archer",
-                  "slug": "bone-archer"
+                  "name": "Shadow",
+                  "slug": "shadow"
                 },
                 {
-                  "name": "Crimson Mars",
-                  "slug": "crimson-mars"
+                  "name": "Lil' Deer",
+                  "slug": "lil-deer"
+                },
+                {
+                  "name": "Zeus",
+                  "slug": "zeus"
+                },
+                {
+                  "name": "Captain",
+                  "slug": "captain"
+                },
+                {
+                  "name": "Phantom Assassin",
+                  "slug": "phantom-assassin"
+                },
+                {
+                  "name": "Phoenix",
+                  "slug": "phoenix"
+                },
+                {
+                  "name": "Sniper",
+                  "slug": "sniper"
+                },
+                {
+                  "name": "Nemesis",
+                  "slug": "nemesis"
+                },
+                {
+                  "name": "Voodoo Doctor",
+                  "slug": "voodoo-doctor"
+                },
+                {
+                  "name": "Apespear",
+                  "slug": "apespear"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lv70-80-sprint-orange2-paths",
+          "heading": {
+            "vi": "Chương 4: Nước rút LV70–80 & 3 hướng lên Cam 2",
+            "en": "Chapter 4: Lv.70–80 sprint & 3 paths to Orange+2"
+          },
+          "blocks": [
+            {
+              "kind": "numbered",
+              "start": 25,
+              "items": [
+                {
+                  "vi": "LV70 đến 80 chỉ được nuôi 5 con mình cần lên khi 80 và 2 con tím 2 để hỗ trợ thôi. Không được up các tướng khác lan man thọt đồ. (Giai đoạn này quan trọng nhất. Lên max đồ cho team Arena. Lên LV và skill tướng phụ 74, còn lại để dành cho 5 tướng chính. Nếu up nhiều sẽ dễ thiếu exp và đá skill cho tướng chính khi lên 80).",
+                  "en": "From Lv.70 to 80, only raise the 5 heroes you need at Lv.80 and 2 purple-2 supports. Do not upgrade other heroes randomly or you will fall behind on gear. (This is the most important phase. Max out gear for the Arena team. Raise secondary heroes to Lv.74 and their skills, and save the rest for your 5 main heroes. If you upgrade too many, you will easily run short of exp and skill stones for your main heroes at Lv.80.)"
+                },
+                {
+                  "vi": "Ngày đầu tiên 80 nếu ae đi đúng hướng thì sẽ lên được 1 con cam 2 full và 4 con cam 2 cởi truồng.",
+                  "en": "On the first day at Lv.80, if you follow the right path, you will get 1 hero at Orange+2 full gear and 4 heroes at Orange+2 with no gear."
+                },
+                {
+                  "vi": "Sẽ có 3 hướng đi để ae lên tướng khi 80.",
+                  "en": "There are 3 paths for upgrading heroes at Lv.80."
+                },
+                {
+                  "vi": "Nếu chơi đua tháp bắt buộc phải có Sand Lord, White Tiger, và con tướng mới mùa đó.",
+                  "en": "If you play tower climbing, you must have Sand Lord, White Tiger and the new hero of that season."
+                },
+                {
+                  "vi": "Nếu chơi CM thì lên Frost Dragon, Serpent, Chaos, Sorcerer.",
+                  "en": "If you play CM, upgrade Frost Dragon, Serpent, Chaos and Sorcerer."
+                },
+                {
+                  "vi": "Nếu chơi Arena thì lên theo meta hiện tại lúc đó.",
+                  "en": "If you play Arena, upgrade according to the current meta at that time."
+                },
+                {
+                  "vi": "Theo kinh nghiệm anh chơi thì 80 PA lên cam 2 đầu tiên để chúng ta đi Fantasy Codex để lấy đồ, đi Trial, đánh CM và đi Ải.",
+                  "en": "From my experience, take PA to Orange+2 first at Lv.80 so we can run Fantasy Codex for gear, do Trial, fight CM and push stages."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "elite-chapter-farm-lv80-tasks",
+          "heading": {
+            "vi": "Chương 5: Farm Chap Tinh Anh & 4 việc bắt buộc khi lên LV80",
+            "en": "Chapter 5: Elite chapter farming & 4 must-do tasks at Lv.80"
+          },
+          "blocks": [
+            {
+              "kind": "numbered",
+              "start": 32,
+              "items": [
+                {
+                  "vi": "Những tướng cần farm ở chap Tinh Anh hiện tại: Centaur, Sorcerer, Lich, Electric Soul, Swift Wind, Selena, Doom, Dark Raven, Dark Knight, Medusa, Axe, Swordmaster, White Tiger, Vulcano, Shadow, Little, Shadow Fiend, Queen of Pain (lưu ý thể lực sẽ không đủ farm hết nên anh em xem cần farm gì thì ưu tiên).",
+                  "en": "Heroes to farm in the current Elite chapters: Centaur, Sorcerer, Lich, Electric Soul, Swiftwind, Selena, Doom, Dark Raven, Dark Knight, Medusa, Axe, Swordmaster, White Tiger, Vulcano, Shadow, Little, Shadow Fiend, Queen of Pain (note that stamina will not be enough to farm everything, so prioritise what you need)."
+                },
+                {
+                  "vi": "Khi lên 80 ae up đồ phải hết sức chú ý không là bị tắc. Và có 4 nv phải làm nhanh nhất có thể.",
+                  "en": "When you reach Lv.80, be extremely careful when upgrading gear or you will get stuck. And there are 4 tasks you must complete as quickly as possible."
+                },
+                {
+                  "vi": "1. Đi Trial các ải rơi đồ lên 17-18. 2. Hoàn thành full chap 15, Tinh Anh 15. 3. Hoàn thành Fantasy Codex. 4. Illusory Tower.",
+                  "en": "1. Run Trial stages that drop gear up to 17-18. 2. Fully complete chapter 15 and Elite 15. 3. Complete Fantasy Codex. 4. Illusory Tower."
+                },
+                {
+                  "vi": "Trong quá trình chơi ae thấy không hiểu gì có thể hỏi trên nhóm sẽ có những người đi trước tư vấn.",
+                  "en": "While playing, if anything is unclear you can ask in the group; there will be veteran players there to advise you."
+                }
+              ]
+            },
+            {
+              "kind": "hero-chips",
+              "label": {
+                "vi": "Tướng cần farm ở Chap Tinh Anh",
+                "en": "Heroes to farm in Elite chapters"
+              },
+              "items": [
+                {
+                  "name": "Centaur",
+                  "slug": "centaur"
+                },
+                {
+                  "name": "Sorcerer",
+                  "slug": "sorcerer"
+                },
+                {
+                  "name": "Lich Queen",
+                  "slug": "lich-queen"
+                },
+                {
+                  "name": "Electric Soul",
+                  "slug": "electric-soul"
+                },
+                {
+                  "name": "Swiftwind",
+                  "slug": "swiftwind"
+                },
+                {
+                  "name": "Selena",
+                  "slug": "selena"
+                },
+                {
+                  "name": "Doomsday Envoy",
+                  "slug": "doomsday-envoy"
+                },
+                {
+                  "name": "Dark Raven",
+                  "slug": "dark-raven"
+                },
+                {
+                  "name": "Dark Knight",
+                  "slug": "dark-knight"
                 },
                 {
                   "name": "Medusa",
                   "slug": "medusa"
                 },
                 {
-                  "name": "Beast King",
-                  "slug": "beast-king"
+                  "name": "Axe Monarch",
+                  "slug": "axe-monarch"
                 },
                 {
-                  "name": "Dome",
-                  "slug": "dome"
+                  "name": "Swordmaster",
+                  "slug": "swordmaster"
+                },
+                {
+                  "name": "White Tiger",
+                  "slug": "white-tiger"
+                },
+                {
+                  "name": "Vulcano",
+                  "slug": "vulcano"
+                },
+                {
+                  "name": "Shadow",
+                  "slug": "shadow"
                 },
                 {
                   "name": "Little",
                   "slug": "little"
+                },
+                {
+                  "name": "Shadow Fiend",
+                  "slug": "shadow-fiend"
+                },
+                {
+                  "name": "Queen of Pain",
+                  "slug": "queen-of-pain"
                 }
               ]
-            },
-            {
-              "kind": "bullets",
-              "items": [
-                {
-                  "vi": "Bone Archer (Mẫn, tuyến sau): sát thương đơn mục tiêu ổn định, dễ dùng từ sớm và là lựa chọn xuyên suốt lộ trình.",
-                  "en": "Bone Archer (Agility, back line): steady single-target damage, easy to field early and useful throughout the roadmap."
-                },
-                {
-                  "vi": "Crimson Mars (Lực, tuyến trước): tuyến trước chắc khỏe cho cả PvP lẫn Eternal Dream, giúp đội hình chịu đòn tốt hơn.",
-                  "en": "Crimson Mars (Strength, front line): a sturdy front-liner for both PvP and Eternal Dream who keeps the team alive."
-                },
-                {
-                  "vi": "Medusa (Mẫn, tuyến giữa) và Beast King (Lực, tuyến giữa): khống chế và sát thương diện rộng, phù hợp với đội hình F2P ít tài nguyên.",
-                  "en": "Medusa (Agility, mid line) and Beast King (Strength, mid line): control and area damage that suit low-resource F2P teams."
-                },
-                {
-                  "vi": "Dome (Trí tuệ, tuyến sau) và Little (Lực, tuyến trước): ưu tiên sau khi đội hình lõi đã ổn định; Little đã có Thức tỉnh Gậy Hồi Âm đang mở.",
-                  "en": "Dome (Intelligence, back line) and Little (Strength, front line): prioritise them once the core team is stable; Little also has the Echo Staff Awakening live."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "mid-game-lv-31-60",
-          "heading": {
-            "vi": "Giai đoạn giữa Lv.31–60",
-            "en": "Mid game Lv.31–60"
-          },
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": {
-                "vi": "Từ Lv.31, hãy khóa vòng lặp hằng ngày và chỉ tiêu tài nguyên vào 5 tướng lõi. Đây là giai đoạn bạn bắt đầu tham gia đủ các chế độ để lấy mảnh, trang bị và nguyên liệu nâng cấp.",
-                "en": "From Lv.31, lock in a daily loop and spend resources only on your five core heroes. This is when you start joining every mode for shards, gear and upgrade materials."
-              }
-            },
-            {
-              "kind": "steps",
-              "items": [
-                {
-                  "title": {
-                    "vi": "Dọn nhiệm vụ & sự kiện trước",
-                    "en": "Clear quests and events first"
-                  },
-                  "text": {
-                    "vi": "Làm nhiệm vụ hằng ngày, sự kiện đang chạy và nhận thưởng thư trước khi dùng tài nguyên, để không bỏ lỡ mốc tích lũy.",
-                    "en": "Finish daily tasks, active events and mail rewards before spending resources so you never miss a cumulative milestone."
-                  }
-                },
-                {
-                  "title": {
-                    "vi": "Chơi đủ chế độ nội dung",
-                    "en": "Play every content mode"
-                  },
-                  "text": {
-                    "vi": "Eternal Dream, Super Arena, Thám Hiểm Địa Cung, Ma Vực Vạn Tháp và Lò Rèn Cổ Đại đều cho tài nguyên quan trọng; xem cẩm nang chế độ tương ứng nếu chưa rõ cơ chế.",
-                    "en": "Eternal Dream, Super Arena, Underground Expedition, Tower of Mirage and Ancient Forge all provide key resources; check the matching mode guide if a mechanic is unclear."
-                  }
-                },
-                {
-                  "title": {
-                    "vi": "Kiểm tra bảng xếp hạng trước khi dồn sao",
-                    "en": "Check the tier list before committing stars"
-                  },
-                  "text": {
-                    "vi": "Dùng Tier List để tham khảo đội hình và ưu tiên nâng sao cho tướng còn dùng được ở giai đoạn cuối, tránh đầu tư dàn trải.",
-                    "en": "Use the Tier List for team reference and star up heroes that remain useful late, avoiding spread-out investment."
-                  }
-                },
-                {
-                  "title": {
-                    "vi": "Giữ tài nguyên cho mốc lớn",
-                    "en": "Save for milestone spending"
-                  },
-                  "text": {
-                    "vi": "Chỉ kéo banner khi đủ 80 lượt và chừa tài nguyên cho sự kiện tích lũy triệu hồi kế tiếp.",
-                    "en": "Only pull when you can reach 80 summons and keep resources for the next cumulative summon event."
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "gear-and-star-priority",
-          "heading": {
-            "vi": "Ưu tiên trang bị O2 và nâng sao",
-            "en": "O2 gear and star-up priority"
-          },
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": {
-                "vi": "Chuẩn tham chiếu của wiki là Orange+2 (O2) Full Gear. Với người chơi F2P, thứ tự đầu tư rõ ràng quan trọng hơn việc rải đều mọi trang bị.",
-                "en": "The wiki reference standard is Orange+2 (O2) Full Gear. For F2P players, a clear investment order matters more than spreading gear across the roster."
-              }
-            },
-            {
-              "kind": "table",
-              "headers": [
-                {
-                  "vi": "Ưu tiên",
-                  "en": "Priority"
-                },
-                {
-                  "vi": "Mục tiêu",
-                  "en": "Target"
-                },
-                {
-                  "vi": "Lý do",
-                  "en": "Why"
-                }
-              ],
-              "rows": [
-                [
-                  {
-                    "vi": "1",
-                    "en": "1"
-                  },
-                  {
-                    "vi": "Trang bị chính cho chủ lực",
-                    "en": "Main gear on the carry"
-                  },
-                  {
-                    "vi": "Tăng sát thương rõ rệt nhất và giúp vượt mốc nội dung sớm.",
-                    "en": "Gives the clearest damage increase and clears early content walls."
-                  }
-                ],
-                [
-                  {
-                    "vi": "2",
-                    "en": "2"
-                  },
-                  {
-                    "vi": "Nâng sao 5 tướng lõi",
-                    "en": "Star-ups for the five core heroes"
-                  },
-                  {
-                    "vi": "Mở khóa kỹ năng và mốc chỉ số quan trọng trước khi lo tướng mới.",
-                    "en": "Unlocks skills and key stat milestones before chasing new heroes."
-                  }
-                ],
-                [
-                  {
-                    "vi": "3",
-                    "en": "3"
-                  },
-                  {
-                    "vi": "Trang bị phòng thủ cho tuyến trước",
-                    "en": "Defensive gear for the front line"
-                  },
-                  {
-                    "vi": "Giữ tuyến trước sống lâu để chủ lực và hỗ trợ có thời gian gây sát thương.",
-                    "en": "Keeps the front line alive so the carry and support have time to deal damage."
-                  }
-                ],
-                [
-                  {
-                    "vi": "4",
-                    "en": "4"
-                  },
-                  {
-                    "vi": "Rương Hồn 3 và Thức tỉnh",
-                    "en": "Soul Chest III and Awakenings"
-                  },
-                  {
-                    "vi": "Tướng giới hạn vào Rương Hồn 3 sau 6 tháng kể từ khi banner Global kết thúc; Beast King đã được xác nhận vào ngày 14/12/2026.",
-                    "en": "Limited heroes enter Soul Chest III 6 months after their Global banner ends; Beast King was confirmed for Dec 14, 2026."
-                  }
-                ]
-              ]
-            },
-            {
-              "kind": "callout",
-              "tone": "teal",
-              "title": {
-                "vi": "Đừng bỏ qua Common Gear",
-                "en": "Do not ignore Common Gear"
-              },
-              "text": {
-                "vi": "5 món Common Gear (Vanguard, Veil of Discord, Oblivion Staff, Falcon Blade, Sange) và 7 món Unique Gear đến Dagon đều có vai trò riêng; hãy xem mục Trang bị để chọn món phù hợp với từng tướng.",
-                "en": "The 5 Common Gear items (Vanguard, Veil of Discord, Oblivion Staff, Falcon Blade, Sange) and 7 Unique Gear items up to Dagon each have a role; check the Gear page to match them to each hero."
-              }
-            }
-          ]
-        },
-        {
-          "id": "late-game-lv-61-80",
-          "heading": {
-            "vi": "Giai đoạn cuối Lv.61–80",
-            "en": "Late game Lv.61–80"
-          },
-          "blocks": [
-            {
-              "kind": "paragraph",
-              "text": {
-                "vi": "Ở Lv.61–80, bạn không còn thiếu tướng mà thiếu tài nguyên tinh chỉnh. Hãy hoàn thiện đội hình lõi, chọn đúng mục tiêu nâng sao và chỉ đầu tư vào tướng bạn sẽ dùng trong PvP hoặc Eternal Dream.",
-                "en": "At Lv.61–80 you are no longer short on heroes but on refinement resources. Finish your core team, choose star-up targets carefully and invest only in heroes you will use in PvP or Eternal Dream."
-              }
-            },
-            {
-              "kind": "bullets",
-              "items": [
-                {
-                  "vi": "Theo dõi Lịch tướng & Rương Hồn 3 để biết tướng giới hạn nào sắp vào Rương Hồn 3 và lên kế hoạch tích mảnh từ sớm.",
-                  "en": "Follow the Hero & Soul Chest III Schedule to see which limited heroes enter Soul Chest III next and plan shard saving early."
-                },
-                {
-                  "vi": "Chỉ nâng Thức tỉnh cho tướng nằm trong đội hình chính; Thức tỉnh Lv.25 của Doomsday Envoy và Zeus mở cùng bản Morphling (04/01/2027).",
-                  "en": "Only raise Awakenings for heroes in your main team; the Lv.25 Awakenings for Doomsday Envoy and Zeus arrive with the Morphling update (Jan 4, 2027)."
-                },
-                {
-                  "vi": "Dùng Tier List để chốt đội hình PvP và Eternal Dream riêng, tránh đổi tướng liên tục làm loãng tài nguyên.",
-                  "en": "Use the Tier List to lock separate PvP and Eternal Dream teams and avoid constantly swapping heroes and diluting resources."
-                },
-                {
-                  "vi": "Kiểm tra giftcode và sự kiện mỗi tuần; phần thưởng miễn phí luôn có giá trị với tài khoản F2P.",
-                  "en": "Check giftcodes and events every week; free rewards always matter on an F2P account."
-                },
-                {
-                  "vi": "Trước khi sự kiện kết thúc, hãy đổi hết token và nguyên liệu còn lại; tài nguyên hết hạn quan trọng hơn việc tích trữ quá mức.",
-                  "en": "Before an event ends, spend every remaining token and material; expiring resources matter more than hoarding too aggressively."
-                }
-              ]
-            },
-            {
-              "kind": "callout",
-              "tone": "amber",
-              "title": {
-                "vi": "Lộ trình không cần nạp",
-                "en": "A roadmap without spending"
-              },
-              "text": {
-                "vi": "Kiên trì với 5 tướng lõi, mốc 80 lượt triệu hồi và trang bị O2 sẽ giúp bạn theo kịp nội dung Global mà không cần nạp thêm.",
-                "en": "Sticking with five core heroes, 80-pull summon milestones and O2 gear lets you keep up with Global content without extra spending."
-              }
             }
           ]
         }

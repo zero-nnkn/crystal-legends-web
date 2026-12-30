@@ -202,22 +202,31 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
           ))}
         </ul>
       );
-    case 'numbered':
+    case 'numbered': {
+      const start = block.start ?? 1;
       return (
-        <ol className="max-w-[72ch] space-y-1.5" data-testid="guide-numbered">
+        <ol
+          className="max-w-[72ch] space-y-1.5"
+          data-testid="guide-numbered"
+          data-start={start}
+          start={start}
+        >
           {block.items.map((item, index) => (
             <li
               key={`${index}-${item[lang].slice(0, 24)}`}
+              data-testid="guide-numbered-item"
+              data-point-number={start + index}
               className="flex gap-2.5 text-[14px] leading-relaxed text-inksoft"
             >
               <span className="mt-[1px] w-5 shrink-0 text-right text-[11.5px] font-extrabold tabular-nums text-tealdeep">
-                {index + 1}.
+                {start + index}.
               </span>
               <span className="min-w-0">{item[lang]}</span>
             </li>
           ))}
         </ol>
       );
+    }
     case 'table':
       return (
         <div
