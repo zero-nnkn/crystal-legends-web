@@ -2,7 +2,6 @@ import type { PromotionItem, PromotionMaterialRow } from '../../data/promotionGe
 import { assetUrl } from '../../lib/utils';
 import {
   getPromotionGlyph,
-  RANK_BADGE_COLORS,
   RARITY_THEME,
 } from './promotionIconPaths';
 
@@ -260,7 +259,7 @@ export async function renderPromotionPosterToCanvas(
 
   const rows = options.rows;
   const hasNames = rows.some((row) => Boolean(row.item.name));
-  const cardH = hasNames ? 96 : 84;
+  const cardH = hasNames ? 92 : 68;
   const gapY = 12;
   const gridStartY = 344;
   const rowCount = Math.max(1, Math.ceil(rows.length / 3));
@@ -367,6 +366,7 @@ export async function renderPromotionPosterToCanvas(
     const rowIndex = Math.floor(index / 3);
     const x = marginX + col * (cardW + gapX);
     const y = gridStartY + rowIndex * (cardH + gapY);
+    const rarityTheme = RARITY_THEME[row.item.rarity] ?? RARITY_THEME.orange;
 
     roundedRectPath(ctx, x, y, cardW, cardH, 12);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
@@ -375,71 +375,68 @@ export async function renderPromotionPosterToCanvas(
     ctx.strokeStyle = 'rgba(212, 190, 142, 0.18)';
     ctx.stroke();
 
-    // Rank badge.
-    const badgeCx = x + (hasNames ? 24 : 28);
-    const badgeCy = y + cardH / 2;
-    const badgeColor = RANK_BADGE_COLORS[row.rank] ?? null;
-    ctx.beginPath();
-    ctx.arc(badgeCx, badgeCy, 15, 0, Math.PI * 2);
-    if (badgeColor) {
-      ctx.fillStyle = badgeColor;
-      ctx.fill();
-    } else {
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
-      ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-      ctx.stroke();
-    }
-    ctx.fillStyle = badgeColor ? '#FFFFFF' : '#93A4AC';
-    ctx.textAlign = 'center';
-    ctx.font = `800 ${row.rank > 9 ? 11.5 : 12.5}px ${fontFamily}`;
-    ctx.fillText(`#${row.rank}`, badgeCx, badgeCy + 4.3);
+    // Item artwork with rarity-colored border: real cropped game icon when
+    // available, vector glyph otherwise.
+    const iconSize = hasNames ? 44 : 46;
+    const iconOuter = iconSize + 4;
+    const iconX = x + 12;
+    const iconY = y + (cardH - iconSize) / 2;
+    roundedRectPath(ctx, iconX - 2, iconY - 2, iconOuter, iconOuter, 10);
+    ctx.fillStyle = rarityTheme.border;
+    ctx.fill();
 
-    // Item artwork: real cropped game icon when available, vector glyph otherwise.
     const loadedItemImage = row.item.image ? itemImages.get(row.item.image) : null;
     if (loadedItemImage) {
-      const iconSize = hasNames ? 44 : 48;
-      const iconX = hasNames ? x + 46 : x + cardW / 2 - iconSize / 2;
-      const iconY = y + (cardH - iconSize) / 2;
       ctx.save();
       roundedRectPath(ctx, iconX, iconY, iconSize, iconSize, 8);
       ctx.clip();
       ctx.drawImage(loadedItemImage, iconX, iconY, iconSize, iconSize);
       ctx.restore();
     } else if (row.item.iconKey) {
-      drawPromotionIconOnCanvas(ctx, row.item, x + 46, y + (cardH - 44) / 2, 44);
+      drawPromotionIconOnCanvas(ctx, row.item, iconX, iconY, iconSize);
     }
 
     if (row.item.name) {
       // Item name (fits up to 2 lines, never clipped).
-      const textX = x + 100;
-      const maxTextWidth = cardW - 100 - 12;
+      const textX = iconX + iconOuter + 12;
+      const maxTextWidth = cardW - (textX - x) - 76;
       const fitted = fitWrappedText(ctx, row.item.name, maxTextWidth, 2, 13.5, 700, 9.5);
       ctx.fillStyle = '#F2F5F6';
       ctx.textAlign = 'left';
       ctx.font = `700 ${fitted.size}px ${fontFamily}`;
       if (fitted.lines.length <= 1) {
-        ctx.fillText(fitted.lines[0] ?? row.item.name, textX, y + 43);
+        ctx.fillText(
+          fitted.lines[0] ?? row.item.name,
+          textX,
+          y + cardH / 2 + fitted.size * 0.35,
+        );
       } else {
         const lineHeight = fitted.size + 3;
-        const firstBaseline = y + 38;
+        const firstBaseline = y + cardH / 2 - lineHeight / 2 + fitted.size * 0.2;
         fitted.lines.slice(0, 2).forEach((line, lineIndex) => {
           ctx.fillText(line, textX, firstBaseline + lineIndex * lineHeight);
         });
       }
     }
 
-    // Warm orange quantity.
-    ctx.textAlign = 'right';
+    // Warm orange quantity badge.
+    const qtyText = `\u00D7${row.count}`;
+    const qtyFontSize = hasNames ? 14 : 18;
+    const qtyPadX = hasNames ? 9 : 11;
+    const qtyBadgeH = hasNames ? 26 : 30;
+    ctx.font = `800 ${qtyFontSize}px ${fontFamily}`;
+    const qtyBadgeW = Math.max(hasNames ? 44 : 52, ctx.measureText(qtyText).width + qtyPadX * 2);
+    const qtyBadgeX = x + cardW - 12 - qtyBadgeW;
+    const qtyBadgeY = y + (cardH - qtyBadgeH) / 2;
+    roundedRectPath(ctx, qtyBadgeX, qtyBadgeY, qtyBadgeW, qtyBadgeH, qtyBadgeH / 2);
+    ctx.fillStyle = 'rgba(242, 162, 75, 0.12)';
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(242, 162, 75, 0.38)';
+    ctx.stroke();
     ctx.fillStyle = '#F2A24B';
-    if (hasNames) {
-      ctx.font = `800 15.5px ${fontFamily}`;
-      ctx.fillText(`\u00D7${row.count}`, x + cardW - 14, y + 79);
-    } else {
-      ctx.font = `800 19px ${fontFamily}`;
-      ctx.fillText(`\u00D7${row.count}`, x + cardW - 18, y + cardH / 2 + 6.5);
-    }
+    ctx.textAlign = 'right';
+    ctx.fillText(qtyText, qtyBadgeX + qtyBadgeW - qtyPadX, qtyBadgeY + qtyBadgeH / 2 + qtyFontSize * 0.34);
   });
 
   // Footer watermark.

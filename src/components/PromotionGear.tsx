@@ -7,8 +7,8 @@ import { IconChevronRight, IconDownload, IconX } from './Icons';
 import { PromotionIcon } from './promotion/PromotionIcon';
 import {
   PROMOTION_RANK_TIER_THEME,
-  RANK_BADGE_COLORS,
   RANK_DOT_COLORS,
+  RARITY_THEME,
 } from './promotion/promotionIconPaths';
 import { exportPromotionPosterPng } from './promotion/promotionPoster';
 import {
@@ -681,31 +681,32 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     data-rank={row.rank}
                     data-item-id={row.item.id}
                     data-count={row.count}
-                    className="flex min-w-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.045] px-1.5 py-1.5"
+                    data-rarity={row.item.rarity}
+                    className="flex min-w-0 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.045] px-2 py-1.5"
                   >
-                    <span
-                      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[8px] font-extrabold tabular-nums text-white"
-                      style={
-                        row.rank <= 3
-                          ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
-                          : { backgroundColor: 'rgba(255,255,255,0.08)', color: '#93A4AC' }
-                      }
-                    >
-                      {`#${row.rank}`}
-                    </span>
                     {row.item.image ? (
-                      <img
-                        data-testid="promotion-poster-item-image"
-                        src={assetUrl(row.item.image)}
-                        alt=""
-                        width={112}
-                        height={112}
-                        loading="eager"
-                        decoding="async"
-                        className="h-[30px] w-[30px] shrink-0 rounded-md object-cover"
-                      />
+                      <span
+                        className="inline-flex h-8 w-8 shrink-0 overflow-hidden rounded-md border-2 bg-[#101820]"
+                        style={{ borderColor: RARITY_THEME[row.item.rarity].border }}
+                      >
+                        <img
+                          data-testid="promotion-poster-item-image"
+                          src={assetUrl(row.item.image)}
+                          alt=""
+                          width={112}
+                          height={112}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                      </span>
                     ) : (
-                      <PromotionIcon item={row.item} size={26} className="shrink-0" />
+                      <span
+                        className="inline-flex h-8 w-8 shrink-0 overflow-hidden rounded-md border-2"
+                        style={{ borderColor: RARITY_THEME[row.item.rarity].border }}
+                      >
+                        <PromotionIcon item={row.item} size={28} className="shrink-0" />
+                      </span>
                     )}
                     {row.item.name && (
                       <span className="min-w-0 flex-1 break-words text-[8.5px] font-bold leading-[1.15] text-[#F2F5F6]">
@@ -714,7 +715,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     )}
                     <span
                       className={cx(
-                        'shrink-0 text-[9px] font-extrabold tabular-nums text-[#F2A24B]',
+                        'shrink-0 rounded-full border border-[#F2A24B]/35 bg-[#F2A24B]/10 px-2 py-0.5 text-[10px] font-extrabold leading-none tabular-nums text-[#F2A24B]',
                         row.item.image && !row.item.name && 'ml-auto',
                       )}
                     >
@@ -991,26 +992,13 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               >
                 {ranking.map((row) => {
                   const openable = (row.item.recipe?.length ?? 0) > 0;
+                  const rarityColor = RARITY_THEME[row.item.rarity].border;
                   const inner = (
                     <>
-                      <span
-                        data-testid="promotion-rank-badge"
-                        data-rank={row.rank}
-                        className={cx(
-                          'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
-                          row.rank <= 3
-                            ? 'text-white'
-                            : 'border border-borderwarm/70 bg-cream/40 text-muted',
-                        )}
-                        style={
-                          row.rank <= 3
-                            ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
-                            : undefined
-                        }
+                      <div
+                        className="aspect-square w-full max-w-[64px] overflow-hidden rounded-xl border-2 bg-paper sm:max-w-[72px]"
+                        style={{ borderColor: rarityColor }}
                       >
-                        {`#${row.rank}`}
-                      </span>
-                      <div className="aspect-square w-full max-w-[68px] sm:max-w-[76px]">
                         <img
                           data-testid="promotion-ranked-image"
                           src={assetUrl(row.item.image)}
@@ -1019,12 +1007,12 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                           height={112}
                           loading="eager"
                           decoding="async"
-                          className="h-full w-full rounded-lg object-cover"
+                          className="h-full w-full object-cover"
                         />
                       </div>
                       <span
                         data-testid="promotion-ranked-count"
-                        className="inline-flex items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                        className="inline-flex min-w-[40px] items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
                       >
                         {`\u00D7${row.count}`}
                       </span>
@@ -1041,9 +1029,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       data-item-id={row.item.id}
                       data-count={row.count}
                       data-rarity={row.item.rarity}
-                      aria-label={`${interpolate(t.promotion.rankBadge, {
-                        rank: row.rank,
-                      })}: \u00D7${row.count}`}
+                      aria-label={openable ? `${t.promotion.openRecipe}: \u00D7${row.count}` : `\u00D7${row.count}`}
                       onClick={() => openItem(row.item.id)}
                       className={cx(
                         baseClass,
@@ -1060,9 +1046,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       data-item-id={row.item.id}
                       data-count={row.count}
                       data-rarity={row.item.rarity}
-                      aria-label={`${interpolate(t.promotion.rankBadge, {
-                        rank: row.rank,
-                      })}: \u00D7${row.count}`}
+                      aria-label={`\u00D7${row.count}`}
                       className={cx(baseClass, 'cursor-default')}
                     >
                       {inner}
@@ -1083,31 +1067,15 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     data-rank={row.rank}
                     data-item-id={row.item.id}
                     data-count={row.count}
-                    aria-label={`${interpolate(t.promotion.rankBadge, {
-                      rank: row.rank,
-                    })}: ${row.item.name ?? row.item.id} \u00D7${row.count}`}
+                    aria-label={`${row.item.name ?? row.item.id} \u00D7${row.count}`}
                     onClick={() => openItem(row.item.id)}
                     className="flex min-w-0 items-center gap-2 rounded-xl border border-borderwarm/70 bg-paper/75 px-2 py-2 text-left transition hover:border-amber/65 hover:bg-paper hover:shadow-[0_8px_18px_-15px_rgba(58,38,22,0.55)]"
                   >
-                    <span
-                      data-testid="promotion-rank-badge"
-                      data-rank={row.rank}
-                      className={cx(
-                        'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold leading-none tabular-nums',
-                        row.rank <= 3
-                          ? 'text-white'
-                          : 'border border-borderwarm/70 bg-cream/40 text-muted',
-                      )}
-                      style={
-                        row.rank <= 3
-                          ? { backgroundColor: RANK_BADGE_COLORS[row.rank] ?? undefined }
-                          : undefined
-                      }
-                    >
-                      {`#${row.rank}`}
-                    </span>
                     {row.item.image ? (
-                      <div className="aspect-square w-9 shrink-0">
+                      <span
+                        className="inline-flex aspect-square w-10 shrink-0 overflow-hidden rounded-lg border-2 bg-paper"
+                        style={{ borderColor: RARITY_THEME[row.item.rarity].border }}
+                      >
                         <img
                           src={assetUrl(row.item.image)}
                           alt=""
@@ -1115,11 +1083,16 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                           height={112}
                           loading="eager"
                           decoding="async"
-                          className="h-full w-full rounded-lg object-cover"
+                          className="h-full w-full object-cover"
                         />
-                      </div>
+                      </span>
                     ) : (
-                      <PromotionIcon item={row.item} size={34} className="shrink-0" />
+                      <span
+                        className="inline-flex aspect-square w-10 shrink-0 overflow-hidden rounded-lg border-2"
+                        style={{ borderColor: RARITY_THEME[row.item.rarity].border }}
+                      >
+                        <PromotionIcon item={row.item} size={34} className="shrink-0" />
+                      </span>
                     )}
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span

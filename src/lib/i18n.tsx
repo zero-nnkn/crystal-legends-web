@@ -218,7 +218,6 @@ const vi = {
     level: 'Lv.{level}',
     summaryTitle: 'Nguyên liệu Cam · Tím · Lam (Full → O2)',
     saveImage: 'Xuất ảnh',
-    rankBadge: 'Hạng {rank}',
     openItem: 'Xem chi tiết {name}',
     openRecipe: 'Xem công thức chế tạo',
     modal: {
@@ -757,7 +756,6 @@ const en: typeof vi = {
     level: 'Lv.{level}',
     summaryTitle: 'Orange, Purple & Blue Materials (Full → O2)',
     saveImage: 'Save Image',
-    rankBadge: 'Rank {rank}',
     openItem: 'View details for {name}',
     openRecipe: 'View crafting recipe',
     modal: {

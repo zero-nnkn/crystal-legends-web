@@ -83,12 +83,6 @@ export const PROMOTION_RANK_TIER_THEME: Record<
   white: { color: '#64748B', aura: 'rgba(100,116,139,0.12)' },
 };
 
-export const RANK_BADGE_COLORS: Record<number, string | null> = {
-  1: '#E0532C',
-  2: '#E67E22',
-  3: '#E6A23C',
-};
-
 /**
  * Shared 24x24 vector glyphs rendered both as inline SVG in the React UI and
  * through Path2D on the export canvas, so the downloaded PNG matches the UI.
