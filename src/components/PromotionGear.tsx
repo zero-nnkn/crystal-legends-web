@@ -665,7 +665,10 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                   >
                     {t.promotion.poster.subtitle}
                   </p>
-                  <p className="mt-1.5 text-[13px] font-extrabold leading-tight text-[#E6B34A]">
+                  <p
+                    data-testid="promotion-poster-heading"
+                    className="mt-1.5 text-[13px] font-extrabold leading-tight text-[#E6B34A]"
+                  >
                     {t.promotion.summaryTitle}
                   </p>
                 </div>
@@ -971,7 +974,10 @@ export function PromotionGear({ hero }: { hero: Hero }) {
         ) : (
           <div className="space-y-3" role="tabpanel" data-testid="promotion-summary-panel">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[13.5px] font-extrabold tracking-tight text-ink sm:text-[14.5px]">
+              <h3
+                data-testid="promotion-summary-title"
+                className="text-[13.5px] font-extrabold tracking-tight text-ink sm:text-[14.5px]"
+              >
                 {t.promotion.summaryTitle}
               </h3>
               <button

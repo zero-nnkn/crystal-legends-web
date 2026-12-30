@@ -211,10 +211,17 @@ export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
  *   original prototype behavior (counts Orange/Purple leaves, A -> Z ties).
  * - Real hero (Tide): walks only VISIBLE_PROMOTION_RANK_ORDER (W..O2 while O3
  *   is gated by MAX_GLOBAL_PROMOTION_RANK). Crafted items (items with a
- *   recipe) are recursively unpacked into their Orange/Purple base materials
- *   and scrolls; non-crafted items count themselves. Sorted by count
- *   descending, then Orange before Purple, then item id.
+ *   recipe) are recursively unpacked into their Orange/Purple/Blue base
+ *   materials and scrolls; non-crafted items count themselves. Green and
+ *   White are excluded. Sorted by count descending, then Orange before
+ *   Purple before Blue, then item id.
  */
+const SUMMARY_RARITIES: ReadonlySet<PromotionItem['rarity']> = new Set([
+  'orange',
+  'purple',
+  'blue',
+]);
+
 export function computePromotionMaterialRanking(slug: string): PromotionMaterialRow[] {
   const heroData = HERO_PROMOTION_DATA[slug];
   if (!heroData) return [];
@@ -243,7 +250,7 @@ export function computePromotionMaterialRanking(slug: string): PromotionMaterial
       }
       return;
     }
-    if (item.rarity === 'orange' || item.rarity === 'purple') {
+    if (SUMMARY_RARITIES.has(item.rarity)) {
       counts.set(itemId, (counts.get(itemId) ?? 0) + multiplier);
     }
   };
