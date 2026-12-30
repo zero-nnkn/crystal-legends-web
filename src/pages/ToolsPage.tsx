@@ -10,7 +10,7 @@ import {
   weekdayLabel,
   type CryptInputs,
 } from '../lib/cryptCalculator';
-import { cx, formatNumber } from '../lib/utils';
+import { assetUrl, cx, formatNumber } from '../lib/utils';
 import { Breadcrumbs } from '../components/ui';
 
 interface ToolDefinition {
@@ -51,10 +51,6 @@ function parseNumericInput(raw: string): number {
   if (!digits) return 0;
   const value = Number.parseInt(digits, 10);
   return Number.isFinite(value) ? value : 0;
-}
-
-function formatPercent(value: number): string {
-  return `${Math.round(value)}%`;
 }
 
 function NumberField({
@@ -116,12 +112,25 @@ function NumberField({
 function CryptStaminaTool() {
   const { t, lang } = useI18n();
   const [inputs, setInputs] = useState<CryptInputs>(() => loadCryptInputs());
+  const [targetMode, setTargetMode] = useState<'one' | 'two' | 'custom'>(() =>
+    inputs.targetCoins === 9600 ? 'one' : inputs.targetCoins === 19200 ? 'two' : 'custom',
+  );
   const [defaultsOpen, setDefaultsOpen] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const targetInputRef = useRef<HTMLInputElement>(null);
+  const focusTargetRef = useRef(false);
 
   useEffect(() => {
     saveCryptInputs(inputs);
   }, [inputs]);
+
+  useEffect(() => {
+    if (focusTargetRef.current && targetMode === 'custom') {
+      focusTargetRef.current = false;
+      targetInputRef.current?.focus();
+      targetInputRef.current?.select();
+    }
+  }, [targetMode]);
 
   const result = useMemo(() => calculateCrypt(inputs), [inputs]);
 
@@ -132,12 +141,11 @@ function CryptStaminaTool() {
   const handleReset = () => {
     const next = { ...CRYPT_DEFAULTS };
     setInputs(next);
+    setTargetMode('two');
     saveCryptInputs(next);
     setDefaultsOpen(false);
+    setDetailsOpen(false);
   };
-
-  const activePreset =
-    inputs.targetCoins === 9600 ? 'one' : inputs.targetCoins === 19200 ? 'two' : 'custom';
 
   const presetCards: Array<{
     id: 'one' | 'two' | 'custom';
@@ -149,19 +157,33 @@ function CryptStaminaTool() {
       id: 'one',
       label: t.tools.presetOne,
       testId: 'crypt-preset-9600',
-      onSelect: () => setField('targetCoins', 9600),
+      onSelect: () => {
+        setTargetMode('one');
+        setField('targetCoins', 9600);
+      },
     },
     {
       id: 'two',
       label: t.tools.presetTwo,
       testId: 'crypt-preset-19200',
-      onSelect: () => setField('targetCoins', 19200),
+      onSelect: () => {
+        setTargetMode('two');
+        setField('targetCoins', 19200);
+      },
     },
     {
       id: 'custom',
       label: t.tools.presetCustom,
       testId: 'crypt-preset-custom',
-      onSelect: () => targetInputRef.current?.focus(),
+      onSelect: () => {
+        if (targetMode === 'custom') {
+          targetInputRef.current?.focus();
+          targetInputRef.current?.select();
+        } else {
+          focusTargetRef.current = true;
+          setTargetMode('custom');
+        }
+      },
     },
   ];
 
@@ -192,10 +214,6 @@ function CryptStaminaTool() {
             date: stopShortDate,
           });
 
-  const progress = result.progress;
-  const visibleSchedule = result.buySchedule.slice(0, 6);
-  const hiddenScheduleDays = Math.max(0, result.buySchedule.length - 6);
-
   return (
     <div className="space-y-5" data-testid="crypt-tools-page">
       <Breadcrumbs
@@ -207,39 +225,20 @@ function CryptStaminaTool() {
 
       <header
         data-testid="crypt-banner"
-        className="relative overflow-hidden rounded-2xl border border-[#3a4b5b] px-5 py-6 text-white shadow-[0_24px_55px_-30px_rgba(15,23,32,0.85)] sm:px-8 sm:py-8"
-        style={{
-          background: 'linear-gradient(125deg, #161F28 0%, #231B33 55%, #1A2630 100%)',
-        }}
+        className="relative flex min-h-[120px] items-center overflow-hidden rounded-2xl border border-[#3a4b5b] px-5 py-5 text-white shadow-[0_24px_55px_-30px_rgba(15,23,32,0.85)] sm:min-h-[144px] sm:px-8 sm:py-6"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(42rem 18rem at 88% -20%, rgba(229,169,60,0.22), transparent 65%), radial-gradient(36rem 20rem at 6% 125%, rgba(139,92,246,0.28), transparent 65%)',
-          }}
+        <img
+          data-testid="crypt-banner-image"
+          src={assetUrl('images/tools/crypt-exploration-banner.jpg')}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.13]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(255,255,255,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.4) 1px, transparent 1px)',
-            backgroundSize: '36px 36px',
-          }}
+          data-testid="crypt-banner-scrim"
+          className="absolute inset-0 bg-gradient-to-r from-[#141A21]/92 via-[#141A21]/68 to-[#141A21]/25"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-8 bottom-0 hidden h-full w-80 sm:block"
-        >
-          <div className="absolute bottom-0 right-24 h-44 w-28 rounded-t-full border border-amber-300/25 bg-[linear-gradient(180deg,rgba(229,169,60,0.14),rgba(15,23,32,0.02))] shadow-[inset_0_0_38px_rgba(229,169,60,0.18)]" />
-          <div className="absolute bottom-0 right-16 h-3 w-44 rounded-t-md bg-amber-200/15" />
-          <div className="absolute bottom-3 right-12 h-3 w-52 rounded-t-md bg-amber-200/10" />
-          <div className="absolute right-6 top-8 h-28 w-28 rounded-full border border-violet-300/20" />
-          <div className="absolute right-14 top-16 h-12 w-12 rounded-full bg-amber-300/15 blur-xl" />
-        </div>
-        <div className="relative max-w-3xl">
+        <div className="relative max-w-2xl">
           <span
             data-testid="crypt-eyebrow"
             className="inline-flex items-center rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-amber-200 sm:text-[11px]"
@@ -248,13 +247,13 @@ function CryptStaminaTool() {
           </span>
           <h1
             data-testid="crypt-title"
-            className="mt-3 text-[27px] font-extrabold leading-tight tracking-tight text-white sm:text-[38px]"
+            className="mt-2.5 text-[26px] font-extrabold leading-tight tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)] sm:text-[36px]"
           >
             {t.tools.title}
           </h1>
           <p
             data-testid="crypt-subtitle"
-            className="mt-2 max-w-2xl text-[13px] leading-relaxed text-slate-200/90 sm:text-[14.5px]"
+            className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-slate-100/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.5)] sm:text-[14px]"
           >
             {t.tools.subtitle}
           </p>
@@ -292,7 +291,7 @@ function CryptStaminaTool() {
                 className="grid grid-cols-3 gap-2"
               >
                 {presetCards.map((preset) => {
-                  const active = activePreset === preset.id;
+                  const active = targetMode === preset.id;
                   return (
                     <button
                       key={preset.id}
@@ -312,16 +311,18 @@ function CryptStaminaTool() {
                   );
                 })}
               </div>
-              <NumberField
-                id="crypt-target-coins"
-                label={t.tools.targetLabel}
-                value={inputs.targetCoins}
-                unit={t.tools.targetUnit}
-                testId="crypt-targetCoins-input"
-                inputRef={targetInputRef}
-                onChange={(next) => setField('targetCoins', next)}
-                className="mt-3"
-              />
+              {targetMode === 'custom' && (
+                <NumberField
+                  id="crypt-target-coins"
+                  label={t.tools.targetLabel}
+                  value={inputs.targetCoins}
+                  unit={t.tools.targetUnit}
+                  testId="crypt-targetCoins-input"
+                  inputRef={targetInputRef}
+                  onChange={(next) => setField('targetCoins', next)}
+                  className="mt-3"
+                />
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -412,72 +413,18 @@ function CryptStaminaTool() {
             aria-hidden="true"
             className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-amber-400/10 blur-3xl"
           />
-          <div className="relative space-y-4">
+          <div className="relative space-y-3.5">
             <div
               role="status"
               aria-live="polite"
               data-testid="crypt-verdict"
               data-verdict={result.verdict}
               className={cx(
-                'rounded-xl border px-3.5 py-3 text-[13px] font-bold leading-snug sm:text-[14px]',
+                'rounded-xl border px-3.5 py-2.5 text-[13px] font-bold leading-snug sm:text-[14px]',
                 verdictTone,
               )}
             >
               {verdictText}
-            </div>
-
-            <div>
-              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-white/65">
-                  {t.tools.progressTitle}
-                </p>
-                <p className="text-[11.5px] font-semibold tabular-nums text-white/65">
-                  {interpolate(t.tools.progressTarget, {
-                    target: formatNumber(inputs.targetCoins, lang),
-                  })}
-                </p>
-              </div>
-              <div
-                className="flex h-3 w-full overflow-hidden rounded-full bg-white/10"
-                role="img"
-                aria-label={`${t.tools.progressSummaryLabel}: ${t.tools.progressOwned} ${formatPercent(progress.ownedPercent)}, ${t.tools.progressRegen} ${formatPercent(progress.regenPercent)}, ${t.tools.progressBuy} ${formatPercent(progress.buyPercent)}`}
-              >
-                <span
-                  data-testid="crypt-progress-owned"
-                  data-percent={progress.ownedPercent.toFixed(2)}
-                  className="h-full bg-[#22C55E] transition-[width] duration-300"
-                  style={{ width: `${progress.ownedPercent}%` }}
-                />
-                <span
-                  data-testid="crypt-progress-regen"
-                  data-percent={progress.regenPercent.toFixed(2)}
-                  className="h-full bg-[#38BDF8] transition-[width] duration-300"
-                  style={{ width: `${progress.regenPercent}%` }}
-                />
-                <span
-                  data-testid="crypt-progress-buy"
-                  data-percent={progress.buyPercent.toFixed(2)}
-                  className="h-full bg-[#F59E0B] transition-[width] duration-300"
-                  style={{ width: `${progress.buyPercent}%` }}
-                />
-              </div>
-              <div
-                data-testid="crypt-progress-summary"
-                className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] font-semibold text-white/80"
-              >
-                <span data-testid="crypt-progress-legend-owned" className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#22C55E]" aria-hidden="true" />
-                  {t.tools.progressOwned} {formatPercent(progress.ownedPercent)}
-                </span>
-                <span data-testid="crypt-progress-legend-regen" className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#38BDF8]" aria-hidden="true" />
-                  {t.tools.progressRegen} {formatPercent(progress.regenPercent)}
-                </span>
-                <span data-testid="crypt-progress-legend-buy" className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-                  {t.tools.progressBuy} {formatPercent(progress.buyPercent)}
-                </span>
-              </div>
             </div>
 
             <div className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -545,118 +492,97 @@ function CryptStaminaTool() {
               </div>
             </div>
 
-            {result.buysNeeded > 0 && (
-              <div data-testid="crypt-schedule">
-                <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white/65">
-                  {t.tools.scheduleTitle}
-                </p>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {visibleSchedule.map((entry) => (
-                    <span
-                      key={entry.offset}
-                      data-testid="crypt-daily-pill"
-                      className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11.5px] font-semibold leading-none text-slate-100"
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+              <button
+                type="button"
+                onClick={() => setDetailsOpen((open) => !open)}
+                aria-expanded={detailsOpen}
+                aria-controls="crypt-details"
+                data-testid="crypt-details-toggle"
+                className="flex w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left text-[12px] font-bold text-slate-200 transition-colors hover:bg-white/[0.05] sm:text-[12.5px]"
+              >
+                <span>
+                  {detailsOpen ? `${t.tools.hideDetails} ▴` : `${t.tools.showDetails} ▾`}
+                </span>
+              </button>
+              {detailsOpen && (
+                <dl
+                  id="crypt-details"
+                  data-testid="crypt-details"
+                  className="divide-y divide-white/10 border-t border-white/10 px-3.5"
+                >
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {t.tools.coinsNeeded}
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-missing"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
                     >
-                      {interpolate(t.tools.scheduleBuy, {
-                        date: entry.shortDate,
-                        count: entry.buys,
+                      {formatNumber(result.missingCoins, lang)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {t.tools.sweepsNeeded}
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-runs"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
+                    >
+                      {formatNumber(result.runsNeeded, lang)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {t.tools.totalStamina}
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-total"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
+                    >
+                      {formatNumber(result.staminaNeeded, lang)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {interpolate(t.tools.regenStamina, {
+                        hours: formatNumber(result.totalHours, lang),
                       })}
-                    </span>
-                  ))}
-                  {hiddenScheduleDays > 0 && (
-                    <span
-                      data-testid="crypt-more-days"
-                      className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1 text-[11.5px] font-semibold leading-none text-slate-200"
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-regen"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
                     >
-                      {interpolate(t.tools.scheduleMore, { count: hiddenScheduleDays })}
-                    </span>
-                  )}
-                  <span
-                    data-testid="crypt-stop-pill"
-                    className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 text-[11.5px] font-bold leading-none text-emerald-200"
-                  >
-                    {interpolate(t.tools.scheduleStop, { date: stopShortDate })}
-                  </span>
-                </div>
-              </div>
-            )}
-
-            <div>
-              <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.08em] text-white/65">
-                {t.tools.breakdownTitle}
-              </p>
-              <dl className="grid grid-cols-2 gap-2 sm:gap-2.5">
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {t.tools.coinsNeeded}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-missing"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.missingCoins, lang)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {t.tools.sweepsNeeded}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-runs"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.runsNeeded, lang)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {interpolate(t.tools.regenStamina, {
-                      hours: formatNumber(result.totalHours, lang),
-                    })}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-regen"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.regenStamina, lang)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {t.tools.staminaToBuy}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-buy"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.staminaToBuy, lang)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {t.tools.totalStamina}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-total"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.staminaNeeded, lang)}
-                  </dd>
-                </div>
-                <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
-                  <dt className="text-[11px] font-semibold leading-snug text-white/60">
-                    {interpolate(t.tools.finalCoins, {
-                      excess: formatNumber(result.excessCoins, lang),
-                    })}
-                  </dt>
-                  <dd
-                    data-testid="crypt-breakdown-final"
-                    className="mt-0.5 text-[15px] font-extrabold tabular-nums text-white"
-                  >
-                    {formatNumber(result.finalCoins, lang)}
-                  </dd>
-                </div>
-              </dl>
+                      {formatNumber(result.regenStamina, lang)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {t.tools.staminaToBuy}
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-buy"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
+                    >
+                      {formatNumber(result.staminaToBuy, lang)}
+                    </dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 py-2">
+                    <dt className="text-[11.5px] font-semibold leading-snug text-white/65">
+                      {interpolate(t.tools.finalCoins, {
+                        excess: formatNumber(result.excessCoins, lang),
+                      })}
+                    </dt>
+                    <dd
+                      data-testid="crypt-breakdown-final"
+                      className="text-[13px] font-extrabold tabular-nums text-white"
+                    >
+                      {formatNumber(result.finalCoins, lang)}
+                    </dd>
+                  </div>
+                </dl>
+              )}
             </div>
           </div>
         </section>
