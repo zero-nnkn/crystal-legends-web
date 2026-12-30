@@ -157,7 +157,6 @@ const vi = {
   hero: {
     breadcrumb: 'Tướng Global',
     back: 'Về danh sách tướng',
-    o2Sub: 'Chuẩn thông số Orange+2 (O2) Full Gear',
     positionLabel: 'Vị trí',
     positionFront: 'Hàng trước',
     positionMid: 'Hàng giữa',
@@ -186,10 +185,9 @@ const vi = {
     awakeningEffects: 'Hiệu ứng thức tỉnh',
     awakeningReleaseLink: 'Xem bản cập nhật Morphling',
     statsTitle: 'Chỉ số cơ bản O2',
-    statsSub: 'Chuẩn Orange+2 (O2) Full Gear — số liệu sẽ được điền khi có dữ liệu Wiki trong game.',
     statsPending: 'Đang cập nhật',
     statsPendingLong:
-      'Các ô chỉ số đang để trống và sẽ được điền khi có số liệu Wiki trong game ở chuẩn Orange+2 (O2) Full Gear.',
+      'Các ô chỉ số đang để trống và sẽ được điền khi có số liệu Wiki trong game.',
     roleTags: 'Thẻ & đặc điểm',
     alsoKnownAs: 'Thường gọi',
     notFound: 'Không tìm thấy tướng này',
@@ -592,7 +590,6 @@ const en: typeof vi = {
   hero: {
     breadcrumb: 'Global Heroes',
     back: 'Back to heroes',
-    o2Sub: 'Orange+2 (O2) Full Gear stat standard',
     positionLabel: 'Position',
     positionFront: 'Front',
     positionMid: 'Mid',
@@ -621,10 +618,9 @@ const en: typeof vi = {
     awakeningEffects: 'Awakening effects',
     awakeningReleaseLink: 'View Morphling update',
     statsTitle: 'O2 base stats',
-    statsSub: 'Orange+2 (O2) Full Gear standard — values will be filled as in-game Wiki data arrives.',
     statsPending: 'Pending',
     statsPendingLong:
-      'Stat slots are left blank and will be filled once in-game Wiki values are available at Orange+2 (O2) Full Gear.',
+      'Stat slots are left blank and will be filled once in-game Wiki values are available.',
     roleTags: 'Tags & traits',
     alsoKnownAs: 'Also known as',
     notFound: 'Hero not found',

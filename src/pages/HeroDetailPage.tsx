@@ -279,7 +279,6 @@ export function HeroDetailPage() {
                 {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
               </p>
             )}
-            <p className="mt-1.5 text-[13px] text-muted">{t.hero.o2Sub}</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to="/heroes" className="btn">
@@ -508,7 +507,6 @@ export function HeroDetailPage() {
       <section id="stats" className="section-anchor space-y-3 pt-3">
         <div>
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.statsTitle}</h2>
-          <p className="mt-1 text-[13px] text-muted">{t.hero.statsSub}</p>
         </div>
 
         <div className="panel p-4 sm:p-5">
