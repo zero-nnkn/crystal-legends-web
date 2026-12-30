@@ -15,6 +15,25 @@ export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 export const PVE_TIER_KEYS: PveTierKey[] = ['core', 'frequent', 'situational'];
 
 /**
+ * Owner-approved Default Eternal Dream Tier List (14 heroes, O2).
+ *
+ * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
+ * sorted A -> Z by English display name.
+ */
+export const DEFAULT_ETERNAL_DREAM_TIER_SLUGS: Record<PveTierKey, string[]> = {
+  core: [
+    'chaos-knight',
+    'doomsday-envoy',
+    'electric-soul',
+    'frost-dragon',
+    'serpent',
+    'venom-dragon',
+  ],
+  frequent: ['mecha-racoon', 'silencer', 'sorcerer'],
+  situational: ['dark-raven', 'soul-guard', 'troll', 'versatile-knight', 'zeus'],
+};
+
+/**
  * Owner-finalized Default Hero PvP Tier List (41 meta heroes, O2).
  *
  * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
@@ -240,13 +259,14 @@ export const LEGACY_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Recor
 /** Backwards-compatible export for the current 4★ board. */
 export const DEFAULT_GEAR_TIER_SLUGS = DEFAULT_GEAR_TIER_SLUGS_BY_STAR['4'];
 
-function assignmentsFromSlugBoard(
-  slugBoard: Record<TierKey, string[]>,
+function assignmentsFromSlugBoard<K extends BoardTierKey = TierKey>(
+  slugBoard: Record<K, string[]>,
   items: Array<Pick<EquipmentItem | Hero, 'id' | 'slug'>>,
-): TierAssignments {
+  tierKeys: readonly K[] = TIER_KEYS as unknown as readonly K[],
+): Partial<Record<K, string[]>> {
   const idBySlug = new Map(items.map((item) => [item.slug, item.id]));
-  const out: TierAssignments = {};
-  for (const tier of TIER_KEYS) {
+  const out: Partial<Record<K, string[]>> = {};
+  for (const tier of tierKeys) {
     const ids = slugBoard[tier]
       .map((slug) => idBySlug.get(slug))
       .filter((id): id is string => Boolean(id));
@@ -265,6 +285,10 @@ export function previousDefaultHeroPvpAssignments(heroList: Hero[] = heroes): Ti
 
 export function legacyDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
   return assignmentsFromSlugBoard(LEGACY_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
+}
+
+export function defaultEternalDreamAssignments(heroList: Hero[] = heroes): BoardAssignments {
+  return assignmentsFromSlugBoard(DEFAULT_ETERNAL_DREAM_TIER_SLUGS, heroList, PVE_TIER_KEYS);
 }
 
 export function defaultGearAssignments(

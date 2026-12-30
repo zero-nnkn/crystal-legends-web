@@ -26,9 +26,11 @@ import type {
 } from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
 import {
+  defaultEternalDreamAssignments,
   defaultHeroPvpAssignments,
   defaultGearAssignments,
   GEAR_STAR_LEVELS,
+  isEmptyBoardAssignments,
   isEmptyAssignments,
   legacyDefaultHeroPvpAssignments,
   legacyDefaultGearAssignments,
@@ -439,20 +441,26 @@ export function TierListPage({ mode }: { mode: Mode }) {
             : legacy;
       }
     }
+    const eternalDream = sanitize(
+      readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}),
+      validIds,
+      undefined,
+      PVE_TIER_KEYS,
+    );
+    const illusoryTower = sanitize(
+      readStorage<unknown>(HERO_STORAGE_KEYS['illusory-tower'], {}),
+      validIds,
+      undefined,
+      PVE_TIER_KEYS,
+    );
     return {
       pvp,
-      'eternal-dream': sanitize(
-        readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}),
-        validIds,
-        undefined,
-        PVE_TIER_KEYS,
-      ),
-      'illusory-tower': sanitize(
-        readStorage<unknown>(HERO_STORAGE_KEYS['illusory-tower'], {}),
-        validIds,
-        undefined,
-        PVE_TIER_KEYS,
-      ),
+      'eternal-dream': isEmptyBoardAssignments(eternalDream, PVE_TIER_KEYS)
+        ? defaultEternalDreamAssignments()
+        : eternalDream,
+      'illusory-tower': isEmptyBoardAssignments(illusoryTower, PVE_TIER_KEYS)
+        ? {}
+        : illusoryTower,
     };
   });
   const [gearBoards, setGearBoards] = useState<Record<GearStarLevel, Assignments>>(() => {
@@ -680,7 +688,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const resetBoard = () => {
     if (isHeroes) {
-      setAssignments(heroBanner === 'pvp' ? defaultHeroPvpAssignments() : {});
+      setAssignments(
+        heroBanner === 'pvp'
+          ? defaultHeroPvpAssignments()
+          : heroBanner === 'eternal-dream'
+            ? defaultEternalDreamAssignments()
+            : {},
+      );
     } else {
       setAssignments(defaultGearAssignments(gearStar));
     }
