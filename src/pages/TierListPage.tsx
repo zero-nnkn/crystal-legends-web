@@ -300,6 +300,7 @@ function GearTile({
           image={item.image}
           name={name}
           category={item.category}
+          compact
           className={cx(
             'rounded-md border-2 transition',
             selected
@@ -628,7 +629,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
               key={tier}
               data-tier={tier}
               className={cx(
-                'flex items-stretch gap-2.5 rounded-lg border p-2.5 transition-colors',
+                'flex items-stretch gap-2.5 rounded-lg border px-2.5 py-3 transition-colors',
                 style.zone,
                 selectedId && 'cursor-pointer hover:border-teal',
               )}
@@ -636,7 +637,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
               onDragOver={(event) => event.preventDefault()}
               onDrop={(event) => handleDrop(event, tier)}
             >
-              <div className="flex w-[64px] shrink-0 flex-col items-center justify-center rounded-md border px-1 py-2 sm:w-[84px]">
+              <div className="flex w-[64px] shrink-0 flex-col items-center justify-center rounded-md border px-1 py-1.5 sm:w-[84px]">
                 <span
                   data-testid="tier-row-label"
                   className={cx(
@@ -647,9 +648,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
                   {tier}
                 </span>
               </div>
-              <div className="flex min-h-[84px] flex-1 flex-wrap items-start gap-2">
+              <div
+                className={cx(
+                  'flex flex-1 flex-wrap items-start gap-2',
+                  ids.length === 0 && 'min-h-[64px]',
+                )}
+              >
                 {ids.length === 0 ? (
-                  <div className="flex min-h-[84px] w-full items-center justify-center rounded-md border border-dashed border-borderwarm/80 px-3 text-[12px] text-muted">
+                  <div className="flex min-h-[64px] w-full items-center justify-center rounded-md border border-dashed border-borderwarm/80 px-3 text-[12px] text-muted">
                     {t.tierList.emptyTier}
                   </div>
                 ) : isHeroes ? (
