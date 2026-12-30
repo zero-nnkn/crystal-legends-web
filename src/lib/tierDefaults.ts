@@ -19,6 +19,34 @@ export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
 export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
+    'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['oblivion-staff', 'falcon-blade', 'dagon', 'sange', 'vanguard'],
+    T2: ['manta-style', 'blade-mail'],
+    T3: ['radiance', 'veil-of-discord'],
+  },
+  '4': {
+    T0: ['maelstrom'],
+    'T0.5': ['dagon', 'heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['manta-style', 'oblivion-staff', 'falcon-blade', 'sange', 'vanguard'],
+    T2: ['blade-mail', 'radiance'],
+    T3: ['veil-of-discord'],
+  },
+  '5': {
+    T0: ['maelstrom', 'dagon', 'manta-style'],
+    'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['oblivion-staff', 'falcon-blade', 'radiance', 'sange', 'blade-mail'],
+    T2: ['vanguard'],
+    T3: ['veil-of-discord'],
+  },
+};
+
+/**
+ * Previous revision of the official boards, kept so unmodified saved defaults
+ * can be refreshed to the current owner rankings while custom boards survive.
+ */
+export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+  '3': {
+    T0: ['maelstrom'],
     'T0.5': ['heart-of-tarrasque', 'oblivion-staff', 'falcon-blade'],
     T1: ['sange', 'dagon', 'manta-style', 'blade-mail'],
     T2: ['shiva-s-guard', 'vanguard', 'radiance'],
@@ -40,22 +68,44 @@ export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierK
   },
 };
 
-/** Backwards-compatible export for the previous 4★ board. */
+/** Backwards-compatible export for the current 4★ board. */
 export const DEFAULT_GEAR_TIER_SLUGS = DEFAULT_GEAR_TIER_SLUGS_BY_STAR['4'];
 
-export function defaultGearAssignments(
-  star: GearStarLevel = '3',
-  items: EquipmentItem[] = equipmentItems,
+function assignmentsFromSlugBoard(
+  slugBoard: Record<TierKey, string[]>,
+  items: EquipmentItem[],
 ): TierAssignments {
   const idBySlug = new Map(items.map((item) => [item.slug, item.id]));
   const out: TierAssignments = {};
   for (const tier of TIER_KEYS) {
-    const ids = DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star][tier]
+    const ids = slugBoard[tier]
       .map((slug) => idBySlug.get(slug))
       .filter((id): id is string => Boolean(id));
     if (ids.length > 0) out[tier] = ids;
   }
   return out;
+}
+
+export function defaultGearAssignments(
+  star: GearStarLevel = '3',
+  items: EquipmentItem[] = equipmentItems,
+): TierAssignments {
+  return assignmentsFromSlugBoard(DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
+}
+
+export function previousDefaultGearAssignments(
+  star: GearStarLevel = '3',
+  items: EquipmentItem[] = equipmentItems,
+): TierAssignments {
+  return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
+}
+
+export function matchesGearAssignments(a: TierAssignments, b: TierAssignments): boolean {
+  return TIER_KEYS.every((tier) => {
+    const left = a[tier] ?? [];
+    const right = b[tier] ?? [];
+    return left.length === right.length && left.every((id, index) => id === right[index]);
+  });
 }
 
 export function isEmptyAssignments(assignments: TierAssignments): boolean {
