@@ -272,31 +272,16 @@ export function HeroDetailPage() {
               {hero.name}
             </h1>
             {lang === 'vi' && hero.aliases && hero.aliases.length > 0 && (
-              <div
+              <p
                 data-testid="hero-aliases"
-                className="mt-2 flex flex-wrap items-center gap-1.5"
+                className="mt-1.5 text-sm italic leading-snug text-[#7A6248]"
               >
-                <span className="text-[11.5px] font-semibold text-muted">
-                  {t.hero.alsoKnownAs}:
-                </span>
-                {hero.aliases.map((alias) => (
-                  <span
-                    key={alias}
-                    data-testid="hero-alias-chip"
-                    className="inline-flex items-center rounded-md border border-amber/45 bg-cream px-2 py-0.5 text-[11.5px] font-semibold text-[#6e4512]"
-                  >
-                    {alias}
-                  </span>
-                ))}
-              </div>
+                {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
+              </p>
             )}
             <p className="mt-1.5 text-[13px] text-muted">{t.hero.o2Sub}</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <Link to="/gear" className="btn btn-outline-teal">
-                <IconShield size={15} />
-                {t.hero.gearLink}
-              </Link>
               <Link to="/heroes" className="btn">
                 <IconArrowLeft size={14} />
                 {t.hero.back}

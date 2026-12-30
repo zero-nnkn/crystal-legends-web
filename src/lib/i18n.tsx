@@ -190,7 +190,6 @@ const vi = {
     statsPending: 'Đang cập nhật',
     statsPendingLong:
       'Các ô chỉ số đang để trống và sẽ được điền khi có số liệu Wiki trong game ở chuẩn Orange+2 (O2) Full Gear.',
-    gearLink: 'Xem Trang bị',
     roleTags: 'Thẻ & đặc điểm',
     alsoKnownAs: 'Thường gọi',
     notFound: 'Không tìm thấy tướng này',
@@ -626,7 +625,6 @@ const en: typeof vi = {
     statsPending: 'Pending',
     statsPendingLong:
       'Stat slots are left blank and will be filled once in-game Wiki values are available at Orange+2 (O2) Full Gear.',
-    gearLink: 'Open Gear',
     roleTags: 'Tags & traits',
     alsoKnownAs: 'Also known as',
     notFound: 'Hero not found',
