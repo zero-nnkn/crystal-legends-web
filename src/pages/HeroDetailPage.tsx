@@ -10,7 +10,7 @@ import {
   skillUpgrades,
   tagLabel,
 } from '../lib/data';
-import type { AwakeningStatKey, BaseStats } from '../lib/types';
+import type { AwakeningStatKey } from '../lib/types';
 import { assetUrl, cx, formatDate, formatNumber } from '../lib/utils';
 import { Breadcrumbs, EmptyState } from '../components/ui';
 import { PromotionGear } from '../components/PromotionGear';
@@ -19,7 +19,6 @@ import {
   IconArrowLeft,
   IconArrowRight,
   IconBow,
-  IconInfo,
   IconShield,
   IconSparkles,
   IconStar,
@@ -27,21 +26,7 @@ import {
 } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
-const STAT_KEYS: Array<keyof BaseStats> = [
-  'hp',
-  'physicalAttack',
-  'magicAttack',
-  'physicalArmor',
-  'magicResist',
-  'physicalCrit',
-  'magicCrit',
-  'physicalDodge',
-  'magicDodge',
-  'attackSpeed',
-  'energy',
-];
-
-type TabId = 'skills' | 'awakening' | 'promotion' | 'stats';
+type TabId = 'skills' | 'awakening' | 'promotion';
 
 const AWAKENING_STAT_ORDER: AwakeningStatKey[] = [
   'strength',
@@ -134,8 +119,11 @@ export function HeroDetailPage() {
       'skills',
       ...(hero.awakening ? (['awakening'] as TabId[]) : []),
       ...(hasPromotionGear(hero.slug) ? (['promotion'] as TabId[]) : []),
-      'stats',
     ];
+    if (ids.length < 2) {
+      setActiveTab('skills');
+      return undefined;
+    }
     if (typeof window === 'undefined') return undefined;
     let frame = 0;
     const updateActiveTab = () => {
@@ -179,7 +167,11 @@ export function HeroDetailPage() {
   const nextHero = heroIndex < heroesOrdered.length - 1 ? heroesOrdered[heroIndex + 1] : heroesOrdered[0];
   const meta = getAttributeMeta(hero.attribute);
   const hasPromotion = hasPromotionGear(hero.slug);
-  const hasStats = STAT_KEYS.some((key) => hero.baseStats[key] !== null && hero.baseStats[key] !== undefined);
+  const tabItems: Array<[TabId, string]> = [
+    ['skills', t.hero.tabs.skills],
+    ...(awakening ? ([['awakening', t.hero.tabs.awakening]] as Array<[TabId, string]>) : []),
+    ...(hasPromotion ? ([['promotion', t.hero.tabs.promotion]] as Array<[TabId, string]>) : []),
+  ];
   const positionText =
     hero.position === 'front'
       ? t.hero.positionFront
@@ -313,28 +305,23 @@ export function HeroDetailPage() {
         </div>
       </header>
 
-      <div className="detail-tabs no-scrollbar overflow-y-hidden" role="tablist" aria-label={hero.name}>
-        {(
-          [
-            ['skills', t.hero.tabs.skills],
-            ...(awakening ? ([['awakening', t.hero.tabs.awakening]] as Array<[TabId, string]>) : []),
-            ...(hasPromotion ? ([['promotion', t.hero.tabs.promotion]] as Array<[TabId, string]>) : []),
-            ['stats', t.hero.tabs.stats],
-          ] as Array<[TabId, string]>
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === id}
-            aria-controls={id}
-            onClick={() => scrollToSection(id)}
-            className="detail-tab"
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      {tabItems.length >= 2 && (
+        <div className="detail-tabs no-scrollbar overflow-y-hidden" role="tablist" aria-label={hero.name}>
+          {tabItems.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              aria-controls={id}
+              onClick={() => scrollToSection(id)}
+              className="detail-tab"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Skills */}
       <section id="skills" className="section-anchor scroll-mt-[7rem] space-y-3 pt-1">
@@ -532,42 +519,6 @@ export function HeroDetailPage() {
       )}
 
       {hasPromotion && <PromotionGear hero={hero} />}
-
-      {/* O2 Base Stats */}
-      <section id="stats" className="section-anchor scroll-mt-[7rem] space-y-3 pt-3">
-        <div>
-          <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.hero.statsTitle}</h2>
-        </div>
-
-        <div className="panel p-4 sm:p-5">
-          <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3">
-            {STAT_KEYS.map((key) => {
-              const value = hero.baseStats[key];
-              const pending = value === null || value === undefined;
-              return (
-                <div
-                  key={key}
-                  className="flex items-center justify-between gap-2 border-b border-borderwarm/50 py-2 text-[13px] last:border-b-0"
-                >
-                  <span className="text-muted">{t.hero.stat[key]}</span>
-                  <span className={cx('font-bold tabular-nums', pending ? 'text-mutedsoft' : 'text-ink')}>
-                    {pending ? '—' : formatNumber(value, lang)}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          {!hasStats && (
-            <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber/35 bg-amberwash/60 px-3 py-2 text-[12px] leading-relaxed text-[#6e4512]">
-              <IconInfo size={14} className="mt-0.5 shrink-0 text-amber" />
-              <div>
-                <p className="font-bold">{t.hero.statsPending}</p>
-                <p className="mt-0.5 text-[#7d5a2c]">{t.hero.statsPendingLong}</p>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
 
       <nav className="grid grid-cols-2 gap-x-2.5 gap-y-3 border-t border-borderwarm/60 pt-4 text-[12.5px] sm:grid-cols-3 sm:items-center sm:gap-2">
         {prevHero && (
