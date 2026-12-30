@@ -362,6 +362,13 @@ export function ForecastPage() {
             title={t.forecast.sectionAwakenings}
             count={featuredAwakenings.length + pendingAwakenings.length}
           />
+          <Link
+            to="/tools"
+            data-testid="forecast-tools-link"
+            className="inline-flex items-center gap-1 rounded-full border border-borderwarm bg-paper/85 px-2.5 py-1 text-[12px] font-bold leading-none text-inksoft transition-colors hover:border-teal/60 hover:bg-tealwash/60 hover:text-tealdeep sm:px-3 sm:py-1.5"
+          >
+            {t.forecast.toolsLink}
+          </Link>
           <div className={GRID_CLASS} data-testid="forecast-awakening-grid">
             {featuredAwakenings.map((item) => (
               <VisualTile

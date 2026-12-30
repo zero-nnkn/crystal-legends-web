@@ -12,6 +12,7 @@ import { TierListPage } from './pages/TierListPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
 import { CodesPage } from './pages/CodesPage';
+import { ToolsPage } from './pages/ToolsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="guides" element={<GuidesPage />} />
             <Route path="guides/:slug" element={<GuideDetailPage />} />
             <Route path="codes" element={<CodesPage />} />
+            <Route path="tools" element={<ToolsPage />} />
             <Route path="lab" element={<NotFoundPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

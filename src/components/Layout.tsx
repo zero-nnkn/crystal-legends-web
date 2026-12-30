@@ -4,6 +4,7 @@ import { useI18n } from '../lib/i18n';
 import { cx } from '../lib/utils';
 import {
   IconBook,
+  IconCalculator,
   IconCalendar,
   IconChevronDown,
   IconClock,
@@ -21,7 +22,17 @@ const SIDEBAR_STORAGE_KEY = 'crystal-legends-global:sidebar-collapsed';
 
 type NavItem = {
   to: string;
-  key: 'home' | 'heroes' | 'gear' | 'releases' | 'forecast' | 'tierHeroes' | 'tierGear' | 'guides' | 'codes';
+  key:
+    | 'home'
+    | 'heroes'
+    | 'gear'
+    | 'releases'
+    | 'forecast'
+    | 'tierHeroes'
+    | 'tierGear'
+    | 'guides'
+    | 'codes'
+    | 'tools';
   icon: (props: { size?: number }) => ReactNode;
   end?: boolean;
   titleKey?: 'tierHeroesLong' | 'tierGearLong';
@@ -70,6 +81,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/guides', key: 'guides', icon: IconBook },
       { to: '/codes', key: 'codes', icon: IconTicket },
+      { to: '/tools', key: 'tools', icon: IconCalculator },
     ],
   },
 ];

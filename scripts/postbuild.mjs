@@ -87,6 +87,7 @@ const STATIC_ROUTES = [
   'guides',
   ...guideSlugs.map((slug) => `guides/${slug}`),
   'codes',
+  'tools',
 ];
 for (const route of STATIC_ROUTES) {
   const routeDir = path.join(dist, route);
