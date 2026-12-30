@@ -36,6 +36,7 @@ import {
   legacyDefaultEternalDreamAssignments,
   legacyDefaultHeroPvpAssignments,
   legacyDefaultGearAssignments,
+  legacyV2DefaultHeroPvpAssignments,
   legacyV2DefaultGearAssignments,
   matchesBoardAssignments,
   matchesTierAssignments,
@@ -60,11 +61,12 @@ type Mode = 'heroes' | 'gear';
 type HeroBanner = 'pvp' | 'eternal-dream' | 'illusory-tower';
 const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
 const LEGACY_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
-const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
+const LEGACY_V2_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
+const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v3';
 const LEGACY_ETERNAL_DREAM_STORAGE_KEY = 'crystal-legends-global:tierlist:eternal-dream:v1';
 const LEGACY_ILLUSORY_TOWER_STORAGE_KEY = 'crystal-legends-global:tierlist:illusory-tower:v1';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
-  pvp: 'crystal-legends-global:tierlist:pvp:v3',
+  pvp: 'crystal-legends-global:tierlist:pvp:v4',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v2',
   'illusory-tower': 'crystal-legends-global:tierlist:illusory-tower:v2',
 };
@@ -444,15 +446,25 @@ export function TierListPage({ mode }: { mode: Mode }) {
             ? defaultHeroPvpAssignments()
             : previous;
       } else {
-        const legacyRaw =
-          readStorage<unknown>(LEGACY_HERO_PVP_STORAGE_KEY, null) ??
-          readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
-        const legacy = sanitize(legacyRaw, validIds);
-        pvp =
-          isEmptyAssignments(legacy) ||
-          matchesTierAssignments(legacy, legacyDefaultHeroPvpAssignments())
-            ? defaultHeroPvpAssignments()
-            : legacy;
+        const legacyV2Raw = readStorage<unknown>(LEGACY_V2_HERO_PVP_STORAGE_KEY, null);
+        if (legacyV2Raw !== null) {
+          const legacyV2 = sanitize(legacyV2Raw, validIds);
+          pvp =
+            isEmptyAssignments(legacyV2) ||
+            matchesTierAssignments(legacyV2, legacyV2DefaultHeroPvpAssignments())
+              ? defaultHeroPvpAssignments()
+              : legacyV2;
+        } else {
+          const legacyRaw =
+            readStorage<unknown>(LEGACY_HERO_PVP_STORAGE_KEY, null) ??
+            readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
+          const legacy = sanitize(legacyRaw, validIds);
+          pvp =
+            isEmptyAssignments(legacy) ||
+            matchesTierAssignments(legacy, legacyDefaultHeroPvpAssignments())
+              ? defaultHeroPvpAssignments()
+              : legacy;
+        }
       }
     }
     const currentEternalDreamRaw = readStorage<unknown>(
@@ -585,6 +597,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.removeItem(PREVIOUS_HERO_PVP_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_V2_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_PVP_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_HERO_STORAGE_KEY);
       window.localStorage.removeItem(LEGACY_ETERNAL_DREAM_STORAGE_KEY);

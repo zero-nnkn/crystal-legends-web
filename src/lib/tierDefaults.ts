@@ -90,6 +90,44 @@ export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
     'bone-monarch',
     'branco-bull',
     'bugsy',
+    'electric-soul',
+    'enchantress',
+    'explosive-expert',
+    'medusa',
+    'sand-lord',
+    'selena',
+    'serpent',
+    'shadow',
+  ],
+  T3: [
+    'blue-doom',
+    'bounty-hunter',
+    'brewmaster',
+    'dark-knight',
+    'dark-prophet',
+    'grim',
+    'icy',
+    'necromancer',
+    'queen-of-pain',
+    'storm-bear',
+    'swiftwind',
+    'valkyrie',
+  ],
+};
+
+/**
+ * Previous v3 revision of the official Hero PvP board (41 heroes, A -> Z,
+ * with Dark Prophet in T2). Kept so unmodified saved defaults can be refreshed
+ * to the current v4 board while custom boards survive.
+ */
+export const PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+  T0: ['dark-raven', 'frost-dragon', 'phantom-assassin', 'slaughterflower'],
+  'T0.5': ['doomsday-envoy', 'little', 'sanguine', 'sorcerer', 'vulcano', 'white-tiger'],
+  T1: ['axe-monarch', 'centaur', 'chaos-knight', 'dark-savant', 'dome', 'gemini', 'mammoth', 'spectre'],
+  T2: [
+    'bone-monarch',
+    'branco-bull',
+    'bugsy',
     'dark-prophet',
     'electric-soul',
     'enchantress',
@@ -116,11 +154,10 @@ export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
 };
 
 /**
- * Previous v2 revision of the official Hero PvP board (39 heroes, A -> Z).
- * Kept so unmodified saved defaults can be refreshed to the current 41-hero
- * A -> Z board while custom boards survive.
+ * Older v2 revision of the official Hero PvP board (40 heroes, A -> Z, without
+ * Storm Bear). Kept for the same refresh-on-load migration.
  */
-export const PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+export const LEGACY_V2_DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
   T0: ['dark-raven', 'frost-dragon', 'phantom-assassin', 'slaughterflower'],
   'T0.5': ['doomsday-envoy', 'little', 'sanguine', 'sorcerer', 'vulcano', 'white-tiger'],
   T1: ['axe-monarch', 'centaur', 'chaos-knight', 'dark-savant', 'dome', 'gemini', 'mammoth', 'spectre'],
@@ -323,6 +360,10 @@ export function defaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssign
 
 export function previousDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
   return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
+}
+
+export function legacyV2DefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
+  return assignmentsFromSlugBoard(LEGACY_V2_DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
 }
 
 export function legacyDefaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
