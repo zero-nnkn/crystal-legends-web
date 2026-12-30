@@ -542,12 +542,7 @@ export function HomePage() {
       )}
 
       <p className="text-[11.5px] leading-relaxed text-muted">
-        {t.common.gameStandard} ·{' '}
-        {interpolate(t.footer.dataNote, {
-          heroes: heroes.length,
-          gear: equipmentItems.length,
-          releases: releasesCount,
-        })}
+        {t.common.gameStandard}
       </p>
     </div>
   );

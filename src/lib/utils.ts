@@ -11,7 +11,7 @@ export function cx(...classes: Array<string | false | null | undefined>): string
 
 /**
  * Resolve a repo-relative asset path (e.g. "images/heroes/dome.jpg") against
- * the Vite base URL so it works at `/` and at `/crystal-legends-web/`.
+ * the Vite base URL so it works at `/` and at `/crystal-legends-wiki/`.
  */
 export function assetUrl(path?: string | null): string {
   if (!path) return '';

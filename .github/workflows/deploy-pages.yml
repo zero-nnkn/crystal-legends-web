@@ -42,7 +42,7 @@ jobs:
 
       - name: Build
         env:
-          VITE_BASE: /crystal-legends-web/
+          VITE_BASE: /crystal-legends-wiki/
         run: npm run build
 
       - name: Upload Pages artifact

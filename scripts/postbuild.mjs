@@ -17,7 +17,7 @@ const notFoundHtml = path.join(dist, '404.html');
 
 await fs.access(indexHtml);
 
-// Match Vite's `base`: e.g. `/crystal-legends-web/` or `/`.
+// Match Vite's `base`: e.g. `/crystal-legends-wiki/` or `/`.
 const rawBase = process.env.VITE_BASE ?? '/';
 const base = rawBase.startsWith('/') ? rawBase : `/${rawBase}`;
 const normalizedBase = base.endsWith('/') ? base : `${base}/`;

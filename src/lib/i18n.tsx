@@ -440,14 +440,11 @@ const vi = {
     tip: 'Mỗi mã chỉ dùng được một lần cho mỗi tài khoản; phần thưởng thực tế phụ thuộc máy chủ và có thể hết hạn mà không báo trước.',
   },
   footer: {
-    tagline: 'Cơ sở dữ liệu O2 và lịch phát hành cho Crystal Legends Global.',
-    dataNote:
-      'Dữ liệu tĩnh: {heroes} tướng Global, {gear} trang bị (7 Unique + 5 Common), {releases} bản phát hành.',
+    communityNote:
+      'Wiki cộng đồng do fan thực hiện · Không liên kết với Farlight Games.',
     standardNote: 'Chuẩn tham chiếu: Orange+2 (O2) Full Gear · Bản Global.',
     navigate: 'Điều hướng',
-    data: 'Dữ liệu',
     rights: 'Crystal Legends Global Wiki · Dự án phi lợi nhuận.',
-    disclaimer: 'Không liên kết với Farlight Games. Hình ảnh và dữ liệu thuộc chủ sở hữu tương ứng.',
   },
   notFound: {
     title: 'Không tìm thấy trang',
@@ -884,14 +881,10 @@ const en: typeof vi = {
     tip: 'Each code can be used once per account; actual rewards depend on the server and codes may expire without notice.',
   },
   footer: {
-    tagline: 'O2 database and release timeline for Crystal Legends Global.',
-    dataNote:
-      'Static data: {heroes} Global heroes, {gear} gear items (7 Unique + 5 Common), {releases} releases.',
+    communityNote: 'Fan-made community wiki · Not affiliated with Farlight Games.',
     standardNote: 'Reference standard: Orange+2 (O2) Full Gear · Global build.',
     navigate: 'Navigate',
-    data: 'Data',
     rights: 'Crystal Legends Global Wiki · Non-profit project.',
-    disclaimer: 'Not affiliated with Farlight Games. Artwork and data belong to their respective rights holders.',
   },
   notFound: {
     title: 'Page not found',

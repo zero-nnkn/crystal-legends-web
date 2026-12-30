@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { interpolate, useI18n } from '../lib/i18n';
-import { equipmentItems, heroesFile, releasesFile } from '../lib/data';
+import { useI18n } from '../lib/i18n';
 import { cx } from '../lib/utils';
 import {
   IconBook,
@@ -231,12 +230,6 @@ function LanguageDropdown() {
 
 function Footer() {
   const { t } = useI18n();
-  const releasesCount = releasesFile.releases.length;
-  const dataNote = interpolate(t.footer.dataNote, {
-    heroes: heroesFile.heroes.length,
-    gear: equipmentItems.length,
-    releases: releasesCount,
-  });
 
   return (
     <footer className="mt-12 border-t border-borderwarm/70 bg-creamlight/70">
@@ -244,8 +237,9 @@ function Footer() {
         <div>
           <p className="text-[15px] font-extrabold tracking-tight text-ink">{t.brand}</p>
           <p className="text-[12px] font-medium text-muted">{t.brandSub}</p>
-          <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted">{t.footer.tagline}</p>
-          <p className="mt-2 max-w-md text-[12px] leading-relaxed text-muted">{dataNote}</p>
+          <p className="mt-3 max-w-md text-[12.5px] leading-relaxed text-muted">
+            {t.footer.communityNote}
+          </p>
         </div>
         <div>
           <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.navigate}</p>
@@ -263,7 +257,6 @@ function Footer() {
       <div className="border-t border-borderwarm/50">
         <div className="mx-auto flex max-w-[1560px] flex-col gap-1.5 px-4 py-4 text-[11.5px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <span>{t.footer.rights}</span>
-          <span>{t.footer.disclaimer}</span>
         </div>
       </div>
     </footer>
