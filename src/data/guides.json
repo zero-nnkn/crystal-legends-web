@@ -40,6 +40,7 @@
     {
       "slug": "summon-rules",
       "category": "newbie",
+      "published": false,
       "title": {
         "vi": "Quy tắc Triệu Hồi & Rương Hồn 3",
         "en": "Summon Rules & Destiny Souls III"
@@ -489,6 +490,7 @@
     {
       "slug": "wish-goddess",
       "category": "newbie",
+      "published": false,
       "title": {
         "vi": "Nữ Thần Cầu Nguyện",
         "en": "Wish Goddess"
@@ -714,6 +716,7 @@
     {
       "slug": "eternal-dream",
       "category": "modes",
+      "published": false,
       "title": {
         "vi": "Eternal Dream (Chế độ Boss)",
         "en": "Eternal Dream (Boss Mode)"
@@ -909,6 +912,7 @@
     {
       "slug": "super-arena",
       "category": "modes",
+      "published": false,
       "title": {
         "vi": "Đấu Trường Đỉnh Cao (Super Arena)",
         "en": "Super Arena"
@@ -1190,6 +1194,7 @@
     {
       "slug": "underground-expedition",
       "category": "modes",
+      "published": false,
       "title": {
         "vi": "Thám Hiểm Địa Cung",
         "en": "Underground Expedition"
@@ -1403,6 +1408,7 @@
     {
       "slug": "tower-of-mirage",
       "category": "modes",
+      "published": false,
       "title": {
         "vi": "Ma Vực Vạn Tháp",
         "en": "Tower of Mirage"
@@ -1722,6 +1728,7 @@
     {
       "slug": "ancient-forge",
       "category": "modes",
+      "published": false,
       "title": {
         "vi": "Lò Rèn Cổ Đại",
         "en": "Ancient Forge"
@@ -2022,6 +2029,7 @@
     {
       "slug": "hidden-achievements",
       "category": "achievements",
+      "published": false,
       "title": {
         "vi": "Thành Tựu & Nhiệm Vụ Ẩn",
         "en": "Achievements & Hidden Quests"
@@ -2162,9 +2170,10 @@
     {
       "slug": "f2p-lv1-80-roadmap",
       "category": "progression",
+      "published": true,
       "title": {
-        "vi": "Lộ trình F2P từ Lv.1 đến Lv.80",
-        "en": "F2P Lv.1–80 Progression Roadmap"
+        "vi": "Lộ trình LV1–80 cho F2P & Thẻ Tháng",
+        "en": "LV1–80 Roadmap for F2P & Monthly Pass"
       },
       "summary": {
         "vi": "Lộ trình tiết kiệm tài nguyên cho người chơi F2P và Thẻ Tháng: chọn tướng, dồn tài nguyên đúng chỗ, mốc 80/160 triệu hồi và con đường trang bị O2 đến Lv.80.",
@@ -2500,6 +2509,10 @@
                 {
                   "vi": "Kiểm tra giftcode và sự kiện mỗi tuần; phần thưởng miễn phí luôn có giá trị với tài khoản F2P.",
                   "en": "Check giftcodes and events every week; free rewards always matter on an F2P account."
+                },
+                {
+                  "vi": "Trước khi sự kiện kết thúc, hãy đổi hết token và nguyên liệu còn lại; tài nguyên hết hạn quan trọng hơn việc tích trữ quá mức.",
+                  "en": "Before an event ends, spend every remaining token and material; expiring resources matter more than hoarding too aggressively."
                 }
               ]
             },

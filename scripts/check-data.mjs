@@ -816,13 +816,41 @@ check(
   'Sidebar and Home forecast labels must be Dự đoán (VI) / Forecast (EN), replacing the old schedule label',
 );
 check(
-  !/['"]\/guides['"]/.test(layoutSource) && !/['"]\/guides['"]/.test(homePageSource),
-  'Guides must stay hidden from the sidebar, footer and Home shortcuts',
+  /to:\s*['"]\/guides['"]/.test(layoutSource) && /key:\s*['"]guides['"]/.test(layoutSource),
+  'Sidebar RESOURCES must link to /guides (the footer reuses NAV_GROUPS)',
+);
+check(
+  /['"]f2p-lv1-80-roadmap['"]/.test(homePageSource) &&
+    /to=\{`\/guides\/\$\{featuredGuide\.slug\}`\}/.test(homePageSource) &&
+    /to=\s*['"]\/guides['"]/.test(homePageSource),
+  'Home must render the Featured Guide linking to /guides/f2p-lv1-80-roadmap with a subtle /guides link',
 );
 check(
   (await fileExists(path.join(ROOT, 'src', 'pages', 'GuidesPage.tsx'))) &&
     (await fileExists(path.join(ROOT, 'src', 'pages', 'GuideDetailPage.tsx'))),
-  'Guides pages must remain in the repo for future re-enablement',
+  'Guides pages must remain in the repo and be publicly reachable',
+);
+const guidesPageSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'GuidesPage.tsx'), 'utf8');
+const guideDetailSource = await fs.readFile(path.join(ROOT, 'src', 'pages', 'GuideDetailPage.tsx'), 'utf8');
+const dataSource = await fs.readFile(path.join(ROOT, 'src', 'lib', 'data.ts'), 'utf8');
+check(
+  /export const guides: Guide\[\] = guidesFile\.guides\.filter\(\(guide\) => guide\.published !== false\)/.test(dataSource) &&
+    /guideBySlug = new Map\(guides\.map/.test(dataSource),
+  'data.ts must export only published guides and build guideBySlug from visible guides',
+);
+check(
+  /visibleGuides\.length\s*>\s*1/.test(guidesPageSource) &&
+    /showFilters &&/.test(guidesPageSource) &&
+    /testId="guides-search"/.test(guidesPageSource),
+  'GuidesPage must keep the category filter and search bar conditional for when more guides are published',
+);
+check(
+  /guideBySlug\.get\(slug\)/.test(guideDetailSource) && !/guidesFile/.test(guideDetailSource),
+  'GuideDetailPage must resolve guide slugs only through visible guideBySlug',
+);
+check(
+  /filter\(\(guide\) => guide && guide\.published !== false\)/.test(postbuildSource),
+  'postbuild must only pre-render static shells for published guides',
 );
 check(heroSlugs.has('dome'), 'Dome must be in the released heroes roster');
 const boneArcher = heroes.find((hero) => hero.slug === BONE_ARCHER_SLUG);
@@ -1850,6 +1878,16 @@ const expectedGuideSlugs = Object.values(EXPECTED_GUIDES).flat();
 check(Array.isArray(guidesFile.guides), 'guides.json must expose a guides array');
 check(guides.length === 9, `expected 9 guides, found ${guides.length}`);
 check(guidesFile.meta?.guideCount === guides.length, 'guides.json meta.guideCount is stale');
+const visibleGuides = guides.filter((guide) => guide.published !== false);
+const hiddenGuides = guides.filter((guide) => guide.published === false);
+check(
+  visibleGuides.length === 1 && visibleGuides[0]?.slug === F2P_GUIDE_SLUG,
+  `only ${F2P_GUIDE_SLUG} must be published, found ${visibleGuides.map((guide) => guide.slug).join(', ') || 'none'}`,
+);
+check(
+  hiddenGuides.length === 8 && hiddenGuides.every((guide) => guide.slug !== F2P_GUIDE_SLUG),
+  `expected 8 hidden guides kept in guides.json, found ${hiddenGuides.length}`,
+);
 check(
   Array.isArray(guidesFile.meta?.categories) &&
     guidesFile.meta.categories.length === EXPECTED_GUIDE_CATEGORIES.length &&
@@ -1867,6 +1905,7 @@ const seenGuideSlugs = new Set();
 for (const guide of guides) {
   const label = `guides/${guide?.slug || '?'}`;
   check(typeof guide?.slug === 'string' && /^[a-z0-9-]+$/.test(guide.slug), `${label}: invalid slug`);
+  check(typeof guide?.published === 'boolean', `${label}: published boolean required`);
   check(!seenGuideSlugs.has(guide.slug), `${label}: duplicate slug`);
   seenGuideSlugs.add(guide.slug);
   check(expectedGuideSlugs.includes(guide.slug), `${label}: unexpected guide slug`);
@@ -1890,6 +1929,7 @@ for (const guide of guides) {
   }
   if (guide.slug === F2P_GUIDE_SLUG) {
     check(guide.category === 'progression', `${label}: must be in the progression category`);
+    check(guide.published === true, `${label}: must be published`);
     check(Boolean(guide.meta), `${label}: metadata badges are required`);
     check(
       guide.meta?.credit?.vi === 'Tác giả: Nguyễn Tuấn Phong' &&
@@ -1906,6 +1946,29 @@ for (const guide of guides) {
         guide.meta?.audience?.en === 'F2P & Monthly Pass',
       `${label}: audience badge mismatch`,
     );
+    check(
+      guide.sections.length === 5,
+      `${label}: must contain all 5 chapters, found ${guide.sections.length}`,
+    );
+    let tipCount = 0;
+    for (const section of guide.sections) {
+      for (const block of section.blocks ?? []) {
+        if (!block || typeof block !== 'object') continue;
+        if (block.kind === 'paragraph' || block.kind === 'callout') tipCount += 1;
+        else if (
+          block.kind === 'bullets' ||
+          block.kind === 'numbered' ||
+          block.kind === 'steps' ||
+          block.kind === 'cards' ||
+          block.kind === 'hero-chips'
+        ) {
+          tipCount += (block.items ?? []).length;
+        } else if (block.kind === 'table') {
+          tipCount += (block.rows ?? []).length;
+        }
+      }
+    }
+    check(tipCount === 35, `${label}: must contain 35 tips/content items, found ${tipCount}`);
   }
   check(Array.isArray(guide.sections) && guide.sections.length > 0, `${label}: must have sections`);
 
@@ -2138,5 +2201,5 @@ console.log(
     `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Batrider, 3-week Global cadence + 6-month Soul Chest III), ` +
     `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
     `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 38 live incl. Little & Blue Pudge, 8 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
-    `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
+    `no Divine Staff data; ${guides.length} bilingual guides (${visibleGuides.length} published: ${visibleGuides.map((guide) => guide.slug).join(', ')}, ${hiddenGuides.length} hidden kept in data; ${EXPECTED_GUIDE_CATEGORIES.length} data categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
 );

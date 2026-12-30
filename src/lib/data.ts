@@ -55,8 +55,11 @@ export const forecastUpcomingHeroes: ForecastUpcomingHero[] = forecastFile.upcom
 export const forecastFeaturedAwakenings: ForecastAwakening[] = forecastFile.awakenings.featured;
 export const forecastPendingAwakenings: ForecastAwakening[] = forecastFile.awakenings.pending;
 export const forecastGear: ForecastGearItem[] = forecastFile.upcomingGear;
-export const guides: Guide[] = guidesFile.guides;
+export const guides: Guide[] = guidesFile.guides.filter((guide) => guide.published !== false);
 export const guideCategories: GuideCategory[] = guidesFile.meta.categories;
+export const visibleGuideCategories: GuideCategory[] = guideCategories.filter((category) =>
+  guides.some((guide) => guide.category === category.id),
+);
 export const giftcodes: Giftcode[] = codesFile.codes;
 export const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]));
 export const currentReleases: ReleaseEntry[] = releases.filter((release) => release.status === 'live');

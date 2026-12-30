@@ -133,6 +133,8 @@ const vi = {
     browseTierDesc: 'Tự xếp hạng Tướng và Trang bị (Unique & Common) theo cảm nhận của bạn.',
     browseCodesTitle: 'Giftcode',
     browseCodesDesc: '{count} mã đang hiệu lực — sao chép một chạm và cách đổi quà.',
+    featuredGuideTitle: 'Cẩm nang nổi bật',
+    featuredGuideAll: 'Xem tất cả cẩm nang',
   },
   heroes: {
     breadcrumbRoot: 'Crystal Legends Global',
@@ -383,6 +385,7 @@ const vi = {
     subtitle:
       'Hướng dẫn Global đầy đủ về triệu hồi, chế độ chơi, thành tựu và lộ trình — song ngữ, cập nhật theo Notion của owner.',
     meta: '{count} cẩm nang · {categories} nhóm',
+    metaSingle: '{count} cẩm nang đang xuất bản',
     searchPlaceholder: 'Tìm cẩm nang, chế độ, mẹo...',
     searchLabel: 'Tìm cẩm nang',
     filterLabel: 'Lọc theo nhóm cẩm nang',
@@ -392,7 +395,7 @@ const vi = {
     tabAchievements: 'Thành tựu',
     tabProgression: 'Lộ trình',
     sectionCount: '{count} mục',
-    openGuide: 'Đọc cẩm nang',
+    openGuide: 'Đọc hướng dẫn',
     empty: 'Không tìm thấy cẩm nang phù hợp.',
     emptyHint: 'Thử từ khoá khác hoặc chọn nhóm Tất cả.',
     back: 'Tất cả cẩm nang',
@@ -566,6 +569,8 @@ const en: typeof vi = {
     browseTierDesc: 'Rank Heroes and Gear (Unique & Common) your own way.',
     browseCodesTitle: 'Giftcodes',
     browseCodesDesc: '{count} active giftcodes — one-click copy and redemption steps.',
+    featuredGuideTitle: 'Featured Guide',
+    featuredGuideAll: 'All guides',
   },
   heroes: {
     breadcrumbRoot: 'Crystal Legends Global',
@@ -816,6 +821,7 @@ const en: typeof vi = {
     subtitle:
       'Complete Global guides for summoning, game modes, achievements and progression — bilingual and kept in sync with the owner public Notion.',
     meta: '{count} guides · {categories} categories',
+    metaSingle: '{count} published guide',
     searchPlaceholder: 'Search guides, modes, tips...',
     searchLabel: 'Search guides',
     filterLabel: 'Filter guides by category',

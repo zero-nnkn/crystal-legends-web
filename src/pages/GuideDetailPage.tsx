@@ -448,7 +448,7 @@ function GuideArticle({ guide }: { guide: Guide }) {
         )}
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_232px] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_232px]">
         <article className="min-w-0 space-y-8">
           <details
             className="panel p-3 lg:hidden"

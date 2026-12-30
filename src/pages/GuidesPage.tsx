@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
-import { guideCategories, guides } from '../lib/data';
+import { guides, visibleGuideCategories } from '../lib/data';
 import type { Guide, GuideBlock, GuideCategoryId } from '../lib/types';
 import { cx, normalizeText } from '../lib/utils';
 import { Breadcrumbs, EmptyState, PageHeader, SearchInput } from '../components/ui';
@@ -66,22 +66,24 @@ export function GuidesPage() {
   const [category, setCategory] = useState<GuideCategoryId | 'all'>('all');
   const [query, setQuery] = useState('');
 
+  const visibleGuides = guides;
+  const showFilters = visibleGuides.length > 1;
+
   const searchIndex = useMemo(
-    () => new Map(guides.map((guide) => [guide.slug, guideSearchText(guide)])),
-    [],
+    () => new Map(visibleGuides.map((guide) => [guide.slug, guideSearchText(guide)])),
+    [visibleGuides],
   );
 
   const normalizedQuery = normalizeText(query);
 
-  const filtered = useMemo(
-    () =>
-      guides.filter((guide) => {
+  const filtered = useMemo(() => {
+    if (!showFilters) return visibleGuides;
+    return visibleGuides.filter((guide) => {
         if (category !== 'all' && guide.category !== category) return false;
         if (normalizedQuery && !searchIndex.get(guide.slug)?.includes(normalizedQuery)) return false;
         return true;
-      }),
-    [category, normalizedQuery, searchIndex],
-  );
+    });
+  }, [category, normalizedQuery, searchIndex, showFilters, visibleGuides]);
 
   const shortLabels: Record<GuideCategoryId, string> = {
     newbie: t.guides.tabNewbie,
@@ -91,7 +93,7 @@ export function GuidesPage() {
   };
   const filterTabs: Array<{ id: GuideCategoryId | 'all'; label: string }> = [
     { id: 'all', label: t.guides.all },
-    ...guideCategories.map((item) => ({ id: item.id, label: shortLabels[item.id] })),
+    ...visibleGuideCategories.map((item) => ({ id: item.id, label: shortLabels[item.id] })),
   ];
 
   return (
@@ -102,44 +104,50 @@ export function GuidesPage() {
 
       <PageHeader
         title={t.guides.title}
-        meta={interpolate(t.guides.meta, {
-          count: filtered.length,
-          categories: guideCategories.length,
-        })}
+        meta={
+          showFilters
+            ? interpolate(t.guides.meta, {
+                count: filtered.length,
+                categories: visibleGuideCategories.length,
+              })
+            : interpolate(t.guides.metaSingle, { count: filtered.length })
+        }
         description={t.guides.subtitle}
       />
 
-      <div className="flex flex-col gap-3 pb-1 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="group"
-          aria-label={t.guides.filterLabel}
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          {filterTabs.map((tab) => {
-            const active = category === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setCategory(tab.id)}
-                aria-pressed={active}
-                data-testid={`guide-filter-${tab.id}`}
-                className={cx('chip', active && 'chip-active')}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+      {showFilters && (
+        <div className="flex flex-col gap-3 pb-1 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            role="group"
+            aria-label={t.guides.filterLabel}
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {filterTabs.map((tab) => {
+              const active = category === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setCategory(tab.id)}
+                  aria-pressed={active}
+                  data-testid={`guide-filter-${tab.id}`}
+                  className={cx('chip', active && 'chip-active')}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder={t.guides.searchPlaceholder}
+            ariaLabel={t.guides.searchLabel}
+            testId="guides-search"
+            className="w-full lg:w-72"
+          />
         </div>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder={t.guides.searchPlaceholder}
-          ariaLabel={t.guides.searchLabel}
-          testId="guides-search"
-          className="w-full lg:w-72"
-        />
-      </div>
+      )}
 
       {filtered.length === 0 ? (
         <EmptyState
@@ -160,37 +168,87 @@ export function GuidesPage() {
           }
         />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2" data-testid="guides-grid">
-          {filtered.map((guide) => (
-            <Link
-              key={guide.slug}
-              to={`/guides/${guide.slug}`}
-              data-testid="guide-card"
-              data-guide-slug={guide.slug}
-              data-guide-category={guide.category}
-              className="panel group flex min-w-0 flex-col gap-2.5 p-4 transition-colors hover:border-teal/55 hover:bg-paper"
-            >
-              <span className="flex items-center justify-between gap-2">
-                <GuideCategoryPill category={guide.category} />
-                <span className="shrink-0 rounded-md border border-borderwarm/80 bg-cream/55 px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums text-muted">
-                  {interpolate(t.guides.sectionCount, { count: guide.sections.length })}
+        <div
+          className={cx('grid gap-3', showFilters && 'sm:grid-cols-2')}
+          data-testid="guides-grid"
+          data-guide-count={filtered.length}
+        >
+          {filtered.map((guide) => {
+            const editorial = !showFilters;
+            return (
+              <Link
+                key={guide.slug}
+                to={`/guides/${guide.slug}`}
+                data-testid="guide-card"
+                data-guide-slug={guide.slug}
+                data-guide-category={guide.category}
+                className={cx(
+                  'panel group flex min-w-0 flex-col gap-2.5 transition-colors hover:border-teal/55 hover:bg-paper',
+                  editorial ? 'p-5 sm:p-6' : 'p-4',
+                )}
+              >
+                <span className="flex flex-wrap items-center justify-between gap-2">
+                  <GuideCategoryPill category={guide.category} />
+                  <span className="shrink-0 rounded-md border border-borderwarm/80 bg-cream/55 px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums text-muted">
+                    {interpolate(t.guides.sectionCount, { count: guide.sections.length })}
+                  </span>
                 </span>
-              </span>
-              <span className="text-[16.5px] font-extrabold leading-snug tracking-tight text-ink group-hover:text-tealdeep">
-                {guide.title[lang]}
-              </span>
-              <span className="line-clamp-2 text-[13px] leading-relaxed text-muted">
-                {guide.summary[lang]}
-              </span>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-[12px] font-bold text-teal">
-                {t.guides.openGuide}
-                <IconArrowRight
-                  size={13}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </span>
-            </Link>
-          ))}
+                <span
+                  className={cx(
+                    'font-extrabold leading-snug tracking-tight text-ink group-hover:text-tealdeep',
+                    editorial ? 'text-[20px] sm:text-[24px]' : 'text-[16.5px]',
+                  )}
+                >
+                  {guide.title[lang]}
+                </span>
+                <span
+                  className={cx(
+                    'leading-relaxed text-muted',
+                    editorial ? 'max-w-[72ch] text-[14px]' : 'line-clamp-2 text-[13px]',
+                  )}
+                >
+                  {guide.summary[lang]}
+                </span>
+                {guide.meta && (
+                  <span
+                    className="flex flex-wrap items-center gap-1.5 pt-0.5"
+                    data-testid="guide-card-meta"
+                  >
+                    <span
+                      data-testid="guide-card-credit"
+                      className="inline-flex items-center rounded-md border border-amber/50 bg-amberwash/60 px-2 py-0.5 text-[11px] font-semibold leading-tight text-[#8a5214]"
+                    >
+                      {guide.meta.credit[lang]}
+                    </span>
+                    <span
+                      data-testid="guide-card-patch"
+                      className="inline-flex items-center rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[11px] font-semibold leading-tight text-tealdeep"
+                    >
+                      {guide.meta.patch[lang]}
+                    </span>
+                    <span
+                      data-testid="guide-card-audience"
+                      className="inline-flex items-center rounded-md border border-borderwarm bg-cream/70 px-2 py-0.5 text-[11px] font-semibold leading-tight text-inksoft"
+                    >
+                      {guide.meta.audience[lang]}
+                    </span>
+                  </span>
+                )}
+                <span
+                  className={cx(
+                    'mt-auto inline-flex items-center gap-1.5 pt-1 font-bold text-teal',
+                    editorial ? 'text-[13px]' : 'text-[12px]',
+                  )}
+                >
+                  {t.guides.openGuide}
+                  <IconArrowRight
+                    size={13}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </Link>
+            );
+          })}
         </div>
       )}
 

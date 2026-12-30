@@ -76,6 +76,7 @@ const guidesJson = JSON.parse(
   await fs.readFile(path.resolve(__dirname, '..', 'src', 'data', 'guides.json'), 'utf8'),
 );
 const guideSlugs = (guidesJson.guides ?? [])
+  .filter((guide) => guide && guide.published !== false)
   .map((guide) => String(guide.slug ?? '').trim())
   .filter(Boolean);
 

@@ -9,6 +9,7 @@ import {
   equipmentItems,
   equipmentMatchesQuery,
   giftcodes,
+  guides,
   heroes,
   heroesOrdered,
   heroSearchMatch,
@@ -18,10 +19,13 @@ import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
 import { AttributeBadge, SearchInput } from '../components/ui';
+import { GuideCategoryPill } from '../components/GuidePill';
 import {
   IconArrowRight,
+  IconBook,
   IconCalendar,
   IconClock,
+  IconCrown,
   IconPodium,
   IconSearch,
   IconShield,
@@ -145,7 +149,7 @@ function GearResultRow({ item, category }: GearResult) {
 }
 
 export function HomePage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
 
@@ -194,6 +198,8 @@ export function HomePage() {
   };
 
   const releasesCount = currentReleases.length + upcomingReleases.length;
+  const featuredGuide =
+    guides.find((guide) => guide.slug === 'f2p-lv1-80-roadmap') ?? guides[0];
 
   const stats = [
     { to: '/heroes', value: heroes.length, label: t.home.statHeroes, sub: t.home.statHeroesSub },
@@ -475,6 +481,70 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Featured Guide */}
+      {featuredGuide && (
+        <section
+          aria-labelledby="home-featured-guide"
+          data-testid="home-featured-guide"
+          className="space-y-3"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-2 border-b border-borderwarm/70 pb-2">
+            <h2
+              id="home-featured-guide"
+              className="text-[19px] font-extrabold tracking-tight text-ink sm:text-[21px]"
+            >
+              {t.home.featuredGuideTitle}
+            </h2>
+            <Link
+              to="/guides"
+              data-testid="home-featured-guide-all"
+              className="inline-flex items-center gap-1 text-[12.5px] font-bold text-teal transition-colors hover:text-tealdeep"
+            >
+              {t.home.featuredGuideAll} →
+            </Link>
+          </div>
+          <Link
+            to={`/guides/${featuredGuide.slug}`}
+            data-testid="home-featured-guide-card"
+            data-guide-slug={featuredGuide.slug}
+            className="panel group flex w-full flex-col gap-3 p-4 transition-colors hover:border-teal/55 hover:bg-paper sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:p-5"
+          >
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <GuideCategoryPill category={featuredGuide.category} />
+                {featuredGuide.meta && (
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-teal/45 bg-tealwash/70 px-2 py-0.5 text-[10.5px] font-semibold leading-tight text-tealdeep">
+                    {featuredGuide.meta.patch[lang]}
+                  </span>
+                )}
+              </div>
+              <p className="text-[17px] font-extrabold leading-snug tracking-tight text-ink group-hover:text-tealdeep sm:text-[19px]">
+                {featuredGuide.title[lang]}
+              </p>
+              <p className="max-w-[78ch] text-[12.5px] leading-relaxed text-muted sm:text-[13px]">
+                {featuredGuide.summary[lang]}
+              </p>
+              {featuredGuide.meta && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] font-semibold text-inksoft">
+                  <span className="inline-flex items-center gap-1.5">
+                    <IconBook size={13} className="shrink-0 text-amber" />
+                    {featuredGuide.meta.credit[lang]}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <IconCrown size={13} className="shrink-0 text-amber" />
+                    {featuredGuide.meta.audience[lang]}
+                  </span>
+                </div>
+              )}
+            </div>
+            <span className="btn btn-teal w-full shrink-0 justify-center text-[12.5px] sm:w-fit">
+              {t.guides.openGuide}
+              <IconArrowRight size={13} />
+            </span>
+          </Link>
+        </section>
+      )}
 
       <p className="text-[11.5px] leading-relaxed text-muted">
         {t.common.gameStandard} ·{' '}

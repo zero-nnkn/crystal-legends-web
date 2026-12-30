@@ -513,6 +513,8 @@ export interface GuideMeta {
 export interface Guide {
   slug: string;
   category: GuideCategoryId;
+  /** Listed publicly on /guides and deep-linkable; false keeps the content stored but hidden. */
+  published: boolean;
   title: LocalizedText;
   summary: LocalizedText;
   notionBlockId?: string;
