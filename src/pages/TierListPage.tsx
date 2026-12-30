@@ -627,10 +627,6 @@ export function TierListPage({ mode }: { mode: Mode }) {
         />
       )}
 
-      <p className="text-[11.5px] leading-snug text-muted" data-testid="tier-order-note">
-        {t.tierList.orderNote}
-      </p>
-
       {!isHeroes && (
         <div className="flex flex-wrap items-center gap-2" data-testid="gear-star-switcher">
           <span className="text-[11.5px] font-semibold text-inksoft">{t.tierList.starSwitcherLabel}</span>
