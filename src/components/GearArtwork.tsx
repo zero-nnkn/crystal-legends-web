@@ -1,0 +1,75 @@
+import type { ReactNode } from 'react';
+import { useI18n } from '../lib/i18n';
+import type { EquipmentCategory } from '../lib/types';
+import { assetUrl, cx } from '../lib/utils';
+
+/**
+ * Shared Gear category pill used on every Gear thumbnail across /gear,
+ * /tier-list/gear and /forecast.
+ */
+export function GearCategoryBadge({ category }: { category: EquipmentCategory }) {
+  const { t } = useI18n();
+  return (
+    <span
+      data-testid="gear-category-badge"
+      data-category={category}
+      className={cx(
+        'absolute left-1.5 top-1.5 z-10 inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold leading-none tracking-[0.01em] shadow-[0_1px_2px_rgba(21,13,7,0.18)]',
+        category === 'unique'
+          ? 'border-[#D48622] bg-[#D48622] text-[#2B1A0E]'
+          : 'border-[#D4BE8E] bg-[#FFFFFF] text-[#3A2616]',
+      )}
+    >
+      {category === 'unique' ? t.equipment.categoryUniquePill : t.equipment.categoryCommonPill}
+    </span>
+  );
+}
+
+/**
+ * Shared landscape Gear artwork frame: always aspect-[16/10] with object-cover
+ * and the top-left Unique/Common pill, so no Gear artwork ever letterboxes.
+ */
+export function GearArtwork({
+  image,
+  name,
+  category,
+  alt,
+  className,
+  imageClassName,
+  imageTestId,
+  loading = 'lazy',
+  children,
+}: {
+  image?: string;
+  name: string;
+  category: EquipmentCategory;
+  alt?: string;
+  className?: string;
+  imageClassName?: string;
+  imageTestId?: string;
+  loading?: 'eager' | 'lazy';
+  children?: ReactNode;
+}) {
+  return (
+    <span
+      data-testid="gear-artwork"
+      data-category={category}
+      data-aspect="16:10"
+      className={cx(
+        'relative block aspect-[16/10] w-full overflow-hidden bg-[#2a1a0e]',
+        className,
+      )}
+    >
+      <img
+        src={assetUrl(image ?? '')}
+        alt={alt ?? name}
+        data-testid={imageTestId}
+        className={cx('h-full w-full object-cover', imageClassName)}
+        loading={loading}
+        decoding="async"
+      />
+      <GearCategoryBadge category={category} />
+      {children}
+    </span>
+  );
+}

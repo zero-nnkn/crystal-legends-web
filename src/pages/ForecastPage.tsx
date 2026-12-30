@@ -10,9 +10,16 @@ import {
   heroesBySlug,
   scheduleEntries,
 } from '../lib/data';
-import type { ForecastAwakening, ForecastGearItem, ForecastUpcomingHero, ScheduleEntry } from '../lib/types';
+import type {
+  EquipmentCategory,
+  ForecastAwakening,
+  ForecastGearItem,
+  ForecastUpcomingHero,
+  ScheduleEntry,
+} from '../lib/types';
 import { assetUrl, cx, formatDate } from '../lib/utils';
 import { Breadcrumbs } from '../components/ui';
+import { GearArtwork } from '../components/GearArtwork';
 
 type Highlight = 'teal' | 'gold' | 'none';
 type PillTone = 'teal' | 'gold';
@@ -57,8 +64,7 @@ function VisualTile({
   highlight = 'none',
   pill,
   pillTone = 'teal',
-  dot,
-  isGear = false,
+  gearCategory,
   dateAttr,
   categoryAttr,
   featuredAttr,
@@ -67,13 +73,12 @@ function VisualTile({
   slug: string;
   name: string;
   image: string;
-  subline: ReactNode;
+  subline?: ReactNode;
   href?: string | null;
   highlight?: Highlight;
   pill?: string;
   pillTone?: PillTone;
-  dot?: 'unique' | 'common';
-  isGear?: boolean;
+  gearCategory?: EquipmentCategory;
   dateAttr?: string;
   categoryAttr?: string;
   featuredAttr?: boolean;
@@ -91,30 +96,39 @@ function VisualTile({
   );
   const content = (
     <>
-      <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-amber/35 bg-[#2a1a0e]">
-        <img
-          data-testid="forecast-tile-image"
-          src={assetUrl(image)}
-          alt={interpolate(isGear ? t.forecast.heroArtAlt : t.forecast.heroPortrait, { name })}
-          className={cx(
-            'h-full w-full',
-            isGear ? 'object-contain p-1' : 'object-cover object-[50%_30%]',
-          )}
+      {gearCategory ? (
+        <GearArtwork
+          image={image}
+          name={name}
+          alt={interpolate(t.forecast.heroArtAlt, { name })}
+          category={gearCategory}
+          className="rounded-lg border border-amber/35"
+          imageTestId="forecast-tile-image"
           loading="eager"
-          decoding="async"
         />
-        {pill && (
-          <span
-            data-testid="forecast-tile-pill"
-            className={cx(
-              'absolute left-1 top-1 inline-flex max-w-[calc(100%-0.5rem)] items-center truncate rounded-md px-1.5 py-0.5 text-[9px] font-extrabold leading-none tracking-[0.02em] shadow-[0_1px_2px_rgba(21,13,7,0.35)]',
-              pillTone === 'gold' ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
-            )}
-          >
-            {pill}
-          </span>
-        )}
-      </span>
+      ) : (
+        <span className="relative block aspect-square w-full overflow-hidden rounded-lg border border-amber/35 bg-[#2a1a0e]">
+          <img
+            data-testid="forecast-tile-image"
+            src={assetUrl(image)}
+            alt={interpolate(t.forecast.heroPortrait, { name })}
+            className="h-full w-full object-cover object-[50%_30%]"
+            loading="eager"
+            decoding="async"
+          />
+          {pill && (
+            <span
+              data-testid="forecast-tile-pill"
+              className={cx(
+                'absolute left-1 top-1 inline-flex max-w-[calc(100%-0.5rem)] items-center truncate rounded-md px-1.5 py-0.5 text-[9px] font-extrabold leading-none tracking-[0.02em] shadow-[0_1px_2px_rgba(21,13,7,0.35)]',
+                pillTone === 'gold' ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
+              )}
+            >
+              {pill}
+            </span>
+          )}
+        </span>
+      )}
       <span className="mt-1.5 flex min-w-0 flex-1 flex-col px-0.5">
         <span
           data-testid="forecast-tile-name"
@@ -122,23 +136,14 @@ function VisualTile({
         >
           {name}
         </span>
-        <span
-          data-testid="forecast-tile-sub"
-          className="mt-1 flex items-center gap-1 text-[10px] font-semibold leading-tight text-muted"
-        >
-          {dot && (
-            <span
-              data-testid="forecast-gear-dot"
-              data-dot={dot}
-              aria-hidden="true"
-              className={cx(
-                'inline-block h-2.5 w-2.5 shrink-0 rounded-full border',
-                dot === 'unique' ? 'border-[#8a5214] bg-amber' : 'border-borderwarm bg-white',
-              )}
-            />
-          )}
-          <span className="truncate">{subline}</span>
-        </span>
+        {subline && (
+          <span
+            data-testid="forecast-tile-sub"
+            className="mt-1 flex items-center gap-1 text-[10px] font-semibold leading-tight text-muted"
+          >
+            <span className="truncate">{subline}</span>
+          </span>
+        )}
       </span>
     </>
   );
@@ -406,23 +411,18 @@ export function ForecastPage() {
             {t.forecast.gearNote}
           </p>
           <div className={GRID_CLASS} data-testid="forecast-gear-grid">
-            {gearItems.map((item: ForecastGearItem) => {
-              const isUnique = item.category === 'unique';
-              return (
-                <VisualTile
-                  key={item.slug}
-                  testId="forecast-gear-tile"
-                  slug={item.slug}
-                  name={item.name}
-                  image={item.image}
-                  highlight="none"
-                  dot={item.category}
-                  isGear
-                  categoryAttr={item.category}
-                  subline={isUnique ? t.forecast.gearUnique : t.forecast.gearCommon}
-                />
-              );
-            })}
+            {gearItems.map((item: ForecastGearItem) => (
+              <VisualTile
+                key={item.slug}
+                testId="forecast-gear-tile"
+                slug={item.slug}
+                name={item.name}
+                image={item.image}
+                highlight="none"
+                gearCategory={item.category}
+                categoryAttr={item.category}
+              />
+            ))}
           </div>
         </section>
       </div>

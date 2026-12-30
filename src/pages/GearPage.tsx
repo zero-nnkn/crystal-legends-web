@@ -2,7 +2,6 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
-  equipmentCategoryLabel,
   equipmentDisplayName,
   equipmentMatchesQuery,
   equipmentNodeText,
@@ -12,9 +11,10 @@ import {
   localizedStatus,
 } from '../lib/data';
 import type { EquipmentItem } from '../lib/types';
-import { assetUrl, cx } from '../lib/utils';
+import { cx } from '../lib/utils';
 import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill } from '../components/ui';
 import { GearFilterBar } from '../components/Filters';
+import { GearArtwork } from '../components/GearArtwork';
 import { IconChevronDown, IconShield } from '../components/Icons';
 
 type CategoryFilter = 'all' | 'unique' | 'common';
@@ -35,7 +35,6 @@ function EquipmentCard({
     item.sections.find((section) => /thuộc tính cơ bản|basic stats/i.test(`${section.title} ${section.titleEn}`)) ??
     item.sections[0];
   const previewItems = statsSection ? statsSection.items.slice(0, 5) : [];
-  const categoryLabel = equipmentCategoryLabel(item.category, lang);
 
   return (
     <article
@@ -44,30 +43,19 @@ function EquipmentCard({
       data-category={item.category}
       className="panel scroll-mt-24 flex flex-col overflow-hidden"
     >
-      <div className="relative aspect-[415/273] overflow-hidden border-b border-borderwarm/70 bg-[#2a1a0e]">
-        <img
-          src={assetUrl(item.image)}
-          alt={interpolate(t.equipment.altPrefix, { name })}
-          className="h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-        <span
-          className={cx(
-            'absolute left-2.5 top-2.5 rounded-md border px-1.5 py-0.5 text-[10.5px] font-bold backdrop-blur',
-            item.category === 'unique'
-              ? 'border-amber/60 bg-[#2a1a0e]/85 text-amber'
-              : 'border-teal/60 bg-[#2a1a0e]/85 text-[#8fe0ec]',
-          )}
-        >
-          {categoryLabel}
-        </span>
+      <GearArtwork
+        image={item.image}
+        name={name}
+        alt={interpolate(t.equipment.altPrefix, { name })}
+        category={item.category}
+        className="border-b border-borderwarm/70"
+      >
         {item.status && (
-          <span className="absolute right-2.5 top-2.5 rounded-md bg-[#2a1a0e]/85 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
+          <span className="absolute right-2.5 top-2.5 z-10 rounded-md bg-[#2a1a0e]/85 px-1.5 py-0.5 text-[10.5px] font-bold text-amber backdrop-blur">
             {localizedStatus(item.status, lang)}
           </span>
         )}
-      </div>
+      </GearArtwork>
 
       <div className="flex flex-1 flex-col p-4">
         <h2 className="text-[17px] font-extrabold leading-snug tracking-tight text-ink">{name}</h2>

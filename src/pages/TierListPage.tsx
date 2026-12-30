@@ -19,14 +19,17 @@ import type {
 import { readStorage, writeStorage } from '../lib/labStorage';
 import {
   defaultGearAssignments,
+  GEAR_STAR_LEVELS,
   isEmptyAssignments,
   TIER_KEYS,
+  type GearStarLevel,
   type TierAssignments,
   type TierKey,
 } from '../lib/tierDefaults';
 import { assetUrl, cx } from '../lib/utils';
 import { Breadcrumbs, PageHeader, Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
+import { GearArtwork } from '../components/GearArtwork';
 import { IconTrash, IconTrophy, IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
@@ -37,7 +40,13 @@ const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   pvp: 'crystal-legends-global:tierlist:pvp:v1',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
 };
-const GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
+// Pre-star-level storage key: boards saved here belonged to the old 4★ default.
+const LEGACY_GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
+const GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+  '3': 'crystal-legends-global:tierlist:gear:3:v1',
+  '4': 'crystal-legends-global:tierlist:gear:4:v1',
+  '5': 'crystal-legends-global:tierlist:gear:5:v1',
+};
 type Assignments = TierAssignments;
 type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
@@ -272,35 +281,27 @@ function GearTile({
         aria-label={removable ? interpolate(t.tierList.removeFromTier, { name }) : name}
         aria-pressed={selected}
         title={`${name} · ${isUnique ? t.equipment.categoryUnique : t.equipment.categoryCommon}`}
-        className={cx(
-          'relative aspect-[415/273] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
-          selected
-            ? 'border-teal ring-2 ring-teal/30'
-            : isUnique
-              ? 'border-amber/70 hover:border-teal'
-              : 'border-teal/55 hover:border-amber',
-        )}
+        className="group relative block w-full text-left transition"
       >
-        <img
-          src={assetUrl(item.image)}
-          alt={name}
-          className="h-full w-full object-cover"
-          loading="lazy"
-          decoding="async"
-        />
-        <span
+        <GearArtwork
+          image={item.image}
+          name={name}
+          category={item.category}
           className={cx(
-            'absolute left-0.5 top-0.5 rounded px-1 py-[1px] text-[8px] font-extrabold leading-tight shadow-sm',
-            isUnique ? 'bg-amber text-[#2b1a0e]' : 'bg-teal text-ivory',
+            'rounded-md border-2 transition',
+            selected
+              ? 'border-teal ring-2 ring-teal/30'
+              : isUnique
+                ? 'border-amber/70 group-hover:border-teal'
+                : 'border-teal/55 group-hover:border-amber',
           )}
         >
-          {isUnique ? 'U' : 'C'}
-        </span>
-        {removable && (
-          <span className="absolute right-0.5 top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2a1a0e]/85 text-ivory opacity-0 transition group-hover:opacity-100">
-            <IconX size={10} />
-          </span>
-        )}
+          {removable && (
+            <span className="absolute right-0.5 top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2a1a0e]/85 text-ivory opacity-0 transition group-hover:opacity-100">
+              <IconX size={10} />
+            </span>
+          )}
+        </GearArtwork>
       </button>
       <span className="w-full truncate text-center text-[9.5px] font-semibold leading-tight text-inksoft">
         {name}
@@ -319,13 +320,24 @@ export function TierListPage({ mode }: { mode: Mode }) {
       'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
     };
   });
-  const [gearAssignments, setGearAssignments] = useState<Assignments>(() => {
+  const [gearBoards, setGearBoards] = useState<Record<GearStarLevel, Assignments>>(() => {
     const validIds = new Set(GEAR_ITEMS_BY_ID.keys());
-    const stored = sanitize(readStorage<unknown>(GEAR_STORAGE_KEY, null), validIds, (raw) =>
-      GEAR_ID_BY_SLUG.get(raw) ?? (validIds.has(raw) ? raw : undefined),
-    );
-    return isEmptyAssignments(stored) ? defaultGearAssignments() : stored;
+    const resolveId = (raw: string) =>
+      GEAR_ID_BY_SLUG.get(raw) ?? (validIds.has(raw) ? raw : undefined);
+    const hasStar4 = readStorage<unknown>(GEAR_STORAGE_KEYS['4'], null) !== null;
+    const legacyRaw = hasStar4 ? null : readStorage<unknown>(LEGACY_GEAR_STORAGE_KEY, null);
+    const boards = {} as Record<GearStarLevel, Assignments>;
+    for (const star of GEAR_STAR_LEVELS) {
+      const raw =
+        star === '4' && legacyRaw !== null
+          ? legacyRaw
+          : readStorage<unknown>(GEAR_STORAGE_KEYS[star], null);
+      const stored = sanitize(raw, validIds, resolveId);
+      boards[star] = isEmptyAssignments(stored) ? defaultGearAssignments(star) : stored;
+    }
+    return boards;
   });
+  const [gearStar, setGearStar] = useState<GearStarLevel>('3');
   const [heroBanner, setHeroBanner] = useState<HeroBanner>('pvp');
   const [selectedHeroId, setSelectedHeroId] = useState<string | null>(null);
   const [selectedGearId, setSelectedGearId] = useState<string | null>(null);
@@ -337,6 +349,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const isHeroes = mode === 'heroes';
   const gearById = GEAR_ITEMS_BY_ID;
+  const gearAssignments = gearBoards[gearStar];
 
   useEffect(() => {
     writeStorage(HERO_STORAGE_KEYS.pvp, heroBoards.pvp);
@@ -344,8 +357,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
   }, [heroBoards]);
 
   useEffect(() => {
-    writeStorage(GEAR_STORAGE_KEY, gearAssignments);
-  }, [gearAssignments]);
+    for (const star of GEAR_STAR_LEVELS) writeStorage(GEAR_STORAGE_KEYS[star], gearBoards[star]);
+  }, [gearBoards]);
 
   useEffect(() => {
     setSelectedHeroId(null);
@@ -368,7 +381,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
             : updater,
       }));
     } else {
-      setGearAssignments(updater);
+      setGearBoards((prev) => ({
+        ...prev,
+        [gearStar]:
+          typeof updater === 'function'
+            ? (updater as (current: Assignments) => Assignments)(prev[gearStar])
+            : updater,
+      }));
     }
   };
   const selectedId = isHeroes ? selectedHeroId : selectedGearId;
@@ -452,8 +471,13 @@ export function TierListPage({ mode }: { mode: Mode }) {
   };
 
   const resetBoard = () => {
-    setAssignments(isHeroes ? {} : defaultGearAssignments());
+    setAssignments(isHeroes ? {} : defaultGearAssignments(gearStar));
     setSelectedId(null);
+  };
+
+  const changeGearStar = (next: GearStarLevel) => {
+    setGearStar(next);
+    setSelectedGearId(null);
   };
 
   const resetFilters = () => {
@@ -514,6 +538,40 @@ export function TierListPage({ mode }: { mode: Mode }) {
       <p className="text-[11.5px] leading-snug text-muted" data-testid="tier-order-note">
         {t.tierList.orderNote}
       </p>
+
+      {!isHeroes && (
+        <div className="flex flex-wrap items-center gap-2" data-testid="gear-star-switcher">
+          <span className="text-[11.5px] font-semibold text-inksoft">{t.tierList.starSwitcherLabel}</span>
+          <div
+            role="group"
+            aria-label={t.tierList.starSwitcherLabel}
+            className="inline-flex items-center rounded-lg border border-borderwarm bg-paper/80 p-0.5"
+          >
+            {GEAR_STAR_LEVELS.map((star) => {
+              const active = gearStar === star;
+              return (
+                <button
+                  key={star}
+                  type="button"
+                  data-testid={`gear-star-${star}`}
+                  data-star={star}
+                  aria-pressed={active}
+                  onClick={() => changeGearStar(star)}
+                  className={cx(
+                    'min-w-[42px] rounded-md px-2.5 py-1 text-[12px] font-extrabold leading-none transition-colors',
+                    active
+                      ? 'bg-amber text-[#2b1a0e] shadow-sm'
+                      : 'text-inksoft hover:bg-amberwash/70 hover:text-ink',
+                  )}
+                >
+                  {star}★
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] text-muted">{t.tierList.starSwitcherCommon}</span>
+        </div>
+      )}
 
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {TIER_KEYS.map((tier) => {
