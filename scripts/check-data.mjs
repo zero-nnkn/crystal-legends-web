@@ -164,6 +164,46 @@ const CURATED_RELEASE_SLUGS = ['morphling', 'dome'];
 const TOTAL_HERO_COUNT = 111;
 const RELEASED_HERO_COUNT = 110;
 const FORBIDDEN_HERO_TAGS = ['latest', 'next-week', 'next-patch-awakening', 'awakening', 'divine-staff'];
+// Verified Vietnamese & Dota community nicknames (search-only aliases).
+const EXPECTED_HERO_ALIASES = {
+  'spectre': ['Spec'],
+  'phantom-assassin': ['PA'],
+  'sorcerer': ['WL', 'Warlock'],
+  'vulcano': ['Lina'],
+  'centaur': ['Cen'],
+  'dark-prophet': ['PP'],
+  'slaughterflower': ['Pudge', 'Tóc hồng'],
+  'white-tiger': ['Hổ'],
+  'dark-raven': ['Destroyer'],
+  'electric-soul': ['RZ', 'Razor'],
+  'swiftwind': ['Wind', 'Win'],
+  'bugsy': ['Bọ hung'],
+  'necromancer': ['Nec'],
+  'sanguine': ['Blood', 'BS'],
+  'sand-lord': ['Sand King', 'SK', 'Bọ cạp'],
+  'doomsday-envoy': ['Doom'],
+  'grim': ['Riki'],
+  'bounty-hunter': ['BH'],
+  'selena': ['Luna'],
+  'dark-savant': ['DS'],
+  'frost-dragon': ['Rồng băng'],
+  'gemini': ['Song tử', 'Song ngư'],
+  'shadow-fiend': ['SF'],
+  'mageblade': ['AM', 'Antimage'],
+  'mecha-racoon': ['Robo'],
+  'storm-spirit': ['Storm', 'Gấu điện'],
+  'branco-bull': ['Bò xanh'],
+  'lil-naga': ['Naga'],
+  'queen-of-pain': ['QOP'],
+  'swordmaster': ['Yu'],
+  'apespear': ['Khỉ'],
+  'pixie-sprite': ['IO'],
+  'sorceress-dragon': ['Puck'],
+  'chaos-knight': ['CK'],
+  'little': ['Tiny'],
+  'morphling': ['Morph'],
+  'lich-queen': ['Lich'],
+};
 const CJK_RE = /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]/;
 const VI_DIACRITIC_RE =
   /[ăâđêôơưĂÂĐÊÔƠƯáàảãạắằẳẵặấầẩẫậéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/u;
@@ -1133,6 +1173,76 @@ for (const hero of heroes) {
     }
   }
 }
+
+// ---- Verified Vietnamese & Dota hero community aliases ---------------------
+check(
+  Object.keys(EXPECTED_HERO_ALIASES).length === 37,
+  `expected 37 alias-bearing heroes, found ${Object.keys(EXPECTED_HERO_ALIASES).length}`,
+);
+const aliasHeroSlugs = heroes
+  .filter((hero) => hero.aliases !== undefined)
+  .map((hero) => hero.slug);
+check(
+  aliasHeroSlugs.length === Object.keys(EXPECTED_HERO_ALIASES).length,
+  `expected exactly ${Object.keys(EXPECTED_HERO_ALIASES).length} heroes with aliases, found ${aliasHeroSlugs.length}: ${aliasHeroSlugs.join(', ')}`,
+);
+const seenAliases = new Map();
+for (const hero of heroes) {
+  const expectedAliases = EXPECTED_HERO_ALIASES[hero.slug];
+  if (!expectedAliases) {
+    check(
+      hero.aliases === undefined,
+      `unexpected aliases on hero ${hero.slug}: ${JSON.stringify(hero.aliases)}`,
+    );
+    continue;
+  }
+  check(
+    Array.isArray(hero.aliases),
+    `hero ${hero.slug}: aliases must be an array`,
+  );
+  const aliases = Array.isArray(hero.aliases) ? hero.aliases : [];
+  check(
+    JSON.stringify(aliases) === JSON.stringify(expectedAliases),
+    `hero ${hero.slug}: aliases mismatch (expected ${JSON.stringify(expectedAliases)}, found ${JSON.stringify(hero.aliases)})`,
+  );
+  for (const alias of aliases) {
+    check(
+      typeof alias === 'string' && alias.trim().length > 0 && alias === alias.trim(),
+      `hero ${hero.slug}: invalid alias ${JSON.stringify(alias)}`,
+    );
+    check(
+      !CJK_RE.test(String(alias || '')),
+      `hero ${hero.slug}: CJK characters in alias ${JSON.stringify(alias)}`,
+    );
+    const folded = foldText(String(alias || ''));
+    const owner = seenAliases.get(folded);
+    check(
+      !owner || owner === hero.slug,
+      `duplicate alias ${JSON.stringify(alias)} on ${hero.slug} and ${owner}`,
+    );
+    seenAliases.set(folded, hero.slug);
+  }
+  check(
+    new Set(aliases.map((alias) => foldText(String(alias)))).size === aliases.length,
+    `hero ${hero.slug}: duplicate aliases in list`,
+  );
+}
+for (const slug of Object.keys(EXPECTED_HERO_ALIASES)) {
+  check(
+    heroes.some((hero) => hero.slug === slug),
+    `alias hero missing from heroes.json: ${slug}`,
+  );
+}
+const medusaAliases = heroes.find((hero) => hero.slug === 'medusa')?.aliases || [];
+check(
+  !medusaAliases.some((alias) => foldText(String(alias)) === foldText('Rắn')),
+  'Medusa must not have a "Rắn" alias',
+);
+const bluePudgeAliases = heroes.find((hero) => hero.slug === 'blue-pudge')?.aliases || [];
+check(
+  !bluePudgeAliases.some((alias) => foldText(String(alias)) === foldText('Pudge')),
+  'Blue Pudge must not have a "Pudge" alias',
+);
 
 // ---- Verified Morphling-patch hero awakenings ------------------------------
 const awakeningHeroes = heroes.filter(

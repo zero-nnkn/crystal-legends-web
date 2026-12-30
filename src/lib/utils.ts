@@ -1,12 +1,8 @@
+import { normalizeSearchText } from './search';
+
 /** Remove Vietnamese/Unicode diacritics and lowercase for accent-insensitive search. */
 export function normalizeText(input: string): string {
-  return input
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase()
-    .trim();
+  return normalizeSearchText(input);
 }
 
 export function cx(...classes: Array<string | false | null | undefined>): string {

@@ -156,6 +156,9 @@
       "id": "37919b6f-d193-81bc-b213-de3ef32a2518",
       "slug": "chaos-knight",
       "name": "Chaos Knight",
+      "aliases": [
+        "CK"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 3,
@@ -271,6 +274,10 @@
       "id": "37919b6f-d193-8023-98be-e2018a303ffa",
       "slug": "slaughterflower",
       "name": "Slaughterflower",
+      "aliases": [
+        "Pudge",
+        "Tóc hồng"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 3,
@@ -417,6 +424,9 @@
       "id": "37a19b6f-d193-8049-b3b4-c90d39c5b411",
       "slug": "doomsday-envoy",
       "name": "Doomsday Envoy",
+      "aliases": [
+        "Doom"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 3,
@@ -713,6 +723,9 @@
       "id": "39019b6f-d193-803b-a8d3-c7cb81757e38",
       "slug": "little",
       "name": "Little",
+      "aliases": [
+        "Tiny"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 2,
@@ -1231,6 +1244,9 @@
       "id": "3c019b6f-d193-80c8-8358-cd813933f55c",
       "slug": "branco-bull",
       "name": "Branco Bull",
+      "aliases": [
+        "Bò xanh"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 3,
@@ -1605,6 +1621,10 @@
       "id": "37a19b6f-d193-8094-baca-fa8034cc7c36",
       "slug": "sanguine",
       "name": "Sanguine",
+      "aliases": [
+        "Blood",
+        "BS"
+      ],
       "attribute": "agility",
       "position": "front",
       "initialStars": 3,
@@ -2123,6 +2143,9 @@
       "id": "3bb19b6f-d193-8099-b911-db54d4298fa6",
       "slug": "selena",
       "name": "Selena",
+      "aliases": [
+        "Luna"
+      ],
       "attribute": "agility",
       "position": "back",
       "initialStars": 3,
@@ -2497,6 +2520,9 @@
       "id": "3c019b6f-d193-80c4-aefa-c67819074b7a",
       "slug": "phantom-assassin",
       "name": "Phantom Assassin",
+      "aliases": [
+        "PA"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,
@@ -2756,6 +2782,9 @@
       "id": "3c819b6f-d193-817e-a082-c58d673b0f7c",
       "slug": "swordmaster",
       "name": "Swordmaster",
+      "aliases": [
+        "Yu"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,
@@ -2900,6 +2929,9 @@
       "id": "37919b6f-d193-8191-8399-ca41bceecffc",
       "slug": "frost-dragon",
       "name": "Frost Dragon",
+      "aliases": [
+        "Rồng băng"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 3,
@@ -3017,6 +3049,10 @@
       "id": "37919b6f-d193-81b5-b9d5-e962f8b1ba07",
       "slug": "gemini",
       "name": "Gemini",
+      "aliases": [
+        "Song tử",
+        "Song ngư"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -3525,6 +3561,9 @@
       "id": "3f919b6f-d193-813a-9fc9-cb33d97e3db7",
       "slug": "lich-queen",
       "name": "Lich Queen",
+      "aliases": [
+        "Lich"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 2,
@@ -3787,6 +3826,10 @@
       "id": "37a19b6f-d193-80f0-b884-dafed4c88195",
       "slug": "sorcerer",
       "name": "Sorcerer",
+      "aliases": [
+        "WL",
+        "Warlock"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -3947,6 +3990,9 @@
       "id": "3f919b6f-d193-81d3-b70c-dbb28dde8116",
       "slug": "necromancer",
       "name": "Necromancer",
+      "aliases": [
+        "Nec"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 3,
@@ -4177,6 +4223,9 @@
       "id": "3bb19b6f-d193-80a4-bec3-e311241cdc43",
       "slug": "queen-of-pain",
       "name": "Queen of Pain",
+      "aliases": [
+        "QOP"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -4436,6 +4485,9 @@
       "id": "37f19b6f-d193-80e0-9e47-d75ca57e9d48",
       "slug": "dark-savant",
       "name": "Dark Savant",
+      "aliases": [
+        "DS"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -4715,6 +4767,9 @@
       "id": "44119b6f-d193-8181-a0d7-db602d39c389",
       "slug": "mecha-racoon",
       "name": "Mecha Racoon",
+      "aliases": [
+        "Robo"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 3,
@@ -4830,6 +4885,9 @@
       "id": "44119b6f-d193-8154-9eda-f3a6bd3124be",
       "slug": "bounty-hunter",
       "name": "Bounty Hunter",
+      "aliases": [
+        "BH"
+      ],
       "attribute": "agility",
       "position": "back",
       "initialStars": 3,
@@ -4957,6 +5015,9 @@
       "id": "44119b6f-d193-8144-ae7e-f5ffdab196bd",
       "slug": "sorceress-dragon",
       "name": "Sorceress Dragon",
+      "aliases": [
+        "Puck"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -5497,6 +5558,9 @@
       "id": "44119b6f-d193-8193-9d21-f365c88d6542",
       "slug": "shadow-fiend",
       "name": "Shadow Fiend",
+      "aliases": [
+        "SF"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 2,
@@ -5641,6 +5705,9 @@
       "id": "44119b6f-d193-8164-b81a-f7dead3e9dcc",
       "slug": "apespear",
       "name": "Apespear",
+      "aliases": [
+        "Khỉ"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,
@@ -5785,6 +5852,9 @@
       "id": "44119b6f-d193-81da-8c8e-d7c7bf8e7385",
       "slug": "grim",
       "name": "Grim",
+      "aliases": [
+        "Riki"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,
@@ -6044,6 +6114,9 @@
       "id": "44119b6f-d193-81ab-86f9-db64044873c0",
       "slug": "dark-raven",
       "name": "Dark Raven",
+      "aliases": [
+        "Destroyer"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 3,
@@ -6332,6 +6405,10 @@
       "id": "44119b6f-d193-812c-bd73-e3db5e37bccd",
       "slug": "storm-spirit",
       "name": "Storm Spirit",
+      "aliases": [
+        "Storm",
+        "Gấu điện"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -7396,6 +7473,9 @@
       "id": "44119b6f-d193-817a-a1ec-f203e11519a2",
       "slug": "bugsy",
       "name": "Bugsy",
+      "aliases": [
+        "Bọ hung"
+      ],
       "attribute": "agility",
       "position": "front",
       "initialStars": 3,
@@ -7655,6 +7735,11 @@
       "id": "44119b6f-d193-81df-ab0f-d1aeed91a27e",
       "slug": "sand-lord",
       "name": "Sand Lord",
+      "aliases": [
+        "Sand King",
+        "SK",
+        "Bọ cạp"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 3,
@@ -8374,6 +8459,10 @@
       "id": "44119b6f-d193-81bb-b008-e05a290a6d86",
       "slug": "mageblade",
       "name": "Mageblade",
+      "aliases": [
+        "AM",
+        "Antimage"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 2,
@@ -8518,6 +8607,9 @@
       "id": "44119b6f-d193-81f0-a4e7-c465806cedf7",
       "slug": "pixie-sprite",
       "name": "Pixie Sprite",
+      "aliases": [
+        "IO"
+      ],
       "attribute": "strength",
       "position": "back",
       "initialStars": 2,
@@ -9787,6 +9879,9 @@
       "id": "44119b6f-d193-8150-a4da-ca2b8a7e15c2",
       "slug": "spectre",
       "name": "Spectre",
+      "aliases": [
+        "Spec"
+      ],
       "attribute": "agility",
       "position": "front",
       "initialStars": 3,
@@ -10048,6 +10143,9 @@
       "id": "44019b6f-d193-81f6-b8aa-f0b42aa2debe",
       "slug": "lil-naga",
       "name": "Lil' Naga",
+      "aliases": [
+        "Naga"
+      ],
       "attribute": "agility",
       "position": "front",
       "initialStars": 2,
@@ -12356,6 +12454,9 @@
       "id": "43f19b6f-d193-812b-8d5d-d14e517df54c",
       "slug": "dark-prophet",
       "name": "Dark Prophet",
+      "aliases": [
+        "PP"
+      ],
       "attribute": "intelligence",
       "position": "mid",
       "initialStars": 3,
@@ -12500,6 +12601,9 @@
       "id": "43f19b6f-d193-817b-82bf-fc8f15c226cb",
       "slug": "vulcano",
       "name": "Vulcano",
+      "aliases": [
+        "Lina"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 1,
@@ -12644,6 +12748,9 @@
       "id": "43f19b6f-d193-8107-ab88-c608109b5625",
       "slug": "white-tiger",
       "name": "White Tiger",
+      "aliases": [
+        "Hổ"
+      ],
       "attribute": "agility",
       "position": "back",
       "initialStars": 2,
@@ -12788,6 +12895,9 @@
       "id": "43f19b6f-d193-81e2-8870-dd7dec92e9b5",
       "slug": "centaur",
       "name": "Centaur",
+      "aliases": [
+        "Cen"
+      ],
       "attribute": "strength",
       "position": "front",
       "initialStars": 2,
@@ -12932,6 +13042,10 @@
       "id": "43f19b6f-d193-81f8-b0a0-cc4dc32e6d50",
       "slug": "swiftwind",
       "name": "Swiftwind",
+      "aliases": [
+        "Wind",
+        "Win"
+      ],
       "attribute": "intelligence",
       "position": "back",
       "initialStars": 3,
@@ -13076,6 +13190,10 @@
       "id": "43719b6f-d193-8171-b653-cdef51516eeb",
       "slug": "electric-soul",
       "name": "Electric Soul",
+      "aliases": [
+        "RZ",
+        "Razor"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,
@@ -14083,6 +14201,9 @@
       "id": "37919b6f-d193-80ae-af20-d1ff29a32fb4",
       "slug": "morphling",
       "name": "Morphling",
+      "aliases": [
+        "Morph"
+      ],
       "attribute": "agility",
       "position": "mid",
       "initialStars": 3,

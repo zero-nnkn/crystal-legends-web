@@ -34,7 +34,7 @@ import type {
   ScheduleFile,
   Skill,
 } from './types';
-import { normalizeText } from './utils';
+import { matchHeroSearch, normalizeSearchText } from './search';
 import type { Lang } from './i18n';
 
 export const heroesFile = heroesRaw as unknown as HeroesFile;
@@ -160,33 +160,41 @@ export const heroCountByTag = heroes.reduce<Record<string, number>>((acc, hero) 
 }, {});
 
 export function normalizeQuery(query: string): string {
-  return normalizeText(query);
+  return normalizeSearchText(query);
 }
 
 export function matchesSearch(fields: Array<string | null | undefined>, query: string): boolean {
   const q = normalizeQuery(query);
   if (!q) return true;
-  const haystack = normalizeText(fields.filter(Boolean).join(' '));
+  const haystack = normalizeSearchText(fields.filter(Boolean).join(' '));
   return q.split(/\s+/).every((token) => haystack.includes(token));
 }
 
-export function heroMatchesQuery(hero: Hero, query: string): boolean {
+function heroMetaSearchFields(hero: Hero): string[] {
   const tagLabels = hero.tags
     .flatMap((tag) => [TAG_META[tag]?.label.vi ?? tag, TAG_META[tag]?.label.en ?? tag])
     .join(' ');
-  return matchesSearch(
-    [
-      hero.name,
-      hero.slug,
-      hero.attribute,
-      attributeLabel(hero.attribute, 'vi'),
-      attributeLabel(hero.attribute, 'en'),
-      getAttributeMeta(hero.attribute).filterLabel.vi,
-      getAttributeMeta(hero.attribute).filterLabel.en,
-      tagLabels,
-    ],
-    query,
-  );
+  return [
+    hero.attribute,
+    attributeLabel(hero.attribute, 'vi'),
+    attributeLabel(hero.attribute, 'en'),
+    getAttributeMeta(hero.attribute).filterLabel.vi,
+    getAttributeMeta(hero.attribute).filterLabel.en,
+    tagLabels,
+  ];
+}
+
+/** Smart hero search: English name, slug, aliases (VI accents folded) + metadata. */
+export function heroSearchMatch(hero: Hero, query: string) {
+  if (!normalizeSearchText(query)) {
+    return matchHeroSearch(hero, '');
+  }
+  return matchHeroSearch(hero, query, heroMetaSearchFields(hero));
+}
+
+export function heroMatchesQuery(hero: Hero, query: string): boolean {
+  if (!normalizeSearchText(query)) return true;
+  return heroSearchMatch(hero, query).matched;
 }
 
 export function equipmentSectionsText(item: EquipmentItem): string {

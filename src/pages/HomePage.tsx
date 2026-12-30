@@ -11,10 +11,11 @@ import {
   giftcodes,
   heroes,
   heroesOrdered,
-  heroMatchesQuery,
+  heroSearchMatch,
   upcomingReleases,
 } from '../lib/data';
 import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
+import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
 import { AttributeBadge, SearchInput } from '../components/ui';
 import {
@@ -33,6 +34,11 @@ const QUICK_SEARCHES = ['Morphling', 'Dome', 'Dagon', 'Vanguard', 'Zeus'];
 type GearResult = {
   item: EquipmentItem;
   category: EquipmentCategory;
+};
+
+type HeroResult = {
+  hero: Hero;
+  match: HeroSearchMatch;
 };
 
 function SearchResultGroup({
@@ -58,8 +64,11 @@ function SearchResultGroup({
   );
 }
 
-function HeroResultRow({ hero }: { hero: Hero }) {
-  const { t } = useI18n();
+function HeroResultRow({ hero, match }: HeroResult) {
+  const { t, lang } = useI18n();
+  const alias = match.viaAlias ? match.matchedAlias : undefined;
+  // English mode must never render Vietnamese diacritics: only show ASCII aliases.
+  const aliasHint = alias && (lang === 'vi' || isAsciiAlias(alias)) ? alias : undefined;
   return (
     <li>
       <Link
@@ -76,7 +85,18 @@ function HeroResultRow({ hero }: { hero: Hero }) {
             decoding="async"
           />
         </span>
-        <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">{hero.name}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13.5px] font-bold text-ink">{hero.name}</span>
+          {aliasHint && (
+            <span
+              data-testid="home-search-alias-hint"
+              className="mt-0.5 block truncate text-[11px] font-medium leading-snug text-muted"
+            >
+              {t.home.searchAliasHint}:{' '}
+              <span className="font-semibold text-inksoft">{aliasHint}</span>
+            </span>
+          )}
+        </span>
         <span className="rounded border border-borderwarm bg-cream/70 px-1.5 py-0.5 text-[10px] font-bold text-inksoft">
           {t.common.heroBadge}
         </span>
@@ -137,7 +157,7 @@ export function HomePage() {
   const search = useMemo(() => {
     if (!trimmedQuery) {
       return {
-        heroes: [] as Hero[],
+        heroes: [] as HeroResult[],
         unique: [] as EquipmentItem[],
         common: [] as EquipmentItem[],
         heroTotal: 0,
@@ -146,7 +166,11 @@ export function HomePage() {
         total: 0,
       };
     }
-    const heroMatches = heroesOrdered.filter((hero) => heroMatchesQuery(hero, trimmedQuery));
+    const heroMatches = heroesOrdered
+      .map((hero, index) => ({ hero, index, match: heroSearchMatch(hero, trimmedQuery) }))
+      .filter((entry) => entry.match.matched)
+      .sort((a, b) => b.match.score - a.match.score || a.index - b.index)
+      .map(({ hero, match }) => ({ hero, match }));
     const uniqueMatches = equipmentByCategory.unique.filter((item) =>
       equipmentMatchesQuery(item, trimmedQuery),
     );
@@ -261,8 +285,8 @@ export function HomePage() {
                     count={search.heroTotal}
                     testId="home-search-heroes"
                   >
-                    {search.heroes.map((hero) => (
-                      <HeroResultRow key={hero.id} hero={hero} />
+                    {search.heroes.map(({ hero, match }) => (
+                      <HeroResultRow key={hero.id} hero={hero} match={match} />
                     ))}
                   </SearchResultGroup>
                   <SearchResultGroup

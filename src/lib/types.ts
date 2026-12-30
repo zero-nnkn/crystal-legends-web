@@ -68,6 +68,8 @@ export interface Hero {
   id: string;
   slug: string;
   name: string;
+  /** Verified Vietnamese & Dota community nicknames (search-only; optional). */
+  aliases?: string[];
   attribute: AttributeKey;
   /** Optional owner-verified placement (not fabricated when absent). */
   position?: HeroPosition | null;
