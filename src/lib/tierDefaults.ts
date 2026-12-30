@@ -2,9 +2,17 @@ import { equipmentItems, heroes } from './data';
 import type { EquipmentItem, Hero } from './types';
 
 export type TierKey = 'T0' | 'T0.5' | 'T1' | 'T2' | 'T3';
+export type PveTierKey = 'core' | 'frequent' | 'situational';
+export type BoardTierKey = TierKey | PveTierKey;
 export type TierAssignments = Partial<Record<TierKey, string[]>>;
+export type BoardAssignments = Partial<Record<BoardTierKey, string[]>>;
 
 export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
+/**
+ * 3-row PvE frequency structure shared by the Eternal Dream and Illusory
+ * Tower hero boards. PvP and Gear keep using TIER_KEYS.
+ */
+export const PVE_TIER_KEYS: PveTierKey[] = ['core', 'frequent', 'situational'];
 
 /**
  * Owner-finalized Default Hero PvP Tier List (41 meta heroes, O2).
@@ -300,4 +308,11 @@ export const matchesGearAssignments = matchesTierAssignments;
 
 export function isEmptyAssignments(assignments: TierAssignments): boolean {
   return TIER_KEYS.every((tier) => !(assignments[tier]?.length));
+}
+
+export function isEmptyBoardAssignments(
+  assignments: BoardAssignments,
+  tierKeys: readonly BoardTierKey[],
+): boolean {
+  return tierKeys.every((tier) => !(assignments[tier]?.length));
 }

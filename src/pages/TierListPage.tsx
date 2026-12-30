@@ -1,4 +1,12 @@
-import { useEffect, useMemo, useState, type DragEvent, type SetStateAction } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type DragEvent,
+  type SetStateAction,
+} from 'react';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
   equipmentDisplayName,
@@ -26,29 +34,34 @@ import {
   legacyDefaultGearAssignments,
   legacyV2DefaultGearAssignments,
   matchesTierAssignments,
+  PVE_TIER_KEYS,
   previousDefaultHeroPvpAssignments,
   previousDefaultGearAssignments,
   TIER_KEYS,
+  type BoardAssignments,
+  type BoardTierKey,
   type GearStarLevel,
-  type TierAssignments,
+  type PveTierKey,
   type TierKey,
 } from '../lib/tierDefaults';
-import { assetUrl, cx } from '../lib/utils';
+import { assetUrl, cx, downloadTextFile } from '../lib/utils';
 import { Breadcrumbs, PageHeader, Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
-import { IconTrash, IconTrophy, IconX } from '../components/Icons';
+import { IconDownload, IconTrash, IconTrophy, IconUpload, IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 type Mode = 'heroes' | 'gear';
-type HeroBanner = 'pvp' | 'eternal-dream';
+type HeroBanner = 'pvp' | 'eternal-dream' | 'illusory-tower';
 const LEGACY_HERO_STORAGE_KEY = 'crystal-legends-global:tierlist:v1';
 const LEGACY_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v1';
 const PREVIOUS_HERO_PVP_STORAGE_KEY = 'crystal-legends-global:tierlist:pvp:v2';
 const HERO_STORAGE_KEYS: Record<HeroBanner, string> = {
   pvp: 'crystal-legends-global:tierlist:pvp:v3',
   'eternal-dream': 'crystal-legends-global:tierlist:eternal-dream:v1',
+  'illusory-tower': 'crystal-legends-global:tierlist:illusory-tower:v1',
 };
+const HERO_BANNER_KEYS: HeroBanner[] = ['pvp', 'eternal-dream', 'illusory-tower'];
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
 const LEGACY_GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 const GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
@@ -71,7 +84,7 @@ const LEGACY_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '4': 'crystal-legends-global:tierlist:gear:4:v1',
   '5': 'crystal-legends-global:tierlist:gear:5:v1',
 };
-type Assignments = TierAssignments;
+type Assignments = BoardAssignments;
 type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
 const GEAR_ITEMS_BY_ID = new Map(equipmentItems.map((item) => [item.id, item]));
@@ -111,9 +124,42 @@ const TIER_STYLE: Record<TierKey, { fill: string; text: string; zone: string; pi
   },
 };
 
-const HERO_BANNERS: Array<{ key: HeroBanner; labelKey: 'bannerPvp' | 'bannerEternalDream'; image: string }> = [
+// 3-row PvE frequency structure for Eternal Dream and Illusory Tower (Palette 1 solid fills).
+const PVE_TIER_STYLE: Record<PveTierKey, { fill: string; text: string; zone: string; pick: string }> = {
+  core: {
+    fill: '#C4362C',
+    text: '#FFFDF7',
+    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
+    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
+  },
+  frequent: {
+    fill: '#DD6E24',
+    text: '#FFFDF7',
+    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
+    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
+  },
+  situational: {
+    fill: '#E3B23C',
+    text: '#2E1D10',
+    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
+    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
+  },
+};
+
+const PVE_TIER_LABEL_KEY: Record<PveTierKey, 'pveTierCore' | 'pveTierFrequent' | 'pveTierSituational'> = {
+  core: 'pveTierCore',
+  frequent: 'pveTierFrequent',
+  situational: 'pveTierSituational',
+};
+
+const HERO_BANNERS: Array<{
+  key: HeroBanner;
+  labelKey: 'bannerPvp' | 'bannerEternalDream' | 'bannerIllusoryTower';
+  image: string;
+}> = [
   { key: 'pvp', labelKey: 'bannerPvp', image: 'images/heroes/zeus.jpg' },
   { key: 'eternal-dream', labelKey: 'bannerEternalDream', image: 'images/bosses/frenzy-warlock.jpg' },
+  { key: 'illusory-tower', labelKey: 'bannerIllusoryTower', image: 'images/bosses/naga-goddess.jpg' },
 ];
 
 function legacyTierMap(input: Record<string, unknown>): Array<[LegacyTierKey, TierKey]> {
@@ -145,42 +191,44 @@ function legacyTierMap(input: Record<string, unknown>): Array<[LegacyTierKey, Ti
   ];
 }
 
-function sanitize(
+function sanitize<T extends BoardTierKey = TierKey>(
   input: unknown,
   validIds: Set<string>,
   resolveId?: (raw: string) => string | undefined,
-): Assignments {
+  tierKeys: readonly T[] = TIER_KEYS as unknown as readonly T[],
+): Partial<Record<T, string[]>> {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return {};
   const record = input as Record<string, unknown>;
-  const buckets: Record<TierKey, string[]> = {
-    T0: [],
-    'T0.5': [],
-    T1: [],
-    T2: [],
-    T3: [],
-  };
+  const buckets = new Map<T, string[]>();
+  for (const tier of tierKeys) buckets.set(tier, []);
   const seen = new Set<string>();
-  const collect = (raw: unknown, tier: TierKey) => {
+  const collect = (raw: unknown, tier: BoardTierKey) => {
     if (!Array.isArray(raw)) return;
+    const bucket = buckets.get(tier as T);
+    if (!bucket) return;
     for (const id of raw) {
       if (typeof id !== 'string') continue;
       const canonical = resolveId ? resolveId(id) : id;
       if (canonical && validIds.has(canonical) && !seen.has(canonical)) {
         seen.add(canonical);
-        buckets[tier].push(canonical);
+        bucket.push(canonical);
       }
     }
   };
 
   // New-format keys take precedence when both formats are present.
-  for (const tier of TIER_KEYS) collect(record[tier], tier);
+  for (const tier of tierKeys) collect(record[tier], tier);
 
-  // Backwards-compatible migration from S+/S/A/B/C, S/A/B/C/D and S/A/B/C boards.
-  for (const [legacyKey, tier] of legacyTierMap(record)) collect(record[legacyKey], tier);
+  // Backwards-compatible migration from S+/S/A/B/C, S/A/B/C/D and S/A/B/C boards
+  // applies only to the T0..T3 boards (PvP and Gear), never to PvE boards.
+  if ((tierKeys as readonly BoardTierKey[]).includes('T0')) {
+    for (const [legacyKey, tier] of legacyTierMap(record)) collect(record[legacyKey], tier);
+  }
 
-  const out: Assignments = {};
-  for (const tier of TIER_KEYS) {
-    if (buckets[tier].length > 0) out[tier] = buckets[tier];
+  const out: Partial<Record<T, string[]>> = {};
+  for (const tier of tierKeys) {
+    const ids = buckets.get(tier);
+    if (ids && ids.length > 0) out[tier] = ids;
   }
   return out;
 }
@@ -198,7 +246,7 @@ function HeroBannerTabs({
       role="tablist"
       aria-label={t.tierList.bannerTabsLabel}
       data-testid="hero-banner-tabs"
-      className="grid w-full grid-cols-2 gap-3"
+      className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
     >
       {HERO_BANNERS.map((banner) => {
         const active = value === banner.key;
@@ -393,7 +441,18 @@ export function TierListPage({ mode }: { mode: Mode }) {
     }
     return {
       pvp,
-      'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
+      'eternal-dream': sanitize(
+        readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}),
+        validIds,
+        undefined,
+        PVE_TIER_KEYS,
+      ),
+      'illusory-tower': sanitize(
+        readStorage<unknown>(HERO_STORAGE_KEYS['illusory-tower'], {}),
+        validIds,
+        undefined,
+        PVE_TIER_KEYS,
+      ),
     };
   });
   const [gearBoards, setGearBoards] = useState<Record<GearStarLevel, Assignments>>(() => {
@@ -459,14 +518,17 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [heroPosition, setHeroPosition] = useState<HeroPosition | 'all'>('all');
   const [heroStars, setHeroStars] = useState<1 | 2 | 3 | 'all'>('all');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
+  const [importNotice, setImportNotice] = useState<string | null>(null);
+  const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const isHeroes = mode === 'heroes';
+  const isPveBoard = isHeroes && heroBanner !== 'pvp';
+  const activeTierKeys: readonly BoardTierKey[] = isPveBoard ? PVE_TIER_KEYS : TIER_KEYS;
   const gearById = GEAR_ITEMS_BY_ID;
   const gearAssignments = gearBoards[gearStar];
 
   useEffect(() => {
-    writeStorage(HERO_STORAGE_KEYS.pvp, heroBoards.pvp);
-    writeStorage(HERO_STORAGE_KEYS['eternal-dream'], heroBoards['eternal-dream']);
+    for (const key of HERO_BANNER_KEYS) writeStorage(HERO_STORAGE_KEYS[key], heroBoards[key]);
     if (typeof window === 'undefined') return;
     try {
       window.localStorage.removeItem(PREVIOUS_HERO_PVP_STORAGE_KEY);
@@ -498,9 +560,10 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setHeroPosition('all');
     setHeroStars('all');
     setGearFilter('all');
+    setImportNotice(null);
   }, [mode, heroBanner]);
 
-  const assignments = isHeroes ? heroBoards[heroBanner] : gearAssignments;
+  const assignments: Assignments = isHeroes ? heroBoards[heroBanner] : gearAssignments;
   const setAssignments = (updater: SetStateAction<Assignments>) => {
     if (isHeroes) {
       setHeroBoards((prev) => ({
@@ -525,9 +588,9 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const placedIds = useMemo(() => {
     const set = new Set<string>();
-    for (const tier of TIER_KEYS) for (const id of assignments[tier] ?? []) set.add(id);
+    for (const tier of activeTierKeys) for (const id of assignments[tier] ?? []) set.add(id);
     return set;
-  }, [assignments]);
+  }, [assignments, activeTierKeys]);
 
   const heroFilterActive =
     Boolean(query.trim()) ||
@@ -574,12 +637,17 @@ export function TierListPage({ mode }: { mode: Mode }) {
         ? { id: selectedGear.id, name: equipmentDisplayName(selectedGear, lang) }
         : undefined;
 
-  const placeItem = (id: string, tier: TierKey) => {
+  const tierStyleFor = (tier: BoardTierKey) =>
+    isPveBoard ? PVE_TIER_STYLE[tier as PveTierKey] : TIER_STYLE[tier as TierKey];
+  const tierLabelFor = (tier: BoardTierKey) =>
+    isPveBoard ? t.tierList[PVE_TIER_LABEL_KEY[tier as PveTierKey]] : tier;
+
+  const placeItem = (id: string, tier: BoardTierKey) => {
     const valid = mode === 'heroes' ? heroesById.has(id) : gearById.has(id);
     if (!valid) return;
     setAssignments((prev) => {
       const next: Assignments = {};
-      for (const key of TIER_KEYS) {
+      for (const key of activeTierKeys) {
         const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
         if (list.length > 0) next[key] = list;
       }
@@ -592,7 +660,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const removeItem = (id: string) => {
     setAssignments((prev) => {
       const next: Assignments = {};
-      for (const key of TIER_KEYS) {
+      for (const key of activeTierKeys) {
         const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
         if (list.length > 0) next[key] = list;
       }
@@ -600,11 +668,11 @@ export function TierListPage({ mode }: { mode: Mode }) {
     });
   };
 
-  const handleTierClick = (tier: TierKey) => {
+  const handleTierClick = (tier: BoardTierKey) => {
     if (selectedId) placeItem(selectedId, tier);
   };
 
-  const handleDrop = (event: DragEvent<HTMLDivElement>, tier: TierKey) => {
+  const handleDrop = (event: DragEvent<HTMLDivElement>, tier: BoardTierKey) => {
     event.preventDefault();
     const id = event.dataTransfer.getData('text/plain');
     if (id) placeItem(id, tier);
@@ -617,6 +685,51 @@ export function TierListPage({ mode }: { mode: Mode }) {
       setAssignments(defaultGearAssignments(gearStar));
     }
     setSelectedId(null);
+    setImportNotice(null);
+  };
+
+  const exportBoard = () => {
+    const boardSlug = isHeroes
+      ? heroBanner
+      : `gear-${gearStar}star`;
+    const tiers: Record<string, string[]> = {};
+    for (const tier of activeTierKeys) tiers[tier] = [...(assignments[tier] ?? [])];
+    const payload = {
+      game: 'crystal-legends-global',
+      mode: isHeroes ? 'heroes' : 'gear',
+      board: boardSlug,
+      tierKeys: [...activeTierKeys],
+      tiers,
+    };
+    downloadTextFile(
+      `crystal-legends-tierlist-${boardSlug}.json`,
+      JSON.stringify(payload, null, 2),
+    );
+  };
+
+  const handleImportChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text()) as unknown;
+      const source =
+        parsed && typeof parsed === 'object' && !Array.isArray(parsed) && 'tiers' in parsed
+          ? (parsed as { tiers: unknown }).tiers
+          : parsed;
+      const validIds = isHeroes ? new Set(heroesById.keys()) : new Set(gearById.keys());
+      const resolveId = isHeroes
+        ? undefined
+        : (rawId: string) =>
+            GEAR_ID_BY_SLUG.get(rawId) ?? (validIds.has(rawId) ? rawId : undefined);
+      const next = sanitize(source, validIds, resolveId, activeTierKeys);
+      setAssignments(next);
+      setSelectedId(null);
+      setImportNotice(t.tierList.importSuccess);
+    } catch {
+      setImportNotice(t.tierList.importError);
+    }
   };
 
   const changeGearStar = (next: GearStarLevel) => {
@@ -649,7 +762,15 @@ export function TierListPage({ mode }: { mode: Mode }) {
       <PageHeader
         title={t.tierList.title}
         meta={interpolate(t.tierList.placed, { count: total })}
-        description={isHeroes ? t.tierList.heroesSubtitle : t.tierList.gearSubtitle}
+        description={
+          isHeroes
+            ? heroBanner === 'eternal-dream'
+              ? t.tierList.eternalDreamSubtitle
+              : heroBanner === 'illusory-tower'
+                ? t.tierList.illusoryTowerSubtitle
+                : t.tierList.heroesSubtitle
+            : t.tierList.gearSubtitle
+        }
       />
 
       {isHeroes && <HeroBannerTabs value={heroBanner} onChange={setHeroBanner} />}
@@ -713,8 +834,46 @@ export function TierListPage({ mode }: { mode: Mode }) {
         </div>
       )}
 
+      {selectedItem && (
+        <div
+          data-testid="tier-quick-picker"
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-teal/40 bg-tealwash/50 px-3 py-2"
+        >
+          <span className="text-[12px] font-bold text-ink">
+            {interpolate(t.tierList.quickPickLabel, { name: selectedItem.name })}
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeTierKeys.map((tier) => {
+              const style = tierStyleFor(tier);
+              return (
+                <button
+                  key={tier}
+                  type="button"
+                  data-testid={`quick-tier-${tier}`}
+                  data-quick-tier={tier}
+                  onClick={() => placeItem(selectedItem.id, tier)}
+                  style={{ backgroundColor: style.fill, color: style.text }}
+                  className="rounded-md border border-black/10 px-2.5 py-1 text-[11.5px] font-extrabold leading-none shadow-sm transition hover:brightness-105"
+                >
+                  {tierLabelFor(tier)}
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => setSelectedId(null)}
+            className="ml-auto inline-flex h-6 w-6 items-center justify-center rounded-md text-muted transition hover:bg-paper hover:text-ink"
+            aria-label={t.common.clear}
+            title={t.common.clear}
+          >
+            <IconX size={13} />
+          </button>
+        </div>
+      )}
+
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
-        {TIER_KEYS.map((tier) => {
+        {activeTierKeys.map((tier) => {
           const ids = assignments[tier] ?? [];
           const visibleIds =
             isHeroes && heroFilterActive
@@ -728,7 +887,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
                 .map((id) => heroesById.get(id))
                 .filter((hero): hero is Hero => Boolean(hero))
             : [];
-          const style = TIER_STYLE[tier];
+          const style = tierStyleFor(tier);
+          const label = tierLabelFor(tier);
           return (
             <div
               key={tier}
@@ -746,10 +906,21 @@ export function TierListPage({ mode }: { mode: Mode }) {
                 data-testid="tier-row-label"
                 data-tier-label={tier}
                 style={{ backgroundColor: style.fill, color: style.text }}
-                className="flex w-[72px] shrink-0 items-center justify-center px-1 text-center sm:w-[80px]"
+                className={cx(
+                  'flex shrink-0 items-center justify-center text-center',
+                  isPveBoard
+                    ? 'w-[94px] px-2 text-xs font-black leading-tight sm:w-[116px] sm:text-sm'
+                    : 'w-[72px] px-1 sm:w-[80px]',
+                )}
               >
-                <span className="whitespace-nowrap text-[14px] font-black leading-none sm:text-[16px]">
-                  {tier}
+                <span
+                  className={
+                    isPveBoard
+                      ? 'block max-w-full leading-tight'
+                      : 'whitespace-nowrap text-[14px] font-black leading-none sm:text-[16px]'
+                  }
+                >
+                  {label}
                 </span>
               </div>
               <div
@@ -811,16 +982,49 @@ export function TierListPage({ mode }: { mode: Mode }) {
               <span className="font-semibold text-ink">{pickHint}</span>
             </span>
           </p>
-          <button
-            type="button"
-            onClick={resetBoard}
-            data-testid="tierlist-reset"
-            className="btn px-2.5 py-1.5 text-[11.5px]"
-          >
-            <IconTrash size={13} />
-            {t.tierList.reset}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={exportBoard}
+              data-testid="tierlist-export"
+              className="btn px-2.5 py-1.5 text-[11.5px]"
+            >
+              <IconDownload size={13} />
+              {t.tierList.exportJson}
+            </button>
+            <button
+              type="button"
+              onClick={() => importInputRef.current?.click()}
+              data-testid="tierlist-import"
+              className="btn px-2.5 py-1.5 text-[11.5px]"
+            >
+              <IconUpload size={13} />
+              {t.tierList.importJson}
+            </button>
+            <input
+              ref={importInputRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              data-testid="tierlist-import-input"
+              onChange={handleImportChange}
+            />
+            <button
+              type="button"
+              onClick={resetBoard}
+              data-testid="tierlist-reset"
+              className="btn px-2.5 py-1.5 text-[11.5px]"
+            >
+              <IconTrash size={13} />
+              {t.tierList.reset}
+            </button>
+          </div>
         </div>
+        {importNotice && (
+          <p className="text-[11.5px] font-semibold text-tealdeep" role="status" data-testid="tierlist-import-status">
+            {importNotice}
+          </p>
+        )}
 
         <div>
           <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.tierList.unrankedTitle}</h2>
