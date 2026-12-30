@@ -1,11 +1,11 @@
-# Crystal Legends Global — O2 Wiki (VN/EN)
+# Crystal Legends — Global Fan-made Wiki (VN/EN)
 
 Bilingual (Vietnamese / English) Crystal Legends Global reference: Global heroes (released roster up to Dome + spoiled upcoming Morphling, with the owner Global Awakening rule — spoiled Doomsday Envoy & Zeus, 8 unspoiled upcoming heroes keeping `awakening: null`, and all other Notion-awakened Global heroes live), Unique & Common Gear, visual Releases timeline with official 16:9 banners, the owner-approved single-page 4-row visual icon-grid **Release Forecast / Dự đoán** (`/forecast`, with `/schedule` redirecting cleanly to it), Heroes/Gear tier lists, a bilingual **Guides hub** (publicly re-enabled for Nguyễn Tuấn Phong's `f2p-lv1-80-roadmap` — 1 published guide out of 9 stored, the other 8 kept in `guides.json` with `published: false` for later re-enablement) and a one-click **Giftcode** page — standardized at **Orange+2 (O2) Full Gear** and cut off at the **Dome patch (2025-11-04)**.
 
 ## Design — Sunlit Sanctuary v2.1
 
 - **Palette** — ivory `#FAF3DF`, warm cream `#F0E4C8`, dark wood `#3A2616` as the neutral base; only two accents: Autumn Gold `#D48622` and Portal Teal `#1A96AA`.
-- **Prydwen-style layout** — collapsible left sidebar (collapse via the `←` button in the top utility bar), text-only brand header (`Crystal Legends` / `Global O2 Wiki`), compact `Bản Dome` + `O2` patch badge, the sidebar groups below, a warm cream language dropdown (`Tiếng Việt` / `English`) and a mobile drawer.
+- **Prydwen-style layout** — collapsible left sidebar (collapse via the `←` button in the top utility bar), text-only brand header (`Crystal Legends` / `Global Fan-made Wiki`), compact `Bản Dome` + `O2` patch badge, the sidebar groups below, a warm cream language dropdown (`Tiếng Việt` / `English`) and a mobile drawer.
 - **Sidebar groups**
   - **Tra cứu / DATABASE** — Home (`Trang chủ`), Heroes (`Tướng`), Gear (`Trang bị`)
   - **Lịch phát hành / TIMELINE** — Releases (`Bản phát hành`) → `/releases`, Forecast (`Dự đoán` / `Forecast`, single-line label) → `/forecast` (`/schedule` redirects to `/forecast`)

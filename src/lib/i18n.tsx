@@ -14,7 +14,7 @@ const STORAGE_KEY = 'crystal-legends-lab:lang';
 
 const vi = {
   brand: 'Crystal Legends',
-  brandSub: 'Global O2 Wiki',
+  brandSub: 'Global Fan-made Wiki',
   nav: {
     groupDatabase: 'Tra cứu',
     groupTimeline: 'Lịch phát hành',
@@ -559,7 +559,7 @@ const vi = {
 
 const en: typeof vi = {
   brand: 'Crystal Legends',
-  brandSub: 'Global O2 Wiki',
+  brandSub: 'Global Fan-made Wiki',
   nav: {
     groupDatabase: 'DATABASE',
     groupTimeline: 'TIMELINE',
