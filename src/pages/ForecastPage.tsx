@@ -14,7 +14,7 @@ import type { ForecastAwakening, ForecastGearItem, ForecastUpcomingHero, Schedul
 import { assetUrl, cx, formatDate } from '../lib/utils';
 import { Breadcrumbs } from '../components/ui';
 
-type Highlight = 'teal' | 'gold' | 'unique' | 'none';
+type Highlight = 'teal' | 'gold' | 'none';
 type PillTone = 'teal' | 'gold';
 
 const GRID_CLASS =
@@ -84,9 +84,7 @@ function VisualTile({
       ? 'border-2 border-teal bg-tealwash/35 hover:border-tealdeep'
       : highlight === 'gold'
         ? 'border-2 border-amber bg-amberwash/35 hover:border-amberdeep'
-        : highlight === 'unique'
-          ? 'border-2 border-amber bg-paper/90 hover:border-amberdeep'
-          : 'border border-borderwarm/90 bg-paper/80 hover:border-teal/60 hover:bg-paper';
+        : 'border border-borderwarm/90 bg-paper/80 hover:border-teal/60 hover:bg-paper';
   const className = cx(
     'group flex h-full min-w-0 flex-col rounded-xl p-1.5 text-left transition-colors',
     toneClass,
@@ -369,7 +367,7 @@ export function ForecastPage() {
                 image={item.image}
                 href={heroesBySlug.has(item.slug) ? `/heroes/${item.slug}` : null}
                 highlight="teal"
-                pill={t.forecast.pillSpoiled}
+                pill={t.forecast.pillUpcoming}
                 pillTone="teal"
                 featuredAttr
                 dateAttr={item.releaseDate}
@@ -417,7 +415,7 @@ export function ForecastPage() {
                   slug={item.slug}
                   name={item.name}
                   image={item.image}
-                  highlight={isUnique ? 'unique' : 'none'}
+                  highlight="none"
                   dot={item.category}
                   isGear
                   categoryAttr={item.category}
