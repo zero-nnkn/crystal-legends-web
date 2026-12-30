@@ -12,7 +12,7 @@
     "counts": {
       "upcomingHeroes": 17,
       "featuredAwakenings": 2,
-      "pendingAwakenings": 45,
+      "pendingAwakenings": 44,
       "gearUnique": 6,
       "gearCommon": 3,
       "gearTotal": 9
@@ -326,6 +326,78 @@
     ],
     "pending": [
       {
+        "slug": "enchantress",
+        "name": "Enchantress",
+        "attribute": "intelligence",
+        "image": "images/heroes/enchantress.jpg",
+        "awakeningName": {
+          "vi": "Tinh Xoáy",
+          "en": "Star Swirl"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "lil-deer",
+        "name": "Lil' Deer",
+        "attribute": "agility",
+        "image": "images/heroes/lil-deer.jpg",
+        "awakeningName": {
+          "vi": "Trượng Chữa Lành Rừng Sâu",
+          "en": "Deep Forest Healing Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "soul-guard",
+        "name": "Soul Guard",
+        "attribute": "agility",
+        "image": "images/heroes/soul-guard.jpg",
+        "awakeningName": {
+          "vi": "Kính Ngục Ma Phong",
+          "en": "Soul Prison Mirror"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "bone-monarch",
+        "name": "Bone Monarch",
+        "attribute": "strength",
+        "image": "images/heroes/bone-monarch.jpg",
+        "awakeningName": {
+          "vi": "Bất Hủ Vương Nhẫn",
+          "en": "Immortal King’s Ring"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "captain",
+        "name": "Captain",
+        "attribute": "strength",
+        "image": "images/heroes/captain.jpg",
+        "awakeningName": {
+          "vi": "Đao Chém Chiến Hạm",
+          "en": "Warship Cleaver"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "gearwork",
+        "name": "Gearwork",
+        "attribute": "strength",
+        "image": "images/heroes/gearwork.jpg",
+        "awakeningName": {
+          "vi": "Mũi Khoan Lõi Nóng Chảy",
+          "en": "Molten Core Drill"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
         "slug": "slaughterflower",
         "name": "Slaughterflower",
         "attribute": "strength",
@@ -350,18 +422,6 @@
         "status": "cn-awakened"
       },
       {
-        "slug": "bone-monarch",
-        "name": "Bone Monarch",
-        "attribute": "strength",
-        "image": "images/heroes/bone-monarch.jpg",
-        "awakeningName": {
-          "vi": "Bất Hủ Vương Nhẫn",
-          "en": "Immortal King’s Ring"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
         "slug": "divine-bull",
         "name": "Divine Bull",
         "attribute": "strength",
@@ -369,18 +429,6 @@
         "awakeningName": {
           "vi": "Đại Địa Chi Chùy",
           "en": "Earthshaker Hammer"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
-        "slug": "lil-deer",
-        "name": "Lil' Deer",
-        "attribute": "agility",
-        "image": "images/heroes/lil-deer.jpg",
-        "awakeningName": {
-          "vi": "Trượng Chữa Lành Rừng Sâu",
-          "en": "Deep Forest Healing Staff"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -405,18 +453,6 @@
         "awakeningName": {
           "vi": "Liệt Ảnh Song Phong",
           "en": "Fierce Shadow Twin Blades"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
-        "slug": "soul-guard",
-        "name": "Soul Guard",
-        "attribute": "agility",
-        "image": "images/heroes/soul-guard.jpg",
-        "awakeningName": {
-          "vi": "Kính Ngục Ma Phong",
-          "en": "Soul Prison Mirror"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -554,18 +590,6 @@
         "status": "cn-awakened"
       },
       {
-        "slug": "enchantress",
-        "name": "Enchantress",
-        "attribute": "intelligence",
-        "image": "images/heroes/enchantress.jpg",
-        "awakeningName": {
-          "vi": "Tinh Xoáy",
-          "en": "Star Swirl"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
         "slug": "voodoo-doctor",
         "name": "Voodoo Doctor",
         "attribute": "intelligence",
@@ -650,18 +674,6 @@
         "status": "cn-awakened"
       },
       {
-        "slug": "blue-pudge",
-        "name": "Blue Pudge",
-        "attribute": "intelligence",
-        "image": "images/heroes/blue-pudge.jpg",
-        "awakeningName": {
-          "vi": "Huỳnh Quang Trí Tuệ",
-          "en": "Luminescent Wisdom"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
         "slug": "silencer",
         "name": "Silencer",
         "attribute": "intelligence",
@@ -693,18 +705,6 @@
         "awakeningName": {
           "vi": "Quyền Trượng Hoàng Kim",
           "en": "Golden Scepter"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
-        "slug": "captain",
-        "name": "Captain",
-        "attribute": "strength",
-        "image": "images/heroes/captain.jpg",
-        "awakeningName": {
-          "vi": "Đao Chém Chiến Hạm",
-          "en": "Warship Cleaver"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -842,18 +842,6 @@
         "status": "cn-awakened"
       },
       {
-        "slug": "gearwork",
-        "name": "Gearwork",
-        "attribute": "strength",
-        "image": "images/heroes/gearwork.jpg",
-        "awakeningName": {
-          "vi": "Mũi Khoan Lõi Nóng Chảy",
-          "en": "Molten Core Drill"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
         "slug": "venom-dragon",
         "name": "Venom Dragon",
         "attribute": "agility",
@@ -867,7 +855,9 @@
       }
     ],
     "excludedGlobal": [
-      "little"
+      "little",
+      "blue-pudge",
+      "pudge"
     ]
   },
   "upcomingGear": [

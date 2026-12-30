@@ -8,9 +8,10 @@
  *    hero after Morphling 2027-01-05) and predicted Soul Chest III dates
  *    (+6 months);
  *  - the 48 heroes whose Notion pages carry Awakening data: Doomsday Envoy &
- *    Zeus (Morphling patch, 2027-01-04) featured, Little excluded because her
- *    Awakening is already live on Global, and the remaining 45 CN-awakened
- *    heroes not yet awakened on Global;
+ *    Zeus (Morphling patch, 2027-01-04) featured, Little and Pudge
+ *    (blue-pudge) excluded because their Awakenings are already live on
+ *    Global, and the remaining 44 CN-awakened heroes not yet awakened on
+ *    Global (owner reference sequence first);
  *  - the 6 unreleased post-Dagon Unique Gear items and the 3 unreleased
  *    Common Gear items (Faerie Fire, Yasha, Kaya).
  *
@@ -70,7 +71,7 @@ const GLOBAL_CADENCE_DAYS = 21;
 const SOUL_CHEST3_MONTHS = 6;
 const EXPECTED_FUTURE_HEROES = 17;
 const EXPECTED_FEATURED_AWAKENINGS = 2;
-const EXPECTED_PENDING_AWAKENINGS = 45;
+const EXPECTED_PENDING_AWAKENINGS = 44;
 const EXPECTED_UNIQUE_GEAR = 6;
 const EXPECTED_COMMON_GEAR = 3;
 
@@ -215,7 +216,16 @@ const AWAKENING_EN = {
 
 const FEATURED_AWAKENING_SLUGS = ['doomsday-envoy', 'zeus'];
 const FEATURED_AWAKENING_DATE = '2027-01-04';
-const LIVE_AWAKENING_GLOBAL_SLUGS = ['little'];
+const LIVE_AWAKENING_GLOBAL_SLUGS = ['little', 'blue-pudge'];
+const LIVE_AWAKENING_ALIASES = ['pudge'];
+const OWNER_AWAKENING_PRIORITY = [
+  'enchantress',
+  'lil-deer',
+  'soul-guard',
+  'bone-monarch',
+  'captain',
+  'gearwork',
+];
 
 const HERO_CROP = { w: 328, h: 526, x: 10, y: 6, srcW: 1123, srcH: 609 };
 const EQUIP_CROP = { w: 415, h: 273, x: 245, y: 95, srcW: 802, srcH: 656 };
@@ -823,6 +833,16 @@ async function main() {
   const excludedGlobalAwakenings = new Set([...LIVE_AWAKENING_GLOBAL_SLUGS, ...FEATURED_AWAKENING_SLUGS]);
   const pendingAwakenings = awakeningHeroes
     .filter((item) => !excludedGlobalAwakenings.has(item.slug))
+    .sort((a, b) => {
+      const aIndex = OWNER_AWAKENING_PRIORITY.indexOf(a.slug);
+      const bIndex = OWNER_AWAKENING_PRIORITY.indexOf(b.slug);
+      if (aIndex !== -1 || bIndex !== -1) {
+        if (aIndex === -1) return 1;
+        if (bIndex === -1) return -1;
+        return aIndex - bIndex;
+      }
+      return 0;
+    })
     .map((item) => ({
       slug: item.slug,
       name: item.name,
@@ -992,7 +1012,7 @@ async function main() {
     awakenings: {
       featured: featuredAwakenings,
       pending: pendingAwakenings,
-      excludedGlobal: LIVE_AWAKENING_GLOBAL_SLUGS,
+      excludedGlobal: [...LIVE_AWAKENING_GLOBAL_SLUGS, ...LIVE_AWAKENING_ALIASES],
     },
     upcomingGear: upcomingGear.map((item) => ({
       slug: item.slug,
@@ -1015,7 +1035,7 @@ async function main() {
   console.log('\nForecast sync summary:');
   console.log(`  Upcoming heroes:    ${forecast.upcomingHeroes.length} (${forecast.upcomingHeroes[0].name} -> ${forecast.upcomingHeroes[forecast.upcomingHeroes.length - 1].name})`);
   console.log(`  Featured awakenings:${' '}${featuredAwakenings.length} (${featuredAwakenings.map((item) => item.name).join(', ')}) at ${FEATURED_AWAKENING_DATE}`);
-  console.log(`  Pending CN awakenings: ${pendingAwakenings.length} (Little excluded — live on Global)`);
+  console.log(`  Pending CN awakenings: ${pendingAwakenings.length} (Little & Pudge excluded — live on Global)`);
   console.log(`  Upcoming gear:      ${upcomingGear.length} (${uniqueGear.length} Unique + ${commonGear.length} Common)`);
   console.log(`  Next Cycle:         ${nextHero.name} ${nextHero.globalReleaseDate} · Soul Chest III ${nextChestEntry.name} ${nextChestEntry.globalChest3Date}`);
   console.log(`  Wrote src/data/forecast.json (${(Buffer.byteLength(text, 'utf8') / 1024).toFixed(1)} KB)`);
