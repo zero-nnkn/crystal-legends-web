@@ -242,7 +242,25 @@
     "promo-41": {
       "id": "promo-41",
       "rarity": "purple",
-      "image": "images/promotion-items/promo-41.jpg"
+      "image": "images/promotion-items/promo-41.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-31",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-82",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-80",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-81",
+          "qty": 1
+        }
+      ]
     },
     "promo-42": {
       "id": "promo-42",
