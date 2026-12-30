@@ -18,6 +18,7 @@ import type {
 } from '../lib/types';
 import { readStorage, writeStorage } from '../lib/labStorage';
 import {
+  defaultHeroPvpAssignments,
   defaultGearAssignments,
   GEAR_STAR_LEVELS,
   isEmptyAssignments,
@@ -355,8 +356,12 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [heroBoards, setHeroBoards] = useState<Record<HeroBanner, Assignments>>(() => {
     const validIds = new Set(heroesById.keys());
     const legacy = readStorage<unknown>(LEGACY_HERO_STORAGE_KEY, null);
+    const savedPvp = sanitize(
+      readStorage<unknown>(HERO_STORAGE_KEYS.pvp, legacy ?? {}),
+      validIds,
+    );
     return {
-      pvp: sanitize(readStorage<unknown>(HERO_STORAGE_KEYS.pvp, legacy ?? {}), validIds),
+      pvp: isEmptyAssignments(savedPvp) ? defaultHeroPvpAssignments() : savedPvp,
       'eternal-dream': sanitize(readStorage<unknown>(HERO_STORAGE_KEYS['eternal-dream'], {}), validIds),
     };
   });
@@ -472,15 +477,25 @@ export function TierListPage({ mode }: { mode: Mode }) {
     return set;
   }, [assignments]);
 
+  const heroFilterActive =
+    Boolean(query.trim()) ||
+    heroAttribute !== 'all' ||
+    heroPosition !== 'all' ||
+    heroStars !== 'all';
+
+  const heroMatchesFilters = (hero: Hero) => {
+    if (heroAttribute !== 'all' && hero.attribute !== heroAttribute) return false;
+    if (heroPosition !== 'all' && hero.position !== heroPosition) return false;
+    if (heroStars !== 'all' && hero.initialStars !== heroStars) return false;
+    if (query.trim() && !heroMatchesQuery(hero, query)) return false;
+    return true;
+  };
+
   const unrankedHeroes = useMemo(
     () =>
       heroesOrdered.filter((hero) => {
         if (placedIds.has(hero.id)) return false;
-        if (heroAttribute !== 'all' && hero.attribute !== heroAttribute) return false;
-        if (heroPosition !== 'all' && hero.position !== heroPosition) return false;
-        if (heroStars !== 'all' && hero.initialStars !== heroStars) return false;
-        if (query.trim() && !heroMatchesQuery(hero, query)) return false;
-        return true;
+        return heroMatchesFilters(hero);
       }),
     [placedIds, query, heroAttribute, heroPosition, heroStars],
   );
@@ -544,7 +559,11 @@ export function TierListPage({ mode }: { mode: Mode }) {
   };
 
   const resetBoard = () => {
-    setAssignments(isHeroes ? {} : defaultGearAssignments(gearStar));
+    if (isHeroes) {
+      setAssignments(heroBanner === 'pvp' ? defaultHeroPvpAssignments() : {});
+    } else {
+      setAssignments(defaultGearAssignments(gearStar));
+    }
     setSelectedId(null);
   };
 
@@ -649,6 +668,18 @@ export function TierListPage({ mode }: { mode: Mode }) {
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {TIER_KEYS.map((tier) => {
           const ids = assignments[tier] ?? [];
+          const visibleIds =
+            isHeroes && heroFilterActive
+              ? ids.filter((id) => {
+                  const hero = heroesById.get(id);
+                  return hero ? heroMatchesFilters(hero) : false;
+                })
+              : ids;
+          const isHeroIdRow = isHeroes
+            ? visibleIds
+                .map((id) => heroesById.get(id))
+                .filter((hero): hero is Hero => Boolean(hero))
+            : [];
           const style = TIER_STYLE[tier];
           return (
             <div
@@ -676,30 +707,27 @@ export function TierListPage({ mode }: { mode: Mode }) {
               <div
                 className={cx(
                   'flex flex-1 flex-wrap items-start gap-2 px-2.5 py-3',
-                  ids.length === 0 && 'min-h-[64px]',
+                  (ids.length === 0 || visibleIds.length === 0) && 'min-h-[64px]',
                 )}
               >
                 {ids.length === 0 ? (
                   <div className="flex min-h-[64px] w-full items-center justify-center rounded-md border border-dashed border-borderwarm/80 px-3 text-[12px] text-muted">
                     {t.tierList.emptyTier}
                   </div>
-                ) : isHeroes ? (
-                  ids
-                    .map((id) => heroesById.get(id))
-                    .filter((hero): hero is Hero => Boolean(hero))
-                    .map((hero) => (
-                      <div
-                        key={hero.id}
-                        className="group"
-                        onClick={(event) => {
-                          if (selectedId) event.stopPropagation();
-                        }}
-                      >
-                        <HeroTile hero={hero} t={t} removable onRemove={() => removeItem(hero.id)} />
-                      </div>
-                    ))
+                ) : visibleIds.length === 0 ? null : isHeroes ? (
+                  isHeroIdRow.map((hero) => (
+                    <div
+                      key={hero.id}
+                      className="group"
+                      onClick={(event) => {
+                        if (selectedId) event.stopPropagation();
+                      }}
+                    >
+                      <HeroTile hero={hero} t={t} removable onRemove={() => removeItem(hero.id)} />
+                    </div>
+                  ))
                 ) : (
-                  ids
+                  visibleIds
                     .map((id) => gearById.get(id))
                     .filter((item): item is EquipmentItem => Boolean(item))
                     .map((item) => (

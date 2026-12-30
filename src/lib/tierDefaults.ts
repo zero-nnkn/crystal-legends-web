@@ -1,10 +1,41 @@
-import { equipmentItems } from './data';
-import type { EquipmentItem } from './types';
+import { equipmentItems, heroes } from './data';
+import type { EquipmentItem, Hero } from './types';
 
 export type TierKey = 'T0' | 'T0.5' | 'T1' | 'T2' | 'T3';
 export type TierAssignments = Partial<Record<TierKey, string[]>>;
 
 export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
+
+/**
+ * Owner-approved Default Hero PvP Tier List (40 meta heroes, O2).
+ *
+ * Slugs match src/data/heroes.json exactly. Within each tier, heroes are
+ * listed strongest first from left to right. Every other hero (including
+ * upcoming Morphling) stays in the unranked pool below the board.
+ */
+export const DEFAULT_HERO_PVP_TIER_SLUGS: Record<TierKey, string[]> = {
+  T0: ['sorcerer', 'dark-raven', 'slaughterflower', 'frost-dragon', 'sanguine', 'phantom-assassin'],
+  'T0.5': ['centaur', 'white-tiger', 'mammoth', 'doomsday-envoy', 'vulcano', 'dome', 'little'],
+  T1: ['dark-savant', 'sand-lord', 'chaos-knight', 'spectre', 'axe-monarch', 'bounty-hunter'],
+  T2: [
+    'dark-prophet',
+    'icy',
+    'explosive-expert',
+    'dark-knight',
+    'shadow',
+    'medusa',
+    'bone-monarch',
+    'gemini',
+    'electric-soul',
+    'divine-bull',
+    'crimson-count',
+    'bugsy',
+    'branco-bull',
+    'selena',
+    'serpent',
+  ],
+  T3: ['valkyrie', 'grim', 'storm-spirit', 'mecha-racoon', 'swiftwind', 'sorceress-dragon'],
+};
 
 export const GEAR_STAR_LEVELS = ['3', '4', '5'] as const;
 export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
@@ -102,7 +133,7 @@ export const DEFAULT_GEAR_TIER_SLUGS = DEFAULT_GEAR_TIER_SLUGS_BY_STAR['4'];
 
 function assignmentsFromSlugBoard(
   slugBoard: Record<TierKey, string[]>,
-  items: EquipmentItem[],
+  items: Array<Pick<EquipmentItem | Hero, 'id' | 'slug'>>,
 ): TierAssignments {
   const idBySlug = new Map(items.map((item) => [item.slug, item.id]));
   const out: TierAssignments = {};
@@ -113,6 +144,10 @@ function assignmentsFromSlugBoard(
     if (ids.length > 0) out[tier] = ids;
   }
   return out;
+}
+
+export function defaultHeroPvpAssignments(heroList: Hero[] = heroes): TierAssignments {
+  return assignmentsFromSlugBoard(DEFAULT_HERO_PVP_TIER_SLUGS, heroList);
 }
 
 export function defaultGearAssignments(
