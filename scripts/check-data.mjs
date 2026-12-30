@@ -18,15 +18,19 @@
  *    Beast King confirmed Dec 14 2026, later entries on a 1-hero-per-release
  *    / 3-week cadence); ForecastPage never reads raw CN schedule dates
  *  - forecast.json publishes the owner-approved single-page 4-row icon-grid
- *    Release Forecast:
- *    the 17 CN limited heroes after 2025-11-04 (Weaver -> Black Dragon) with
- *    predicted Global release dates (+3 weeks after Morphling 2027-01-05)
- *    and predicted Soul Chest III dates (+6 months); Doomsday Envoy & Zeus
- *    featured on 2027-01-04 plus the 44 remaining CN-awakened heroes not yet
- *    on Global (Little and Pudge / blue-pudge excluded, owner reference
- *    sequence first, no invented wave dates); the 6 unreleased
- *    post-Dagon Unique Gear items + Faerie Fire, Yasha, Kaya (Common Gear)
- *    with local artwork under public/images/forecast/
+ *    Release Forecast strictly aligned to the owner reference image:
+ *    15 Upcoming Heroes = Morphling (2027-01-05) + the 14 CN limited heroes
+ *    after Morphling (Weaver -> Batrider) with predicted Global release
+ *    dates (+3 weeks after Morphling 2027-01-05) and predicted Soul Chest
+ *    III dates (+6 months); 10 pending Global limited heroes for Soul Chest
+ *    III (Sanguine -> Morphling); 8 upcoming Awakenings = Doomsday Envoy &
+ *    Zeus featured on 2027-01-04 plus the 6 remaining owner-reference
+ *    Awakenings (Storm Mage, Lil' Deer, Phantom Assassin, Bone Monarch,
+ *    Troll, Gearwork; Little and Pudge / blue-pudge excluded, all other
+ *    CN-awakened heroes removed); the 5 unreleased post-Dagon Unique Gear
+ *    items (Ghost Scepter, Desolator, Scythe of Vyse, Orchid Malevolence,
+ *    Butterfly) + Faerie Fire, Yasha (Common Gear) with local artwork under
+ *    public/images/forecast/
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
@@ -245,9 +249,6 @@ const EXPECTED_FORECAST_HERO_SLUGS = [
   'visage',
   'legion-commander',
   'batrider',
-  'flame-lizard',
-  'lina-nirvana',
-  'black-dragon',
 ];
 const EXPECTED_FORECAST_HERO_NAMES = [
   'Weaver',
@@ -264,20 +265,33 @@ const EXPECTED_FORECAST_HERO_NAMES = [
   'Visage',
   'Legion Commander',
   'Batrider',
-  'Flame Lizard',
-  'Lina Nirvana',
-  'Black Dragon',
 ];
 const EXPECTED_FORECAST_FEATURED_AWAKENINGS = ['doomsday-envoy', 'zeus'];
 const EXPECTED_FORECAST_AWAKENING_DATE = '2027-01-04';
-const EXPECTED_FORECAST_PENDING_AWAKENINGS = 44;
+const EXPECTED_FORECAST_PENDING_AWAKENINGS = 6;
 const EXPECTED_FORECAST_AWAKENING_PRIORITY = [
-  'enchantress',
+  'storm-mage',
   'lil-deer',
-  'soul-guard',
+  'phantom-assassin',
   'bone-monarch',
-  'captain',
+  'troll',
   'gearwork',
+];
+const EXPECTED_FORECAST_PENDING_AWAKENING_NAMES = [
+  'Storm Mage',
+  "Lil' Deer",
+  'Phantom Assassin',
+  'Bone Monarch',
+  'Troll',
+  'Gearwork',
+];
+const EXPECTED_FORECAST_PENDING_AWAKENING_EN = [
+  'Heaven-Slaying Holy Staff',
+  'Deep Forest Healing Staff',
+  'Fierce Shadow Twin Blades',
+  'Immortal King’s Ring',
+  'Twin Headhunter Axes',
+  'Molten Core Drill',
 ];
 const EXCLUDED_FORECAST_AWAKENING_SLUGS = ['little', 'blue-pudge', 'pudge'];
 const EXPECTED_FORECAST_UNIQUE_GEAR = [
@@ -286,19 +300,16 @@ const EXPECTED_FORECAST_UNIQUE_GEAR = [
   'scythe-of-vyse',
   'orchid-malevolence',
   'butterfly',
-  'crimson-guard',
 ];
-const EXPECTED_FORECAST_COMMON_GEAR = ['faerie-fire', 'yasha', 'kaya'];
+const EXPECTED_FORECAST_COMMON_GEAR = ['faerie-fire', 'yasha'];
 const EXPECTED_FORECAST_GEAR_NAMES = {
   'ghost-scepter': 'Ghost Scepter',
   desolator: 'Desolator',
   'scythe-of-vyse': 'Scythe of Vyse',
   'orchid-malevolence': 'Orchid Malevolence',
   butterfly: 'Butterfly',
-  'crimson-guard': 'Crimson Guard',
   'faerie-fire': 'Faerie Fire',
   yasha: 'Yasha',
-  kaya: 'Kaya',
 };
 const F2P_GUIDE_SLUG = 'f2p-lv1-80-roadmap';
 const EXPECTED_GUIDE_BLOCKS = {
@@ -668,7 +679,7 @@ check(
 check(
   /heroesBySlug\.get\(['"]morphling['"]\)/.test(forecastPageSource) &&
     /forecastUpcomingHeroes\.map/.test(forecastPageSource),
-  'ForecastPage must lead Upcoming Heroes with Morphling before the 17 post-Morphling forecast heroes',
+  'ForecastPage must lead Upcoming Heroes with Morphling before the 14 post-Morphling forecast heroes',
 );
 check(
   /globalChest3Status\s*===\s*['"]upcoming['"]/.test(forecastPageSource),
@@ -884,14 +895,14 @@ for (const item of forecastPending) {
   );
 }
 check(
-  forecastPending.find((item) => item.slug === 'slaughterflower')?.awakeningName?.en ===
-    'Soul Splitter Axe',
-  'forecast awakening for Slaughterflower must use the Notion English name Soul Splitter Axe',
+  JSON.stringify(forecastPending.map((item) => item.name)) ===
+    JSON.stringify(EXPECTED_FORECAST_PENDING_AWAKENING_NAMES),
+  `forecast pending awakening names/order mismatch: ${forecastPending.map((item) => item.name).join(', ')}`,
 );
 check(
-  forecastPending.find((item) => item.slug === 'sorcerer')?.awakeningName?.en ===
-    'Staff of Malevolence',
-  'forecast awakening for Sorcerer must use the Notion English name Staff of Malevolence',
+  JSON.stringify(forecastPending.map((item) => item.awakeningName?.en)) ===
+    JSON.stringify(EXPECTED_FORECAST_PENDING_AWAKENING_EN),
+  `forecast pending awakening English names mismatch: ${forecastPending.map((item) => item.awakeningName?.en).join(', ')}`,
 );
 check(
   forecastPending.every((item) =>
@@ -904,7 +915,7 @@ check(
   JSON.stringify(
     forecastGearItems.filter((item) => item.category === 'unique').map((item) => item.slug),
   ) === JSON.stringify(EXPECTED_FORECAST_UNIQUE_GEAR),
-  `forecast Unique Gear must be the 6 post-Dagon items: ${EXPECTED_FORECAST_UNIQUE_GEAR.join(', ')}`,
+  `forecast Unique Gear must be the 5 post-Dagon items: ${EXPECTED_FORECAST_UNIQUE_GEAR.join(', ')}`,
 );
 check(
   JSON.stringify(
@@ -972,7 +983,7 @@ check(
 check(
   forecastFile.nextCycle?.gear?.uniqueSlugs?.length === EXPECTED_FORECAST_UNIQUE_GEAR.length &&
     forecastFile.nextCycle?.gear?.commonSlugs?.length === EXPECTED_FORECAST_COMMON_GEAR.length,
-  'forecast nextCycle gear must list the 6 Unique + 3 Common upcoming items',
+  'forecast nextCycle gear must list the 5 Unique + 2 Common upcoming items',
 );
 check(
   !CJK_RE.test(JSON.stringify(forecastFile)),
@@ -1868,9 +1879,9 @@ check(
   readmeText.includes('/forecast') &&
     readmeText.includes('Dự đoán') &&
     readmeText.includes('forecast.json') &&
-    readmeText.includes('17 heroes') &&
-    readmeText.includes('44 CN-awakened') &&
-    readmeText.includes('9 items') &&
+    readmeText.includes('15 heroes') &&
+    readmeText.includes('8 Awakenings') &&
+    readmeText.includes('7 items') &&
     readmeText.includes('single-page') &&
     readmeText.includes('Pudge'),
   'README.md must document the Forecast page, /forecast route and forecast.json datasets',
@@ -1938,8 +1949,8 @@ console.log(
     `${releases.length} curated releases (${currentReleases.length} live / ${upcomingReleases.length} upcoming, 0 pre-Dome archive: Morphling upcoming Jan 4 2027, Dome live Dec 14 2026); ` +
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
-    `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Black Dragon, 3-week Global cadence + 6-month Soul Chest III), ` +
-    `${forecastFeatured.length} featured + ${forecastPending.length} pending CN Awakenings (Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
+    `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Batrider, 3-week Global cadence + 6-month Soul Chest III), ` +
+    `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
     `${awakeningHeroes.length} verified Awakenings (Doomsday Envoy & Zeus upcoming, Little live); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${EXPECTED_GUIDE_CATEGORIES.length} categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
 );

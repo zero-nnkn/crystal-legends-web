@@ -2,18 +2,20 @@
 /**
  * Release Forecast sync (owner public Notion -> src/data/forecast.json).
  *
- * Pulls, directly from the owner's public Notion space through curl:
- *  - the 17 CN limited heroes after 2025-11-04 (Weaver through Black Dragon)
- *    in CN release order, with predicted Global release dates (+3 weeks per
- *    hero after Morphling 2027-01-05) and predicted Soul Chest III dates
- *    (+6 months);
- *  - the 48 heroes whose Notion pages carry Awakening data: Doomsday Envoy &
- *    Zeus (Morphling patch, 2027-01-04) featured, Little and Pudge
- *    (blue-pudge) excluded because their Awakenings are already live on
- *    Global, and the remaining 44 CN-awakened heroes not yet awakened on
- *    Global (owner reference sequence first);
- *  - the 6 unreleased post-Dagon Unique Gear items and the 3 unreleased
- *    Common Gear items (Faerie Fire, Yasha, Kaya).
+ * Pulls, directly from the owner's public Notion space through curl, and
+ * curates the result strictly to the owner reference image:
+ *  - 15 Upcoming Heroes = Morphling (2027-01-05) + the 14 CN limited heroes
+ *    after Morphling (Weaver through Batrider) in reference order, with
+ *    predicted Global release dates (+3 weeks per hero after Morphling
+ *    2027-01-05) and predicted Soul Chest III dates (+6 months);
+ *  - 8 upcoming Awakenings = Doomsday Envoy & Zeus (Morphling patch,
+ *    2027-01-04) plus the 6 remaining owner-reference heroes (Storm Mage,
+ *    Lil' Deer, Phantom Assassin, Bone Monarch, Troll, Gearwork); Little
+ *    and Pudge (blue-pudge) are excluded because their Awakenings are
+ *    already live on Global and all other CN-awakened heroes are removed;
+ *  - the 5 unreleased post-Dagon Unique Gear items (Ghost Scepter,
+ *    Desolator, Scythe of Vyse, Orchid Malevolence, Butterfly) and the 2
+ *    unreleased Common Gear items (Faerie Fire, Yasha).
  *
  * Hero / gear artwork that is not already in public/images/heroes/ (or is
  * unreleased) is downloaded and cropped into public/images/forecast/.
@@ -70,10 +72,26 @@ const MORPHLING_GLOBAL_DATE = '2027-01-05';
 const GLOBAL_CADENCE_DAYS = 21;
 const SOUL_CHEST3_MONTHS = 6;
 const EXPECTED_FUTURE_HEROES = 17;
+const OWNER_REFERENCE_HERO_SLUGS = [
+  'weaver',
+  'abyss-lord',
+  'swordmaster-kenshin-syu',
+  'chen',
+  'earth-spirit',
+  'puppet-butcher-sbut',
+  'jim',
+  'gyrocopter',
+  'naix',
+  'phantom-assassin-reverse-blade-spa',
+  'roshan',
+  'visage',
+  'legion-commander',
+  'batrider',
+];
 const EXPECTED_FEATURED_AWAKENINGS = 2;
-const EXPECTED_PENDING_AWAKENINGS = 44;
-const EXPECTED_UNIQUE_GEAR = 6;
-const EXPECTED_COMMON_GEAR = 3;
+const EXPECTED_PENDING_AWAKENINGS = 6;
+const EXPECTED_UNIQUE_GEAR = 5;
+const EXPECTED_COMMON_GEAR = 2;
 
 // Schedule slug -> canonical hero slug/name used by global-cutoff.mjs.
 const FUTURE_HERO_CANONICAL = {
@@ -117,9 +135,8 @@ const EXPECTED_POST_DAGON_GEAR = [
   'scythe-of-vyse',
   'orchid-malevolence',
   'butterfly',
-  'crimson-guard',
 ];
-const EXPECTED_UNRELEASED_COMMON_GEAR = ['faerie-fire', 'yasha', 'kaya'];
+const EXPECTED_UNRELEASED_COMMON_GEAR = ['faerie-fire', 'yasha'];
 
 // Concise bilingual summaries taken from each item's Notion detail page.
 const GEAR_SUMMARIES = {
@@ -219,11 +236,11 @@ const FEATURED_AWAKENING_DATE = '2027-01-04';
 const LIVE_AWAKENING_GLOBAL_SLUGS = ['little', 'blue-pudge'];
 const LIVE_AWAKENING_ALIASES = ['pudge'];
 const OWNER_AWAKENING_PRIORITY = [
-  'enchantress',
+  'storm-mage',
   'lil-deer',
-  'soul-guard',
+  'phantom-assassin',
   'bone-monarch',
-  'captain',
+  'troll',
   'gearwork',
 ];
 
@@ -751,7 +768,7 @@ async function main() {
   // Resolve canonical future hero slugs against the roster.
   const rosterBySlug = new Map(roster.map((hero) => [hero.slug, hero]));
   const scheduleSlug = (row) => slugify(row.name.split(' - ').pop() || row.name);
-  const futureHeroMeta = futureRows.map((row, index) => {
+  const futureHeroMetaAll = futureRows.map((row, index) => {
     const baseSlug = scheduleSlug(row);
     const canonical = FUTURE_HERO_CANONICAL[baseSlug];
     if (!canonical) throw new Error(`Unmapped future CN hero: ${row.name}`);
@@ -771,9 +788,21 @@ async function main() {
       cnStart: row.cnStart,
     };
   });
+  const futureHeroMeta = OWNER_REFERENCE_HERO_SLUGS.map((slug) =>
+    futureHeroMetaAll.find((hero) => hero.slug === slug),
+  );
+  if (
+    futureHeroMeta.some((hero) => !hero) ||
+    JSON.stringify(futureHeroMeta.map((hero) => hero.slug)) !==
+      JSON.stringify(OWNER_REFERENCE_HERO_SLUGS)
+  ) {
+    throw new Error(
+      `Owner reference hero sequence mismatch: ${futureHeroMetaAll.map((hero) => hero.slug).join(', ')}`,
+    );
+  }
 
   // Load every hero page once: parse Awakening data and keep page data only
-  // for the 17 future hero portraits we need to download.
+  // for the 14 future hero portraits we need to download.
   console.log(`Fetching ${roster.length} hero detail pages (Awakening + future portraits)...`);
   let heroDone = 0;
   const futureIdSet = new Set(futureHeroMeta.map((hero) => hero.rawHeroId));
@@ -832,7 +861,10 @@ async function main() {
   });
   const excludedGlobalAwakenings = new Set([...LIVE_AWAKENING_GLOBAL_SLUGS, ...FEATURED_AWAKENING_SLUGS]);
   const pendingAwakenings = awakeningHeroes
-    .filter((item) => !excludedGlobalAwakenings.has(item.slug))
+    .filter(
+      (item) =>
+        !excludedGlobalAwakenings.has(item.slug) && OWNER_AWAKENING_PRIORITY.includes(item.slug),
+    )
     .sort((a, b) => {
       const aIndex = OWNER_AWAKENING_PRIORITY.indexOf(a.slug);
       const bIndex = OWNER_AWAKENING_PRIORITY.indexOf(b.slug);
@@ -860,8 +892,16 @@ async function main() {
       `Expected ${EXPECTED_PENDING_AWAKENINGS} pending CN awakenings, found ${pendingAwakenings.length}`,
     );
   }
+  if (
+    JSON.stringify(pendingAwakenings.map((item) => item.slug)) !==
+    JSON.stringify(OWNER_AWAKENING_PRIORITY)
+  ) {
+    throw new Error(
+      `Unexpected pending awakening order/slugs: ${pendingAwakenings.map((item) => item.slug).join(', ')}`,
+    );
+  }
 
-  // Equipment: the 6 post-Dagon Tier-1 items + 3 unreleased Common Gear items.
+  // Equipment: the 5 post-Dagon Tier-1 items + 2 unreleased Common Gear items.
   console.log('Fetching equipment detail pages...');
   const gearCandidateRows = equipmentRows.filter(({ row, tier }) => {
     const rawName = stripCjk(rowTitle(row));
@@ -873,7 +913,7 @@ async function main() {
     await sleep(REQUEST_GAP_MS);
     return page;
   });
-  const upcomingGear = gearCandidateRows.map(({ row, tier }, index) => {
+  const upcomingGearAll = gearCandidateRows.map(({ row, tier }, index) => {
     const rawName = stripCjk(rowTitle(row));
     const viName = rawName.split(/\s+[-–—]\s+/).map((part) => part.trim()).filter(Boolean).pop();
     const name = EQUIPMENT_EN[viName];
@@ -894,6 +934,18 @@ async function main() {
       page: gearPages[index],
     };
   });
+  const ownerGearSlugs = [...EXPECTED_POST_DAGON_GEAR, ...EXPECTED_UNRELEASED_COMMON_GEAR];
+  const upcomingGear = ownerGearSlugs.map((slug) =>
+    upcomingGearAll.find((item) => item.slug === slug),
+  );
+  if (
+    upcomingGear.some((item) => !item) ||
+    JSON.stringify(upcomingGear.map((item) => item.slug)) !== JSON.stringify(ownerGearSlugs)
+  ) {
+    throw new Error(
+      `Owner reference gear sequence mismatch: ${upcomingGearAll.map((item) => item.slug).join(', ')}`,
+    );
+  }
   const uniqueGear = upcomingGear.filter((item) => item.category === 'unique');
   const commonGear = upcomingGear.filter((item) => item.category === 'common');
   if (uniqueGear.length !== EXPECTED_UNIQUE_GEAR) {
@@ -1035,7 +1087,7 @@ async function main() {
   console.log('\nForecast sync summary:');
   console.log(`  Upcoming heroes:    ${forecast.upcomingHeroes.length} (${forecast.upcomingHeroes[0].name} -> ${forecast.upcomingHeroes[forecast.upcomingHeroes.length - 1].name})`);
   console.log(`  Featured awakenings:${' '}${featuredAwakenings.length} (${featuredAwakenings.map((item) => item.name).join(', ')}) at ${FEATURED_AWAKENING_DATE}`);
-  console.log(`  Pending CN awakenings: ${pendingAwakenings.length} (Little & Pudge excluded — live on Global)`);
+  console.log(`  Pending awakenings: ${pendingAwakenings.length} (owner reference; Little & Pudge excluded — live on Global)`);
   console.log(`  Upcoming gear:      ${upcomingGear.length} (${uniqueGear.length} Unique + ${commonGear.length} Common)`);
   console.log(`  Next Cycle:         ${nextHero.name} ${nextHero.globalReleaseDate} · Soul Chest III ${nextChestEntry.name} ${nextChestEntry.globalChest3Date}`);
   console.log(`  Wrote src/data/forecast.json (${(Buffer.byteLength(text, 'utf8') / 1024).toFixed(1)} KB)`);
