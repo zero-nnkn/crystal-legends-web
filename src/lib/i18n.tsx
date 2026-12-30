@@ -192,7 +192,6 @@ const vi = {
   },
   promotion: {
     title: 'Đồ thăng phẩm',
-    sampleData: 'Dữ liệu mẫu',
     tabsLabel: 'Chế độ xem đồ thăng phẩm',
     tabs: {
       details: 'Chi tiết',
@@ -732,7 +731,6 @@ const en: typeof vi = {
   },
   promotion: {
     title: 'Promotion Gear',
-    sampleData: 'Sample data',
     tabsLabel: 'Promotion gear view',
     tabs: {
       details: 'Details',

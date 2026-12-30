@@ -36,7 +36,6 @@ export function PromotionGear({ hero }: { hero: Hero }) {
   const { t, lang } = useI18n();
   const heroData = getHeroPromotionData(hero.slug);
   const ranks = heroData?.ranks ?? null;
-  const isSample = heroData?.isSample === true;
   const iconOnly = isIconOnlyPromotionHero(hero.slug);
 
   const [view, setView] = useState<PromotionView>('details');
@@ -776,14 +775,6 @@ export function PromotionGear({ hero }: { hero: Hero }) {
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
             {t.promotion.title}
           </h2>
-          {isSample && (
-            <span
-              data-testid="promotion-sample-pill"
-              className="inline-flex items-center rounded-full border border-borderwarm/80 bg-paper/60 px-2 py-0.5 text-[10.5px] font-semibold leading-tight text-muted"
-            >
-              {t.promotion.sampleData}
-            </span>
-          )}
         </div>
         <div
           role="tablist"
@@ -868,49 +859,51 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                     background: `radial-gradient(circle at 50% 42%, ${tierTheme.aura} 0%, rgba(255,255,255,0) 70%)`,
                   }}
                 />
-                <div
-                  data-testid="promotion-detail-grid"
-                  className="relative mx-auto grid w-full max-w-[460px] grid-cols-[60px_minmax(124px,164px)_60px] items-center justify-center gap-x-3.5 sm:grid-cols-[68px_minmax(150px,186px)_68px] sm:gap-x-6"
-                >
-                  <div className="flex flex-col items-center gap-3">
-                    {[0, 2, 4].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
-                  </div>
-                  <div className="flex min-w-0 flex-col items-center gap-2.5">
-                    <div
-                      data-testid="promotion-arena-portrait-frame"
-                      className="relative w-full overflow-hidden rounded-xl shadow-[0_14px_30px_-18px_rgba(58,38,22,0.55)]"
-                      style={{ aspectRatio: '3 / 4', border: `2.5px solid ${tierTheme.color}` }}
-                    >
-                      <img
-                        data-testid="promotion-arena-portrait"
-                        src={assetUrl(hero.image)}
-                        alt={interpolate(t.common.heroPortrait, { name: hero.name })}
-                        width={328}
-                        height={526}
-                        loading="eager"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top"
-                      />
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                      <span
-                        data-testid="promotion-arena-hero-name"
-                        className="absolute inset-x-0 bottom-0 truncate px-1.5 pb-1.5 text-center text-[12px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[13px]"
-                      >
-                        {hero.name}
-                      </span>
+                <div className="relative mx-auto flex w-full max-w-[340px] flex-col items-center gap-3 sm:max-w-[400px]">
+                  <div
+                    data-testid="promotion-detail-grid"
+                    className="grid w-full grid-cols-[60px_minmax(0,1fr)_60px] items-center justify-items-center gap-x-4 sm:grid-cols-[68px_minmax(0,1fr)_68px] sm:gap-x-6"
+                  >
+                    <div className="flex flex-col items-center gap-3">
+                      {[0, 2, 4].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
                     </div>
-                    <span
-                      data-testid="promotion-arena-rank-pill"
-                      data-rarity={activeRarity}
-                      className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11.5px] font-extrabold leading-none text-white shadow-sm sm:text-[12.5px]"
-                      style={{ backgroundColor: tierTheme.color }}
-                    >
-                      {t.promotion.ranks[activeRank]}
-                    </span>
+                    <div className="flex min-w-0 flex-col items-center">
+                      <div
+                        data-testid="promotion-arena-portrait-frame"
+                        className="relative w-full max-w-[164px] overflow-hidden rounded-xl shadow-[0_14px_30px_-18px_rgba(58,38,22,0.55)] sm:max-w-[186px]"
+                        style={{ aspectRatio: '3 / 4', border: `2.5px solid ${tierTheme.color}` }}
+                      >
+                        <img
+                          data-testid="promotion-arena-portrait"
+                          src={assetUrl(hero.image)}
+                          alt={interpolate(t.common.heroPortrait, { name: hero.name })}
+                          width={328}
+                          height={526}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full scale-[1.08] object-cover object-top"
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                        <span
+                          data-testid="promotion-arena-hero-name"
+                          className="absolute inset-x-0 bottom-0 truncate px-1.5 pb-1.5 text-center text-[12px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] sm:text-[13px]"
+                        >
+                          {hero.name}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex flex-col items-center gap-3">
+                      {[1, 3, 5].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
+                    </div>
                   </div>
-                  <div className="flex flex-col items-center gap-3">
-                    {[1, 3, 5].map((slotIndex) => renderArenaSlot(detailItems[slotIndex], slotIndex))}
-                  </div>
+                  <span
+                    data-testid="promotion-arena-rank-pill"
+                    data-rarity={activeRarity}
+                    className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11.5px] font-extrabold leading-none text-white shadow-sm sm:text-[12.5px]"
+                    style={{ backgroundColor: tierTheme.color }}
+                  >
+                    {t.promotion.ranks[activeRank]}
+                  </span>
                 </div>
               </div>
             ) : (

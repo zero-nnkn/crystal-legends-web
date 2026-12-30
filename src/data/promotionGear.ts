@@ -1,19 +1,14 @@
 /**
  * Unified Promotion Gear data layer.
  *
- * - Real hero data comes from `promotionGear.json` (Tide / `tidal-wave`):
+ * - Hero data comes from `promotionGear.json` (currently Tide / `tidal-wave`):
  *   14 Global ranks (W -> O2), 6 cropped icons per rank, icon-only items
  *   without names/recipes/sources/stats.
- * - The Blue Pudge prototype stays untouched in `promotionGearMock.ts`
- *   (`isSample: true`), keeping its crafting modal and sample-data pill.
+ * - Future real heroes can add named items with recipes, sources and stats;
+ *   the PromotionGear UI keeps its named-item, crafting modal and drops
+ *   rendering paths ready for them.
  */
 import rawData from './promotionGear.json';
-import {
-  HERO_PROMOTION_RANKS as MOCK_HERO_PROMOTION_RANKS,
-  PROMOTION_ITEMS as MOCK_PROMOTION_ITEMS,
-  computePromotionMaterialRanking as computeMockMaterialRanking,
-  type PromotionMaterialRow as MockPromotionMaterialRow,
-} from './promotionGearMock';
 
 export type PromotionRarity = 'orange' | 'purple' | 'blue' | 'green' | 'white';
 
@@ -64,7 +59,6 @@ export type HeroPromotionRanks = Partial<Record<PromotionRankKey, string[]>>;
 
 export interface HeroPromotionData {
   ranks: HeroPromotionRanks;
-  isSample: boolean;
 }
 
 export interface PromotionMaterialRow {
@@ -139,7 +133,6 @@ type RawRealItem = {
 
 type RawRealHero = {
   ranks: HeroPromotionRanks;
-  isSample?: boolean;
 };
 
 const realData = rawData as unknown as {
@@ -148,21 +141,14 @@ const realData = rawData as unknown as {
 };
 
 export const PROMOTION_ITEMS: Record<string, PromotionItem> = {
-  ...(MOCK_PROMOTION_ITEMS as unknown as Record<string, PromotionItem>),
   ...realData.items,
 };
 
 export const HERO_PROMOTION_DATA: Record<string, HeroPromotionData> = {
   ...Object.fromEntries(
-    Object.entries(MOCK_HERO_PROMOTION_RANKS).map(([slug, ranks]) => [
-      slug,
-      { ranks: ranks as HeroPromotionRanks, isSample: true },
-    ]),
-  ),
-  ...Object.fromEntries(
     Object.entries(realData.heroes).map(([slug, data]) => [
       slug,
-      { ranks: data.ranks, isSample: data.isSample === true },
+      { ranks: data.ranks },
     ]),
   ),
 };
@@ -186,7 +172,7 @@ export function hasPromotionGear(slug: string | undefined): boolean {
 
 export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
   const data = getHeroPromotionData(slug);
-  if (!data || data.isSample) return false;
+  if (!data) return false;
   const ids = new Set<string>();
   for (const rank of PROMOTION_RANK_ORDER) {
     for (const itemId of data.ranks[rank] ?? []) ids.add(itemId);
@@ -207,14 +193,12 @@ export function isIconOnlyPromotionHero(slug: string | undefined): boolean {
 /**
  * Material ranking for the Summary tab (Full -> O2 Global pre-farm list).
  *
- * - Sample hero (Blue Pudge): recursive recipe expansion, identical to the
- *   original prototype behavior (counts Orange/Purple leaves, A -> Z ties).
- * - Real hero (Tide): walks only VISIBLE_PROMOTION_RANK_ORDER (W..O2 while O3
- *   is gated by MAX_GLOBAL_PROMOTION_RANK). Crafted items (items with a
- *   recipe) are recursively unpacked into their Orange/Purple/Blue base
- *   materials and scrolls; non-crafted items count themselves. Green and
- *   White are excluded. Sorted by count descending, then Orange before
- *   Purple before Blue, then item id.
+ * Walks only VISIBLE_PROMOTION_RANK_ORDER (W..O2 while O3 is gated by
+ * MAX_GLOBAL_PROMOTION_RANK). Crafted items (items with a recipe) are
+ * recursively unpacked into their Orange/Purple/Blue base materials and
+ * scrolls; non-crafted items count themselves. Green and White are excluded.
+ * Sorted by count descending, then Orange before Purple before Blue, then item
+ * id.
  */
 const SUMMARY_RARITIES: ReadonlySet<PromotionItem['rarity']> = new Set([
   'orange',
@@ -225,16 +209,6 @@ const SUMMARY_RARITIES: ReadonlySet<PromotionItem['rarity']> = new Set([
 export function computePromotionMaterialRanking(slug: string): PromotionMaterialRow[] {
   const heroData = HERO_PROMOTION_DATA[slug];
   if (!heroData) return [];
-
-  if (heroData.isSample) {
-    return (computeMockMaterialRanking(slug) as unknown as MockPromotionMaterialRow[]).map(
-      (row) => ({
-        item: row.item as unknown as PromotionItem,
-        count: row.count,
-        rank: row.rank,
-      }),
-    );
-  }
 
   const counts = new Map<string, number>();
 
