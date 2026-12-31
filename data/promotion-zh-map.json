@@ -1,0 +1,667 @@
+{
+  "promo-01": {
+    "zh": "小魔棒",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-02": {
+    "zh": "贵族头环",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-03": {
+    "zh": "树枝",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-04": {
+    "zh": "回复戒指",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-05": {
+    "zh": "生命之球",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-06": {
+    "zh": "力量护腕",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-07": {
+    "zh": "魂戒",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-08": {
+    "zh": "小圆盾",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-09": {
+    "zh": "鞋",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-10": {
+    "zh": "板甲",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-11": {
+    "zh": "冲锋盾",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-12": {
+    "zh": "力量之斧",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-13": {
+    "zh": "坚韧法球",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-14": {
+    "zh": "力量腰带",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-15": {
+    "zh": "反伤甲",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-16": {
+    "zh": "锁甲",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-17": {
+    "zh": "散华",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-18": {
+    "zh": "古之耐歌",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-19": {
+    "zh": "魔抗头巾",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-20": {
+    "zh": "绿鞋",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-21": {
+    "zh": "黑黄",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-22": {
+    "zh": "双刀",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-23": {
+    "zh": "支配",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-24": {
+    "zh": "相位鞋",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-25": {
+    "zh": "强袭",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-26": {
+    "zh": "狂战斧",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-27": {
+    "zh": "元气之球",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-28": {
+    "zh": "力量假腿",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-29": {
+    "zh": "林肯",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-30": {
+    "zh": "刷新珠",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-31": {
+    "zh": "飞鞋",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-32": {
+    "zh": "冰甲",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-33": {
+    "zh": "长笛",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-34": {
+    "zh": "龙心",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-35": {
+    "zh": "天堂",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-36": {
+    "zh": "光耀",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-37": {
+    "zh": "撒旦",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-38": {
+    "zh": "十字军巨盾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-39": {
+    "zh": "泰坦战斧",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-40": {
+    "zh": "阴影之书",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-41": {
+    "zh": "疾行鞋",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-42": {
+    "zh": "梦境之赐",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-43": {
+    "zh": "魔龙巨盾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-44": {
+    "zh": "圣贤法袍",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-45": {
+    "zh": "圣洁天衣",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-46": {
+    "zh": "启示金本",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-47": {
+    "zh": "神谕披风",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-48": {
+    "zh": "神行鞋",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-49": {
+    "zh": "铁狱战冠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-50": {
+    "zh": "赤心护腿",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-51": {
+    "zh": "翼晶护甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-52": {
+    "zh": "奥术触印",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-53": {
+    "zh": "辉月",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-54": {
+    "zh": "尖兵头盔",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-55": {
+    "zh": "命运之重",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-56": {
+    "zh": "圣灵长袍",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-57": {
+    "zh": "位面典籍",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-58": {
+    "zh": "因果透镜",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-59": {
+    "zh": "橙3护盾卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-60": {
+    "zh": "橙3饰品卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-61": {
+    "zh": "红杖4阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-62": {
+    "zh": "橙3武器卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-63": {
+    "zh": "真理权杖",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-64": {
+    "zh": "黑暗法典",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-65": {
+    "zh": "橙3胸甲卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-66": {
+    "zh": "覆霜之石",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-67": {
+    "zh": "静息项链",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-68": {
+    "zh": "橙3头盔卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-69": {
+    "zh": "统帅之锋",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-70": {
+    "zh": "龙吼战斧",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-71": {
+    "zh": "传说护手卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-72": {
+    "zh": "传说护腿卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-73": {
+    "zh": "冰眼",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-74": {
+    "zh": "传说武器卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-75": {
+    "zh": "玲珑水晶",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-76": {
+    "zh": "巫毒法杖",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-77": {
+    "zh": "传说胸甲卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-78": {
+    "zh": "传说头盔卷轴",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-79": {
+    "zh": "神行鞋卷轴",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-80": {
+    "zh": "魔王刀锋",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-81": {
+    "zh": "振奋石",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-82": {
+    "zh": "水晶法杖",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-83": {
+    "zh": "悦鸟头冠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-84": {
+    "zh": "完美之匙",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-85": {
+    "zh": "圣光铠甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-86": {
+    "zh": "银灵胸甲",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-87": {
+    "zh": "水晶藤杖",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-88": {
+    "zh": "禁卫军胸甲",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-89": {
+    "zh": "神圣法球",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-90": {
+    "zh": "永恒冰柱",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-91": {
+    "zh": "小人书3阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-92": {
+    "zh": "补刀斧",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-93": {
+    "zh": "力量拳套",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-94": {
+    "zh": "智力长袍",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-95": {
+    "zh": "大剑",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-96": {
+    "zh": "大魔杖",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-97": {
+    "zh": "洛萨",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-98": {
+    "zh": "碎骨锤",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-99": {
+    "zh": "秘银锤",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-100": {
+    "zh": "水晶剑",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-101": {
+    "zh": "夜叉",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-102": {
+    "zh": "勇气勋章",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-103": {
+    "zh": "金箍棒",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-104": {
+    "zh": "小电锤",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-105": {
+    "zh": "暗灭",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-106": {
+    "zh": "大电锤",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-107": {
+    "zh": "深渊之刃",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-108": {
+    "zh": "鬼手",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-109": {
+    "zh": "分身斧",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-110": {
+    "zh": "大炮",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-111": {
+    "zh": "不朽之守护",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-112": {
+    "zh": "龙魂守护",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-113": {
+    "zh": "末日决斗",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-114": {
+    "zh": "龙脊战甲",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-115": {
+    "zh": "拳王草盔",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-116": {
+    "zh": "天倾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-117": {
+    "zh": "暴君之盔",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-118": {
+    "zh": "炽辉圣盔",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-119": {
+    "zh": "幽冥斗篷",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-120": {
+    "zh": "怒焰护腕",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-121": {
+    "zh": "风暴战斧",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-122": {
+    "zh": "角斗之冠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-123": {
+    "zh": "众武纹章",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-124": {
+    "zh": "狂热巫袍",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-125": {
+    "zh": "返魂魔药",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-126": {
+    "zh": "洗礼",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-127": {
+    "zh": "远征军之剑",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-128": {
+    "zh": "射手指环",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-129": {
+    "zh": "闪避项链",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-130": {
+    "zh": "泣血匕首",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-131": {
+    "zh": "噬灵弯刀",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-132": {
+    "zh": "刺客护符",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-133": {
+    "zh": "散失3阶",
+    "en": null,
+    "rarity": "purple"
+  }
+}

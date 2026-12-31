@@ -61,6 +61,10 @@
  *    showmethemoney, greedisgood, whosyourdaddy), all marked active; /codes
  *    renders clean code rows with no status badges, status legend, subtitle or
  *    Notion/owner mentions
+ *  - internal-only data/promotion-zh-map.json (root data/, never imported by
+ *    src/ and never bundled into dist/) maps all 133 promotion items
+ *    (promo-01..promo-133) to their exact Simplified Chinese in-game names
+ *    (zh), en: null and matching rarity, with zero duplicate names
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -71,6 +75,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT, 'src', 'data');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
+const PROMOTION_MAP_PATH = path.join(ROOT, 'data', 'promotion-zh-map.json');
+const PROMOTION_MAP_ZH_RE = /^[\u3400-\u4dbf\u4e00-\u9fff0-9]+$/;
 
 const HERO_CUTOFF_DATE = '2025-11-04';
 const UNRELEASED_HERO_SLUGS = [
@@ -741,6 +747,92 @@ const bossesFile = await readJson('bosses.json');
 const releasesFile = await readJson('releases.json');
 const guidesFile = await readJson('guides.json');
 const codesFile = await readJson('codes.json');
+const promotionGearFile = await readJson('promotionGear.json');
+
+// ---- Internal-only Promotion Gear Chinese name map ------------------------
+// This root-level data/ file is a translation/extraction reference only. It
+// must cover all 133 promotion items and must never be referenced by src/.
+const promotionMapRaw = await fs.readFile(PROMOTION_MAP_PATH, 'utf8').catch(() => null);
+check(Boolean(promotionMapRaw), 'data/promotion-zh-map.json must exist at root data/ (internal-only)');
+if (promotionMapRaw) {
+  let promotionMap = null;
+  try {
+    promotionMap = JSON.parse(promotionMapRaw);
+  } catch {
+    check(false, 'data/promotion-zh-map.json must be valid JSON');
+  }
+  if (promotionMap && typeof promotionMap === 'object' && !Array.isArray(promotionMap)) {
+    const promoItems = promotionGearFile.items ?? {};
+    const promoIds = Object.keys(promoItems).sort();
+    const mapIds = Object.keys(promotionMap).sort();
+    check(
+      promoIds.length === 133,
+      `promotionGear.json must contain 133 items before validating data/promotion-zh-map.json, found ${promoIds.length}`,
+    );
+    check(
+      mapIds.length === promoIds.length && mapIds.every((id, index) => id === promoIds[index]),
+      `data/promotion-zh-map.json keys must exactly match promotionGear.json (${promoIds.length} items), found ${mapIds.length}`,
+    );
+    const seenZh = new Map();
+    for (const id of promoIds) {
+      const entry = promotionMap[id];
+      check(
+        Boolean(entry && typeof entry === 'object' && !Array.isArray(entry)),
+        `data/promotion-zh-map.json ${id}: entry must be an object`,
+      );
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const keys = Object.keys(entry).sort();
+      check(
+        keys.length === 3 && keys[0] === 'en' && keys[1] === 'rarity' && keys[2] === 'zh',
+        `data/promotion-zh-map.json ${id}: schema must be exactly { zh, en, rarity }, found ${keys.join(', ')}`,
+      );
+      check(
+        typeof entry.zh === 'string' && PROMOTION_MAP_ZH_RE.test(entry.zh),
+        `data/promotion-zh-map.json ${id}: zh must be a clean Simplified Chinese name, found ${JSON.stringify(entry.zh)}`,
+      );
+      check(
+        entry.en === null,
+        `data/promotion-zh-map.json ${id}: en must be null for the future English fill-in, found ${JSON.stringify(entry.en)}`,
+      );
+      check(
+        entry.rarity === promoItems[id]?.rarity,
+        `data/promotion-zh-map.json ${id}: rarity ${JSON.stringify(entry.rarity)} must match promotionGear.json ${JSON.stringify(promoItems[id]?.rarity)}`,
+      );
+      if (typeof entry.zh === 'string') {
+        if (seenZh.has(entry.zh)) {
+          check(
+            false,
+            `data/promotion-zh-map.json duplicate zh ${JSON.stringify(entry.zh)} for ${seenZh.get(entry.zh)} and ${id}`,
+          );
+        } else {
+          seenZh.set(entry.zh, id);
+        }
+      }
+    }
+    check(
+      seenZh.size === promoIds.length,
+      `data/promotion-zh-map.json must have 133 unique Chinese names, found ${seenZh.size}`,
+    );
+  } else {
+    check(false, 'data/promotion-zh-map.json must be a JSON object keyed by promo-XX');
+  }
+}
+async function checkSrcHasNoPromotionMapRef(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await checkSrcHasNoPromotionMapRef(full);
+    } else if (/\.(ts|tsx|js|jsx|mjs|cjs|json|css|html)$/i.test(entry.name)) {
+      const text = await fs.readFile(full, 'utf8');
+      check(
+        !/promotion-zh-map/i.test(text),
+        `src/ must never reference internal-only data/promotion-zh-map.json: ${path.relative(ROOT, full)}`,
+      );
+    }
+  }
+}
+await checkSrcHasNoPromotionMapRef(path.join(ROOT, 'src'));
 
 const heroes = heroesFile.heroes;
 const schedule = scheduleFile.entries;
@@ -2579,5 +2671,6 @@ console.log(
     `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Batrider, 3-week Global cadence + 6-month Soul Chest III), ` +
     `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
     `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 38 live incl. Little & Blue Pudge, 8 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
-    `no Divine Staff data; ${guides.length} bilingual guides (${visibleGuides.length} published: ${visibleGuides.map((guide) => guide.slug).join(', ')}, ${hiddenGuides.length} hidden kept in data; ${EXPECTED_GUIDE_CATEGORIES.length} data categories) + ${codes.length} active giftcodes; all local artwork present; 0 CJK.`,
+    `no Divine Staff data; ${guides.length} bilingual guides (${visibleGuides.length} published: ${visibleGuides.map((guide) => guide.slug).join(', ')}, ${hiddenGuides.length} hidden kept in data; ${EXPECTED_GUIDE_CATEGORIES.length} data categories) + ${codes.length} active giftcodes; ` +
+    `internal data/promotion-zh-map.json maps 133/133 promotion items (0 duplicate names, en: null); all local artwork present; 0 CJK.`,
 );
