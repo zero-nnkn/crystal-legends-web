@@ -398,6 +398,7 @@ const vi = {
   tierList: {
     heroTitle: 'Tier List Tướng',
     gearTitle: 'Tier List Trang bị',
+    updatedAt: 'Cập nhật: {date}',
     disclaimer: 'Góc nhìn chủ quan của nhóm wiki · Kéo thả để tự chỉnh.',
     starSwitcherLabel: 'Mốc sao Unique',
     bannerPvp: 'PvP',
@@ -935,6 +936,7 @@ const en: typeof vi = {
   tierList: {
     heroTitle: 'Hero Tier List',
     gearTitle: 'Gear Tier List',
+    updatedAt: 'Updated: {date}',
     disclaimer: 'Subjective wiki meta view · Drag & drop to customize.',
     starSwitcherLabel: 'Unique Star',
     bannerPvp: 'PvP',

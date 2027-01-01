@@ -9,6 +9,30 @@ export type BoardAssignments = Partial<Record<BoardTierKey, string[]>>;
 
 export const TIER_KEYS: TierKey[] = ['T0', 'T0.5', 'T1', 'T2', 'T3'];
 /**
+ * Per-board "last updated" ISO dates for the official Default Tier Lists.
+ * Keep these in sync whenever a default board is revised so readers can see
+ * the freshness of each ranking at a glance.
+ */
+export const TIER_DEFAULTS_UPDATED_AT = {
+  heroPvp: '2026-12-30',
+  heroEternalDream: '2026-12-30',
+  heroIllusoryTower: '2026-12-30',
+  gear: '2027-01-01',
+} as const;
+
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+/**
+ * Formats an ISO calendar date (`yyyy-mm-dd`) for the Tier List updated pill.
+ * VI -> `dd/mm/yyyy`; EN -> `MMM d, yyyy` (pure ASCII, no Vietnamese diacritics).
+ */
+export function formatTierUpdatedDate(iso: string, lang: 'vi' | 'en'): string {
+  const [year, month, day] = iso.split('-');
+  const monthIndex = Number(month) - 1;
+  if (lang === 'vi') return `${day}/${month}/${year}`;
+  return `${EN_MONTHS[monthIndex] ?? month} ${Number(day)}, ${year}`;
+}
+/**
  * 3-row PvE frequency structure shared by the Eternal Dream and Illusory
  * Tower hero boards. PvP and Gear keep using TIER_KEYS.
  */

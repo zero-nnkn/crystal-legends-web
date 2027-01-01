@@ -32,6 +32,7 @@ import {
   defaultHeroPvpAssignments,
   defaultGearAssignments,
   defaultIllusoryTowerAssignments,
+  formatTierUpdatedDate,
   GEAR_STAR_LEVELS,
   isEmptyBoardAssignments,
   isEmptyAssignments,
@@ -47,6 +48,7 @@ import {
   previousDefaultHeroPvpAssignments,
   previousDefaultGearAssignments,
   TIER_KEYS,
+  TIER_DEFAULTS_UPDATED_AT,
   type BoardAssignments,
   type BoardTierKey,
   type GearStarLevel,
@@ -1215,6 +1217,17 @@ export function TierListPage({ mode }: { mode: Mode }) {
       }`
     : `${t.tierList.gearTitle} · ${gearStar}★`;
 
+  const boardUpdatedAtIso = isHeroes
+    ? heroBanner === 'eternal-dream'
+      ? TIER_DEFAULTS_UPDATED_AT.heroEternalDream
+      : heroBanner === 'illusory-tower'
+        ? TIER_DEFAULTS_UPDATED_AT.heroIllusoryTower
+        : TIER_DEFAULTS_UPDATED_AT.heroPvp
+    : TIER_DEFAULTS_UPDATED_AT.gear;
+  const boardUpdatedAtLabel = interpolate(t.tierList.updatedAt, {
+    date: formatTierUpdatedDate(boardUpdatedAtIso, lang),
+  });
+
   const buildPosterTiers = (): TierListPosterTier[] =>
     activeTierKeys.map((tier) => {
       const style = tierStyleFor(tier);
@@ -1386,9 +1399,17 @@ export function TierListPage({ mode }: { mode: Mode }) {
   return (
     <div className="space-y-3">
       <header className="space-y-1" data-testid="tierlist-header">
-        <h1 className="text-[25px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
-          {isHeroes ? t.tierList.heroTitle : t.tierList.gearTitle}
-        </h1>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <h1 className="text-[25px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
+            {isHeroes ? t.tierList.heroTitle : t.tierList.gearTitle}
+          </h1>
+          <span
+            data-testid="tierlist-updated-at"
+            className="inline-flex items-center whitespace-nowrap rounded-full border border-[#E5DCC9] bg-[#F3ECE0] px-2 py-0.5 text-[10.5px] font-semibold leading-none text-[#786B5C] dark:border-[#2A394A] dark:bg-[#1E2B38] dark:text-[#9AAAB8] sm:px-2.5 sm:text-[11px]"
+          >
+            {boardUpdatedAtLabel}
+          </span>
+        </div>
         <p className="text-xs text-credit italic" data-testid="tierlist-disclaimer">
           {t.tierList.disclaimer}
         </p>
