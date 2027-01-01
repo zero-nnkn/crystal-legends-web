@@ -237,10 +237,15 @@ export function equipmentSummary(item: EquipmentItem, lang: Lang): string {
   return item.summary || '';
 }
 
-/** Short search identity fields for gear: name, slug, category/type and status tag. */
-function equipmentCoreSearchFields(item: EquipmentItem): string[] {
+/** Short search identity fields for gear: official name, category/type and status tag. */
+function equipmentDisplaySearchFields(item: EquipmentItem): string[] {
   const categoryText = item.category === 'unique' ? 'Unique Gear unique' : 'Common Gear common';
-  return [item.name, item.nameEn, item.slug, categoryText, item.status];
+  return [item.name, item.nameEn, categoryText, item.status];
+}
+
+/** Legacy Dota / community names, matched with the same word-boundary rules. */
+function equipmentAliasFields(item: EquipmentItem): string[] {
+  return item.aliases ?? [];
 }
 
 /** Long-form effect/summary prose, only searched as an exact normalized phrase. */
@@ -256,17 +261,73 @@ function equipmentDescriptionFields(item: EquipmentItem): string[] {
   ];
 }
 
-export function equipmentMatchesQuery(item: EquipmentItem, query: string): boolean {
-  const tokens = normalizedWords(query);
+export interface EquipmentSearchMatch {
+  /** Whether the gear item matches the query at all. */
+  matched: boolean;
+  /** True when the match came only from a legacy alias, not the official identity. */
+  viaAlias: boolean;
+  /** The original alias that matched (when viaAlias is true). */
+  matchedAlias?: string;
+}
+
+function fieldsMatchAllTokens(
+  fields: Array<string | null | undefined>,
+  tokens: string[],
+): boolean {
   if (!tokens.length) return true;
-  const coreWords = normalizedWords(equipmentCoreSearchFields(item).filter(Boolean).join(' '));
-  if (tokens.every((token) => coreWords.some((word) => word.startsWith(token)))) {
-    return true;
+  const words = normalizedWords(fields.filter(Boolean).join(' '));
+  return tokens.every((token) => words.some((word) => word.startsWith(token)));
+}
+
+function matchEquipmentAlias(
+  item: EquipmentItem,
+  query: string,
+  tokens: string[],
+): string | undefined {
+  const aliases = equipmentAliasFields(item);
+  if (!aliases.length) return undefined;
+  const normalizedQuery = normalizeSearchText(query);
+  const exact = aliases.find((alias) => normalizeSearchText(alias) === normalizedQuery);
+  if (exact) return exact;
+  const direct = aliases.find((alias) => fieldsMatchAllTokens([alias], tokens));
+  if (direct) return direct;
+  if (tokens.length > 1 && fieldsMatchAllTokens(aliases, tokens)) {
+    return aliases.find((alias) =>
+      normalizedWords(alias).some((word) => tokens.some((token) => word.startsWith(token))),
+    );
+  }
+  return undefined;
+}
+
+/**
+ * Smart gear search: official name, slug, category/status, legacy Dota aliases
+ * and exact normalized description phrases. Tracks whether the query only
+ * matched through a legacy alias so the UI can show a subtle hint.
+ */
+export function equipmentSearchMatch(item: EquipmentItem, query: string): EquipmentSearchMatch {
+  const tokens = normalizedWords(query);
+  if (!tokens.length) return { matched: true, viaAlias: false };
+  if (fieldsMatchAllTokens(equipmentDisplaySearchFields(item), tokens)) {
+    return { matched: true, viaAlias: false };
   }
   // Description search must be the exact full normalized phrase, never scattered tokens.
-  return equipmentDescriptionFields(item).some((field) =>
+  const descriptionMatched = equipmentDescriptionFields(item).some((field) =>
     containsExactPhrase(field, query),
   );
+  if (descriptionMatched) return { matched: true, viaAlias: false };
+  // Slugs keep legacy Dota names for stable links, so a slug hit still counts
+  // as an alias hit for the subtle "aka / tên cũ" hint.
+  const slugMatched = fieldsMatchAllTokens([item.slug], tokens);
+  const matchedAlias = matchEquipmentAlias(item, query, tokens);
+  return {
+    matched: slugMatched || Boolean(matchedAlias),
+    viaAlias: Boolean(matchedAlias),
+    matchedAlias,
+  };
+}
+
+export function equipmentMatchesQuery(item: EquipmentItem, query: string): boolean {
+  return equipmentSearchMatch(item, query).matched;
 }
 
 export function releaseText(text: ReleaseText | undefined, lang: Lang): string {

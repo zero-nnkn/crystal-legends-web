@@ -39,6 +39,7 @@ import {
   legacyDefaultGearAssignments,
   legacyV2DefaultHeroPvpAssignments,
   legacyV2DefaultGearAssignments,
+  legacyV3DefaultGearAssignments,
   matchesBoardAssignments,
   matchesTierAssignments,
   PVE_TIER_KEYS,
@@ -75,11 +76,16 @@ const HERO_BANNER_KEYS: HeroBanner[] = ['pvp', 'eternal-dream', 'illusory-tower'
 // Pre-star-level storage key: boards saved here belonged to the old 4★ default.
 const LEGACY_GEAR_STORAGE_KEY = 'crystal-legends-global:tierlist:gear:v1';
 const GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+  '3': 'crystal-legends-global:tierlist:gear:3:v5',
+  '4': 'crystal-legends-global:tierlist:gear:4:v5',
+  '5': 'crystal-legends-global:tierlist:gear:5:v5',
+};
+const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v4',
   '4': 'crystal-legends-global:tierlist:gear:4:v4',
   '5': 'crystal-legends-global:tierlist:gear:5:v4',
 };
-const PREVIOUS_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
+const LEGACY_V3_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '3': 'crystal-legends-global:tierlist:gear:3:v3',
   '4': 'crystal-legends-global:tierlist:gear:4:v3',
   '5': 'crystal-legends-global:tierlist:gear:5:v3',
@@ -536,8 +542,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
         continue;
       }
 
-      // v3 boards: refresh unmodified defaults to the sorted A -> Z ranking,
-      // while preserving any custom board saved by returning visitors.
+      // v4 boards: refresh unmodified defaults to the official Global-name
+      // A -> Z ranking while preserving any custom board saved by returning visitors.
       const previousRaw = readStorage<unknown>(PREVIOUS_GEAR_STORAGE_KEYS[star], null);
       if (previousRaw !== null) {
         const previous = sanitize(previousRaw, validIds, resolveId);
@@ -545,6 +551,18 @@ export function TierListPage({ mode }: { mode: Mode }) {
           !isEmptyAssignments(previous) &&
           !matchesTierAssignments(previous, previousDefaultGearAssignments(star))
             ? previous
+            : defaultGearAssignments(star);
+        continue;
+      }
+
+      // v3 boards: same refresh-or-preserve rule.
+      const legacyV3Raw = readStorage<unknown>(LEGACY_V3_GEAR_STORAGE_KEYS[star], null);
+      if (legacyV3Raw !== null) {
+        const legacyV3 = sanitize(legacyV3Raw, validIds, resolveId);
+        boards[star] =
+          !isEmptyAssignments(legacyV3) &&
+          !matchesTierAssignments(legacyV3, legacyV3DefaultGearAssignments(star))
+            ? legacyV3
             : defaultGearAssignments(star);
         continue;
       }
@@ -616,6 +634,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (typeof window === 'undefined') return;
     try {
       for (const key of Object.values(PREVIOUS_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
+      for (const key of Object.values(LEGACY_V3_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       for (const key of Object.values(LEGACY_V2_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       for (const key of Object.values(LEGACY_GEAR_STORAGE_KEYS)) window.localStorage.removeItem(key);
       window.localStorage.removeItem(LEGACY_GEAR_STORAGE_KEY);

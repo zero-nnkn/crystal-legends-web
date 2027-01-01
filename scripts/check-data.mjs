@@ -38,7 +38,9 @@
  *  - 7 Unique Gear items up to Dagon + 5 released Common Gear items = 12 total
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
- *  - Hero and Gear proper names stay in their original English form
+ *  - Hero names stay English; the 12 Global Gear items use their official
+ *    Crystal Legends Global in-game names (legacy Dota names preserved as
+ *    search-only aliases on the 10 renamed items)
  *  - Every Hero skill and every Gear section/text has clean English text with
  *    zero Vietnamese diacritics
  *  - releases.json is a curated 3-week Release Hub with only 2 releases:
@@ -296,18 +298,31 @@ const UNRELEASED_EQUIPMENT = [
   'kaya',
 ];
 const EQUIPMENT_ENGLISH_NAMES = {
-  'heart-of-tarrasque': 'Heart of Tarrasque',
-  'shiva-s-guard': "Shiva's Guard",
-  'manta-style': 'Manta Style',
-  'blade-mail': 'Blade Mail',
+  'heart-of-tarrasque': 'Dragoncore',
+  'shiva-s-guard': 'Frost Armor',
+  'manta-style': 'Phantom Axe',
+  'blade-mail': 'Spiked Armor',
   radiance: 'Radiance',
-  maelstrom: 'Maelstrom',
+  maelstrom: 'Whirlpool',
   dagon: 'Dagon',
-  vanguard: 'Vanguard',
-  'veil-of-discord': 'Veil of Discord',
-  'oblivion-staff': 'Oblivion Staff',
-  'falcon-blade': 'Falcon Blade',
-  sange: 'Sange',
+  vanguard: 'Vanguard Shield',
+  'veil-of-discord': 'Hades Veil',
+  'oblivion-staff': 'Zen Staff',
+  'falcon-blade': 'Eagle Blade',
+  sange: 'Aurora',
+};
+// Legacy Dota names kept as search-only aliases on renamed gear.
+const EQUIPMENT_ALIASES = {
+  'heart-of-tarrasque': ['Heart of Tarrasque', 'Heart'],
+  'shiva-s-guard': ["Shiva's Guard", 'Shiva'],
+  'manta-style': ['Manta Style', 'Manta'],
+  'blade-mail': ['Blade Mail'],
+  maelstrom: ['Maelstrom'],
+  vanguard: ['Vanguard'],
+  'veil-of-discord': ['Veil of Discord', 'Veil'],
+  'oblivion-staff': ['Oblivion Staff', 'Oblivion'],
+  'falcon-blade': ['Falcon Blade', 'Falcon'],
+  sange: ['Sange'],
 };
 const EXCLUDED_EQUIPMENT = [
   'ghost-scepter',
@@ -2188,9 +2203,33 @@ for (const item of equipment) {
   );
   const expectedName = EQUIPMENT_ENGLISH_NAMES[item.slug];
   check(Boolean(expectedName), `unexpected equipment item: ${item.slug}`);
-  check(item.name === expectedName, `equipment name must be original English: ${item.slug} (found ${item.name})`);
+  check(item.name === expectedName, `equipment name must be the official Global name: ${item.slug} (found ${item.name})`);
   check(item.nameEn === expectedName, `equipment nameEn mismatch: ${item.slug} (found ${item.nameEn})`);
   check(!VI_DIACRITIC_RE.test(item.name || ''), `equipment proper name has Vietnamese text: ${item.slug}`);
+  const expectedAliases = EQUIPMENT_ALIASES[item.slug];
+  if (expectedAliases) {
+    check(Array.isArray(item.aliases), `equipment aliases missing: ${item.slug}`);
+    check(
+      JSON.stringify(item.aliases) === JSON.stringify(expectedAliases),
+      `equipment aliases mismatch: ${item.slug} (expected ${JSON.stringify(expectedAliases)}, found ${JSON.stringify(item.aliases)})`,
+    );
+    for (const alias of Array.isArray(item.aliases) ? item.aliases : []) {
+      check(
+        typeof alias === 'string' && alias.trim().length > 0 && alias === alias.trim(),
+        `equipment ${item.slug}: invalid alias ${JSON.stringify(alias)}`,
+      );
+      check(!CJK_RE.test(String(alias || '')), `equipment ${item.slug}: CJK characters in alias ${JSON.stringify(alias)}`);
+      check(
+        !VI_DIACRITIC_RE.test(String(alias || '')),
+        `equipment ${item.slug}: Vietnamese diacritics in alias ${JSON.stringify(alias)}`,
+      );
+    }
+  } else {
+    check(
+      item.aliases === undefined,
+      `unexpected aliases on unchanged equipment item: ${item.slug} (found ${JSON.stringify(item.aliases)})`,
+    );
+  }
   check(Boolean(item.summary?.trim()) && Boolean(item.summaryEn?.trim()), `missing bilingual summary: ${item.slug}`);
   check(!VI_DIACRITIC_RE.test(item.summaryEn || ''), `Vietnamese text in equipment summaryEn: ${item.slug}`);
   for (const section of item.sections) {

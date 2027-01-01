@@ -3,13 +3,14 @@ import { useLocation } from 'react-router-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
   equipmentDisplayName,
-  equipmentMatchesQuery,
   equipmentNodeText,
   equipmentOrdered,
+  equipmentSearchMatch,
   equipmentSectionTitle,
   equipmentSummary,
   localizedStatus,
 } from '../lib/data';
+import { isAsciiAlias } from '../lib/search';
 import type { EquipmentItem } from '../lib/types';
 import { cx } from '../lib/utils';
 import { Breadcrumbs, DetailNodes, EmptyState, PageHeader, Pill } from '../components/ui';
@@ -22,10 +23,12 @@ type CategoryFilter = 'all' | 'unique' | 'common';
 function EquipmentCard({
   item,
   expanded,
+  aliasHint,
   onToggle,
 }: {
   item: EquipmentItem;
   expanded: boolean;
+  aliasHint?: string;
   onToggle: () => void;
 }) {
   const { t, lang } = useI18n();
@@ -59,6 +62,15 @@ function EquipmentCard({
 
       <div className="flex flex-1 flex-col p-4">
         <h2 className="text-[17px] font-extrabold leading-snug tracking-tight text-ink">{name}</h2>
+        {aliasHint && (
+          <p
+            data-testid="gear-alias-hint"
+            className="mt-0.5 text-[11px] font-medium leading-snug text-muted"
+          >
+            {t.home.searchAliasHint}:{' '}
+            <span className="font-semibold text-inksoft">{aliasHint}</span>
+          </p>
+        )}
 
         {!expanded && previewItems.length > 0 && (
           <ul className="mt-3 space-y-1">
@@ -133,15 +145,16 @@ export function GearPage() {
     return () => window.clearTimeout(timer);
   }, [location.hash]);
 
-  const filtered = useMemo(
-    () =>
-      equipmentOrdered.filter((item) => {
+  const filtered = useMemo(() => {
+    const trimmedQuery = deferredQuery.trim();
+    return equipmentOrdered
+      .map((item) => ({ item, match: equipmentSearchMatch(item, trimmedQuery) }))
+      .filter(({ item, match }) => {
         if (category !== 'all' && item.category !== category) return false;
-        if (deferredQuery.trim() && !equipmentMatchesQuery(item, deferredQuery)) return false;
+        if (trimmedQuery && !match.matched) return false;
         return true;
-      }),
-    [category, deferredQuery],
-  );
+      });
+  }, [category, deferredQuery]);
 
   const resetFilters = () => {
     setQuery('');
@@ -202,11 +215,16 @@ export function GearPage() {
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-testid="gear-grid">
-          {filtered.map((item) => (
+          {filtered.map(({ item, match }) => (
             <EquipmentCard
               key={item.id}
               item={item}
               expanded={expanded.has(item.slug)}
+              aliasHint={
+                match.viaAlias && match.matchedAlias && isAsciiAlias(match.matchedAlias)
+                  ? match.matchedAlias
+                  : undefined
+              }
               onToggle={() => toggle(item.slug)}
             />
           ))}

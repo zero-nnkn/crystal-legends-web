@@ -42,8 +42,12 @@
       "slug": "heart-of-tarrasque",
       "tier": 1,
       "category": "unique",
-      "name": "Heart of Tarrasque",
-      "nameEn": "Heart of Tarrasque",
+      "name": "Dragoncore",
+      "nameEn": "Dragoncore",
+      "aliases": [
+        "Heart of Tarrasque",
+        "Heart"
+      ],
       "status": "",
       "sections": [
         {
@@ -127,8 +131,12 @@
       "slug": "shiva-s-guard",
       "tier": 1,
       "category": "unique",
-      "name": "Shiva's Guard",
-      "nameEn": "Shiva's Guard",
+      "name": "Frost Armor",
+      "nameEn": "Frost Armor",
+      "aliases": [
+        "Shiva's Guard",
+        "Shiva"
+      ],
       "status": "",
       "sections": [
         {
@@ -230,8 +238,12 @@
       "slug": "manta-style",
       "tier": 1,
       "category": "unique",
-      "name": "Manta Style",
-      "nameEn": "Manta Style",
+      "name": "Phantom Axe",
+      "nameEn": "Phantom Axe",
+      "aliases": [
+        "Manta Style",
+        "Manta"
+      ],
       "status": "",
       "sections": [
         {
@@ -345,8 +357,11 @@
       "slug": "blade-mail",
       "tier": 1,
       "category": "unique",
-      "name": "Blade Mail",
-      "nameEn": "Blade Mail",
+      "name": "Spiked Armor",
+      "nameEn": "Spiked Armor",
+      "aliases": [
+        "Blade Mail"
+      ],
       "status": "",
       "sections": [
         {
@@ -527,8 +542,11 @@
       "slug": "maelstrom",
       "tier": 1,
       "category": "unique",
-      "name": "Maelstrom",
-      "nameEn": "Maelstrom",
+      "name": "Whirlpool",
+      "nameEn": "Whirlpool",
+      "aliases": [
+        "Maelstrom"
+      ],
       "status": "",
       "sections": [
         {
@@ -703,8 +721,11 @@
       "slug": "vanguard",
       "tier": 2,
       "category": "common",
-      "name": "Vanguard",
-      "nameEn": "Vanguard",
+      "name": "Vanguard Shield",
+      "nameEn": "Vanguard Shield",
+      "aliases": [
+        "Vanguard"
+      ],
       "status": "",
       "sections": [
         {
@@ -776,8 +797,12 @@
       "slug": "veil-of-discord",
       "tier": 2,
       "category": "common",
-      "name": "Veil of Discord",
-      "nameEn": "Veil of Discord",
+      "name": "Hades Veil",
+      "nameEn": "Hades Veil",
+      "aliases": [
+        "Veil of Discord",
+        "Veil"
+      ],
       "status": "",
       "sections": [
         {
@@ -867,8 +892,12 @@
       "slug": "oblivion-staff",
       "tier": 2,
       "category": "common",
-      "name": "Oblivion Staff",
-      "nameEn": "Oblivion Staff",
+      "name": "Zen Staff",
+      "nameEn": "Zen Staff",
+      "aliases": [
+        "Oblivion Staff",
+        "Oblivion"
+      ],
       "status": "",
       "sections": [
         {
@@ -946,8 +975,12 @@
       "slug": "falcon-blade",
       "tier": 2,
       "category": "common",
-      "name": "Falcon Blade",
-      "nameEn": "Falcon Blade",
+      "name": "Eagle Blade",
+      "nameEn": "Eagle Blade",
+      "aliases": [
+        "Falcon Blade",
+        "Falcon"
+      ],
       "status": "",
       "sections": [
         {
@@ -1025,8 +1058,11 @@
       "slug": "sange",
       "tier": 2,
       "category": "common",
-      "name": "Sange",
-      "nameEn": "Sange",
+      "name": "Aurora",
+      "nameEn": "Aurora",
+      "aliases": [
+        "Sange"
+      ],
       "status": "",
       "sections": [
         {

@@ -131,10 +131,12 @@ export interface EquipmentItem {
   slug: string;
   tier: 1 | 2;
   category: EquipmentCategory;
-  /** Original English proper name (used in both vi and en modes). */
+  /** Official Crystal Legends Global English display name (used in both vi and en modes). */
   name: string;
-  /** Original English proper name (kept for compatibility; same as name). */
+  /** Official Crystal Legends Global English display name (kept for compatibility; same as name). */
   nameEn: string;
+  /** Legacy Dota / community names (search-only aliases; optional). */
+  aliases?: string[];
   summary: string;
   summaryEn: string;
   status: string;

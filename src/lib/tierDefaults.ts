@@ -224,9 +224,38 @@ export type GearStarLevel = (typeof GEAR_STAR_LEVELS)[number];
  * Unique Gear star breakpoint. Common Gear is always evaluated at 5★.
  *
  * Slugs match src/data/equipment.json exactly. Within each tier, items are
- * sorted A -> Z by English name.
+ * sorted A -> Z by the official Crystal Legends Global display name.
  */
 export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+  '3': {
+    T0: ['maelstrom'],
+    'T0.5': ['falcon-blade', 'manta-style', 'blade-mail', 'oblivion-staff'],
+    T1: ['sange', 'dagon', 'heart-of-tarrasque', 'shiva-s-guard'],
+    T2: ['vanguard'],
+    T3: ['veil-of-discord', 'radiance'],
+  },
+  '4': {
+    T0: ['maelstrom'],
+    'T0.5': ['dagon', 'heart-of-tarrasque', 'manta-style'],
+    T1: ['sange', 'falcon-blade', 'shiva-s-guard', 'blade-mail', 'oblivion-staff'],
+    T2: ['radiance', 'vanguard'],
+    T3: ['veil-of-discord'],
+  },
+  '5': {
+    T0: ['dagon', 'manta-style', 'maelstrom'],
+    'T0.5': ['heart-of-tarrasque', 'shiva-s-guard'],
+    T1: ['sange', 'falcon-blade', 'radiance', 'oblivion-staff'],
+    T2: ['blade-mail', 'vanguard'],
+    T3: ['veil-of-discord'],
+  },
+};
+
+/**
+ * Previous v4 revision of the official boards (sorted by the old Dota names),
+ * kept so unmodified saved defaults can be refreshed to the current v5
+ * official Global-name A -> Z rankings while custom boards survive.
+ */
+export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
     'T0.5': ['blade-mail', 'falcon-blade', 'manta-style', 'oblivion-staff'],
@@ -251,11 +280,10 @@ export const DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierK
 };
 
 /**
- * Previous v3 revision of the official boards, kept so unmodified saved
- * defaults can be refreshed to the current v4 A -> Z rankings while custom
- * boards survive.
+ * Older v3 revision of the official boards, kept for the same
+ * refresh-on-load migration.
  */
-export const PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
+export const LEGACY_V3_DEFAULT_GEAR_TIER_SLUGS_BY_STAR: Record<GearStarLevel, Record<TierKey, string[]>> = {
   '3': {
     T0: ['maelstrom'],
     'T0.5': ['oblivion-staff', 'falcon-blade', 'manta-style', 'blade-mail'],
@@ -394,6 +422,13 @@ export function previousDefaultGearAssignments(
   items: EquipmentItem[] = equipmentItems,
 ): TierAssignments {
   return assignmentsFromSlugBoard(PREVIOUS_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
+}
+
+export function legacyV3DefaultGearAssignments(
+  star: GearStarLevel = '3',
+  items: EquipmentItem[] = equipmentItems,
+): TierAssignments {
+  return assignmentsFromSlugBoard(LEGACY_V3_DEFAULT_GEAR_TIER_SLUGS_BY_STAR[star], items);
 }
 
 export function legacyV2DefaultGearAssignments(

@@ -6,7 +6,7 @@ import {
   equipmentByCategory,
   equipmentCategoryLabel,
   equipmentDisplayName,
-  equipmentMatchesQuery,
+  equipmentSearchMatch,
   getAttributeMeta,
   giftcodes,
   guides,
@@ -14,6 +14,7 @@ import {
   heroSearchMatch,
   upcomingReleases,
 } from '../lib/data';
+import type { EquipmentSearchMatch } from '../lib/data';
 import type { EquipmentCategory, EquipmentItem, Hero } from '../lib/types';
 import { isAsciiAlias, type HeroSearchMatch } from '../lib/search';
 import { assetUrl, cx } from '../lib/utils';
@@ -31,11 +32,12 @@ import {
   IconTicket,
 } from '../components/Icons';
 
-const QUICK_SEARCHES = ['Morphling', 'Dome', 'Dagon', 'Vanguard', 'Zeus'];
+const QUICK_SEARCHES = ['Morphling', 'Dome', 'Dagon', 'Whirlpool', 'Zeus'];
 
 type GearResult = {
   item: EquipmentItem;
   category: EquipmentCategory;
+  match: EquipmentSearchMatch;
 };
 
 type HeroResult = {
@@ -114,10 +116,13 @@ function HeroResultRow({ hero, match }: HeroResult) {
   );
 }
 
-function GearResultRow({ item, category }: GearResult) {
+function GearResultRow({ item, category, match }: GearResult) {
   const { t, lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
   const isUnique = category === 'unique';
+  const alias = match.viaAlias ? match.matchedAlias : undefined;
+  // English mode must never render Vietnamese diacritics: only show ASCII aliases.
+  const aliasHint = alias && (lang === 'vi' || isAsciiAlias(alias)) ? alias : undefined;
   return (
     <li>
       <Link
@@ -134,7 +139,18 @@ function GearResultRow({ item, category }: GearResult) {
             decoding="async"
           />
         </span>
-        <span className="min-w-0 flex-1 truncate text-[13.5px] font-bold text-ink">{name}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[13.5px] font-bold text-ink">{name}</span>
+          {aliasHint && (
+            <span
+              data-testid="home-search-gear-alias-hint"
+              className="mt-0.5 block truncate text-[11px] font-medium leading-snug text-muted"
+            >
+              {t.home.searchAliasHint}:{' '}
+              <span className="font-semibold text-inksoft">{aliasHint}</span>
+            </span>
+          )}
+        </span>
         <span
           className={cx(
             'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
@@ -168,8 +184,8 @@ export function HomePage() {
     if (!trimmedQuery) {
       return {
         heroes: [] as HeroResult[],
-        unique: [] as EquipmentItem[],
-        common: [] as EquipmentItem[],
+        unique: [] as GearResult[],
+        common: [] as GearResult[],
         heroTotal: 0,
         uniqueTotal: 0,
         commonTotal: 0,
@@ -181,12 +197,14 @@ export function HomePage() {
       .filter((entry) => entry.match.matched)
       .sort((a, b) => b.match.score - a.match.score || a.index - b.index)
       .map(({ hero, match }) => ({ hero, match }));
-    const uniqueMatches = equipmentByCategory.unique.filter((item) =>
-      equipmentMatchesQuery(item, trimmedQuery),
-    );
-    const commonMatches = equipmentByCategory.common.filter((item) =>
-      equipmentMatchesQuery(item, trimmedQuery),
-    );
+    const uniqueMatches = equipmentByCategory.unique
+      .map((item) => ({ item, match: equipmentSearchMatch(item, trimmedQuery) }))
+      .filter(({ match }) => match.matched)
+      .map(({ item, match }) => ({ item, category: 'unique' as const, match }));
+    const commonMatches = equipmentByCategory.common
+      .map((item) => ({ item, match: equipmentSearchMatch(item, trimmedQuery) }))
+      .filter(({ match }) => match.matched)
+      .map(({ item, match }) => ({ item, category: 'common' as const, match }));
     return {
       heroes: heroMatches.slice(0, 5),
       unique: uniqueMatches.slice(0, 4),
@@ -295,8 +313,8 @@ export function HomePage() {
                     count={search.uniqueTotal}
                     testId="home-search-unique-gear"
                   >
-                    {search.unique.map((item) => (
-                      <GearResultRow key={item.id} item={item} category="unique" />
+                    {search.unique.map((result) => (
+                      <GearResultRow key={result.item.id} {...result} />
                     ))}
                   </SearchResultGroup>
                   <SearchResultGroup
@@ -304,8 +322,8 @@ export function HomePage() {
                     count={search.commonTotal}
                     testId="home-search-common-gear"
                   >
-                    {search.common.map((item) => (
-                      <GearResultRow key={item.id} item={item} category="common" />
+                    {search.common.map((result) => (
+                      <GearResultRow key={result.item.id} {...result} />
                     ))}
                   </SearchResultGroup>
                 </>
