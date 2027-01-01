@@ -7,6 +7,7 @@ import {
   type TouchEvent as ReactTouchEvent,
   type SetStateAction,
 } from 'react';
+import { createPortal } from 'react-dom';
 import { interpolate, useI18n } from '../lib/i18n';
 import {
   equipmentDisplayName,
@@ -52,12 +53,16 @@ import {
   type PveTierKey,
   type TierKey,
 } from '../lib/tierDefaults';
-import { exportTierListPosterPng, type TierListPosterTier } from '../lib/tierListPoster';
+import {
+  downloadTierListPosterBlob,
+  renderTierListPosterPng,
+  type TierListPosterTier,
+} from '../lib/tierListPoster';
 import { assetUrl, cx } from '../lib/utils';
 import { Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
-import { IconX } from '../components/Icons';
+import { IconDownload, IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 type Mode = 'heroes' | 'gear';
@@ -103,6 +108,13 @@ const LEGACY_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
 };
 type Assignments = BoardAssignments;
 type DropTarget = BoardTierKey | 'unranked';
+type PosterPreviewState = {
+  url: string;
+  blob: Blob;
+  filename: string;
+  width: number;
+  height: number;
+};
 type TouchDragState = {
   itemId: string;
   startX: number;
@@ -407,7 +419,7 @@ function HeroTile({
               event.stopPropagation();
               onRemove?.();
             }}
-            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
+            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 dark:border-ivory/50 dark:bg-[#0F161D] dark:text-ivory dark:shadow-[0_2px_8px_rgba(0,0,0,0.65)] dark:hover:bg-[#B3261E] sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
           >
             <IconX size={13} strokeWidth={2.4} />
           </button>
@@ -505,7 +517,7 @@ function GearTile({
               event.stopPropagation();
               onRemove?.();
             }}
-            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
+            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 dark:border-ivory/50 dark:bg-[#0F161D] dark:text-ivory dark:shadow-[0_2px_8px_rgba(0,0,0,0.65)] dark:hover:bg-[#B3261E] sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
           >
             <IconX size={13} strokeWidth={2.4} />
           </button>
@@ -688,7 +700,10 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [heroStars, setHeroStars] = useState<1 | 2 | 3 | 'all'>('all');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
   const [posterBusy, setPosterBusy] = useState(false);
+  const [posterOpen, setPosterOpen] = useState(false);
+  const [posterPreview, setPosterPreview] = useState<PosterPreviewState | null>(null);
   const [posterError, setPosterError] = useState<string | null>(null);
+  const [posterDownloadError, setPosterDownloadError] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverTarget, setDragOverTarget] = useState<DropTarget | null>(null);
   const dragOverTargetRef = useRef<DropTarget | null>(null);
@@ -697,6 +712,42 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const suppressTileClickResetRef = useRef<number | null>(null);
   const touchDragRef = useRef<TouchDragState | null>(null);
   const touchCleanupRef = useRef<(() => void) | null>(null);
+  const mountedRef = useRef(true);
+
+  const closePosterPreview = () => {
+    setPosterOpen(false);
+    setPosterPreview(null);
+    setPosterError(null);
+    setPosterDownloadError(null);
+  };
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const url = posterPreview?.url;
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [posterPreview?.url]);
+
+  useEffect(() => {
+    if (!posterOpen || !posterPreview) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closePosterPreview();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [posterOpen, posterPreview]);
 
   const isHeroes = mode === 'heroes';
   const isPveBoard = isHeroes && heroBanner !== 'pvp';
@@ -742,7 +793,10 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setHeroPosition('all');
     setHeroStars('all');
     setGearFilter('all');
+    setPosterOpen(false);
+    setPosterPreview(null);
     setPosterError(null);
+    setPosterDownloadError(null);
   }, [mode, heroBanner]);
 
   const assignments: Assignments = isHeroes ? heroBoards[heroBanner] : gearAssignments;
@@ -1183,32 +1237,56 @@ export function TierListPage({ mode }: { mode: Mode }) {
       };
     });
 
-  const handleSaveImage = async () => {
-    if (posterBusy) return;
+  const handleOpenPosterPreview = async () => {
+    if (posterBusy || posterOpen) return;
     setPosterBusy(true);
     setPosterError(null);
+    setPosterDownloadError(null);
     try {
       const filename = isHeroes
         ? `hero-tier-list-${heroBanner}.png`
         : `gear-tier-list-${gearStar}star.png`;
-      await exportTierListPosterPng({
+      const rendered = await renderTierListPosterPng({
         variant: isHeroes ? 'hero' : 'gear',
         title: boardTitle,
         filename,
         tiers: buildPosterTiers(),
         emptyText: t.tierList.emptyUnranked,
       });
+      if (!mountedRef.current) return;
+      const url = URL.createObjectURL(rendered.blob);
+      setPosterPreview({
+        url,
+        blob: rendered.blob,
+        filename: rendered.filename,
+        width: rendered.width,
+        height: rendered.height,
+      });
+      setPosterOpen(true);
     } catch {
-      setPosterError(t.tierList.saveImageError);
+      if (mountedRef.current) setPosterError(t.tierList.saveImageError);
     } finally {
-      setPosterBusy(false);
+      if (mountedRef.current) setPosterBusy(false);
+    }
+  };
+
+  const handleDownloadPoster = () => {
+    if (!posterPreview) return;
+    setPosterDownloadError(null);
+    try {
+      downloadTierListPosterBlob(posterPreview.blob, posterPreview.filename);
+    } catch {
+      setPosterDownloadError(t.tierList.saveImageError);
     }
   };
 
   const changeGearStar = (next: GearStarLevel) => {
     setGearStar(next);
     setSelectedGearId(null);
+    setPosterOpen(false);
+    setPosterPreview(null);
     setPosterError(null);
+    setPosterDownloadError(null);
   };
 
   const resetFilters = () => {
@@ -1231,6 +1309,79 @@ export function TierListPage({ mode }: { mode: Mode }) {
       ? t.heroes.empty
       : t.equipment.empty
     : t.tierList.emptyUnranked;
+
+  const posterModal =
+    posterOpen && posterPreview
+      ? createPortal(
+          <div
+            data-testid="tierlist-poster-modal"
+            className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-[#0a1216]/80 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t.tierList.previewLabel}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closePosterPreview();
+            }}
+          >
+            <div
+              data-testid="tierlist-poster-dialog"
+              className="my-auto flex w-full max-w-[820px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#142026] text-[#F3EFE6] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
+            >
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#101A21] px-4 py-3">
+                <span className="truncate text-[12px] font-bold uppercase tracking-[0.08em] text-white/80">
+                  {t.tierList.previewLabel}
+                </span>
+                <button
+                  type="button"
+                  data-testid="tierlist-poster-close"
+                  aria-label={t.tierList.previewClose}
+                  title={t.tierList.previewClose}
+                  onClick={closePosterPreview}
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#70D2E0]"
+                >
+                  <IconX size={17} />
+                </button>
+              </div>
+              <div
+                data-testid="tierlist-poster-preview"
+                className="flex max-h-[calc(100dvh_-_210px)] min-h-[160px] items-start justify-center overflow-auto bg-[#0B1319] p-2.5 sm:p-4"
+              >
+                <img
+                  data-testid="tierlist-poster-preview-image"
+                  src={posterPreview.url}
+                  alt={t.tierList.previewImageAlt}
+                  width={posterPreview.width}
+                  height={posterPreview.height}
+                  loading="eager"
+                  decoding="async"
+                  className="block h-auto max-w-full rounded-lg border border-white/10 bg-[#142026] shadow-[0_18px_45px_-22px_rgba(0,0,0,0.85)]"
+                />
+              </div>
+              <div className="border-t border-white/10 bg-[#101A21] px-4 py-3">
+                <button
+                  type="button"
+                  data-testid="tierlist-download-png"
+                  onClick={handleDownloadPoster}
+                  className="btn btn-amber w-full py-2.5 text-[13px]"
+                >
+                  <IconDownload size={15} />
+                  {t.tierList.downloadPng}
+                </button>
+                {posterDownloadError && (
+                  <p
+                    role="alert"
+                    data-testid="tierlist-download-error"
+                    className="mt-2 text-center text-[11.5px] font-semibold text-[#FFD2C2]"
+                  >
+                    {posterDownloadError}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )
+      : null;
 
   return (
     <div className="space-y-3">
@@ -1421,7 +1572,9 @@ export function TierListPage({ mode }: { mode: Mode }) {
         >
           <button
             type="button"
-            onClick={handleSaveImage}
+            onClick={() => {
+              void handleOpenPosterPreview();
+            }}
             disabled={posterBusy}
             data-testid="tierlist-save-image"
             className="btn btn-amber h-9 px-3 text-[12.5px]"
@@ -1541,6 +1694,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
           <span>{t.tierList.dragHint}</span>
         </div>
       </section>
+      {posterModal}
     </div>
   );
 }

@@ -482,20 +482,36 @@ export async function renderTierListPosterToCanvas(
   ctx.fillText(fittedTitle.text, TIER_LIST_POSTER_WIDTH - MARGIN_X, posterHeight - 24);
 }
 
-export async function exportTierListPosterPng(
+export interface TierListPosterRenderResult {
+  blob: Blob;
+  filename: string;
+  width: number;
+  height: number;
+}
+
+export async function renderTierListPosterPng(
   options: TierListPosterOptions,
-): Promise<{ filename: string; width: number; height: number }> {
+): Promise<TierListPosterRenderResult> {
   const canvas = document.createElement('canvas');
   await renderTierListPosterToCanvas(canvas, options);
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob(resolve, 'image/png');
   });
   if (!blob) throw new Error('PNG encoding failed');
+  return {
+    blob,
+    filename: options.filename,
+    width: canvas.width,
+    height: canvas.height,
+  };
+}
+
+export function downloadTierListPosterBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   try {
     const link = document.createElement('a');
     link.href = url;
-    link.download = options.filename;
+    link.download = filename;
     link.rel = 'noopener';
     document.body.appendChild(link);
     link.click();
@@ -503,9 +519,16 @@ export async function exportTierListPosterPng(
   } finally {
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
+}
+
+export async function exportTierListPosterPng(
+  options: TierListPosterOptions,
+): Promise<{ filename: string; width: number; height: number }> {
+  const { blob, filename, width, height } = await renderTierListPosterPng(options);
+  downloadTierListPosterBlob(blob, filename);
   return {
-    filename: options.filename,
-    width: canvas.width,
-    height: canvas.height,
+    filename,
+    width,
+    height,
   };
 }
