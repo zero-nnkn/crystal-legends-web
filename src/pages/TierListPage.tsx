@@ -3,7 +3,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type ChangeEvent,
   type DragEvent,
   type TouchEvent as ReactTouchEvent,
   type SetStateAction,
@@ -53,11 +52,12 @@ import {
   type PveTierKey,
   type TierKey,
 } from '../lib/tierDefaults';
-import { assetUrl, cx, downloadTextFile } from '../lib/utils';
-import { Breadcrumbs, PageHeader, Pill } from '../components/ui';
+import { exportTierListPosterPng, type TierListPosterTier } from '../lib/tierListPoster';
+import { assetUrl, cx } from '../lib/utils';
+import { Pill } from '../components/ui';
 import { GearFilterBar, HeroFilterBar } from '../components/Filters';
 import { GearArtwork } from '../components/GearArtwork';
-import { IconDownload, IconTrash, IconTrophy, IconUpload, IconX } from '../components/Icons';
+import { IconX } from '../components/Icons';
 import type { Copy } from '../lib/i18n';
 
 type Mode = 'heroes' | 'gear';
@@ -200,11 +200,10 @@ const PVE_TIER_LABEL_KEY: Record<PveTierKey, 'pveTierCore' | 'pveTierFrequent' |
 const HERO_BANNERS: Array<{
   key: HeroBanner;
   labelKey: 'bannerPvp' | 'bannerEternalDream' | 'bannerIllusoryTower';
-  image: string;
 }> = [
-  { key: 'pvp', labelKey: 'bannerPvp', image: 'images/heroes/zeus.jpg' },
-  { key: 'eternal-dream', labelKey: 'bannerEternalDream', image: 'images/bosses/frenzy-warlock.jpg' },
-  { key: 'illusory-tower', labelKey: 'bannerIllusoryTower', image: 'images/bosses/naga-goddess.jpg' },
+  { key: 'pvp', labelKey: 'bannerPvp' },
+  { key: 'eternal-dream', labelKey: 'bannerEternalDream' },
+  { key: 'illusory-tower', labelKey: 'bannerIllusoryTower' },
 ];
 
 function legacyTierMap(input: Record<string, unknown>): Array<[LegacyTierKey, TierKey]> {
@@ -300,7 +299,7 @@ function HeroBannerTabs({
       role="tablist"
       aria-label={t.tierList.bannerTabsLabel}
       data-testid="hero-banner-tabs"
-      className="grid w-full grid-cols-1 gap-3 sm:grid-cols-3"
+      className="grid w-full grid-cols-3 gap-1 rounded-xl border border-borderwarm bg-cream/60 p-1"
     >
       {HERO_BANNERS.map((banner) => {
         const active = value === banner.key;
@@ -313,33 +312,15 @@ function HeroBannerTabs({
             data-hero-banner={banner.key}
             onClick={() => onChange(banner.key)}
             className={cx(
-              'group relative flex h-[84px] items-center justify-center overflow-hidden rounded-xl border-2 px-3 text-center transition-all sm:h-[104px]',
+              'flex h-9 items-center justify-center rounded-lg px-2 text-center text-[12px] font-extrabold leading-none transition-colors sm:text-[13px]',
               active
-                ? 'border-amber shadow-[0_0_0_2px_rgba(212,134,34,0.22),0_10px_22px_-16px_rgba(58,38,22,0.75)]'
-                : 'border-borderwarm/80 hover:border-amber/60',
+                ? 'bg-amber text-[#2b1a0e] shadow-[0_2px_8px_-4px_rgba(58,38,22,0.55)]'
+                : 'text-inksoft hover:bg-ivory/80 hover:text-ink',
             )}
           >
-            <img
-              src={assetUrl(banner.image)}
-              alt=""
-              aria-hidden="true"
-              className={cx(
-                'pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_22%] transition-transform duration-300 group-hover:scale-[1.03]',
-                active ? 'opacity-70' : 'opacity-45 group-hover:opacity-55',
-              )}
-              loading="eager"
-              decoding="async"
-            />
-            <span
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(21,13,7,0.55)_0%,rgba(21,13,7,0.74)_100%)]"
-              aria-hidden="true"
-            />
-            <span className="relative z-10 text-[17px] font-extrabold leading-tight tracking-tight text-ivory drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] sm:text-[23px]">
+            <span className="truncate">
               {t.tierList[banner.labelKey]}
             </span>
-            {active && (
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-amber" aria-hidden="true" />
-            )}
           </button>
         );
       })}
@@ -658,8 +639,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [heroPosition, setHeroPosition] = useState<HeroPosition | 'all'>('all');
   const [heroStars, setHeroStars] = useState<1 | 2 | 3 | 'all'>('all');
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
-  const [importNotice, setImportNotice] = useState<string | null>(null);
-  const importInputRef = useRef<HTMLInputElement | null>(null);
+  const [posterBusy, setPosterBusy] = useState(false);
+  const [posterError, setPosterError] = useState<string | null>(null);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [dragOverTarget, setDragOverTarget] = useState<DropTarget | null>(null);
   const dragOverTargetRef = useRef<DropTarget | null>(null);
@@ -713,7 +694,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     setHeroPosition('all');
     setHeroStars('all');
     setGearFilter('all');
-    setImportNotice(null);
+    setPosterError(null);
   }, [mode, heroBanner]);
 
   const assignments: Assignments = isHeroes ? heroBoards[heroBanner] : gearAssignments;
@@ -744,13 +725,6 @@ export function TierListPage({ mode }: { mode: Mode }) {
     for (const tier of activeTierKeys) for (const id of assignments[tier] ?? []) set.add(id);
     return set;
   }, [assignments, activeTierKeys]);
-
-  const heroFilterActive =
-    Boolean(query.trim()) ||
-    heroAttribute !== 'all' ||
-    heroElement !== 'all' ||
-    heroPosition !== 'all' ||
-    heroStars !== 'all';
 
   const heroMatchesFilters = (hero: Hero) => {
     if (heroAttribute !== 'all' && hero.attribute !== heroAttribute) return false;
@@ -1112,96 +1086,67 @@ export function TierListPage({ mode }: { mode: Mode }) {
       setAssignments(defaultGearAssignments(gearStar));
     }
     setSelectedId(null);
-    setImportNotice(null);
+    setPosterError(null);
   };
 
-  const exportBoard = () => {
-    const boardSlug = isHeroes
-      ? heroBanner
-      : `gear-${gearStar}star`;
-    const tiers: Record<string, string[]> = {};
-    for (const tier of activeTierKeys) tiers[tier] = [...(assignments[tier] ?? [])];
-    const payload = {
-      game: 'crystal-legends-global',
-      mode: isHeroes ? 'heroes' : 'gear',
-      board: boardSlug,
-      tierKeys: [...activeTierKeys],
-      tiers,
-    };
-    downloadTextFile(
-      `crystal-legends-tierlist-${boardSlug}.json`,
-      JSON.stringify(payload, null, 2),
-    );
-  };
+  const boardTitle = isHeroes
+    ? `${t.tierList.heroTitle} · ${
+        heroBanner === 'eternal-dream'
+          ? t.tierList.bannerEternalDream
+          : heroBanner === 'illusory-tower'
+            ? t.tierList.bannerIllusoryTower
+            : t.tierList.bannerPvp
+      }`
+    : `${t.tierList.gearTitle} · ${gearStar}★`;
 
-  const handleImportChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-    const MAX_IMPORT_BYTES = 256 * 1024;
-    if (file.size > MAX_IMPORT_BYTES) {
-      setImportNotice(t.tierList.importError);
-      return;
-    }
+  const buildPosterTiers = (): TierListPosterTier[] =>
+    activeTierKeys.map((tier) => {
+      const style = tierStyleFor(tier);
+      const items: TierListPosterTier['items'] = [];
+      for (const id of assignments[tier] ?? []) {
+        if (isHeroes) {
+          const hero = heroesById.get(id);
+          if (hero) items.push({ id, name: hero.name, image: hero.image });
+        } else {
+          const item = gearById.get(id);
+          if (item) items.push({ id, name: equipmentDisplayName(item, lang), image: item.image });
+        }
+      }
+      return {
+        key: tier,
+        label: tierLabelFor(tier),
+        fill: style.fill,
+        text: style.text,
+        items,
+      };
+    });
+
+  const handleSaveImage = async () => {
+    if (posterBusy) return;
+    setPosterBusy(true);
+    setPosterError(null);
     try {
-      const text = await file.text();
-      if (text.length > MAX_IMPORT_BYTES) {
-        setImportNotice(t.tierList.importError);
-        return;
-      }
-      const parsed = JSON.parse(text) as unknown;
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        setImportNotice(t.tierList.importError);
-        return;
-      }
-      const parsedRecord = parsed as Record<string, unknown>;
-      const expectedMode = isHeroes ? 'heroes' : 'gear';
-      if (
-        Object.prototype.hasOwnProperty.call(parsedRecord, 'mode') &&
-        parsedRecord.mode !== expectedMode
-      ) {
-        setImportNotice(t.tierList.importError);
-        return;
-      }
-      const source = Object.prototype.hasOwnProperty.call(parsedRecord, 'tiers')
-        ? parsedRecord.tiers
-        : parsedRecord;
-      if (!source || typeof source !== 'object' || Array.isArray(source)) {
-        setImportNotice(t.tierList.importError);
-        return;
-      }
-      const sourceRecord = source as Record<string, unknown>;
-      const acceptedKeys: string[] = [...activeTierKeys];
-      if ((activeTierKeys as readonly BoardTierKey[]).includes('T0')) {
-        acceptedKeys.push('S+', 'S', 'A', 'B', 'C', 'D');
-      }
-      const hasRecognizedKey = acceptedKeys.some(
-        (key) =>
-          Object.prototype.hasOwnProperty.call(sourceRecord, key) &&
-          Array.isArray(sourceRecord[key]),
-      );
-      if (!hasRecognizedKey) {
-        setImportNotice(t.tierList.importError);
-        return;
-      }
-      const validIds = isHeroes ? new Set(heroesById.keys()) : new Set(gearById.keys());
-      const resolveId = isHeroes
-        ? undefined
-        : (rawId: string) =>
-            GEAR_ID_BY_SLUG.get(rawId) ?? (validIds.has(rawId) ? rawId : undefined);
-      const next = sanitize(sourceRecord, validIds, resolveId, activeTierKeys);
-      setAssignments(next);
-      setSelectedId(null);
-      setImportNotice(t.tierList.importSuccess);
+      const filename = isHeroes
+        ? `hero-tier-list-${heroBanner}.png`
+        : `gear-tier-list-${gearStar}star.png`;
+      await exportTierListPosterPng({
+        variant: isHeroes ? 'hero' : 'gear',
+        title: boardTitle,
+        filename,
+        tiers: buildPosterTiers(),
+        emptyText: t.tierList.emptyUnranked,
+      });
     } catch {
-      setImportNotice(t.tierList.importError);
+      setPosterError(t.tierList.saveImageError);
+    } finally {
+      setPosterBusy(false);
     }
   };
 
   const changeGearStar = (next: GearStarLevel) => {
     setGearStar(next);
     setSelectedGearId(null);
+    setPosterError(null);
   };
 
   const resetFilters = () => {
@@ -1216,94 +1161,56 @@ export function TierListPage({ mode }: { mode: Mode }) {
     }
   };
 
-  const total = placedIds.size;
   const unrankedCount = isHeroes ? unrankedHeroes.length : unrankedGear.length;
   const totalItems = isHeroes ? heroesOrdered.length : equipmentItems.length;
-  const pickHint = selectedItem
-    ? interpolate(t.tierList.pickHint, { name: selectedItem.name })
-    : t.tierList.pickHintIdle;
-  // Every Hero board (PvP, Eternal Dream, Illusory Tower) now has an official
-  // default, so only Gear keeps its own default note.
-  const toolbarNote = !isHeroes ? t.tierList.gearNote : null;
+  const hasUnrankedLeft = placedIds.size < totalItems;
+  const emptyUnrankedText = hasUnrankedLeft
+    ? isHeroes
+      ? t.heroes.empty
+      : t.equipment.empty
+    : t.tierList.emptyUnranked;
 
   return (
-    <div className="space-y-4">
-      <Breadcrumbs items={[{ label: t.heroes.breadcrumbRoot, to: '/' }, { label: t.tierList.breadcrumb }]} />
-
-      <PageHeader
-        title={t.tierList.title}
-        meta={interpolate(t.tierList.placed, { count: total })}
-        description={
-          isHeroes
-            ? heroBanner === 'eternal-dream'
-              ? t.tierList.eternalDreamSubtitle
-              : heroBanner === 'illusory-tower'
-                ? t.tierList.illusoryTowerSubtitle
-                : t.tierList.heroesSubtitle
-            : t.tierList.gearSubtitle
-        }
-      />
-
-      {isHeroes && <HeroBannerTabs value={heroBanner} onChange={setHeroBanner} />}
+    <div className="space-y-3">
+      <header className="space-y-1" data-testid="tierlist-header">
+        <h1 className="text-[25px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
+          {isHeroes ? t.tierList.heroTitle : t.tierList.gearTitle}
+        </h1>
+        <p className="text-xs text-[#786B5C] italic" data-testid="tierlist-disclaimer">
+          {t.tierList.disclaimer}
+        </p>
+      </header>
 
       {isHeroes ? (
-        <HeroFilterBar
-          query={query}
-          onQueryChange={setQuery}
-          attribute={heroAttribute}
-          onAttributeChange={setHeroAttribute}
-          element={heroElement}
-          onElementChange={setHeroElement}
-          position={heroPosition}
-          onPositionChange={setHeroPosition}
-          stars={heroStars}
-          onStarsChange={setHeroStars}
-          onReset={resetFilters}
-          searchPlaceholder={t.tierList.searchPlaceholder}
-          testId="tierlist-hero-filter-bar"
-        />
+        <HeroBannerTabs value={heroBanner} onChange={setHeroBanner} />
       ) : (
-        <GearFilterBar
-          query={query}
-          onQueryChange={setQuery}
-          category={gearFilter}
-          onCategoryChange={setGearFilter}
-          onReset={resetFilters}
-          testId="tierlist-gear-filter-bar"
-        />
-      )}
-
-      {!isHeroes && (
-        <div className="flex flex-wrap items-center gap-2" data-testid="gear-star-switcher">
-          <span className="text-[11.5px] font-semibold text-inksoft">{t.tierList.starSwitcherLabel}</span>
-          <div
-            role="group"
-            aria-label={t.tierList.starSwitcherLabel}
-            className="inline-flex items-center rounded-lg border border-borderwarm bg-paper/80 p-0.5"
-          >
-            {GEAR_STAR_LEVELS.map((star) => {
-              const active = gearStar === star;
-              return (
-                <button
-                  key={star}
-                  type="button"
-                  data-testid={`gear-star-${star}`}
-                  data-star={star}
-                  aria-pressed={active}
-                  onClick={() => changeGearStar(star)}
-                  className={cx(
-                    'min-w-[42px] rounded-md px-2.5 py-1 text-[12px] font-extrabold leading-none transition-colors',
-                    active
-                      ? 'bg-amber text-[#2b1a0e] shadow-sm'
-                      : 'text-inksoft hover:bg-amberwash/70 hover:text-ink',
-                  )}
-                >
-                  {star}★
-                </button>
-              );
-            })}
-          </div>
-          <span className="text-[11px] text-muted">{t.tierList.starSwitcherCommon}</span>
+        <div
+          role="group"
+          aria-label={t.tierList.starSwitcherLabel}
+          data-testid="gear-star-switcher"
+          className="grid w-full grid-cols-3 gap-1 rounded-xl border border-borderwarm bg-cream/60 p-1"
+        >
+          {GEAR_STAR_LEVELS.map((star) => {
+            const active = gearStar === star;
+            return (
+              <button
+                key={star}
+                type="button"
+                data-testid={`gear-star-${star}`}
+                data-star={star}
+                aria-pressed={active}
+                onClick={() => changeGearStar(star)}
+                className={cx(
+                  'flex h-9 items-center justify-center rounded-lg px-2 text-[12px] font-extrabold leading-none transition-colors sm:text-[13px]',
+                  active
+                    ? 'bg-amber text-[#2b1a0e] shadow-[0_2px_8px_-4px_rgba(58,38,22,0.55)]'
+                    : 'text-inksoft hover:bg-ivory/80 hover:text-ink',
+                )}
+              >
+                {star}★
+              </button>
+            );
+          })}
         </div>
       )}
 
@@ -1348,15 +1255,8 @@ export function TierListPage({ mode }: { mode: Mode }) {
       <div className="space-y-2.5" data-testid="tier-rows" data-tierlist-mode={mode}>
         {activeTierKeys.map((tier) => {
           const ids = assignments[tier] ?? [];
-          const visibleIds =
-            isHeroes && heroFilterActive
-              ? ids.filter((id) => {
-                  const hero = heroesById.get(id);
-                  return hero ? heroMatchesFilters(hero) : false;
-                })
-              : ids;
-          const isHeroIdRow = isHeroes
-            ? visibleIds
+          const heroesInRow = isHeroes
+            ? ids
                 .map((id) => heroesById.get(id))
                 .filter((hero): hero is Hero => Boolean(hero))
             : [];
@@ -1402,15 +1302,15 @@ export function TierListPage({ mode }: { mode: Mode }) {
               <div
                 className={cx(
                   'flex flex-1 flex-wrap items-start gap-2 px-2.5 py-3',
-                  (ids.length === 0 || visibleIds.length === 0) && 'min-h-[64px]',
+                  ids.length === 0 && 'min-h-[64px]',
                 )}
               >
                 {ids.length === 0 ? (
                   <div className="flex min-h-[64px] w-full items-center justify-center rounded-md border border-dashed border-borderwarm/80 px-3 text-[12px] text-muted">
                     {t.tierList.emptyTier}
                   </div>
-                ) : visibleIds.length === 0 ? null : isHeroes ? (
-                  isHeroIdRow.map((hero) => (
+                ) : isHeroes ? (
+                  heroesInRow.map((hero) => (
                     <div
                       key={hero.id}
                       className="group"
@@ -1431,7 +1331,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                     </div>
                   ))
                 ) : (
-                  visibleIds
+                  ids
                     .map((id) => gearById.get(id))
                     .filter((item): item is EquipmentItem => Boolean(item))
                     .map((item) => (
@@ -1462,62 +1362,41 @@ export function TierListPage({ mode }: { mode: Mode }) {
         })}
       </div>
 
-      <section className="space-y-3">
+      <div className="space-y-1.5" data-testid="tierlist-action-bar">
         <div
-          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-borderwarm/80 bg-cream/45 px-3 py-2.5"
+          className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-end"
           data-testid="tierlist-action-toolbar"
         >
-          <p className="flex items-start gap-2 text-[12.5px] leading-relaxed text-inksoft">
-            <IconTrophy size={15} className="mt-0.5 shrink-0 text-amber" />
-            <span>
-              {toolbarNote && <>{toolbarNote} </>}
-              <span className="font-semibold text-ink">{pickHint}</span>
-            </span>
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={exportBoard}
-              data-testid="tierlist-export"
-              className="btn px-2.5 py-1.5 text-[11.5px]"
-            >
-              <IconDownload size={13} />
-              {t.tierList.exportJson}
-            </button>
-            <button
-              type="button"
-              onClick={() => importInputRef.current?.click()}
-              data-testid="tierlist-import"
-              className="btn px-2.5 py-1.5 text-[11.5px]"
-            >
-              <IconUpload size={13} />
-              {t.tierList.importJson}
-            </button>
-            <input
-              ref={importInputRef}
-              type="file"
-              accept="application/json,.json"
-              className="hidden"
-              data-testid="tierlist-import-input"
-              onChange={handleImportChange}
-            />
-            <button
-              type="button"
-              onClick={resetBoard}
-              data-testid="tierlist-reset"
-              className="btn px-2.5 py-1.5 text-[11.5px]"
-            >
-              <IconTrash size={13} />
-              {t.tierList.reset}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleSaveImage}
+            disabled={posterBusy}
+            data-testid="tierlist-save-image"
+            className="btn btn-amber h-9 px-3 text-[12.5px]"
+          >
+            {`↓ ${posterBusy ? t.tierList.savingImage : t.tierList.saveImage}`}
+          </button>
+          <button
+            type="button"
+            onClick={resetBoard}
+            data-testid="tierlist-reset"
+            className="btn h-9 px-3 text-[12.5px]"
+          >
+            {`↺ ${t.tierList.reset}`}
+          </button>
         </div>
-        {importNotice && (
-          <p className="text-[11.5px] font-semibold text-tealdeep" role="status" data-testid="tierlist-import-status">
-            {importNotice}
+        {posterError && (
+          <p
+            role="alert"
+            data-testid="tierlist-save-error"
+            className="text-[11.5px] font-semibold text-[#B3261E] sm:text-right"
+          >
+            {posterError}
           </p>
         )}
+      </div>
 
+      <section className="space-y-3" data-testid="tierlist-unranked-section">
         <div>
           <h2 className="text-lg font-extrabold tracking-tight text-ink">{t.tierList.unrankedTitle}</h2>
           <p className="mt-0.5 text-[12.5px] text-muted">
@@ -1525,6 +1404,35 @@ export function TierListPage({ mode }: { mode: Mode }) {
               count: unrankedCount,
             })}
           </p>
+        </div>
+
+        <div className="rounded-xl border border-borderwarm/70 bg-cream/35 p-2.5">
+          {isHeroes ? (
+            <HeroFilterBar
+              query={query}
+              onQueryChange={setQuery}
+              attribute={heroAttribute}
+              onAttributeChange={setHeroAttribute}
+              element={heroElement}
+              onElementChange={setHeroElement}
+              position={heroPosition}
+              onPositionChange={setHeroPosition}
+              stars={heroStars}
+              onStarsChange={setHeroStars}
+              onReset={resetFilters}
+              searchPlaceholder={t.tierList.searchPlaceholder}
+              testId="tierlist-hero-filter-bar"
+            />
+          ) : (
+            <GearFilterBar
+              query={query}
+              onQueryChange={setQuery}
+              category={gearFilter}
+              onCategoryChange={setGearFilter}
+              onReset={resetFilters}
+              testId="tierlist-gear-filter-bar"
+            />
+          )}
         </div>
 
         <div
@@ -1543,9 +1451,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
           onDrop={(event) => handleDrop(event, 'unranked')}
         >
           {unrankedCount === 0
-            ? placedIds.size === totalItems
-              ? t.tierList.emptyUnranked
-              : t.heroes.empty
+            ? emptyUnrankedText
             : isHeroes
               ? unrankedHeroes.map((hero) => (
                   <HeroTile
