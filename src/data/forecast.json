@@ -12,7 +12,7 @@
     "counts": {
       "upcomingHeroes": 14,
       "featuredAwakenings": 2,
-      "pendingAwakenings": 7,
+      "pendingAwakenings": 8,
       "gearUnique": 5,
       "gearCommon": 2,
       "gearTotal": 7
@@ -283,18 +283,6 @@
     ],
     "pending": [
       {
-        "slug": "storm-mage",
-        "name": "Storm Mage",
-        "attribute": "intelligence",
-        "image": "images/heroes/storm-mage.jpg",
-        "awakeningName": {
-          "vi": "Thánh Trượng Trảm Thiên",
-          "en": "Heaven-Slaying Holy Staff"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
         "slug": "lil-deer",
         "name": "Lil' Deer",
         "attribute": "agility",
@@ -302,6 +290,18 @@
         "awakeningName": {
           "vi": "Trượng Chữa Lành Rừng Sâu",
           "en": "Deep Forest Healing Staff"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "storm-mage",
+        "name": "Storm Mage",
+        "attribute": "intelligence",
+        "image": "images/heroes/storm-mage.jpg",
+        "awakeningName": {
+          "vi": "Thánh Trượng Trảm Thiên",
+          "en": "Heaven-Slaying Holy Staff"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -319,13 +319,13 @@
         "status": "cn-awakened"
       },
       {
-        "slug": "troll",
-        "name": "Troll",
+        "slug": "soul-guard",
+        "name": "Soul Guard",
         "attribute": "agility",
-        "image": "images/heroes/troll.jpg",
+        "image": "images/heroes/soul-guard.jpg",
         "awakeningName": {
-          "vi": "Song Phủ Săn Đầu",
-          "en": "Twin Headhunter Axes"
+          "vi": "Kính Ngục Ma Phong",
+          "en": "Soul Prison Mirror"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -338,6 +338,18 @@
         "awakeningName": {
           "vi": "Mũi Khoan Lõi Nóng Chảy",
           "en": "Molten Core Drill"
+        },
+        "globalHero": true,
+        "status": "cn-awakened"
+      },
+      {
+        "slug": "troll",
+        "name": "Troll",
+        "attribute": "agility",
+        "image": "images/heroes/troll.jpg",
+        "awakeningName": {
+          "vi": "Song Phủ Săn Đầu",
+          "en": "Twin Headhunter Axes"
         },
         "globalHero": true,
         "status": "cn-awakened"
@@ -370,7 +382,8 @@
     "excludedGlobal": [
       "little",
       "blue-pudge",
-      "pudge"
+      "pudge",
+      "phantom-assassin"
     ]
   },
   "upcomingGear": [

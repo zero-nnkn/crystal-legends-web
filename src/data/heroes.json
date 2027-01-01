@@ -9,7 +9,7 @@
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
     "count": 111,
     "withSkills": 111,
-    "withAwakening": 41,
+    "withAwakening": 40,
     "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
@@ -2782,36 +2782,7 @@
           ]
         }
       ],
-      "awakening": {
-        "name": {
-          "vi": "Kính Ngục Ma Phong",
-          "en": "Soul Prison Mirror"
-        },
-        "level": 25,
-        "upcoming": false,
-        "stats": {
-          "strength": 20,
-          "agility": 27,
-          "intelligence": 15,
-          "hp": 570,
-          "physicalAttack": 150,
-          "magicPower": 47
-        },
-        "effects": [
-          {
-            "vi": "Thời gian tung khi vào sân của \"Ảo Ảnh\" được đẩy sớm, đồng thời giảm thời gian hồi chiêu. Khi ảo ảnh ở trên sân, Soul Guard nhận 25% giảm sát thương vật lý cuối cùng và giảm sát thương phép cuối cùng.",
-            "en": "\"Illusion\"'s entry cast is moved earlier, and its Cooldown is reduced. While the Illusion is on the field, Soul Guard gains 25% Final Physical Damage Reduction and Final Magic Damage Reduction."
-          },
-          {
-            "vi": "\"Ngăn Cách Linh Hồn\" khi hoán đổi linh hồn nhận [Không thể bị chọn làm mục tiêu] và [Miễn khống chế], đồng thời trộm 100 điểm Mẫn tiệp và toàn bộ Năng lượng của kẻ địch.",
-            "en": "\"Soul Separation\" grants [Untargetable] and [Control Immunity] when swapping souls, and additionally steals 100 Agility and all Energy from the enemy."
-          },
-          {
-            "vi": "Ở trạng thái ác ma, Năng lượng nhận được từ đòn đánh thường không còn bị giảm, đồng thời lập tức sục sôi 3 tầng Máu Ác Ma.",
-            "en": "In demon form, Energy gained from Basic Attacks is no longer reduced, and Soul Guard immediately surges with 3 stacks of Demon Blood."
-          }
-        ]
-      },
+      "awakening": null,
       "baseStats": {
         "hp": null,
         "physicalAttack": null,
