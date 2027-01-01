@@ -5,6 +5,7 @@ import {
   useState,
   type ChangeEvent,
   type DragEvent,
+  type TouchEvent as ReactTouchEvent,
   type SetStateAction,
 } from 'react';
 import { interpolate, useI18n } from '../lib/i18n';
@@ -101,64 +102,92 @@ const LEGACY_GEAR_STORAGE_KEYS: Record<GearStarLevel, string> = {
   '5': 'crystal-legends-global:tierlist:gear:5:v1',
 };
 type Assignments = BoardAssignments;
+type DropTarget = BoardTierKey | 'unranked';
+type TouchDragState = {
+  itemId: string;
+  startX: number;
+  startY: number;
+  lastX: number;
+  lastY: number;
+  timerId: number | null;
+  active: boolean;
+  ghost: HTMLElement | null;
+  ghostWidth: number;
+  ghostHeight: number;
+  target: DropTarget | null;
+};
 type LegacyTierKey = 'S+' | 'S' | 'A' | 'B' | 'C' | 'D';
 
 const GEAR_ITEMS_BY_ID = new Map(equipmentItems.map((item) => [item.id, item]));
 const GEAR_ID_BY_SLUG = new Map(equipmentItems.map((item) => [item.slug, item.id]));
 
 // Palette 1 (Prydwen Heat Scale): solid tier label fills on both hero and gear boards.
-const TIER_STYLE: Record<TierKey, { fill: string; text: string; zone: string; pick: string }> = {
+const TIER_STYLE: Record<
+  TierKey,
+  { fill: string; text: string; zone: string; pick: string; drop: string }
+> = {
   T0: {
     fill: '#C4362C',
     text: '#FFFDF7',
     zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
     pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
+    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C]',
   },
   'T0.5': {
     fill: '#DD6E24',
     text: '#FFFDF7',
     zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
     pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
+    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24]',
   },
   T1: {
     fill: '#E3B23C',
     text: '#2E1D10',
     zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
     pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
+    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C]',
   },
   T2: {
     fill: '#4D8B5B',
     text: '#FFFDF7',
     zone: 'border-[#4D8B5B]/40 bg-[#4D8B5B]/5',
     pick: 'hover:border-[#4D8B5B] hover:bg-[#4D8B5B]/10',
+    drop: 'border-[#4D8B5B] bg-[#4D8B5B]/10 ring-2 ring-inset ring-[#4D8B5B]',
   },
   T3: {
     fill: '#8B8073',
     text: '#FFFDF7',
     zone: 'border-[#8B8073]/45 bg-[#8B8073]/5',
     pick: 'hover:border-[#8B8073] hover:bg-[#8B8073]/10',
+    drop: 'border-[#8B8073] bg-[#8B8073]/10 ring-2 ring-inset ring-[#8B8073]',
   },
 };
 
 // 3-row PvE frequency structure for Eternal Dream and Illusory Tower (Palette 1 solid fills).
-const PVE_TIER_STYLE: Record<PveTierKey, { fill: string; text: string; zone: string; pick: string }> = {
+const PVE_TIER_STYLE: Record<
+  PveTierKey,
+  { fill: string; text: string; zone: string; pick: string; drop: string }
+> = {
   core: {
     fill: '#C4362C',
     text: '#FFFDF7',
     zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
     pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
+    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C]',
   },
   frequent: {
     fill: '#DD6E24',
     text: '#FFFDF7',
     zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
     pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
+    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24]',
   },
   situational: {
     fill: '#E3B23C',
     text: '#2E1D10',
     zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
     pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
+    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C]',
   },
 };
 
@@ -325,6 +354,10 @@ function HeroTile({
   onRemove,
   removable,
   t,
+  dragging,
+  onDragStart,
+  onDragEnd,
+  onTouchStart,
 }: {
   hero: Hero;
   selected?: boolean;
@@ -332,31 +365,38 @@ function HeroTile({
   onRemove?: () => void;
   removable?: boolean;
   t: Copy;
+  dragging?: boolean;
+  onDragStart?: (event: DragEvent<HTMLButtonElement>) => void;
+  onDragEnd?: (event: DragEvent<HTMLButtonElement>) => void;
+  onTouchStart?: (event: ReactTouchEvent<HTMLButtonElement>) => void;
 }) {
   return (
     <div className="group flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[64px]">
       <button
         type="button"
-        draggable
-        onDragStart={(event: DragEvent<HTMLButtonElement>) => {
-          event.dataTransfer.setData('text/plain', hero.id);
-          if (onSelect) onSelect();
-        }}
+        draggable={true}
+        onDragStart={onDragStart}
+        onDragEnd={onDragEnd}
+        onTouchStart={onTouchStart}
         onClick={removable ? onRemove : onSelect}
         aria-label={removable ? interpolate(t.tierList.removeFromTier, { name: hero.name }) : hero.name}
         aria-pressed={selected}
         title={hero.name}
         data-hero={hero.slug}
+        data-hero-id={hero.id}
         data-element={hero.element ?? undefined}
+        data-dragging={dragging ? 'true' : undefined}
         className={cx(
-          'relative aspect-[328/526] w-full overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition',
+          'relative aspect-[328/526] w-full cursor-grab select-none overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition active:cursor-grabbing',
           selected ? 'border-teal ring-2 ring-teal/30' : 'border-amber/70 hover:border-teal',
+          dragging && 'scale-95 opacity-45',
         )}
       >
         <img
           src={assetUrl(hero.image)}
           alt={hero.name}
           className="h-full w-full object-cover"
+          draggable={false}
           loading="lazy"
           decoding="async"
         />
@@ -382,6 +422,10 @@ function GearTile({
   removable,
   t,
   lang,
+  dragging,
+  onDragStart,
+  onDragEnd,
+  onTouchStart,
 }: {
   item: EquipmentItem;
   selected?: boolean;
@@ -390,6 +434,10 @@ function GearTile({
   removable?: boolean;
   t: Copy;
   lang: 'vi' | 'en';
+  dragging?: boolean;
+  onDragStart?: (event: DragEvent<HTMLButtonElement>) => void;
+  onDragEnd?: (event: DragEvent<HTMLButtonElement>) => void;
+  onTouchStart?: (event: ReactTouchEvent<HTMLButtonElement>) => void;
 }) {
   const name = equipmentDisplayName(item, lang);
   const isUnique = item.category === 'unique';
@@ -397,16 +445,21 @@ function GearTile({
     <div className="group flex w-[92px] shrink-0 flex-col items-center gap-1 sm:w-[106px]">
       <button
         type="button"
-        draggable
-        onDragStart={(event: DragEvent<HTMLButtonElement>) => {
-          event.dataTransfer.setData('text/plain', item.id);
-          if (onSelect) onSelect();
-        }}
+        draggable={true}
+        onDragStart={onDragStart}
+        onDragEnd={onDragEnd}
+        onTouchStart={onTouchStart}
         onClick={removable ? onRemove : onSelect}
         aria-label={removable ? interpolate(t.tierList.removeFromTier, { name }) : name}
         aria-pressed={selected}
         title={`${name} · ${isUnique ? t.equipment.categoryUnique : t.equipment.categoryCommon}`}
-        className="group relative block w-full text-left transition"
+        data-gear={item.slug}
+        data-gear-id={item.id}
+        data-dragging={dragging ? 'true' : undefined}
+        className={cx(
+          'group relative block w-full cursor-grab select-none text-left transition active:cursor-grabbing',
+          dragging && 'scale-95 opacity-45',
+        )}
       >
         <GearArtwork
           image={item.image}
@@ -607,6 +660,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
   const [gearFilter, setGearFilter] = useState<'all' | EquipmentCategory>('all');
   const [importNotice, setImportNotice] = useState<string | null>(null);
   const importInputRef = useRef<HTMLInputElement | null>(null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dragOverTarget, setDragOverTarget] = useState<DropTarget | null>(null);
+  const dragOverTargetRef = useRef<DropTarget | null>(null);
+  const dragItemRef = useRef<string | null>(null);
+  const suppressTileClickRef = useRef(false);
+  const suppressTileClickResetRef = useRef<number | null>(null);
+  const touchDragRef = useRef<TouchDragState | null>(null);
+  const touchCleanupRef = useRef<(() => void) | null>(null);
 
   const isHeroes = mode === 'heroes';
   const isPveBoard = isHeroes && heroBanner !== 'pvp';
@@ -740,6 +801,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
     const valid = mode === 'heroes' ? heroesById.has(id) : gearById.has(id);
     if (!valid) return;
     setAssignments((prev) => {
+      if ((prev[tier] ?? []).includes(id)) return prev;
       const next: Assignments = {};
       for (const key of activeTierKeys) {
         const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
@@ -753,12 +815,14 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const removeItem = (id: string) => {
     setAssignments((prev) => {
+      let changed = false;
       const next: Assignments = {};
       for (const key of activeTierKeys) {
         const list = (prev[key] ?? []).filter((itemId) => itemId !== id);
+        if (list.length !== (prev[key] ?? []).length) changed = true;
         if (list.length > 0) next[key] = list;
       }
-      return next;
+      return changed ? next : prev;
     });
   };
 
@@ -766,11 +830,274 @@ export function TierListPage({ mode }: { mode: Mode }) {
     if (selectedId) placeItem(selectedId, tier);
   };
 
-  const handleDrop = (event: DragEvent<HTMLDivElement>, tier: BoardTierKey) => {
-    event.preventDefault();
-    const id = event.dataTransfer.getData('text/plain');
-    if (id) placeItem(id, tier);
+  const updateDragOverTarget = (target: DropTarget | null) => {
+    if (dragOverTargetRef.current === target) return;
+    dragOverTargetRef.current = target;
+    setDragOverTarget(target);
   };
+
+  const clearDragState = () => {
+    dragItemRef.current = null;
+    setDraggingId(null);
+    updateDragOverTarget(null);
+  };
+
+  const holdTileClick = () => {
+    suppressTileClickRef.current = true;
+    if (suppressTileClickResetRef.current !== null) {
+      window.clearTimeout(suppressTileClickResetRef.current);
+      suppressTileClickResetRef.current = null;
+    }
+  };
+
+  const releaseTileClickSoon = () => {
+    if (suppressTileClickResetRef.current !== null) {
+      window.clearTimeout(suppressTileClickResetRef.current);
+    }
+    suppressTileClickResetRef.current = window.setTimeout(() => {
+      suppressTileClickRef.current = false;
+      suppressTileClickResetRef.current = null;
+    }, 0);
+  };
+
+  const runTileClick = (action: () => void) => {
+    if (suppressTileClickRef.current) {
+      suppressTileClickRef.current = false;
+      if (suppressTileClickResetRef.current !== null) {
+        window.clearTimeout(suppressTileClickResetRef.current);
+        suppressTileClickResetRef.current = null;
+      }
+      return;
+    }
+    action();
+  };
+
+  const dropItem = (id: string, target: DropTarget) => {
+    const valid = mode === 'heroes' ? heroesById.has(id) : gearById.has(id);
+    if (!valid) return;
+    if (target === 'unranked') {
+      removeItem(id);
+      setSelectedId(null);
+    } else {
+      placeItem(id, target);
+    }
+  };
+
+  const handleTileDragStart = (event: DragEvent<HTMLButtonElement>, id: string) => {
+    const valid = mode === 'heroes' ? heroesById.has(id) : gearById.has(id);
+    if (!valid) return;
+    holdTileClick();
+    dragItemRef.current = id;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', id);
+    setDraggingId(id);
+    setSelectedId(null);
+    updateDragOverTarget(null);
+  };
+
+  const handleTileDragEnd = () => {
+    clearDragState();
+    releaseTileClickSoon();
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>, target: DropTarget) => {
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    updateDragOverTarget(target);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>, target: DropTarget) => {
+    const related = event.relatedTarget;
+    if (related instanceof Node && event.currentTarget.contains(related)) return;
+    if (dragOverTargetRef.current === target) updateDragOverTarget(null);
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>, target: DropTarget) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const transferred = event.dataTransfer.getData('text/plain');
+    const id = transferred || dragItemRef.current || '';
+    clearDragState();
+    setSelectedId(null);
+    if (id) dropItem(id, target);
+    releaseTileClickSoon();
+  };
+
+  const isDropTarget = (value: string | null): value is DropTarget =>
+    value !== null &&
+    (value === 'unranked' || (activeTierKeys as readonly string[]).includes(value));
+
+  const findDropTargetAt = (x: number, y: number): DropTarget | null => {
+    if (typeof document === 'undefined') return null;
+    const elements = document.elementsFromPoint(x, y);
+    for (const element of elements) {
+      const zone = element.closest('[data-drop-tier]');
+      if (!zone) continue;
+      const raw = zone.getAttribute('data-drop-tier');
+      if (isDropTarget(raw)) return raw;
+    }
+    return null;
+  };
+
+  const cleanupTouchDrag = () => {
+    const state = touchDragRef.current;
+    const detach = touchCleanupRef.current;
+    touchCleanupRef.current = null;
+    touchDragRef.current = null;
+    if (detach) detach();
+    if (!state) return;
+    if (state.timerId !== null) window.clearTimeout(state.timerId);
+    if (state.ghost) {
+      state.ghost.remove();
+      state.ghost = null;
+    }
+    if (state.active) {
+      setDraggingId((prev) => (prev === state.itemId ? null : prev));
+      updateDragOverTarget(null);
+    }
+  };
+
+  const beginTouchPress = (event: ReactTouchEvent<HTMLButtonElement>, itemId: string) => {
+    if (event.touches.length !== 1) return;
+    const valid = mode === 'heroes' ? heroesById.has(itemId) : gearById.has(itemId);
+    if (!valid) return;
+    cleanupTouchDrag();
+    const touch = event.touches[0];
+    const sourceEl = event.currentTarget;
+    const state: TouchDragState = {
+      itemId,
+      startX: touch.clientX,
+      startY: touch.clientY,
+      lastX: touch.clientX,
+      lastY: touch.clientY,
+      timerId: null,
+      active: false,
+      ghost: null,
+      ghostWidth: 0,
+      ghostHeight: 0,
+      target: null,
+    };
+    touchDragRef.current = state;
+
+    const positionGhost = (x: number, y: number) => {
+      if (!state.ghost) return;
+      state.ghost.style.transform = `translate3d(${x - state.ghostWidth / 2}px, ${y - state.ghostHeight / 2}px, 0) scale(1.04)`;
+    };
+
+    const onActiveTouchMove = (moveEvent: TouchEvent) => {
+      if (touchDragRef.current !== state || !state.active) return;
+      moveEvent.preventDefault();
+      const activeTouch = moveEvent.touches[0];
+      if (!activeTouch) return;
+      state.lastX = activeTouch.clientX;
+      state.lastY = activeTouch.clientY;
+      positionGhost(activeTouch.clientX, activeTouch.clientY);
+      const nextTarget = findDropTargetAt(activeTouch.clientX, activeTouch.clientY);
+      if (nextTarget !== state.target) {
+        state.target = nextTarget;
+        updateDragOverTarget(nextTarget);
+      }
+    };
+
+    const onPassiveTouchMove = (moveEvent: TouchEvent) => {
+      if (touchDragRef.current !== state || state.active) return;
+      const activeTouch = moveEvent.touches[0];
+      if (!activeTouch) return;
+      state.lastX = activeTouch.clientX;
+      state.lastY = activeTouch.clientY;
+      const dx = activeTouch.clientX - state.startX;
+      const dy = activeTouch.clientY - state.startY;
+      if (Math.hypot(dx, dy) > 10) cleanupTouchDrag();
+    };
+
+    const finishTouch = (endEvent: TouchEvent, cancelled: boolean) => {
+      if (touchDragRef.current !== state) return;
+      if (!state.active) {
+        cleanupTouchDrag();
+        return;
+      }
+      endEvent.preventDefault();
+      const endTouch = endEvent.changedTouches[0];
+      const finalTarget = cancelled
+        ? null
+        : endTouch
+          ? findDropTargetAt(endTouch.clientX, endTouch.clientY)
+          : state.target;
+      const draggedId = state.itemId;
+      cleanupTouchDrag();
+      releaseTileClickSoon();
+      if (finalTarget) dropItem(draggedId, finalTarget);
+    };
+
+    const onTouchEnd = (endEvent: TouchEvent) => finishTouch(endEvent, false);
+    const onTouchCancel = (cancelEvent: TouchEvent) => finishTouch(cancelEvent, true);
+
+    const activateTouchDrag = () => {
+      if (touchDragRef.current !== state || state.active) return;
+      state.timerId = null;
+      state.active = true;
+      holdTileClick();
+      setSelectedId(null);
+      setDraggingId(itemId);
+      const rect = sourceEl.getBoundingClientRect();
+      const ghost = sourceEl.cloneNode(true) as HTMLElement;
+      ghost.removeAttribute('draggable');
+      ghost.removeAttribute('aria-pressed');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.setAttribute('tabindex', '-1');
+      ghost.setAttribute('data-testid', 'tierlist-touch-ghost');
+      ghost.setAttribute('data-dragging-item', itemId);
+      ghost.classList.remove('scale-95', 'opacity-45', 'cursor-grab', 'active:cursor-grabbing');
+      ghost.style.position = 'fixed';
+      ghost.style.left = '0';
+      ghost.style.top = '0';
+      ghost.style.width = `${rect.width}px`;
+      ghost.style.height = `${rect.height}px`;
+      ghost.style.margin = '0';
+      ghost.style.pointerEvents = 'none';
+      ghost.style.zIndex = '9999';
+      ghost.style.opacity = '0.86';
+      ghost.style.transition = 'none';
+      ghost.style.willChange = 'transform';
+      ghost.style.filter = 'drop-shadow(0 12px 20px rgba(21,13,7,0.28))';
+      document.body.appendChild(ghost);
+      state.ghost = ghost;
+      state.ghostWidth = rect.width;
+      state.ghostHeight = rect.height;
+      positionGhost(state.lastX, state.lastY);
+      const hovered = findDropTargetAt(state.lastX, state.lastY);
+      state.target = hovered;
+      updateDragOverTarget(hovered);
+      document.removeEventListener('touchmove', onPassiveTouchMove);
+      document.addEventListener('touchmove', onActiveTouchMove, { passive: false });
+    };
+
+    touchCleanupRef.current = () => {
+      if (state.timerId !== null) {
+        window.clearTimeout(state.timerId);
+        state.timerId = null;
+      }
+      document.removeEventListener('touchmove', onPassiveTouchMove);
+      document.removeEventListener('touchmove', onActiveTouchMove);
+      document.removeEventListener('touchend', onTouchEnd);
+      document.removeEventListener('touchcancel', onTouchCancel);
+    };
+
+    document.addEventListener('touchmove', onPassiveTouchMove, { passive: true });
+    document.addEventListener('touchend', onTouchEnd, { passive: false });
+    document.addEventListener('touchcancel', onTouchCancel, { passive: false });
+    state.timerId = window.setTimeout(activateTouchDrag, 250);
+  };
+
+  useEffect(() => {
+    return () => {
+      cleanupTouchDrag();
+      if (suppressTileClickResetRef.current !== null) {
+        window.clearTimeout(suppressTileClickResetRef.current);
+        suppressTileClickResetRef.current = null;
+      }
+    };
+  }, []);
 
   const resetBoard = () => {
     if (isHeroes) {
@@ -1039,13 +1366,16 @@ export function TierListPage({ mode }: { mode: Mode }) {
             <div
               key={tier}
               data-tier={tier}
+              data-drop-tier={tier}
               className={cx(
                 'flex items-stretch overflow-hidden rounded-lg border transition-colors',
-                style.zone,
+                dragOverTarget === tier ? style.drop : style.zone,
                 selectedId && cx('cursor-pointer', style.pick),
               )}
               onClick={() => handleTierClick(tier)}
-              onDragOver={(event) => event.preventDefault()}
+              onDragEnter={(event) => handleDragOver(event, tier)}
+              onDragOver={(event) => handleDragOver(event, tier)}
+              onDragLeave={(event) => handleDragLeave(event, tier)}
               onDrop={(event) => handleDrop(event, tier)}
             >
               <div
@@ -1088,7 +1418,16 @@ export function TierListPage({ mode }: { mode: Mode }) {
                         if (selectedId) event.stopPropagation();
                       }}
                     >
-                      <HeroTile hero={hero} t={t} removable onRemove={() => removeItem(hero.id)} />
+                      <HeroTile
+                        hero={hero}
+                        t={t}
+                        removable
+                        dragging={draggingId === hero.id}
+                        onRemove={() => runTileClick(() => removeItem(hero.id))}
+                        onDragStart={(event) => handleTileDragStart(event, hero.id)}
+                        onDragEnd={handleTileDragEnd}
+                        onTouchStart={(event) => beginTouchPress(event, hero.id)}
+                      />
                     </div>
                   ))
                 ) : (
@@ -1108,7 +1447,11 @@ export function TierListPage({ mode }: { mode: Mode }) {
                           t={t}
                           lang={lang}
                           removable
-                          onRemove={() => removeItem(item.id)}
+                          dragging={draggingId === item.id}
+                          onRemove={() => runTileClick(() => removeItem(item.id))}
+                          onDragStart={(event) => handleTileDragStart(event, item.id)}
+                          onDragEnd={handleTileDragEnd}
+                          onTouchStart={(event) => beginTouchPress(event, item.id)}
                         />
                       </div>
                     ))
@@ -1184,22 +1527,41 @@ export function TierListPage({ mode }: { mode: Mode }) {
           </p>
         </div>
 
-        {unrankedCount === 0 ? (
-          <div className="panel px-4 py-8 text-center text-[13px] text-muted">
-            {placedIds.size === totalItems ? t.tierList.emptyUnranked : t.heroes.empty}
-          </div>
-        ) : (
-          <div className="panel flex flex-wrap gap-2.5 p-3" data-testid="tierlist-unranked">
-            {isHeroes
+        <div
+          className={cx(
+            'panel transition',
+            unrankedCount === 0
+              ? 'px-4 py-8 text-center text-[13px] text-muted'
+              : 'flex flex-wrap gap-2.5 p-3',
+            dragOverTarget === 'unranked' && 'ring-2 ring-inset ring-amber bg-amber/10',
+          )}
+          data-testid="tierlist-unranked"
+          data-drop-tier="unranked"
+          onDragEnter={(event) => handleDragOver(event, 'unranked')}
+          onDragOver={(event) => handleDragOver(event, 'unranked')}
+          onDragLeave={(event) => handleDragLeave(event, 'unranked')}
+          onDrop={(event) => handleDrop(event, 'unranked')}
+        >
+          {unrankedCount === 0
+            ? placedIds.size === totalItems
+              ? t.tierList.emptyUnranked
+              : t.heroes.empty
+            : isHeroes
               ? unrankedHeroes.map((hero) => (
                   <HeroTile
                     key={hero.id}
                     hero={hero}
                     t={t}
                     selected={selectedHeroId === hero.id}
+                    dragging={draggingId === hero.id}
                     onSelect={() =>
-                      setSelectedHeroId((prev) => (prev === hero.id ? null : hero.id))
+                      runTileClick(() =>
+                        setSelectedHeroId((prev) => (prev === hero.id ? null : hero.id)),
+                      )
                     }
+                    onDragStart={(event) => handleTileDragStart(event, hero.id)}
+                    onDragEnd={handleTileDragEnd}
+                    onTouchStart={(event) => beginTouchPress(event, hero.id)}
                   />
                 ))
               : unrankedGear.map((item) => (
@@ -1209,13 +1571,18 @@ export function TierListPage({ mode }: { mode: Mode }) {
                     t={t}
                     lang={lang}
                     selected={selectedGearId === item.id}
+                    dragging={draggingId === item.id}
                     onSelect={() =>
-                      setSelectedGearId((prev) => (prev === item.id ? null : item.id))
+                      runTileClick(() =>
+                        setSelectedGearId((prev) => (prev === item.id ? null : item.id)),
+                      )
                     }
+                    onDragStart={(event) => handleTileDragStart(event, item.id)}
+                    onDragEnd={handleTileDragEnd}
+                    onTouchStart={(event) => beginTouchPress(event, item.id)}
                   />
                 ))}
-          </div>
-        )}
+        </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11.5px] text-muted">
           <Pill className="border-teal/40 bg-tealwash/60 text-tealdeep">{t.tierList.saved}</Pill>
