@@ -1,9 +1,13 @@
 /**
  * Unified Promotion Gear data layer.
  *
- * - Hero data comes from `promotionGear.json` (currently Tide / `tidal-wave`):
- *   14 Global ranks (W -> O2), 6 cropped icons per rank, icon-only items
- *   without names/recipes/sources/stats.
+ * - Hero data comes from `promotionGear.json`: every hero stores 15 extracted
+ *   ranks (W -> O3), 6 cropped icons per rank, icon-only items without
+ *   names/sources/stats (crafting recipes stay attached to their parent item
+ *   for the icon-only crafting modal). The Global UI exposes 14 ranks
+ *   (W -> O2) via MAX_GLOBAL_PROMOTION_RANK, keeping O3 stored in data.
+ * - Unreleased heroes (e.g. `son-of-odin`) are stored with `hidden: true`
+ *   and resolve to null in every accessor so they never render on the site.
  * - Future real heroes can add named items with recipes, sources and stats;
  *   the PromotionGear UI keeps its named-item, crafting modal and drops
  *   rendering paths ready for them.
@@ -133,6 +137,7 @@ type RawRealItem = {
 
 type RawRealHero = {
   ranks: HeroPromotionRanks;
+  hidden?: boolean;
 };
 
 const realData = rawData as unknown as {
@@ -146,10 +151,12 @@ export const PROMOTION_ITEMS: Record<string, PromotionItem> = {
 
 export const HERO_PROMOTION_DATA: Record<string, HeroPromotionData> = {
   ...Object.fromEntries(
-    Object.entries(realData.heroes).map(([slug, data]) => [
-      slug,
-      { ranks: data.ranks },
-    ]),
+    Object.entries(realData.heroes)
+      .filter(([, data]) => data.hidden !== true)
+      .map(([slug, data]) => [
+        slug,
+        { ranks: data.ranks },
+      ]),
   ),
 };
 
@@ -160,6 +167,11 @@ export function getPromotionItem(itemId: string): PromotionItem | undefined {
 export function getHeroPromotionData(slug: string | undefined): HeroPromotionData | null {
   if (!slug) return null;
   return HERO_PROMOTION_DATA[slug] ?? null;
+}
+
+/** Alias for getHeroPromotionData; hidden/unreleased entries return null. */
+export function getHeroPromotionGear(slug: string | undefined): HeroPromotionData | null {
+  return getHeroPromotionData(slug);
 }
 
 export function getHeroPromotionRanks(slug: string | undefined): HeroPromotionRanks | null {

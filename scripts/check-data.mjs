@@ -65,9 +65,14 @@
  *    renders clean code rows with no status badges, status legend, subtitle or
  *    Notion/owner mentions
  *  - internal-only data/promotion-zh-map.json (root data/, never imported by
- *    src/ and never bundled into dist/) maps all 133 promotion items
- *    (promo-01..promo-133) to their exact Simplified Chinese in-game names
- *    (zh), en: null and matching rarity, with zero duplicate names
+ *    src/ and never bundled into dist/) maps all 186 promotion items
+ *    (promo-01..promo-186) to their exact Simplified Chinese in-game names
+ *    (zh), en: null and matching rarity, with zero duplicate names; the 5
+ *    owner hero videos add 53 new items and 27 new recipes (63 total, zero
+ *    duplicate recipes per item / ingredient) for 6 visible promotion heroes
+ *    (tidal-wave, dragon-knight, axe-monarch, captain, little,
+ *    slaughterflower) plus hidden unreleased son-of-odin (`hidden: true`),
+ *    all with 15 stored ranks (W..O3) x 6 icon-only 112x112 JPEG items
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -80,6 +85,37 @@ const DATA_DIR = path.join(ROOT, 'src', 'data');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const PROMOTION_MAP_PATH = path.join(ROOT, 'data', 'promotion-zh-map.json');
 const PROMOTION_MAP_ZH_RE = /^[\u3400-\u4dbf\u4e00-\u9fff0-9]+$/;
+const PROMOTION_ITEM_COUNT = 186;
+const PROMOTION_RECIPE_COUNT = 63;
+const PROMOTION_RANK_COUNT = 15;
+const PROMOTION_IMAGE_SIZE = 112;
+const PROMOTION_RARITIES = ['orange', 'purple', 'blue', 'green', 'white'];
+const PROMOTION_RANK_ORDER = [
+  'O3',
+  'O2',
+  'O1',
+  'O0',
+  'P4',
+  'P3',
+  'P2',
+  'P1',
+  'P0',
+  'B2',
+  'B1',
+  'B0',
+  'G1',
+  'G0',
+  'W',
+];
+const PROMOTION_VISIBLE_HERO_SLUGS = [
+  'tidal-wave',
+  'dragon-knight',
+  'axe-monarch',
+  'captain',
+  'little',
+  'slaughterflower',
+];
+const PROMOTION_HIDDEN_HERO_SLUGS = ['son-of-odin'];
 
 const HERO_CUTOFF_DATE = '2025-11-04';
 const UNRELEASED_HERO_SLUGS = [
@@ -782,9 +818,195 @@ const guidesFile = await readJson('guides.json');
 const codesFile = await readJson('codes.json');
 const promotionGearFile = await readJson('promotionGear.json');
 
-// ---- Internal-only Promotion Gear Chinese name map ------------------------
-// This root-level data/ file is a translation/extraction reference only. It
-// must cover all 133 promotion items and must never be referenced by src/.
+// ---- Promotion Gear data + internal-only Chinese name map -----------------
+// Root-level data/promotion-zh-map.json is a translation/extraction reference
+// only. It must cover all 186 promotion items and must never be referenced by
+// src/ (or shipped in dist/). src/data/promotionGear.json stays icon-only with
+// zero CJK; unreleased heroes are stored with `hidden: true`.
+const promoItems = promotionGearFile.items ?? {};
+const promoIds = Object.keys(promoItems).sort();
+const expectedPromoIds = Array.from(
+  { length: PROMOTION_ITEM_COUNT },
+  (_, index) => `promo-${String(index + 1).padStart(2, '0')}`,
+);
+const expectedPromoIdsSorted = expectedPromoIds.slice().sort();
+check(
+  promoIds.length === PROMOTION_ITEM_COUNT,
+  `promotionGear.json must contain ${PROMOTION_ITEM_COUNT} items, found ${promoIds.length}`,
+);
+check(
+  promoIds.length === expectedPromoIds.length &&
+    promoIds.every((id, index) => id === expectedPromoIdsSorted[index]),
+  `promotionGear.json item keys must be promo-01..promo-${PROMOTION_ITEM_COUNT} sequentially`,
+);
+
+let promoRecipeCount = 0;
+for (const id of promoIds) {
+  const item = promoItems[id];
+  check(
+    Boolean(item && typeof item === 'object' && !Array.isArray(item)),
+    `promotionGear.json ${id}: item must be an object`,
+  );
+  if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+  const keys = Object.keys(item).sort();
+  check(
+    keys.join(',') === 'id,image,rarity' || keys.join(',') === 'id,image,rarity,recipe',
+    `promotionGear.json ${id}: item must be icon-only { id, rarity, image, recipe? }, found ${keys.join(', ')}`,
+  );
+  check(item.id === id, `promotionGear.json ${id}: id field mismatch (${JSON.stringify(item.id)})`);
+  check(
+    PROMOTION_RARITIES.includes(item.rarity),
+    `promotionGear.json ${id}: invalid rarity ${JSON.stringify(item.rarity)}`,
+  );
+  check(
+    item.image === `images/promotion-items/${id}.jpg`,
+    `promotionGear.json ${id}: image must be images/promotion-items/${id}.jpg, found ${JSON.stringify(item.image)}`,
+  );
+  check(
+    keys.every((key) => !CJK_RE.test(`${key}${typeof item[key] === 'string' ? item[key] : ''}`)),
+    `promotionGear.json ${id}: item data must contain zero CJK characters`,
+  );
+  check(
+    !('name' in item) && !('sources' in item) && !('stats' in item) && !('gold' in item) && !('levelReq' in item),
+    `promotionGear.json ${id}: icon-only items must not carry names/sources/stats/gold/levelReq`,
+  );
+  check(await fileOk(item.image), `promotionGear.json ${id}: missing local icon artwork ${item.image}`);
+  const dims = await jpegDimensions(item.image);
+  check(
+    dims?.width === PROMOTION_IMAGE_SIZE && dims?.height === PROMOTION_IMAGE_SIZE,
+    `promotionGear.json ${id}: icon must be a ${PROMOTION_IMAGE_SIZE}x${PROMOTION_IMAGE_SIZE} JPEG, found ${JSON.stringify(dims)}`,
+  );
+  if (Array.isArray(item.recipe)) {
+    promoRecipeCount += 1;
+    check(
+      item.recipe.length >= 2,
+      `promotionGear.json ${id}: recipe must contain at least 2 ingredients`,
+    );
+    const seenIngredients = new Set();
+    for (const entry of item.recipe) {
+      check(
+        Boolean(entry && typeof entry === 'object' && !Array.isArray(entry)),
+        `promotionGear.json ${id}: recipe entry must be an object`,
+      );
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const entryKeys = Object.keys(entry).sort();
+      check(
+        entryKeys.join(',') === 'itemId,qty',
+        `promotionGear.json ${id}: recipe entry schema must be { itemId, qty }, found ${entryKeys.join(', ')}`,
+      );
+      check(
+        typeof entry.itemId === 'string' && Boolean(promoItems[entry.itemId]),
+        `promotionGear.json ${id}: recipe references unknown itemId ${JSON.stringify(entry.itemId)}`,
+      );
+      check(
+        Number.isInteger(entry.qty) && entry.qty >= 1,
+        `promotionGear.json ${id}: recipe qty must be a positive integer, found ${JSON.stringify(entry.qty)}`,
+      );
+      check(
+        !seenIngredients.has(entry.itemId),
+        `promotionGear.json ${id}: duplicate recipe ingredient ${entry.itemId}`,
+      );
+      seenIngredients.add(entry.itemId);
+    }
+  } else {
+    check(
+      !('recipe' in item),
+      `promotionGear.json ${id}: recipe field must be omitted when empty`,
+    );
+  }
+}
+check(
+  promoRecipeCount === PROMOTION_RECIPE_COUNT,
+  `promotionGear.json must contain ${PROMOTION_RECIPE_COUNT} recipes, found ${promoRecipeCount}`,
+);
+
+const promoHeroEntries = promotionGearFile.heroes ?? {};
+const promoHeroSlugs = Object.keys(promoHeroEntries);
+const heroSlugsEarly = new Set((heroesFile.heroes ?? []).map((hero) => hero.slug));
+check(
+  promoHeroSlugs.length === PROMOTION_VISIBLE_HERO_SLUGS.length + PROMOTION_HIDDEN_HERO_SLUGS.length,
+  `promotionGear.json heroes must contain ${PROMOTION_VISIBLE_HERO_SLUGS.length} visible + ${PROMOTION_HIDDEN_HERO_SLUGS.length} hidden hero entries, found ${promoHeroSlugs.length}`,
+);
+for (const slug of PROMOTION_VISIBLE_HERO_SLUGS) {
+  check(
+    Boolean(promoHeroEntries[slug]),
+    `promotionGear.json missing visible promotion hero ${slug}`,
+  );
+  check(
+    heroSlugsEarly.has(slug),
+    `visible promotion hero ${slug} must exist in heroes.json`,
+  );
+  check(
+    promoHeroEntries[slug]?.hidden !== true,
+    `visible promotion hero ${slug} must not be marked hidden`,
+  );
+}
+for (const slug of PROMOTION_HIDDEN_HERO_SLUGS) {
+  check(
+    promoHeroEntries[slug]?.hidden === true,
+    `hidden unreleased promotion hero ${slug} must be stored with hidden: true`,
+  );
+  check(
+    !heroSlugsEarly.has(slug),
+    `hidden unreleased promotion hero ${slug} must not be added to heroes.json`,
+  );
+}
+for (const slug of promoHeroSlugs) {
+  const entry = promoHeroEntries[slug];
+  check(
+    Boolean(entry && typeof entry === 'object' && !Array.isArray(entry)),
+    `promotionGear.json hero ${slug}: entry must be an object`,
+  );
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+  const heroKeys = Object.keys(entry).sort();
+  check(
+    heroKeys.join(',') === 'ranks' || heroKeys.join(',') === 'hidden,ranks',
+    `promotionGear.json hero ${slug}: schema must be { ranks, hidden? }, found ${heroKeys.join(', ')}`,
+  );
+  if ('hidden' in entry) {
+    check(
+      entry.hidden === true,
+      `promotionGear.json hero ${slug}: hidden must be true when present`,
+    );
+  }
+  const isHidden = entry.hidden === true;
+  check(
+    isHidden ? !heroSlugsEarly.has(slug) : heroSlugsEarly.has(slug),
+    `promotionGear.json hero ${slug}: hidden flag must match heroes.json membership`,
+  );
+  check(
+    Boolean(entry.ranks && typeof entry.ranks === 'object' && !Array.isArray(entry.ranks)),
+    `promotionGear.json hero ${slug}: ranks must be an object`,
+  );
+  if (!entry.ranks || typeof entry.ranks !== 'object' || Array.isArray(entry.ranks)) continue;
+  const rankKeys = Object.keys(entry.ranks).sort();
+  const expectedRankKeys = [...PROMOTION_RANK_ORDER].sort();
+  check(
+    rankKeys.length === PROMOTION_RANK_COUNT && rankKeys.every((key, index) => key === expectedRankKeys[index]),
+    `promotionGear.json hero ${slug}: ranks must contain exactly ${PROMOTION_RANK_COUNT} keys (${PROMOTION_RANK_ORDER.join(', ')}), found ${rankKeys.join(', ')}`,
+  );
+  for (const rank of PROMOTION_RANK_ORDER) {
+    const ids = entry.ranks[rank];
+    check(
+      Array.isArray(ids) && ids.length === 6,
+      `promotionGear.json hero ${slug} rank ${rank}: expected 6 item ids, found ${Array.isArray(ids) ? ids.length : typeof ids}`,
+    );
+    if (!Array.isArray(ids)) continue;
+    for (const itemId of ids) {
+      check(
+        typeof itemId === 'string' && Boolean(promoItems[itemId]),
+        `promotionGear.json hero ${slug} rank ${rank}: unknown itemId ${JSON.stringify(itemId)}`,
+      );
+    }
+  }
+}
+const promoMeta = promotionGearFile.meta ?? {};
+check(promoMeta.hero === promoHeroSlugs.join(', '), `promotionGear.json meta.hero must be "${promoHeroSlugs.join(', ')}"`);
+check(promoMeta.rankCount === PROMOTION_RANK_COUNT, `promotionGear.json meta.rankCount must be ${PROMOTION_RANK_COUNT}`);
+check(promoMeta.itemCount === promoIds.length, 'promotionGear.json meta.itemCount is stale');
+check(promoMeta.recipeCount === promoRecipeCount, 'promotionGear.json meta.recipeCount is stale');
+check(promoMeta.imageSize === PROMOTION_IMAGE_SIZE, `promotionGear.json meta.imageSize must be ${PROMOTION_IMAGE_SIZE}`);
+
 const promotionMapRaw = await fs.readFile(PROMOTION_MAP_PATH, 'utf8').catch(() => null);
 check(Boolean(promotionMapRaw), 'data/promotion-zh-map.json must exist at root data/ (internal-only)');
 if (promotionMapRaw) {
@@ -795,13 +1017,7 @@ if (promotionMapRaw) {
     check(false, 'data/promotion-zh-map.json must be valid JSON');
   }
   if (promotionMap && typeof promotionMap === 'object' && !Array.isArray(promotionMap)) {
-    const promoItems = promotionGearFile.items ?? {};
-    const promoIds = Object.keys(promoItems).sort();
     const mapIds = Object.keys(promotionMap).sort();
-    check(
-      promoIds.length === 133,
-      `promotionGear.json must contain 133 items before validating data/promotion-zh-map.json, found ${promoIds.length}`,
-    );
     check(
       mapIds.length === promoIds.length && mapIds.every((id, index) => id === promoIds[index]),
       `data/promotion-zh-map.json keys must exactly match promotionGear.json (${promoIds.length} items), found ${mapIds.length}`,
@@ -844,7 +1060,7 @@ if (promotionMapRaw) {
     }
     check(
       seenZh.size === promoIds.length,
-      `data/promotion-zh-map.json must have 133 unique Chinese names, found ${seenZh.size}`,
+      `data/promotion-zh-map.json must have ${promoIds.length} unique Chinese names, found ${seenZh.size}`,
     );
   } else {
     check(false, 'data/promotion-zh-map.json must be a JSON object keyed by promo-XX');
@@ -2744,5 +2960,5 @@ console.log(
     `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
     `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 38 live incl. Little & Blue Pudge, 8 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${visibleGuides.length} published: ${visibleGuides.map((guide) => guide.slug).join(', ')}, ${hiddenGuides.length} hidden kept in data; ${EXPECTED_GUIDE_CATEGORIES.length} data categories) + ${codes.length} active giftcodes; ` +
-    `internal data/promotion-zh-map.json maps 133/133 promotion items (0 duplicate names, en: null); all local artwork present; 0 CJK.`,
+    `internal data/promotion-zh-map.json maps ${PROMOTION_ITEM_COUNT}/${PROMOTION_ITEM_COUNT} promotion items (0 duplicate names, ${promoRecipeCount} recipes with 0 duplicate ingredients, en: null; ${PROMOTION_VISIBLE_HERO_SLUGS.length} visible heroes + ${PROMOTION_HIDDEN_HERO_SLUGS.length} hidden ${PROMOTION_HIDDEN_HERO_SLUGS.join(', ')}); all local artwork present; 0 CJK.`,
 );

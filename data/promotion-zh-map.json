@@ -663,5 +663,270 @@
     "zh": "散失3阶",
     "en": null,
     "rarity": "purple"
+  },
+  "promo-134": {
+    "zh": "攻击利爪",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-135": {
+    "zh": "阔剑",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-136": {
+    "zh": "蓝杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-137": {
+    "zh": "振魂玫瑰",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-138": {
+    "zh": "血晶石",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-139": {
+    "zh": "秘法鞋",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-140": {
+    "zh": "欺诈者之剑",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-141": {
+    "zh": "厄运之斧",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-142": {
+    "zh": "征服者铁甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-143": {
+    "zh": "霓裳羽衣",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-144": {
+    "zh": "荣耀之握",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-145": {
+    "zh": "揽月长戟",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-146": {
+    "zh": "武士头盔",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-147": {
+    "zh": "回复之巾",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-148": {
+    "zh": "命匣",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-149": {
+    "zh": "圣殿指环",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-150": {
+    "zh": "魔浴长袍",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-151": {
+    "zh": "荒玉宝匣",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-152": {
+    "zh": "耀紫魔甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-153": {
+    "zh": "拂晓之剑",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-154": {
+    "zh": "灵泉",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-155": {
+    "zh": "智力之篷",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-156": {
+    "zh": "大魔棒",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-157": {
+    "zh": "智力挂件",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-158": {
+    "zh": "红杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-159": {
+    "zh": "红杖2阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-160": {
+    "zh": "推推棒",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-161": {
+    "zh": "法力之球",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-162": {
+    "zh": "羊刀",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-163": {
+    "zh": "风杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-164": {
+    "zh": "弑魔巨剑",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-165": {
+    "zh": "侍卫古剑",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-166": {
+    "zh": "龙裔戒指",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-167": {
+    "zh": "德鲁伊斗篷",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-168": {
+    "zh": "狮面盾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-169": {
+    "zh": "加速手套",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-170": {
+    "zh": "紫苑",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-171": {
+    "zh": "小人书",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-172": {
+    "zh": "红杖3阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-173": {
+    "zh": "寒冬之拥",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-174": {
+    "zh": "紫金护符",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-175": {
+    "zh": "银棘铠身",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-176": {
+    "zh": "灵纹法手",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-177": {
+    "zh": "星陨",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-178": {
+    "zh": "否决信物",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-179": {
+    "zh": "御寒北阵",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-180": {
+    "zh": "暗夜军盾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-181": {
+    "zh": "祭品",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-182": {
+    "zh": "翡歌护腿",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-183": {
+    "zh": "圣裁盔甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-184": {
+    "zh": "远征圆盾",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-185": {
+    "zh": "银月长矛",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-186": {
+    "zh": "小人书2阶",
+    "en": null,
+    "rarity": "purple"
   }
 }
