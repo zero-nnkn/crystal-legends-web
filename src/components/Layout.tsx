@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../lib/i18n';
-import { useTheme } from '../lib/theme';
+import { useTheme, type ThemeMode } from '../lib/theme';
 import { cx } from '../lib/utils';
 import {
   IconBook,
@@ -239,24 +239,48 @@ function LanguageDropdown() {
   );
 }
 
+function IconMonitor({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      data-icon="monitor"
+    >
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 20h8M12 16v4" />
+    </svg>
+  );
+}
+
 function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, cycleTheme } = useTheme();
   const { t } = useI18n();
-  const dark = theme === 'dark';
-  const label = dark ? t.common.themeToLight : t.common.themeToDark;
+  const labels: Record<ThemeMode, string> = {
+    system: t.common.themeSystem,
+    light: t.common.themeLight,
+    dark: t.common.themeDark,
+  };
+  const label = labels[theme];
+  const Icon = theme === 'system' ? IconMonitor : theme === 'light' ? IconSun : IconMoon;
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={cycleTheme}
       aria-label={label}
       title={label}
-      aria-pressed={dark}
       data-testid="theme-toggle"
       data-theme={theme}
       className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-paper/90 text-inksoft shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-soft hover:text-ink"
     >
-      {dark ? <IconSun size={16} /> : <IconMoon size={16} />}
+      <Icon size={16} />
     </button>
   );
 }

@@ -9,10 +9,10 @@ import './index.css';
 import App from './App';
 import { applyTheme, readStoredTheme } from './lib/theme';
 
-// Apply the stored theme before React mounts so the first paint already matches
-// the persisted palette. This avoids any inline script (strict CSP).
+// Resolve and apply the stored theme (or "system" -> prefers-color-scheme)
+// synchronously before React mounts so the first paint already matches the
+// effective palette. This avoids any inline script (strict CSP).
 const initialTheme = readStoredTheme();
-document.documentElement.classList.toggle('dark', initialTheme === 'dark');
 applyTheme(initialTheme);
 
 createRoot(document.getElementById('root') as HTMLElement).render(

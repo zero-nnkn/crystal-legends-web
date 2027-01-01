@@ -71,8 +71,9 @@ const vi = {
     updated: 'Cập nhật',
     heroPortrait: 'Chân dung {name}',
     theme: 'Giao diện',
-    themeToLight: 'Chuyển sang giao diện sáng',
-    themeToDark: 'Chuyển sang giao diện tối',
+    themeSystem: 'Giao diện: Theo hệ thống (bấm để chuyển Sáng)',
+    themeLight: 'Giao diện: Sáng (bấm để chuyển Tối)',
+    themeDark: 'Giao diện: Tối (bấm để chuyển Theo hệ thống)',
   },
   attributes: {
     strength: 'Sức mạnh',
@@ -607,8 +608,9 @@ const en: typeof vi = {
     updated: 'Updated',
     heroPortrait: '{name} portrait',
     theme: 'Theme',
-    themeToLight: 'Switch to light mode',
-    themeToDark: 'Switch to dark mode',
+    themeSystem: 'Theme: System (click for Light)',
+    themeLight: 'Theme: Light (click for Dark)',
+    themeDark: 'Theme: Dark (click for System)',
   },
   attributes: {
     strength: 'Strength',
