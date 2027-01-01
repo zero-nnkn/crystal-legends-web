@@ -91,7 +91,7 @@ function VisualTile({
         ? 'border-2 border-amber bg-amberwash/35 hover:border-amberdeep'
         : 'border border-borderwarm/90 bg-paper/80 hover:border-teal/60 hover:bg-paper';
   const className = cx(
-    'group flex h-full min-w-0 flex-col rounded-xl p-1.5 text-left transition-colors',
+    'group flex h-full min-w-0 flex-col rounded-xl p-2.5 text-left transition-colors',
     toneClass,
   );
   const content = (
@@ -129,19 +129,19 @@ function VisualTile({
           )}
         </span>
       )}
-      <span className="mt-1.5 flex min-w-0 flex-1 flex-col px-0.5">
+      <span className="mt-1.5 flex min-w-0 flex-1 flex-col">
         <span
           data-testid="forecast-tile-name"
-          className="line-clamp-2 min-h-[2.2em] text-[11.5px] font-bold leading-[1.15] tracking-tight text-ink"
+          className="min-h-[2.5em] whitespace-normal break-normal text-xs font-semibold leading-tight text-ink sm:text-[13px]"
         >
           {name}
         </span>
         {subline && (
           <span
             data-testid="forecast-tile-sub"
-            className="mt-1 flex items-center gap-1 text-[10px] font-semibold leading-tight text-muted"
+            className="mt-1 flex min-w-0 items-start gap-1 text-[10px] font-semibold leading-tight text-muted"
           >
-            <span className="truncate">{subline}</span>
+            <span className="min-w-0 whitespace-normal break-normal">{subline}</span>
           </span>
         )}
       </span>

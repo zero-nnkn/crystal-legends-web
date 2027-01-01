@@ -50,7 +50,6 @@ const NAV_GROUPS: NavGroup[] = [
   {
     labelKey: 'groupDatabase',
     items: [
-      { to: '/', key: 'home', icon: IconHome, end: true },
       { to: '/heroes', key: 'heroes', icon: IconSwords },
       { to: '/gear', key: 'gear', icon: IconShield },
     ],
@@ -89,6 +88,8 @@ const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
+const HOME_NAV_ITEM: NavItem = { to: '/', key: 'home', icon: IconHome, end: true };
+
 function readCollapsed(): boolean {
   if (typeof window === 'undefined') return false;
   try {
@@ -96,6 +97,31 @@ function readCollapsed(): boolean {
   } catch {
     return false;
   }
+}
+
+function SidebarNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
+  const { t } = useI18n();
+  const Icon = item.icon;
+
+  return (
+    <NavLink
+      to={item.to}
+      end={item.end}
+      title={item.titleKey ? t.nav[item.titleKey] : undefined}
+      onClick={onNavigate}
+      className={({ isActive }) =>
+        cx(
+          'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors',
+          isActive
+            ? 'bg-soft font-bold text-ink shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]'
+            : 'font-medium text-inksoft hover:bg-soft/70 hover:text-ink',
+        )
+      }
+    >
+      <Icon size={16} />
+      {t.nav[item.key]}
+    </NavLink>
+  );
 }
 
 function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
@@ -118,39 +144,24 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         </span>
       </div>
 
-      <nav aria-label={t.nav.groupDatabase} className="scroll-slim flex-1 space-y-4 overflow-y-auto px-3 pb-4">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.labelKey} data-nav-group={group.labelKey}>
-            <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
-              {t.nav[group.labelKey]}
-            </p>
-            <div className="space-y-0.5">
-              {group.items.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.end}
-                    title={item.titleKey ? t.nav[item.titleKey] : undefined}
-                    onClick={onNavigate}
-                    className={({ isActive }) =>
-                      cx(
-                        'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors',
-                        isActive
-                          ? 'bg-soft font-bold text-ink shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]'
-                          : 'font-medium text-inksoft hover:bg-soft/70 hover:text-ink',
-                      )
-                    }
-                  >
-                    <Icon size={16} />
-                    {t.nav[item.key]}
-                  </NavLink>
-                );
-              })}
+      <nav aria-label={t.nav.groupDatabase} className="scroll-slim flex-1 overflow-y-auto px-3 pb-4">
+        <div data-nav-home="true">
+          <SidebarNavLink item={HOME_NAV_ITEM} onNavigate={onNavigate} />
+        </div>
+        <div className="mt-5 space-y-4">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.labelKey} data-nav-group={group.labelKey}>
+              <p className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-muted">
+                {t.nav[group.labelKey]}
+              </p>
+              <div className="space-y-0.5">
+                {group.items.map((item) => (
+                  <SidebarNavLink key={item.to} item={item} onNavigate={onNavigate} />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </nav>
     </div>
   );
@@ -390,7 +401,7 @@ function Footer() {
         <div>
           <p className="mb-2.5 text-[12px] font-bold text-ink">{t.footer.navigate}</p>
           <ul className="space-y-1.5 text-[13px]">
-            {NAV_GROUPS.flatMap((group) => group.items).map((item) => (
+            {[HOME_NAV_ITEM, ...NAV_GROUPS.flatMap((group) => group.items)].map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="text-inksoft transition-colors hover:text-teal">
                   {t.nav[item.titleKey ?? item.key]}

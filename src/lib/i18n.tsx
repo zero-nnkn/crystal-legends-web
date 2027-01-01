@@ -16,7 +16,7 @@ const vi = {
   brand: 'Crystal Legends',
   brandSub: 'Global Fan-made Wiki',
   nav: {
-    groupDatabase: 'Tra cứu',
+    groupDatabase: 'Dữ liệu',
     groupTimeline: 'Lịch phát hành',
     groupTierLists: 'Bảng xếp hạng',
     groupGuides: 'Tiện ích',
@@ -553,7 +553,7 @@ const en: typeof vi = {
   brand: 'Crystal Legends',
   brandSub: 'Global Fan-made Wiki',
   nav: {
-    groupDatabase: 'DATABASE',
+    groupDatabase: 'DATA',
     groupTimeline: 'TIMELINE',
     groupTierLists: 'TIER LISTS',
     groupGuides: 'RESOURCES',
