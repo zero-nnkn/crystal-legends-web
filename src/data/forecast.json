@@ -12,7 +12,7 @@
     "counts": {
       "upcomingHeroes": 14,
       "featuredAwakenings": 2,
-      "pendingAwakenings": 8,
+      "pendingAwakenings": 7,
       "gearUnique": 5,
       "gearCommon": 2,
       "gearTotal": 7
@@ -302,18 +302,6 @@
         "awakeningName": {
           "vi": "Trượng Chữa Lành Rừng Sâu",
           "en": "Deep Forest Healing Staff"
-        },
-        "globalHero": true,
-        "status": "cn-awakened"
-      },
-      {
-        "slug": "phantom-assassin",
-        "name": "Phantom Assassin",
-        "attribute": "agility",
-        "image": "images/heroes/phantom-assassin.jpg",
-        "awakeningName": {
-          "vi": "Liệt Ảnh Song Phong",
-          "en": "Fierce Shadow Twin Blades"
         },
         "globalHero": true,
         "status": "cn-awakened"

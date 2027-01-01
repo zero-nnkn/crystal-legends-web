@@ -9,7 +9,7 @@
     "viewId": "37919b6f-d193-81b7-b77a-000c7d608e72",
     "count": 111,
     "withSkills": 111,
-    "withAwakening": 40,
+    "withAwakening": 41,
     "skillsTotal": 444,
     "rawCount": 132,
     "cutoff": {
@@ -2637,7 +2637,36 @@
           ]
         }
       ],
-      "awakening": null,
+      "awakening": {
+        "name": {
+          "vi": "Liệt Ảnh Song Phong",
+          "en": "Fierce Shadow Twin Blades"
+        },
+        "level": 25,
+        "upcoming": false,
+        "stats": {
+          "strength": 20,
+          "agility": 27,
+          "intelligence": 15,
+          "hp": 570,
+          "physicalAttack": 150,
+          "magicPower": 47
+        },
+        "effects": [
+          {
+            "vi": "\"Đột Kích Bóng Ma\" tăng thêm 30% Công vật lý và thời gian duy trì hiệu ứng của \"Đột Kích Bóng Ma\" nâng cấp cấp 2 tăng lên thành 6 giây. (Cần kỹ năng nâng cấp cấp 2 có hiệu lực).",
+            "en": "\"Ghost Raid\" grants an additional 30% Physical Attack, and the duration of \"Ghost Raid\"'s Lv.2 upgrade effect increases to 6 seconds. (Requires the Lv.2 skill upgrade to be active.)"
+          },
+          {
+            "vi": "\"Mờ Ảo\" giúp Phantom Assassin nhận được 3 lần siêu né tránh, siêu né tránh có thể 100% né tránh 1 lần sát thương trực tiếp bất kỳ, mỗi khi tiêu hao 1 lần siêu né tránh nhận được 100 điểm Năng lượng.",
+            "en": "\"Blur\" grants Phantom Assassin 3 Enhanced Dodges. An Enhanced Dodge can 100% dodge 1 instance of any direct damage, and each time 1 Enhanced Dodge is consumed, Phantom Assassin gains 100 points of Energy."
+          },
+          {
+            "vi": "Trong thời gian \"Đột Kích Bóng Ma\", tất cả đòn đánh thường đều chắc chắn bạo kích.",
+            "en": "During \"Ghost Raid\", all Basic Attacks are guaranteed critical hits."
+          }
+        ]
+      },
       "baseStats": {
         "hp": null,
         "physicalAttack": null,

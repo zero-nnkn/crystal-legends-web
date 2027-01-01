@@ -10,11 +10,11 @@
  *    Golem, Thorn, Spider Maiden) stay out of heroes.json, artwork and UI data
  *  - no pre-release badge tags on hero records; Awakenings follow the owner
  *    Global rule: Doomsday Envoy and Zeus carry spoiled upcoming Awakenings
- *    (`upcoming: true`, `releaseDate: 2027-01-04`); the 8 unspoiled upcoming
- *    heroes (Storm Mage, Lil' Deer, Phantom Assassin, Bone Monarch, Troll,
- *    Gearwork, Gallant Assassin, Silver Sting) keep `awakening: null`; every
- *    other Global hero whose Notion page carries Awakening data (38 heroes,
- *    including Little, Blue Pudge and Slaughterflower) exposes a verified
+ *    (`upcoming: true`, `releaseDate: 2027-01-04`); the 7 unspoiled upcoming
+ *    heroes (Storm Mage, Lil' Deer, Bone Monarch, Troll, Gearwork, Gallant
+ *    Assassin, Silver Sting) keep `awakening: null`; every other Global hero
+ *    whose Notion page carries Awakening data (39 heroes, including Little,
+ *    Blue Pudge, Slaughterflower and Phantom Assassin) exposes a verified
  *    Lv.25 live Awakening (`upcoming: false`, no `releaseDate`)
  *  - schedule.json publishes Global-only order/window/Soul Chest III fields
  *    (Bugsy released before Beast King; both already in Soul Chest III with
@@ -26,10 +26,10 @@
  *    after Morphling (Weaver -> Batrider) with predicted Global release
  *    dates (+3 weeks after Morphling 2027-01-05) and predicted Soul Chest
  *    III dates (+6 months); 10 pending Global limited heroes for Soul Chest
- *    III (Sanguine -> Morphling); 10 upcoming Awakenings = Doomsday Envoy &
- *    Zeus featured on 2027-01-04 plus the 8 pending Awakenings (Storm Mage,
- *    Lil' Deer, Phantom Assassin, Bone Monarch, Troll, Gearwork, Gallant
- *    Assassin, Silver Sting); Little and Pudge / blue-pudge are already
+ *    III (Sanguine -> Morphling); 9 upcoming Awakenings = Doomsday Envoy &
+ *    Zeus featured on 2027-01-04 plus the 7 pending Awakenings (Storm Mage,
+ *    Lil' Deer, Bone Monarch, Troll, Gearwork, Gallant Assassin, Silver
+ *    Sting); Little, Pudge / blue-pudge and Phantom Assassin are already
  *    awakened on Global and excluded from the forecast list; the 5
  *    unreleased post-Dagon Unique Gear
  *    items (Ghost Scepter, Desolator, Scythe of Vyse, Orchid Malevolence,
@@ -483,11 +483,11 @@ const EXPECTED_AWAKENING_HEROES = {
   'electric-soul': { vi: "Tia Chớp", en: "Lightning Bolt", upcoming: false },
   'sniper': { vi: "Súng Huyền Thoại", en: "Legendary Gun", upcoming: false },
   'venom-dragon': { vi: "Cánh Kịch Độc", en: "Venomous Wings", upcoming: false },
+  'phantom-assassin': { vi: "Liệt Ảnh Song Phong", en: "Fierce Shadow Twin Blades", upcoming: false },
 };
 const EXPECTED_UNSPOILED_UPCOMING_AWAKENING_SLUGS = [
   'storm-mage',
   'lil-deer',
-  'phantom-assassin',
   'bone-monarch',
   'troll',
   'gearwork',
@@ -536,6 +536,7 @@ const EXPECTED_AWAKENING_STATS = {
   'electric-soul': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
   'sniper': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
   'venom-dragon': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
+  'phantom-assassin': { strength: 20, agility: 27, intelligence: 15, hp: 570, physicalAttack: 150, magicPower: 47 },
 };
 const AWAKENING_STAT_KEYS = ['strength', 'agility', 'intelligence', 'hp', 'physicalAttack', 'magicPower'];
 const RELEASE_BANNER_IMAGES = {
@@ -588,11 +589,10 @@ const EXPECTED_FORECAST_HERO_NAMES = [
 ];
 const EXPECTED_FORECAST_FEATURED_AWAKENINGS = ['doomsday-envoy', 'zeus'];
 const EXPECTED_FORECAST_AWAKENING_DATE = '2027-01-04';
-const EXPECTED_FORECAST_PENDING_AWAKENINGS = 8;
+const EXPECTED_FORECAST_PENDING_AWAKENINGS = 7;
 const EXPECTED_FORECAST_AWAKENING_PRIORITY = [
   'storm-mage',
   'lil-deer',
-  'phantom-assassin',
   'bone-monarch',
   'troll',
   'gearwork',
@@ -602,7 +602,6 @@ const EXPECTED_FORECAST_AWAKENING_PRIORITY = [
 const EXPECTED_FORECAST_PENDING_AWAKENING_NAMES = [
   'Storm Mage',
   "Lil' Deer",
-  'Phantom Assassin',
   'Bone Monarch',
   'Troll',
   'Gearwork',
@@ -612,7 +611,6 @@ const EXPECTED_FORECAST_PENDING_AWAKENING_NAMES = [
 const EXPECTED_FORECAST_PENDING_AWAKENING_EN = [
   'Heaven-Slaying Holy Staff',
   'Deep Forest Healing Staff',
-  'Fierce Shadow Twin Blades',
   'Immortal King’s Ring',
   'Twin Headhunter Axes',
   'Molten Core Drill',
@@ -1931,6 +1929,26 @@ for (const [slug, expected] of Object.entries(EXPECTED_AWAKENING_HEROES)) {
       'heroes/zeus: Awakening EN effects must include the verified Notion values',
     );
   }
+  if (slug === 'phantom-assassin') {
+    const viEffects = (awakening.effects || []).map((effect) => effect.vi).join(' ');
+    const enEffects = (awakening.effects || []).map((effect) => effect.en).join(' ');
+    check(
+      viEffects.includes('30% Công vật lý') &&
+        viEffects.includes('6 giây') &&
+        viEffects.includes('3 lần siêu né tránh') &&
+        viEffects.includes('100 điểm Năng lượng') &&
+        viEffects.includes('chắc chắn bạo kích'),
+      'heroes/phantom-assassin: Awakening VI effects must include the verified Notion values',
+    );
+    check(
+      enEffects.includes('30% Physical Attack') &&
+        enEffects.includes('6 seconds') &&
+        enEffects.includes('3 Enhanced Dodges') &&
+        enEffects.includes('100 points of Energy') &&
+        enEffects.includes('guaranteed critical hits'),
+      'heroes/phantom-assassin: Awakening EN effects must include the verified Notion values',
+    );
+  }
 }
 
 // ---- Hero position & initial stars ---------------------------------------
@@ -2846,7 +2864,7 @@ check(
     readmeText.includes('Dự đoán') &&
     readmeText.includes('forecast.json') &&
     readmeText.includes('15 heroes') &&
-    readmeText.includes('10 Awakenings') &&
+    readmeText.includes('9 Awakenings') &&
     readmeText.includes('7 items') &&
     readmeText.includes('single-page') &&
     readmeText.includes('Pudge'),
@@ -2957,8 +2975,8 @@ console.log(
     `${bosses.length} bosses (${bossJpg} Notion portraits + ${bossSvg} bespoke SVG); ` +
     `${GLOBAL_SCHEDULE_COUNT} Global schedule entries (${GLOBAL_CHEST3_IN} in Soul Chest III / ${GLOBAL_CHEST3_UPCOMING} upcoming; Bugsy before Beast King, Beast King confirmed ${BEAST_KING_CHEST3_DATE}); ` +
     `Release Forecast: ${forecastHeroes.length} upcoming post-Morphling heroes (Weaver -> Batrider, 3-week Global cadence + 6-month Soul Chest III), ` +
-    `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little & Pudge excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
-    `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 38 live incl. Little & Blue Pudge, 8 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
+    `${forecastFeatured.length} featured + ${forecastPending.length} pending Awakenings (owner reference, Little, Pudge & Phantom Assassin excluded), ${forecastGearItems.length} upcoming gear items (${EXPECTED_FORECAST_UNIQUE_GEAR.length} Unique + ${EXPECTED_FORECAST_COMMON_GEAR.length} Common); ` +
+    `${awakeningHeroes.length} verified hero Awakenings (Doomsday Envoy & Zeus spoiled upcoming, 39 live incl. Little, Blue Pudge & Phantom Assassin, 7 unspoiled upcoming keep null); 2 official 16:9 JPG release banners; ` +
     `no Divine Staff data; ${guides.length} bilingual guides (${visibleGuides.length} published: ${visibleGuides.map((guide) => guide.slug).join(', ')}, ${hiddenGuides.length} hidden kept in data; ${EXPECTED_GUIDE_CATEGORIES.length} data categories) + ${codes.length} active giftcodes; ` +
     `internal data/promotion-zh-map.json maps ${PROMOTION_ITEM_COUNT}/${PROMOTION_ITEM_COUNT} promotion items (0 duplicate names, ${promoRecipeCount} recipes with 0 duplicate ingredients, en: null; ${PROMOTION_VISIBLE_HERO_SLUGS.length} visible heroes + ${PROMOTION_HIDDEN_HERO_SLUGS.length} hidden ${PROMOTION_HIDDEN_HERO_SLUGS.join(', ')}); all local artwork present; 0 CJK.`,
 );
