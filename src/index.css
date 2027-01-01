@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
   /* Sunlit Sanctuary base */
-  --color-ivory: #FAF3DF;
+  --color-ivory: #FAF6EE;
   --color-cream: #F0E4C8;
   --color-creamlight: #F4EAD2;
   --color-sand: #DFD0AC;
@@ -15,6 +17,8 @@
   --color-muted: #755E45;
   --color-mutedsoft: #877156;
   --color-paper: #FFFCF4;
+  --color-soft: #FAF6EE;
+  --color-borderhover: #B99F6B;
 
   /* The only two accents */
   --color-amber: #D48622;
@@ -23,6 +27,51 @@
   --color-teal: #1A96AA;
   --color-tealdeep: #127A8C;
   --color-tealwash: #DDEEF0;
+
+  /* Semantic helpers */
+  --color-goldink: #8a5214;
+  --color-goldinkdeep: #6e4512;
+  --color-goldbright: #C96A16;
+  --color-danger: #B3261E;
+  --color-separator: #B9A27B;
+  --color-credit: #786B5C;
+  --color-creditstrong: #2C241B;
+  --color-solid: #3A2616;
+  --color-onsolid: #FAF6EE;
+}
+
+/* Dark Slate palette (class-based, applied by src/lib/theme.tsx) */
+html.dark {
+  color-scheme: dark;
+  --color-ivory: #F3EFE6;
+  --color-cream: #1E2B38;
+  --color-creamlight: #17212B;
+  --color-sand: #2A394A;
+  --color-borderwarm: #2A394A;
+  --color-ink: #F3EFE6;
+  --color-inksoft: #D8D3C7;
+  --color-muted: #9AAAB8;
+  --color-mutedsoft: #7E8FA0;
+  --color-paper: #17212B;
+  --color-soft: #1E2B38;
+  --color-borderhover: #3B4F64;
+
+  --color-amber: #E5A93C;
+  --color-amberdeep: #F0BD62;
+  --color-amberwash: rgba(229, 169, 60, 0.14);
+  --color-teal: #1F8FA2;
+  --color-tealdeep: #70D2E0;
+  --color-tealwash: rgba(42, 166, 186, 0.16);
+
+  --color-goldink: #F0C574;
+  --color-goldinkdeep: #F5D28F;
+  --color-goldbright: #F0B24C;
+  --color-danger: #FF8A80;
+  --color-separator: #5E7184;
+  --color-credit: #9AAAB8;
+  --color-creditstrong: #F3EFE6;
+  --color-solid: #E5A93C;
+  --color-onsolid: #1A1206;
 }
 
 @layer base {
@@ -33,13 +82,14 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    background-color: #FAF3DF;
+    background-color: #FAF6EE;
+    scrollbar-color: #C9B78F #FAF6EE;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #FAF3DF;
+    background-color: #FAF6EE;
     color: #3A2616;
     font-family: var(--font-sans);
     font-size: 15px;
@@ -59,7 +109,7 @@
     background:
       radial-gradient(64rem 34rem at 4% -8%, rgba(212, 134, 34, 0.14), transparent 62%),
       radial-gradient(56rem 32rem at 100% -10%, rgba(26, 150, 170, 0.1), transparent 62%),
-      #FAF3DF;
+      #FAF6EE;
   }
 
   ::selection {
@@ -83,6 +133,43 @@
   input[type="date"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
     opacity: 0.65;
+  }
+
+  html.dark {
+    background-color: #0F161D;
+    scrollbar-color: #2A394A #0F161D;
+  }
+
+  html.dark body {
+    background-color: #0F161D;
+    color: #F3EFE6;
+  }
+
+  html.dark body::before {
+    background:
+      radial-gradient(64rem 34rem at 4% -8%, rgba(229, 169, 60, 0.08), transparent 62%),
+      radial-gradient(56rem 32rem at 100% -10%, rgba(42, 166, 186, 0.08), transparent 62%),
+      #0F161D;
+  }
+
+  html.dark ::selection {
+    background: rgba(229, 169, 60, 0.3);
+    color: #F3EFE6;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #70D2E0;
+  }
+
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark h4 {
+    color: #F3EFE6;
+  }
+
+  html.dark input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
   }
 
   /* Hide native search affordances (Chrome/WebKit blue clear x, decorations)
@@ -668,6 +755,225 @@
 
   .timeline-tick--major {
     background: rgba(117, 94, 69, 0.42);
+  }
+
+  /* ---- Dark Slate component overrides ---------------------------------- */
+  .promotion-aura {
+    background: radial-gradient(
+      circle at 50% 42%,
+      var(--promo-aura, transparent) 0%,
+      rgba(255, 255, 255, 0) 70%
+    );
+  }
+
+  html.dark .promotion-aura {
+    background: radial-gradient(
+      circle at 50% 42%,
+      var(--promo-aura-dark, transparent) 0%,
+      rgba(23, 33, 43, 0) 70%
+    );
+  }
+
+  html.dark .panel {
+    border-color: #2A394A;
+    background: #17212B;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  html.dark .panel-cream {
+    border-color: #2A394A;
+    background: #1E2B38;
+  }
+
+  html.dark .input {
+    border-color: #2A394A;
+    background: #1E2B38;
+    color: #F3EFE6;
+  }
+
+  html.dark .input::placeholder {
+    color: #7E8FA0;
+  }
+
+  html.dark .input:hover {
+    border-color: #3B4F64;
+  }
+
+  html.dark .input:focus {
+    border-color: #E5A93C;
+    box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.2);
+    background: #1E2B38;
+  }
+
+  html.dark .btn {
+    border-color: #2A394A;
+    background: #1E2B38;
+    color: #F3EFE6;
+  }
+
+  html.dark .btn:hover {
+    border-color: #3B4F64;
+    background: #263648;
+  }
+
+  html.dark .btn-ink {
+    border-color: #E5A93C;
+    background: #E5A93C;
+    color: #1A1206;
+  }
+
+  html.dark .btn-ink:hover {
+    border-color: #F0BD62;
+    background: #F0BD62;
+    color: #1A1206;
+  }
+
+  html.dark .btn-amber {
+    border-color: #E5A93C;
+    background: #E5A93C;
+    color: #1A1206;
+  }
+
+  html.dark .btn-amber:hover {
+    border-color: #F0BD62;
+    background: #F0BD62;
+    color: #1A1206;
+  }
+
+  html.dark .btn-teal {
+    border-color: #1F8FA2;
+    background: #1F8FA2;
+    color: #F3EFE6;
+  }
+
+  html.dark .btn-teal:hover {
+    border-color: #2AA6BA;
+    background: #2AA6BA;
+    color: #F3EFE6;
+  }
+
+  html.dark .btn-outline-teal {
+    border-color: rgba(112, 210, 224, 0.55);
+    background: rgba(42, 166, 186, 0.12);
+    color: #70D2E0;
+  }
+
+  html.dark .btn-outline-teal:hover {
+    border-color: #70D2E0;
+    background: rgba(42, 166, 186, 0.22);
+    color: #A6E6F0;
+  }
+
+  html.dark .btn-outline-amber {
+    border-color: rgba(229, 169, 60, 0.55);
+    background: rgba(229, 169, 60, 0.12);
+    color: #F0C574;
+  }
+
+  html.dark .btn-outline-amber:hover {
+    border-color: #E5A93C;
+    background: rgba(229, 169, 60, 0.22);
+    color: #F5D28F;
+  }
+
+  html.dark .chip {
+    border-color: #2A394A;
+    background: rgba(23, 33, 43, 0.85);
+    color: #D8D3C7;
+  }
+
+  html.dark .chip:hover {
+    border-color: #3B4F64;
+    background: #1E2B38;
+    color: #F3EFE6;
+  }
+
+  html.dark .chip-active,
+  html.dark .chip-active:hover {
+    border-color: #E5A93C;
+    background: #1E2B38;
+    color: #F3EFE6;
+  }
+
+  html.dark .field-label {
+    color: #9AAAB8;
+  }
+
+  html.dark .scroll-slim {
+    scrollbar-color: rgba(154, 170, 184, 0.4) transparent;
+  }
+
+  html.dark .scroll-slim::-webkit-scrollbar-thumb {
+    background: rgba(154, 170, 184, 0.35);
+  }
+
+  html.dark .table-warm thead th {
+    background: #1E2B38;
+    border-bottom-color: #2A394A;
+    color: #D8D3C7;
+  }
+
+  html.dark .table-warm tbody td {
+    border-bottom-color: rgba(42, 57, 74, 0.8);
+    color: #F3EFE6;
+  }
+
+  html.dark .table-warm tbody tr:hover {
+    background: rgba(30, 43, 56, 0.7);
+  }
+
+  html.dark .detail-tabs {
+    border-bottom-color: #2A394A;
+    background: rgba(15, 22, 29, 0.94);
+  }
+
+  html.dark .detail-tab {
+    color: #9AAAB8;
+  }
+
+  html.dark .detail-tab:hover,
+  html.dark .detail-tab[aria-selected="true"] {
+    color: #F3EFE6;
+  }
+
+  html.dark .detail-tab[aria-selected="true"]::after {
+    background: #E5A93C;
+  }
+
+  html.dark .upgrade-row {
+    border-color: rgba(42, 57, 74, 0.9);
+    background: rgba(30, 43, 56, 0.55);
+  }
+
+  html.dark .upgrade-chip {
+    border-color: rgba(229, 169, 60, 0.5);
+    background: rgba(229, 169, 60, 0.14);
+    color: #F0C574;
+  }
+
+  html.dark .toast {
+    border-color: #2A394A;
+    background: #1E2B38;
+    color: #F3EFE6;
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.85);
+  }
+
+  html.dark .timeline-track {
+    border-color: #2A394A;
+    background: linear-gradient(
+      90deg,
+      rgba(229, 169, 60, 0.12) 0%,
+      rgba(30, 43, 56, 0.6) 52%,
+      rgba(42, 166, 186, 0.14) 100%
+    );
+  }
+
+  html.dark .timeline-tick {
+    background: rgba(154, 170, 184, 0.22);
+  }
+
+  html.dark .timeline-tick--major {
+    background: rgba(154, 170, 184, 0.42);
   }
 }
 

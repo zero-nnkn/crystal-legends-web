@@ -425,6 +425,23 @@ export function IconFormationBack(props: IconProps) {
   return <FormationIcon {...props} activeIndex={0} data-icon="formation-back" />;
 }
 
+export function IconSun(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="sun">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+    </svg>
+  );
+}
+
+export function IconMoon(props: IconProps) {
+  return (
+    <svg {...base(props)} data-icon="moon">
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a.4.4 0 0 0-.5-.5A9.5 9.5 0 1 0 21 15a.4.4 0 0 0-.5-.8Z" />
+    </svg>
+  );
+}
+
 export function IconStar(props: IconProps) {
   return (
     <svg {...base(props)} data-icon="star">

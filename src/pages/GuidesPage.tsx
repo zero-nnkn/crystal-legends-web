@@ -216,7 +216,7 @@ export function GuidesPage() {
                   >
                     <span
                       data-testid="guide-card-credit"
-                      className="inline-flex items-center rounded-md border border-amber/50 bg-amberwash/60 px-2 py-0.5 text-[11px] font-semibold leading-tight text-[#8a5214]"
+                      className="inline-flex items-center rounded-md border border-amber/50 bg-amberwash/60 px-2 py-0.5 text-[11px] font-semibold leading-tight text-goldink"
                     >
                       {guide.meta.credit[lang]}
                     </span>

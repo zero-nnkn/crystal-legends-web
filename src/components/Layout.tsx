@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useI18n } from '../lib/i18n';
+import { useTheme } from '../lib/theme';
 import { cx } from '../lib/utils';
 import {
   IconBook,
@@ -11,8 +12,10 @@ import {
   IconCheck,
   IconHome,
   IconMenu,
+  IconMoon,
   IconPodium,
   IconShield,
+  IconSun,
   IconSwords,
   IconTicket,
   IconX,
@@ -105,7 +108,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <span className="mt-0.5 block text-[12px] font-medium text-muted">{t.brandSub}</span>
       </Link>
 
-      <div className="mx-4 mb-4 flex items-center justify-between gap-2 rounded-lg border border-borderwarm bg-ivory/75 px-3 py-2">
+      <div className="mx-4 mb-4 flex items-center justify-between gap-2 rounded-lg border border-borderwarm bg-soft/75 px-3 py-2">
         <div className="min-w-0">
           <p className="text-[10.5px] leading-tight text-muted">{t.patch.current}</p>
           <p className="truncate text-[13px] font-bold leading-snug text-ink">{t.patch.dome}</p>
@@ -135,8 +138,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
                       cx(
                         'flex items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors',
                         isActive
-                          ? 'bg-ivory font-bold text-ink shadow-[inset_3px_0_0_#D48622]'
-                          : 'font-medium text-inksoft hover:bg-ivory/70 hover:text-ink',
+                          ? 'bg-soft font-bold text-ink shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]'
+                          : 'font-medium text-inksoft hover:bg-soft/70 hover:text-ink',
                       )
                     }
                   >
@@ -191,7 +194,7 @@ function LanguageDropdown() {
         aria-expanded={open}
         aria-label={`${t.common.language}: ${currentLabel}`}
         data-testid="language-trigger"
-        className="inline-flex h-8 items-center gap-2 rounded-lg border border-borderwarm bg-paper/90 px-2.5 text-[12.5px] font-semibold text-ink shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-ivory sm:px-3"
+        className="inline-flex h-8 items-center gap-2 rounded-lg border border-borderwarm bg-paper/90 px-2.5 text-[12.5px] font-semibold text-ink shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-soft sm:px-3"
       >
         <span className="whitespace-nowrap">{currentLabel}</span>
         <IconChevronDown
@@ -204,7 +207,7 @@ function LanguageDropdown() {
           role="listbox"
           aria-label={t.common.language}
           data-testid="language-menu"
-          className="absolute right-0 top-[calc(100%+0.4rem)] z-50 min-w-[158px] overflow-hidden rounded-xl border border-borderwarm bg-paper p-1 shadow-[0_18px_38px_-18px_rgba(58,38,22,0.55)]"
+          className="absolute right-0 top-[calc(100%+0.4rem)] z-50 min-w-[158px] overflow-hidden rounded-xl border border-borderwarm bg-paper p-1 shadow-[0_18px_38px_-18px_rgba(58,38,22,0.55)] dark:shadow-[0_18px_38px_-18px_rgba(0,0,0,0.85)]"
         >
           {options.map((option) => {
             const active = option.code === lang;
@@ -236,6 +239,28 @@ function LanguageDropdown() {
   );
 }
 
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const { t } = useI18n();
+  const dark = theme === 'dark';
+  const label = dark ? t.common.themeToLight : t.common.themeToDark;
+
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      aria-pressed={dark}
+      data-testid="theme-toggle"
+      data-theme={theme}
+      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-paper/90 text-inksoft shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-soft hover:text-ink"
+    >
+      {dark ? <IconSun size={16} /> : <IconMoon size={16} />}
+    </button>
+  );
+}
+
 function Footer() {
   const { t } = useI18n();
 
@@ -246,11 +271,11 @@ function Footer() {
           <p className="text-[15px] font-extrabold tracking-tight text-ink">{t.brand}</p>
           <p className="text-[12px] font-medium text-muted">{t.brandSub}</p>
           <div className="mt-3 space-y-1">
-            <p className="text-xs text-[#786B5C]">
+            <p className="text-xs text-credit">
               {t.footer.creditPrefix}{' '}
-              <span className="font-semibold text-[#2C241B]">🇻🇳 Zero</span>{' '}
+              <span className="font-semibold text-creditstrong">🇻🇳 Zero</span>{' '}
               <span>(S135)</span> &amp;{' '}
-              <span className="font-semibold text-[#2C241B]">Stitch Tee🇻🇳</span>{' '}
+              <span className="font-semibold text-creditstrong">Stitch Tee🇻🇳</span>{' '}
               <span>(S134)</span>
             </p>
             <p className="max-w-md text-[12.5px] leading-relaxed text-muted">
@@ -327,7 +352,7 @@ export function Layout() {
     <div className="flex min-h-screen">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-solid focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-onsolid"
       >
         {t.nav.home}
       </a>
@@ -336,7 +361,7 @@ export function Layout() {
       {!collapsed && (
         <aside
           aria-label={t.brand}
-          className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-borderwarm bg-cream lg:flex lg:flex-col"
+          className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-borderwarm bg-cream dark:bg-paper lg:flex lg:flex-col"
         >
           <SidebarBody />
         </aside>
@@ -350,7 +375,7 @@ export function Layout() {
             aria-label={collapsed ? t.nav.expand : t.nav.collapse}
             aria-expanded={!collapsed}
             title={collapsed ? t.nav.expand : t.nav.collapse}
-            className="hidden h-8 w-8 items-center justify-center rounded-md text-[17px] font-semibold leading-none text-inksoft transition-colors hover:bg-ivory hover:text-ink lg:inline-flex"
+            className="hidden h-8 w-8 items-center justify-center rounded-md text-[17px] font-semibold leading-none text-inksoft transition-colors hover:bg-soft hover:text-ink lg:inline-flex"
           >
             {collapsed ? '→' : '←'}
           </button>
@@ -359,7 +384,7 @@ export function Layout() {
             onClick={() => setMobileOpen(true)}
             aria-label={t.nav.menu}
             aria-expanded={mobileOpen}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-ivory hover:text-ink lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-soft hover:text-ink lg:hidden"
           >
             <IconMenu size={19} />
           </button>
@@ -369,6 +394,7 @@ export function Layout() {
 
           <div className="ml-auto flex items-center gap-2">
             <LanguageDropdown />
+            <ThemeToggle />
           </div>
         </header>
 
@@ -381,7 +407,7 @@ export function Layout() {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-ink/50"
+            className="absolute inset-0 bg-black/50"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -389,14 +415,14 @@ export function Layout() {
             role="dialog"
             aria-modal="true"
             aria-label={t.brand}
-            className="absolute inset-y-0 left-0 flex w-[276px] max-w-[86vw] flex-col border-r border-borderwarm bg-cream shadow-[0_24px_60px_-20px_rgba(21,13,7,0.7)]"
+            className="absolute inset-y-0 left-0 flex w-[276px] max-w-[86vw] flex-col border-r border-borderwarm bg-cream shadow-[0_24px_60px_-20px_rgba(21,13,7,0.7)] dark:bg-paper dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
           >
             <button
               type="button"
               onClick={() => setMobileOpen(false)}
               aria-label={t.nav.close}
               title={t.nav.close}
-              className="absolute right-3 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-ivory hover:text-ink"
+              className="absolute right-3 top-4 inline-flex h-8 w-8 items-center justify-center rounded-md text-inksoft transition-colors hover:bg-soft hover:text-ink"
             >
               <IconX size={18} />
             </button>

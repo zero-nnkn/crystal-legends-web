@@ -263,7 +263,7 @@ function CryptStaminaTool() {
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-2">
         <section
           data-testid="crypt-input-card"
-          className="rounded-2xl border border-borderwarm/80 bg-white p-4 shadow-[0_12px_34px_-24px_rgba(58,38,22,0.55)] sm:p-5"
+          className="rounded-2xl border border-borderwarm/80 bg-white p-4 shadow-[0_12px_34px_-24px_rgba(58,38,22,0.55)] transition-colors duration-300 dark:border-[#2A394A] dark:bg-[#17212B] dark:shadow-[0_12px_34px_-24px_rgba(0,0,0,0.85)] sm:p-5"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -363,7 +363,7 @@ function CryptStaminaTool() {
               />
             </div>
 
-            <div className="rounded-xl border border-borderwarm/70 bg-creamlight/45">
+            <div className="rounded-xl border border-borderwarm/70 bg-creamlight/45 dark:bg-cream/45">
               <button
                 type="button"
                 onClick={() => setDefaultsOpen((open) => !open)}
@@ -406,8 +406,8 @@ function CryptStaminaTool() {
 
         <section
           data-testid="crypt-result-card"
-          className="relative overflow-hidden rounded-2xl border border-[rgba(229,169,60,0.3)] p-4 text-white shadow-[0_24px_50px_-30px_rgba(15,23,32,0.9)] sm:p-5"
-          style={{ background: 'linear-gradient(155deg, #17232B 0%, #101920 100%)' }}
+          className="relative overflow-hidden rounded-2xl border border-[rgba(229,169,60,0.6)] p-4 text-white shadow-[0_24px_50px_-30px_rgba(15,23,32,0.9)] sm:p-5"
+          style={{ backgroundColor: '#142026' }}
         >
           <div
             aria-hidden="true"

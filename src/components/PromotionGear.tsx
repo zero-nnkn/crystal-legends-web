@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import type { Hero } from '../lib/types';
 import { interpolate, useI18n } from '../lib/i18n';
@@ -26,10 +26,12 @@ import {
 type PromotionView = 'details' | 'summary';
 
 const SOURCE_PILL_CLASS: Record<PromotionSourceType, string> = {
-  elite: 'border-[#E3A27E] bg-[#F8E1D4] text-[#9A3B16]',
+  elite:
+    'border-[#E3A27E] bg-[#F8E1D4] text-[#9A3B16] dark:border-[#8A4C32] dark:bg-[#3A241B] dark:text-[#F2B08C]',
   normal: 'border-teal/40 bg-tealwash text-tealdeep',
-  shop: 'border-amber/50 bg-amberwash text-[#8a5214]',
-  trial: 'border-[#C9A9EC] bg-[#EFE4FA] text-[#633B99]',
+  shop: 'border-amber/50 bg-amberwash text-goldink',
+  trial:
+    'border-[#C9A9EC] bg-[#EFE4FA] text-[#633B99] dark:border-[#6E4CA8] dark:bg-[#2A2038] dark:text-[#D8BEFC]',
 };
 
 export function PromotionGear({ hero }: { hero: Hero }) {
@@ -208,7 +210,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
             <div
               data-testid="promotion-item-modal"
               data-icon-only="true"
-              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
+              className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#070B10]/70 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
               role="dialog"
               aria-modal="true"
               aria-label={t.promotion.modal.recipe}
@@ -217,7 +219,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               }}
             >
               <div className="panel relative my-auto w-full max-w-[520px] overflow-hidden bg-paper shadow-[0_26px_70px_-24px_rgba(21,13,7,0.85)]">
-                <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5">
+                <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5 dark:bg-cream/60">
                   <nav
                     aria-label={t.promotion.modal.breadcrumbLabel}
                     data-testid="promotion-breadcrumb"
@@ -232,7 +234,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                           {index > 0 && (
                             <IconChevronRight
                               size={13}
-                              className="shrink-0 text-[#B9A27B]"
+                              className="shrink-0 text-separator"
                               aria-hidden="true"
                             />
                           )}
@@ -333,7 +335,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                               </div>
                               <span
                                 data-testid="promotion-recipe-qty"
-                                className="ml-auto shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                                className="ml-auto shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-goldink"
                               >
                                 {`×${entry.qty}`}
                               </span>
@@ -383,7 +385,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
           ) : (
           <div
             data-testid="promotion-item-modal"
-            className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-ink/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
+            className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[#070B10]/70 p-3 backdrop-blur-[2px] sm:items-center sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-label={modalName}
@@ -392,7 +394,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
             }}
           >
             <div className="panel relative my-auto w-full max-w-[580px] overflow-hidden bg-paper shadow-[0_26px_70px_-24px_rgba(21,13,7,0.85)]">
-              <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5">
+              <div className="flex items-center gap-2 border-b border-borderwarm/70 bg-creamlight/75 px-3 py-2.5 dark:bg-cream/60">
                 <nav
                   aria-label={t.promotion.modal.breadcrumbLabel}
                   data-testid="promotion-breadcrumb"
@@ -408,7 +410,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                         {index > 0 && (
                           <IconChevronRight
                             size={13}
-                            className="shrink-0 text-[#B9A27B]"
+                            className="shrink-0 text-separator"
                             aria-hidden="true"
                           />
                         )}
@@ -482,7 +484,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                           <span
                             key={stat}
                             data-testid="promotion-stat-chip"
-                            className="inline-flex items-center rounded-md border border-amber/40 bg-amberwash/55 px-2 py-1 text-[11.5px] font-semibold text-[#6e4512]"
+                            className="inline-flex items-center rounded-md border border-amber/40 bg-amberwash/55 px-2 py-1 text-[11.5px] font-semibold text-goldinkdeep"
                           >
                             {stat}
                           </span>
@@ -501,7 +503,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       {modalItem.gold !== undefined && (
                         <span
                           data-testid="promotion-gold-cost"
-                          className="inline-flex items-center gap-1.5 rounded-md border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                          className="inline-flex items-center gap-1.5 rounded-md border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-goldink"
                         >
                           <span
                             className="inline-block h-2 w-2 rounded-full bg-amber"
@@ -534,7 +536,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                             </span>
                             <span
                               data-testid="promotion-recipe-qty"
-                              className="shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]"
+                              className="shrink-0 rounded-md border border-amber/40 bg-amberwash/70 px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-goldink"
                             >
                               {`\u00D7${entry.qty}`}
                             </span>
@@ -850,15 +852,18 @@ export function PromotionGear({ hero }: { hero: Hero }) {
               <div
                 data-testid="promotion-arena-card"
                 data-rank-rarity={activeRarity}
-                className="relative overflow-hidden rounded-xl border border-[#E5DCC9] bg-white p-3 sm:p-6"
+                className="relative overflow-hidden rounded-xl border border-[#E5DCC9] bg-white p-3 transition-colors duration-300 dark:border-borderwarm dark:bg-[#17212B] sm:p-6"
               >
                 <div
                   data-testid="promotion-arena-aura"
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background: `radial-gradient(circle at 50% 42%, ${tierTheme.aura} 0%, rgba(255,255,255,0) 70%)`,
-                  }}
+                  className="promotion-aura pointer-events-none absolute inset-0"
+                  style={
+                    {
+                      '--promo-aura': tierTheme.aura,
+                      '--promo-aura-dark': tierTheme.auraDark,
+                    } as CSSProperties
+                  }
                 />
                 <div className="relative mx-auto flex w-full max-w-[340px] flex-col items-center gap-3 sm:max-w-[400px]">
                   <div
@@ -1012,7 +1017,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       </div>
                       <span
                         data-testid="promotion-ranked-count"
-                        className="inline-flex min-w-[40px] items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                        className="inline-flex min-w-[40px] items-center justify-center rounded-full border border-amber/45 bg-amberwash/70 px-2 py-0.5 text-[11.5px] font-extrabold leading-none tabular-nums text-goldbright"
                       >
                         {`\u00D7${row.count}`}
                       </span>
@@ -1103,7 +1108,7 @@ export function PromotionGear({ hero }: { hero: Hero }) {
                       </span>
                       <span
                         data-testid="promotion-ranked-count"
-                        className="mt-0.5 text-[12px] font-extrabold leading-none tabular-nums text-[#C96A16]"
+                        className="mt-0.5 text-[12px] font-extrabold leading-none tabular-nums text-goldbright"
                       >
                         {`\u00D7${row.count}`}
                       </span>

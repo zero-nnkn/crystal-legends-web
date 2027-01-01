@@ -24,8 +24,8 @@ export function GearCategoryBadge({
         'absolute z-10 inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold leading-none tracking-[0.01em] shadow-[0_1px_2px_rgba(21,13,7,0.18)]',
         compact ? 'left-1 top-1' : 'left-1.5 top-1.5',
         category === 'unique'
-          ? 'border-[#D48622] bg-[#D48622] text-[#2B1A0E]'
-          : 'border-[#D4BE8E] bg-[#FFFFFF] text-[#3A2616]',
+          ? 'border-amber bg-amber text-[#2B1A0E]'
+          : 'border-borderwarm bg-paper text-ink',
       )}
     >
       {category === 'unique' ? t.equipment.categoryUniquePill : t.equipment.categoryCommonPill}

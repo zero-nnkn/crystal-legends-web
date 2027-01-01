@@ -18,7 +18,7 @@ import {
 } from '../components/Icons';
 
 const DAMAGE_TONES: Record<string, string> = {
-  physical: 'border-amber/55 bg-amberwash/75 text-[#8a5214]',
+  physical: 'border-amber/55 bg-amberwash/75 text-goldink',
   magic: 'border-teal/45 bg-tealwash text-tealdeep',
   hybrid: 'border-borderwarm bg-cream/85 text-inksoft',
 };
@@ -61,7 +61,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-3 border-b border-borderwarm/70 pb-2.5">
-      <span className="mt-0.5 inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/60 px-1.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]">
+      <span className="mt-0.5 inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/60 px-1.5 text-[11px] font-extrabold tabular-nums text-goldink">
         {index}
       </span>
       <h2 className="text-[19px] font-extrabold leading-tight tracking-tight text-ink sm:text-[21px]">
@@ -118,7 +118,7 @@ function BossRoster() {
                     key={`${boss.id}-${checkpoint.time}`}
                     className="inline-flex items-center gap-1 rounded-md border border-borderwarm/80 bg-cream/55 px-1.5 py-0.5 text-[10px] font-medium leading-tight text-muted"
                   >
-                    <span className="font-extrabold tabular-nums text-[#8a5214]">{checkpoint.time}</span>
+                    <span className="font-extrabold tabular-nums text-goldink">{checkpoint.time}</span>
                     {checkpoint.label[lang]}
                   </span>
                 ))}
@@ -274,7 +274,7 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
               className={cx(
                 'mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border',
                 amber
-                  ? 'border-amber/50 bg-paper/70 text-[#8a5214]'
+                  ? 'border-amber/50 bg-paper/70 text-goldink'
                   : 'border-teal/40 bg-paper/70 text-tealdeep',
               )}
               aria-hidden="true"
@@ -313,7 +313,7 @@ function GuideBlockView({ block }: { block: GuideBlock }) {
               key={`${index}-${step.title.en}`}
               className="flex gap-3 rounded-xl border border-borderwarm/80 bg-paper/70 p-3"
             >
-              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-extrabold tabular-nums text-ivory">
+              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-solid text-[11px] font-extrabold tabular-nums text-onsolid">
                 {index + 1}
               </span>
               <div className="min-w-0">
@@ -377,8 +377,8 @@ function GuideArticle({ guide }: { guide: Guide }) {
               className={cx(
                 'flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] transition-colors',
                 active
-                  ? 'bg-ivory font-bold text-ink shadow-[inset_3px_0_0_#D48622]'
-                  : 'font-medium text-inksoft hover:bg-ivory/70 hover:text-ink',
+                  ? 'bg-soft font-bold text-ink shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]'
+                  : 'font-medium text-inksoft hover:bg-soft/70 hover:text-ink',
               )}
             >
               <span className="text-[10px] font-extrabold tabular-nums text-amber">
@@ -433,7 +433,7 @@ function GuideArticle({ guide }: { guide: Guide }) {
           <div data-testid="guide-meta" className="mt-3 flex flex-wrap items-center gap-2">
             <span
               data-testid="guide-meta-credit"
-              className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash/60 px-2 py-1 text-[11px] font-semibold leading-tight text-[#8a5214]"
+              className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash/60 px-2 py-1 text-[11px] font-semibold leading-tight text-goldink"
             >
               <IconBook size={12} className="shrink-0" />
               {guide.meta.credit[lang]}

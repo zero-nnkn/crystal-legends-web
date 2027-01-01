@@ -70,6 +70,9 @@ const vi = {
     next: 'Tiếp',
     updated: 'Cập nhật',
     heroPortrait: 'Chân dung {name}',
+    theme: 'Giao diện',
+    themeToLight: 'Chuyển sang giao diện sáng',
+    themeToDark: 'Chuyển sang giao diện tối',
   },
   attributes: {
     strength: 'Sức mạnh',
@@ -599,6 +602,9 @@ const en: typeof vi = {
     next: 'Next',
     updated: 'Updated',
     heroPortrait: '{name} portrait',
+    theme: 'Theme',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
   },
   attributes: {
     strength: 'Strength',

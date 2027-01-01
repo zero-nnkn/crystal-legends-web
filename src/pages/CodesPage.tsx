@@ -127,7 +127,7 @@ export function CodesPage() {
             <ol className="mt-3 space-y-2.5" aria-label={t.codes.stepsLabel}>
               {codesFile.redeemSteps.map((step, index) => (
                 <li key={step.title.en} className="flex gap-2.5">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[10.5px] font-extrabold tabular-nums text-ivory">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-solid text-[10.5px] font-extrabold tabular-nums text-onsolid">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -140,7 +140,7 @@ export function CodesPage() {
           </section>
 
           <section className="rounded-xl border border-amber/50 bg-amberwash/60 p-3.5">
-            <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.06em] text-[#8a5214]">
+            <p className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.06em] text-goldink">
               <IconInfo size={13} />
               {t.codes.tipTitle}
             </p>

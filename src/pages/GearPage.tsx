@@ -206,7 +206,7 @@ export function GearPage() {
             onReset={resetFilters}
             testId="gear-filter-bar"
           />
-          <Pill className="border-amber/45 bg-amberwash text-[#8a5214]">{t.equipment.cutoffChip}</Pill>
+          <Pill className="border-amber/45 bg-amberwash text-goldink">{t.equipment.cutoffChip}</Pill>
         </div>
         {category === 'unique' && (
           <p className="text-[12px] text-muted">{t.equipment.uniqueNote}</p>

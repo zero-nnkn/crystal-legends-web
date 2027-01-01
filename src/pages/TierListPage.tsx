@@ -129,37 +129,37 @@ const TIER_STYLE: Record<
   T0: {
     fill: '#C4362C',
     text: '#FFFDF7',
-    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
-    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
-    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C]',
+    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C] dark:bg-[#243444]',
   },
   'T0.5': {
     fill: '#DD6E24',
     text: '#FFFDF7',
-    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
-    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
-    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24]',
+    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24] dark:bg-[#243444]',
   },
   T1: {
     fill: '#E3B23C',
     text: '#2E1D10',
-    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
-    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
-    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C]',
+    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15 dark:hover:bg-[#243444]',
+    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C] dark:bg-[#243444]',
   },
   T2: {
     fill: '#4D8B5B',
     text: '#FFFDF7',
-    zone: 'border-[#4D8B5B]/40 bg-[#4D8B5B]/5',
-    pick: 'hover:border-[#4D8B5B] hover:bg-[#4D8B5B]/10',
-    drop: 'border-[#4D8B5B] bg-[#4D8B5B]/10 ring-2 ring-inset ring-[#4D8B5B]',
+    zone: 'border-[#4D8B5B]/40 bg-[#4D8B5B]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#4D8B5B] hover:bg-[#4D8B5B]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#4D8B5B] bg-[#4D8B5B]/10 ring-2 ring-inset ring-[#4D8B5B] dark:bg-[#243444]',
   },
   T3: {
     fill: '#8B8073',
     text: '#FFFDF7',
-    zone: 'border-[#8B8073]/45 bg-[#8B8073]/5',
-    pick: 'hover:border-[#8B8073] hover:bg-[#8B8073]/10',
-    drop: 'border-[#8B8073] bg-[#8B8073]/10 ring-2 ring-inset ring-[#8B8073]',
+    zone: 'border-[#8B8073]/45 bg-[#8B8073]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#8B8073] hover:bg-[#8B8073]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#8B8073] bg-[#8B8073]/10 ring-2 ring-inset ring-[#8B8073] dark:bg-[#243444]',
   },
 };
 
@@ -171,23 +171,23 @@ const PVE_TIER_STYLE: Record<
   core: {
     fill: '#C4362C',
     text: '#FFFDF7',
-    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5',
-    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10',
-    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C]',
+    zone: 'border-[#C4362C]/35 bg-[#C4362C]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#C4362C] hover:bg-[#C4362C]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#C4362C] bg-[#C4362C]/10 ring-2 ring-inset ring-[#C4362C] dark:bg-[#243444]',
   },
   frequent: {
     fill: '#DD6E24',
     text: '#FFFDF7',
-    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5',
-    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10',
-    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24]',
+    zone: 'border-[#DD6E24]/35 bg-[#DD6E24]/5 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#DD6E24] hover:bg-[#DD6E24]/10 dark:hover:bg-[#243444]',
+    drop: 'border-[#DD6E24] bg-[#DD6E24]/10 ring-2 ring-inset ring-[#DD6E24] dark:bg-[#243444]',
   },
   situational: {
     fill: '#E3B23C',
     text: '#2E1D10',
-    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10',
-    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15',
-    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C]',
+    zone: 'border-[#E3B23C]/60 bg-[#E3B23C]/10 dark:bg-[#1E2B38]',
+    pick: 'hover:border-[#C99A2D] hover:bg-[#E3B23C]/15 dark:hover:bg-[#243444]',
+    drop: 'border-[#E3B23C] bg-[#E3B23C]/15 ring-2 ring-inset ring-[#E3B23C] dark:bg-[#243444]',
   },
 };
 
@@ -315,7 +315,7 @@ function HeroBannerTabs({
               'flex h-9 items-center justify-center rounded-lg px-2 text-center text-[12px] font-extrabold leading-none transition-colors sm:text-[13px]',
               active
                 ? 'bg-amber text-[#2b1a0e] shadow-[0_2px_8px_-4px_rgba(58,38,22,0.55)]'
-                : 'text-inksoft hover:bg-ivory/80 hover:text-ink',
+                : 'text-inksoft hover:bg-soft/80 hover:text-ink',
             )}
           >
             <span className="truncate">
@@ -1176,7 +1176,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
         <h1 className="text-[25px] font-extrabold leading-tight tracking-tight text-ink sm:text-[30px]">
           {isHeroes ? t.tierList.heroTitle : t.tierList.gearTitle}
         </h1>
-        <p className="text-xs text-[#786B5C] italic" data-testid="tierlist-disclaimer">
+        <p className="text-xs text-credit italic" data-testid="tierlist-disclaimer">
           {t.tierList.disclaimer}
         </p>
       </header>
@@ -1204,7 +1204,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                   'flex h-9 items-center justify-center rounded-lg px-2 text-[12px] font-extrabold leading-none transition-colors sm:text-[13px]',
                   active
                     ? 'bg-amber text-[#2b1a0e] shadow-[0_2px_8px_-4px_rgba(58,38,22,0.55)]'
-                    : 'text-inksoft hover:bg-ivory/80 hover:text-ink',
+                    : 'text-inksoft hover:bg-soft/80 hover:text-ink',
                 )}
               >
                 {star}★
@@ -1389,7 +1389,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
           <p
             role="alert"
             data-testid="tierlist-save-error"
-            className="text-[11.5px] font-semibold text-[#B3261E] sm:text-right"
+            className="text-[11.5px] font-semibold text-danger sm:text-right"
           >
             {posterError}
           </p>

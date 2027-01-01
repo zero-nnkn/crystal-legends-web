@@ -12,7 +12,7 @@ export function Breadcrumbs({ items }: { items: Array<{ label: string; to?: stri
       {items.map((item, index) => (
         <span key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
           {index > 0 && (
-            <span className="text-[#B9A27B]" aria-hidden="true">
+            <span className="text-separator" aria-hidden="true">
               /
             </span>
           )}
@@ -156,7 +156,7 @@ export function AttributeBadge({
         className,
       )}
     >
-      <span className="text-[10px] font-extrabold text-[#8a5214]">{meta.short}</span>
+      <span className="text-[10px] font-extrabold text-goldink">{meta.short}</span>
       {meta.label[lang]}
     </span>
   );

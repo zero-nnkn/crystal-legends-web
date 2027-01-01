@@ -86,7 +86,7 @@ function HeroResultRow({ hero, match }: HeroResult) {
       <Link
         to={`/heroes/${hero.slug}`}
         data-result-type="hero"
-        className="flex items-center gap-2.5 bg-[#FFFDF9] px-3.5 py-2 transition-colors hover:bg-cream"
+        className="flex items-center gap-2.5 bg-paper px-3.5 py-2 transition-colors hover:bg-cream"
       >
         <span className="h-11 w-7 shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
           <img
@@ -114,7 +114,7 @@ function HeroResultRow({ hero, match }: HeroResult) {
           aria-label={`${attributeMeta.short} · ${attributeMeta.label[lang]}`}
           className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-borderwarm bg-cream px-2 py-0.5 text-[11px] font-semibold text-inksoft"
         >
-          <span className="text-[10px] font-extrabold text-[#8a5214]">{attributeMeta.short}</span>
+          <span className="text-[10px] font-extrabold text-goldink">{attributeMeta.short}</span>
           <span className="hidden sm:inline">{attributeMeta.label[lang]}</span>
         </span>
         <IconArrowRight size={14} className="text-muted" />
@@ -138,7 +138,7 @@ function GearResultRow({ item, category, match }: GearResult) {
       <Link
         to={`/gear#item-${item.slug}`}
         data-result-type={isUnique ? 'unique-gear' : 'common-gear'}
-        className="flex items-center gap-2.5 bg-[#FFFDF9] px-3.5 py-2 transition-colors hover:bg-cream"
+        className="flex items-center gap-2.5 bg-paper px-3.5 py-2 transition-colors hover:bg-cream"
       >
         <span className="h-9 w-[54px] shrink-0 overflow-hidden rounded border border-amber/70 bg-[#2a1a0e]">
           <img
@@ -173,7 +173,7 @@ function GearResultRow({ item, category, match }: GearResult) {
           className={cx(
             'shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold',
             isUnique
-              ? 'border-amber/50 bg-amberwash text-[#8a5214]'
+              ? 'border-amber/50 bg-amberwash text-goldink'
               : 'border-teal/45 bg-tealwash text-tealdeep',
           )}
         >
@@ -309,7 +309,7 @@ export function HomePage() {
 
           {trimmedQuery && (
             <div
-              className="absolute inset-x-0 top-full z-50 mt-2 max-h-[min(68vh,520px)] overflow-y-auto rounded-xl border border-[#DFD0AC] bg-[#FFFDF9] shadow-xl"
+              className="absolute inset-x-0 top-full z-50 mt-2 max-h-[min(68vh,520px)] overflow-y-auto rounded-xl border border-borderwarm bg-paper shadow-xl dark:shadow-[0_24px_55px_-20px_rgba(0,0,0,0.85)]"
               data-testid="home-search-results"
             >
               <div className="flex items-center justify-between border-b border-borderwarm/60 px-3.5 py-2 text-[11.5px] font-semibold text-muted">
@@ -351,7 +351,7 @@ export function HomePage() {
               )}
               <Link
                 to={`/heroes?q=${encodeURIComponent(trimmedQuery)}`}
-                className="flex items-center justify-between border-t border-borderwarm/60 bg-[#FFFDF9] px-3.5 py-2 text-[12px] font-bold text-teal transition-colors hover:bg-tealwash"
+                className="flex items-center justify-between border-t border-borderwarm/60 bg-paper px-3.5 py-2 text-[12px] font-bold text-teal transition-colors hover:bg-tealwash"
               >
                 {t.home.searchGo}
                 <IconSearch size={13} />
@@ -488,19 +488,19 @@ export function HomePage() {
             to={`/guides/${featuredGuide.slug}`}
             data-testid="home-featured-guide-card"
             data-guide-slug={featuredGuide.slug}
-            className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFB97A]/80 bg-gradient-to-br from-[#FFFDF9] to-[#FBF3E4] p-5 pl-6 shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition hover:border-[#C98A2E] hover:shadow-md sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6 sm:pl-7"
+            className="group relative flex w-full flex-col gap-4 overflow-hidden rounded-2xl border border-[#DFB97A]/80 bg-gradient-to-br from-[#FFFDF9] to-[#FBF3E4] p-5 pl-6 shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition hover:border-[#C98A2E] hover:shadow-md dark:border-[#E5A93C]/50 dark:from-[#17212B] dark:to-[#141C24] dark:shadow-[0_1px_2px_rgba(0,0,0,0.35)] dark:hover:border-[#E5A93C] dark:hover:shadow-[0_12px_28px_-18px_rgba(0,0,0,0.8)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6 sm:pl-7"
           >
             <span
               aria-hidden="true"
-              className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#E7B65F] via-[#D48622] to-[#C98A2E]"
+              className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#E7B65F] via-[#D48622] to-[#C98A2E] dark:from-[#F0C574] dark:via-[#E5A93C] dark:to-[#C98A2E]"
             />
             <div className="min-w-0 flex-1 space-y-2.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span
                   data-testid="home-featured-guide-badge"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DFB97A] bg-[#F6E3C4]/80 px-2.5 py-0.5 text-[11px] font-extrabold leading-snug text-[#8a5214]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-amber/50 bg-amberwash/80 px-2.5 py-0.5 text-[11px] font-extrabold leading-snug text-goldink"
                 >
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#D48622]" />
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-amber" />
                   {t.home.featuredGuideBadge}
                 </span>
                 <GuideCategoryPill category={featuredGuide.category} />
@@ -512,7 +512,7 @@ export function HomePage() {
               </div>
               <p
                 data-testid="home-featured-guide-title"
-                className="text-[19px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-[#8a5214] sm:text-[22px]"
+                className="text-[19px] font-extrabold leading-snug tracking-tight text-ink transition-colors group-hover:text-goldink sm:text-[22px]"
               >
                 {featuredGuide.title[lang]}
               </p>
@@ -526,7 +526,7 @@ export function HomePage() {
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] font-semibold text-inksoft">
                   <span
                     data-testid="home-featured-guide-credit"
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#DFB97A]/70 bg-[#FFFDF9]/80 px-2 py-1"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-amber/40 bg-paper/80 px-2 py-1"
                   >
                     <IconBook size={13} className="shrink-0 text-amber" />
                     {featuredGuide.meta.credit[lang]}

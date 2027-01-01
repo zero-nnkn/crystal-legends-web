@@ -16,9 +16,9 @@ const SIZE_CLASS = {
 } as const;
 
 const RING_CLASS: Record<HeroElement, string> = {
-  fire: 'border-[#E39A54] bg-[#FFF3E6] ring-1 ring-white/60',
-  ice: 'border-[#7CBEDD] bg-[#E9F6FC] ring-1 ring-white/60',
-  lightning: 'border-[#E4C14A] bg-[#FFF8DC] ring-1 ring-white/60',
+  fire: 'border-[#E39A54] bg-[#FFF3E6] ring-1 ring-white/60 dark:bg-[#2E2118] dark:ring-white/20',
+  ice: 'border-[#7CBEDD] bg-[#E9F6FC] ring-1 ring-white/60 dark:bg-[#162A35] dark:ring-white/20',
+  lightning: 'border-[#E4C14A] bg-[#FFF8DC] ring-1 ring-white/60 dark:bg-[#2E2A16] dark:ring-white/20',
 };
 
 /**

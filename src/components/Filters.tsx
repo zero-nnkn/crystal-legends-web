@@ -27,24 +27,24 @@ type FilterTint = 'neutral' | 'strength' | 'agility' | 'intelligence' | 'unique'
 
 const TINT_CLASS: Record<FilterTint, { idle: string; active: string }> = {
   neutral: {
-    idle: 'border-borderwarm bg-paper/85 text-inksoft hover:border-[#B99F6B] hover:bg-cream',
+    idle: 'border-borderwarm bg-paper/85 text-inksoft hover:border-borderhover hover:bg-cream',
     active: 'border-amber bg-amberwash text-ink ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
   },
   strength: {
-    idle: 'border-[#D9A08C] bg-[#FBECE4] text-[#A15038] hover:border-[#C97B63] hover:bg-[#F7E0D4]',
-    active: 'border-amber bg-amberwash text-[#8A3F2A] ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
+    idle: 'border-[#D9A08C] bg-[#FBECE4] text-[#A15038] hover:border-[#C97B63] hover:bg-[#F7E0D4] dark:border-[#7A4A3C] dark:bg-[#3A2420] dark:text-[#F2B8A0] dark:hover:border-[#A65F4B] dark:hover:bg-[#48302A]',
+    active: 'border-amber bg-amberwash text-[#8A3F2A] ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)] dark:text-[#F5C7AE]',
   },
   agility: {
-    idle: 'border-[#B7C99A] bg-[#EFF4E4] text-[#5F7A3C] hover:border-[#95AE70] hover:bg-[#E7EFD8]',
-    active: 'border-amber bg-amberwash text-[#4F6A30] ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
+    idle: 'border-[#B7C99A] bg-[#EFF4E4] text-[#5F7A3C] hover:border-[#95AE70] hover:bg-[#E7EFD8] dark:border-[#4E6B3F] dark:bg-[#23301E] dark:text-[#B6D79A] dark:hover:border-[#6E9458] dark:hover:bg-[#2C3C25]',
+    active: 'border-amber bg-amberwash text-[#4F6A30] ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)] dark:text-[#C8E3AE]',
   },
   intelligence: {
     idle: 'border-teal/45 bg-tealwash/75 text-tealdeep hover:border-teal hover:bg-tealwash',
     active: 'border-amber bg-amberwash text-tealdeep ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
   },
   unique: {
-    idle: 'border-amber/50 bg-amberwash/75 text-[#8a5214] hover:border-amber hover:bg-amberwash',
-    active: 'border-amber bg-amberwash text-[#8a5214] ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
+    idle: 'border-amber/50 bg-amberwash/75 text-goldink hover:border-amber hover:bg-amberwash',
+    active: 'border-amber bg-amberwash text-goldink ring-2 ring-amber/30 shadow-[inset_0_0_0_1px_rgba(212,134,34,0.55)]',
   },
   common: {
     idle: 'border-teal/45 bg-tealwash/75 text-tealdeep hover:border-teal hover:bg-tealwash',
@@ -54,19 +54,19 @@ const TINT_CLASS: Record<FilterTint, { idle: string; active: string }> = {
 
 const ELEMENT_FILTER_CLASS: Record<HeroElement, { idle: string; active: string }> = {
   fire: {
-    idle: 'border-[#EAB38A] bg-[#FFF3E6] hover:border-[#D9642B] hover:bg-[#FDE8D6]',
+    idle: 'border-[#EAB38A] bg-[#FFF3E6] hover:border-[#D9642B] hover:bg-[#FDE8D6] dark:border-[#7A4A32] dark:bg-[#2E211A] dark:hover:border-[#D9642B] dark:hover:bg-[#3B2A20]',
     active:
-      'border-[#D9642B] bg-[#FFF1E6] ring-2 ring-[#D9642B]/40 shadow-[0_0_0_1px_rgba(217,100,43,0.35)]',
+      'border-[#D9642B] bg-[#FFF1E6] ring-2 ring-[#D9642B]/40 shadow-[0_0_0_1px_rgba(217,100,43,0.35)] dark:border-[#E58A4E] dark:bg-[#3A261B] dark:ring-[#E58A4E]/45',
   },
   ice: {
-    idle: 'border-[#A9D7EC] bg-[#E9F6FC] hover:border-[#2F8FBF] hover:bg-[#DDF1FA]',
+    idle: 'border-[#A9D7EC] bg-[#E9F6FC] hover:border-[#2F8FBF] hover:bg-[#DDF1FA] dark:border-[#2F5A70] dark:bg-[#182B35] dark:hover:border-[#4C9CC9] dark:hover:bg-[#1E3542]',
     active:
-      'border-[#2F8FBF] bg-[#E9F6FC] ring-2 ring-[#2F8FBF]/40 shadow-[0_0_0_1px_rgba(47,143,191,0.35)]',
+      'border-[#2F8FBF] bg-[#E9F6FC] ring-2 ring-[#2F8FBF]/40 shadow-[0_0_0_1px_rgba(47,143,191,0.35)] dark:border-[#4C9CC9] dark:bg-[#182B35] dark:ring-[#4C9CC9]/45',
   },
   lightning: {
-    idle: 'border-[#EAD98A] bg-[#FFF8DC] hover:border-[#C9A227] hover:bg-[#FFF2C2]',
+    idle: 'border-[#EAD98A] bg-[#FFF8DC] hover:border-[#C9A227] hover:bg-[#FFF2C2] dark:border-[#6B5C2A] dark:bg-[#2E2A18] dark:hover:border-[#C9A227] dark:hover:bg-[#3A341D]',
     active:
-      'border-[#C9A227] bg-[#FFF8DC] ring-2 ring-[#C9A227]/45 shadow-[0_0_0_1px_rgba(201,162,39,0.35)]',
+      'border-[#C9A227] bg-[#FFF8DC] ring-2 ring-[#C9A227]/45 shadow-[0_0_0_1px_rgba(201,162,39,0.35)] dark:border-[#D8B23A] dark:bg-[#2E2A18] dark:ring-[#D8B23A]/45',
   },
 };
 
@@ -142,9 +142,9 @@ export function FilterResetButton({
       title={t.common.reset}
       aria-label={t.common.reset}
       data-testid={testId}
-      className="btn h-9 px-2.5 text-[12px] text-[#3A2616]"
+      className="btn h-9 px-2.5 text-[12px]"
     >
-      <IconX size={14} strokeWidth={2} className="shrink-0 text-[#3A2616]" />
+      <IconX size={14} strokeWidth={2} className="shrink-0" />
       {t.common.reset}
     </button>
   );
@@ -342,8 +342,8 @@ export function GearFilterBar({
           className={cx(
             'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
             category === 'unique'
-              ? 'border-[#D48622] bg-[#D48622] text-[#2b1a0e] ring-2 ring-amber/30 shadow-[inset_0_1px_0_rgba(245,216,150,0.6)]'
-              : 'border-[#D4BE8E] bg-[#F5D896]/45 text-[#8a5214] hover:border-[#D48622] hover:bg-[#F5D896]/75',
+              ? 'border-amber bg-amber text-[#2b1a0e] ring-2 ring-amber/30 shadow-[inset_0_1px_0_rgba(245,216,150,0.6)]'
+              : 'border-borderwarm bg-amber/15 text-goldink hover:border-amber hover:bg-amber/25',
           )}
         >
           <IconCrown size={15} />
@@ -359,8 +359,8 @@ export function GearFilterBar({
           className={cx(
             'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12px] font-bold transition-colors',
             category === 'common'
-              ? 'border-[#D4BE8E] bg-[#FFFFFF] text-[#3A2616] ring-2 ring-[#D4BE8E]/50 shadow-[0_2px_8px_-4px_rgba(58,38,22,0.4)]'
-              : 'border-[#D4BE8E]/70 bg-transparent text-[#755E45] hover:border-[#D4BE8E] hover:bg-[#FFFDF7]',
+              ? 'border-borderwarm bg-paper text-ink ring-2 ring-borderwarm/50 shadow-[0_2px_8px_-4px_rgba(58,38,22,0.4)]'
+              : 'border-borderwarm/70 bg-transparent text-muted hover:border-borderwarm hover:bg-soft',
           )}
         >
           <IconGem size={15} />

@@ -170,7 +170,7 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-start gap-3 border-b border-borderwarm/70 pb-2.5">
-      <span className="mt-0.5 inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/60 px-1.5 text-[11px] font-extrabold tabular-nums text-[#8a5214]">
+      <span className="mt-0.5 inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/60 px-1.5 text-[11px] font-extrabold tabular-nums text-goldink">
         {index}
       </span>
       <div className="min-w-0">
@@ -354,7 +354,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                     'flex items-center gap-2.5 rounded-xl border px-3 py-2.5',
                     stage.done
                       ? 'border-amber/50 bg-paper/85 shadow-[0_1px_2px_rgba(58,38,22,0.05)]'
-                      : 'border-borderwarm/60 bg-ivory/45',
+                      : 'border-borderwarm/60 bg-soft/45',
                   )}
                 >
                   <span
@@ -379,7 +379,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                     <span
                       className={cx(
                         'mt-0.5 block text-[10.5px] font-semibold',
-                        stage.done ? 'text-[#8a5214]' : 'text-muted',
+                        stage.done ? 'text-goldink' : 'text-muted',
                       )}
                     >
                       {stage.done ? t.releases.stageDone : t.releases.stagePending}
@@ -439,7 +439,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                     {releaseText(release.newServer.title, lang)}
                   </p>
                   {release.newServer.openTime && (
-                    <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#8a5214]">
+                    <p className="mt-1.5 flex items-center gap-1.5 text-[12px] font-semibold text-goldink">
                       <IconClock size={13} />
                       {t.releases.newServerOpen}: {release.newServer.openTime}
                     </p>
@@ -518,7 +518,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
 
                   <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a5214]">
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-goldink">
                         {t.releases.summonWindow}
                       </p>
                       <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] font-semibold text-inksoft">
@@ -726,13 +726,13 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                                 {awakening.heroName}
                               </h4>
                               {awakening.level !== undefined && (
-                                <span className="inline-flex items-center rounded-md border border-amber/55 bg-amberwash/75 px-1.5 py-0.5 text-[10px] font-extrabold text-[#8a5214]">
+                                <span className="inline-flex items-center rounded-md border border-amber/55 bg-amberwash/75 px-1.5 py-0.5 text-[10px] font-extrabold text-goldink">
                                   Lv.{awakening.level}
                                 </span>
                               )}
                             </div>
                             {awakening.awakeningName && (
-                              <p className="mt-1 text-[13px] font-extrabold leading-snug text-[#8a5214]">
+                              <p className="mt-1 text-[13px] font-extrabold leading-snug text-goldink">
                                 {releaseText(awakening.awakeningName, lang)}
                               </p>
                             )}
@@ -874,7 +874,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                       data-testid="release-update"
                       className="flex items-start gap-3 rounded-xl border border-borderwarm/70 bg-paper/70 p-3"
                     >
-                      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber/45 bg-amberwash/55 text-[#8a5214]">
+                      <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber/45 bg-amberwash/55 text-goldink">
                         <UpdateIcon icon={update.icon} />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -912,7 +912,7 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                       className="flex flex-col rounded-xl border border-borderwarm/75 bg-paper/70 p-3.5"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/55 text-[#8a5214]">
+                        <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber/50 bg-amberwash/55 text-goldink">
                           <IconCalendar size={14} />
                         </span>
                         <div className="min-w-0 flex-1">
@@ -1053,8 +1053,8 @@ function ReleaseDetail({ release }: { release: ReleaseEntry }) {
                         className={cx(
                           'flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px] transition-colors',
                           active
-                            ? 'bg-ivory font-bold text-ink shadow-[inset_3px_0_0_#D48622]'
-                            : 'font-medium text-inksoft hover:bg-ivory/70 hover:text-ink',
+                            ? 'bg-soft font-bold text-ink shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]'
+                            : 'font-medium text-inksoft hover:bg-soft/70 hover:text-ink',
                         )}
                       >
                         <span className="text-[10px] font-extrabold tabular-nums text-amber">

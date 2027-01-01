@@ -234,11 +234,11 @@ export function HeroDetailPage() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-md border border-borderwarm bg-cream px-2 py-0.5 text-[11.5px] font-semibold text-ink">
-                <span className="font-extrabold text-[#8a5214]">{meta.short}</span>
+                <span className="font-extrabold text-goldink">{meta.short}</span>
                 {meta.label[lang]}
               </span>
               <ElementBadge element={hero.element} size="md" />
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash px-2 py-0.5 text-[11.5px] font-bold text-[#8a5214]">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-amber/50 bg-amberwash px-2 py-0.5 text-[11.5px] font-bold text-goldink">
                 <IconShield size={12} />
                 {t.common.o2Badge}
               </span>
@@ -267,7 +267,7 @@ export function HeroDetailPage() {
                   data-testid="hero-stars-pill"
                   title={`${t.hero.initialStarsLabel}: ${starsText}`}
                   aria-label={`${t.hero.initialStarsLabel}: ${starsText}`}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/80 px-2 py-0.5 text-[11.5px] font-semibold text-[#8a5214]"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/80 px-2 py-0.5 text-[11.5px] font-semibold text-goldink"
                 >
                   <IconStar size={11} className="text-amber" />
                   {starsText}
@@ -291,7 +291,7 @@ export function HeroDetailPage() {
             {lang === 'vi' && hero.aliases && hero.aliases.length > 0 && (
               <p
                 data-testid="hero-aliases"
-                className="mt-1.5 text-sm italic leading-snug text-[#7A6248]"
+                className="mt-1.5 text-sm italic leading-snug text-muted"
               >
                 {t.hero.alsoKnownAs}: {hero.aliases.join(', ')}
               </p>
@@ -349,7 +349,8 @@ export function HeroDetailPage() {
                   key={`${skill.slot}-${skill.nameEn || skill.name}`}
                   className={cx(
                     'panel overflow-hidden p-4 sm:p-5',
-                    isUltimate && 'border-amber/65 shadow-[inset_3px_0_0_#D48622]',
+                    isUltimate &&
+                      'border-amber/65 shadow-[inset_3px_0_0_#D48622] dark:shadow-[inset_3px_0_0_#E5A93C]',
                   )}
                 >
                   <div className="flex flex-wrap items-center gap-2">
@@ -371,7 +372,7 @@ export function HeroDetailPage() {
                         className={cx(
                           'inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-bold',
                           isUltimate
-                            ? 'border-amber/60 bg-amberwash text-[#8a5214]'
+                            ? 'border-amber/60 bg-amberwash text-goldink'
                             : 'border-borderwarm bg-paper text-inksoft',
                         )}
                       >
@@ -440,7 +441,7 @@ export function HeroDetailPage() {
             ) : (
               <span
                 data-testid="hero-awakening-live"
-                className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/75 px-2.5 py-1 text-[11px] font-extrabold leading-tight text-[#8a5214]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-amber/55 bg-amberwash/75 px-2.5 py-1 text-[11px] font-extrabold leading-tight text-goldink"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
                 {t.hero.awakeningLive}
@@ -451,7 +452,7 @@ export function HeroDetailPage() {
           <article className="panel overflow-hidden p-4 sm:p-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber/55 bg-amberwash/70 text-[#8a5214]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber/55 bg-amberwash/70 text-goldink"
                 aria-hidden="true"
               >
                 <IconSparkles size={17} />
@@ -460,7 +461,7 @@ export function HeroDetailPage() {
                 <h3 className="text-lg font-extrabold leading-tight tracking-tight text-ink sm:text-xl">
                   {awakening.name[lang]}
                 </h3>
-                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#8a5214]">
+                <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-goldink">
                   {t.hero.awakeningTitle} ·{' '}
                   {interpolate(t.hero.awakeningLevel, { n: awakening.level })}
                 </p>
@@ -508,7 +509,7 @@ export function HeroDetailPage() {
                     key={index}
                     className="flex gap-2.5 rounded-lg border border-borderwarm/70 bg-paper/70 px-3 py-2.5 text-[13px] leading-relaxed text-inksoft"
                   >
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink text-[10px] font-extrabold tabular-nums text-ivory">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-solid text-[10px] font-extrabold tabular-nums text-onsolid">
                       {index + 1}
                     </span>
                     <span className="min-w-0">{effect[lang]}</span>
