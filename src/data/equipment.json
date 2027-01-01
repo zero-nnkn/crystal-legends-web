@@ -44,9 +44,11 @@
       "category": "unique",
       "name": "Dragoncore",
       "nameEn": "Dragoncore",
+      "nameVi": "Tim Rồng",
       "aliases": [
         "Heart of Tarrasque",
-        "Heart"
+        "Heart",
+        "Dragoncore"
       ],
       "status": "",
       "sections": [
@@ -133,9 +135,11 @@
       "category": "unique",
       "name": "Frost Armor",
       "nameEn": "Frost Armor",
+      "nameVi": "Giáp Băng",
       "aliases": [
         "Shiva's Guard",
-        "Shiva"
+        "Shiva",
+        "Frost Armor"
       ],
       "status": "",
       "sections": [
@@ -240,9 +244,11 @@
       "category": "unique",
       "name": "Phantom Axe",
       "nameEn": "Phantom Axe",
+      "nameVi": "Rìu Ảo Ảnh",
       "aliases": [
         "Manta Style",
-        "Manta"
+        "Manta",
+        "Phantom Axe"
       ],
       "status": "",
       "sections": [
@@ -359,8 +365,10 @@
       "category": "unique",
       "name": "Spiked Armor",
       "nameEn": "Spiked Armor",
+      "nameVi": "Giáp Gai",
       "aliases": [
-        "Blade Mail"
+        "Blade Mail",
+        "Spiked Armor"
       ],
       "status": "",
       "sections": [
@@ -453,6 +461,10 @@
       "category": "unique",
       "name": "Radiance",
       "nameEn": "Radiance",
+      "nameVi": "Kiếm Ánh Sáng",
+      "aliases": [
+        "Radiance"
+      ],
       "status": "Đang thực hiện",
       "sections": [
         {
@@ -544,8 +556,10 @@
       "category": "unique",
       "name": "Whirlpool",
       "nameEn": "Whirlpool",
+      "nameVi": "Búa Sét",
       "aliases": [
-        "Maelstrom"
+        "Maelstrom",
+        "Whirlpool"
       ],
       "status": "",
       "sections": [
@@ -632,6 +646,10 @@
       "category": "unique",
       "name": "Dagon",
       "nameEn": "Dagon",
+      "nameVi": "Trượng Dagon",
+      "aliases": [
+        "Dagon"
+      ],
       "status": "",
       "sections": [
         {
@@ -723,8 +741,10 @@
       "category": "common",
       "name": "Vanguard Shield",
       "nameEn": "Vanguard Shield",
+      "nameVi": "Khiên Tiên Phong",
       "aliases": [
-        "Vanguard"
+        "Vanguard",
+        "Vanguard Shield"
       ],
       "status": "",
       "sections": [
@@ -799,9 +819,11 @@
       "category": "common",
       "name": "Hades Veil",
       "nameEn": "Hades Veil",
+      "nameVi": "Đầu Lâu Tím",
       "aliases": [
         "Veil of Discord",
-        "Veil"
+        "Veil",
+        "Hades Veil"
       ],
       "status": "",
       "sections": [
@@ -894,9 +916,12 @@
       "category": "common",
       "name": "Zen Staff",
       "nameEn": "Zen Staff",
+      "nameVi": "Trượng Khỉ",
       "aliases": [
         "Oblivion Staff",
-        "Oblivion"
+        "Oblivion",
+        "MKB",
+        "Zen Staff"
       ],
       "status": "",
       "sections": [
@@ -977,9 +1002,11 @@
       "category": "common",
       "name": "Eagle Blade",
       "nameEn": "Eagle Blade",
+      "nameVi": "Kiếm Chim Ưng",
       "aliases": [
         "Falcon Blade",
-        "Falcon"
+        "Falcon",
+        "Eagle Blade"
       ],
       "status": "",
       "sections": [
@@ -1060,8 +1087,10 @@
       "category": "common",
       "name": "Aurora",
       "nameEn": "Aurora",
+      "nameVi": "Kiếm Tím",
       "aliases": [
-        "Sange"
+        "Sange",
+        "Aurora"
       ],
       "status": "",
       "sections": [

@@ -7,6 +7,7 @@ import {
   equipmentCategoryLabel,
   equipmentDisplayName,
   equipmentSearchMatch,
+  equipmentSecondaryName,
   getAttributeMeta,
   giftcodes,
   guides,
@@ -32,7 +33,13 @@ import {
   IconTicket,
 } from '../components/Icons';
 
-const QUICK_SEARCHES = ['Morphling', 'Dome', 'Dagon', 'Whirlpool', 'Zeus'];
+const QUICK_SEARCHES: Array<{ vi: string; en: string; id: string }> = [
+  { vi: 'Morphling', en: 'Morphling', id: 'morphling' },
+  { vi: 'Dome', en: 'Dome', id: 'dome' },
+  { vi: 'Trượng Dagon', en: 'Dagon', id: 'dagon' },
+  { vi: 'Búa Sét', en: 'Whirlpool', id: 'whirlpool' },
+  { vi: 'Zeus', en: 'Zeus', id: 'zeus' },
+];
 
 type GearResult = {
   item: EquipmentItem;
@@ -119,10 +126,13 @@ function HeroResultRow({ hero, match }: HeroResult) {
 function GearResultRow({ item, category, match }: GearResult) {
   const { t, lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
+  const secondaryName = equipmentSecondaryName(item, lang);
   const isUnique = category === 'unique';
   const alias = match.viaAlias ? match.matchedAlias : undefined;
   // English mode must never render Vietnamese diacritics: only show ASCII aliases.
   const aliasHint = alias && (lang === 'vi' || isAsciiAlias(alias)) ? alias : undefined;
+  const visibleAliasHint =
+    aliasHint && aliasHint !== secondaryName ? aliasHint : undefined;
   return (
     <li>
       <Link
@@ -141,13 +151,21 @@ function GearResultRow({ item, category, match }: GearResult) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13.5px] font-bold text-ink">{name}</span>
-          {aliasHint && (
+          {secondaryName && (
+            <span
+              data-testid="home-search-gear-english-name"
+              className="mt-0.5 block truncate text-[11px] font-medium italic leading-snug text-muted"
+            >
+              {secondaryName}
+            </span>
+          )}
+          {visibleAliasHint && (
             <span
               data-testid="home-search-gear-alias-hint"
-              className="mt-0.5 block truncate text-[11px] font-medium leading-snug text-muted"
+              className="mt-0.5 block truncate text-[11px] font-medium italic leading-snug text-muted"
             >
               {t.home.searchAliasHint}:{' '}
-              <span className="font-semibold text-inksoft">{aliasHint}</span>
+              <span className="font-semibold text-inksoft">{visibleAliasHint}</span>
             </span>
           )}
         </span>
@@ -273,17 +291,20 @@ export function HomePage() {
           />
           <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11.5px] text-muted">
             <span className="font-medium">{t.home.searchHint}:</span>
-            {QUICK_SEARCHES.map((name) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => setQuery(name)}
-                data-testid={`home-quick-chip-${name.toLowerCase()}`}
-                className="rounded-md border border-borderwarm/70 bg-paper/65 px-2 py-0.5 font-semibold text-inksoft transition-colors hover:border-teal/55 hover:bg-tealwash hover:text-tealdeep"
-              >
-                {name}
-              </button>
-            ))}
+            {QUICK_SEARCHES.map((chip) => {
+              const name = lang === 'vi' ? chip.vi : chip.en;
+              return (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => setQuery(name)}
+                  data-testid={`home-quick-chip-${chip.id}`}
+                  className="rounded-md border border-borderwarm/70 bg-paper/65 px-2 py-0.5 font-semibold text-inksoft transition-colors hover:border-teal/55 hover:bg-tealwash hover:text-tealdeep"
+                >
+                  {name}
+                </button>
+              );
+            })}
           </div>
 
           {trimmedQuery && (

@@ -6,6 +6,7 @@ import {
   equipmentNodeText,
   equipmentOrdered,
   equipmentSearchMatch,
+  equipmentSecondaryName,
   equipmentSectionTitle,
   equipmentSummary,
   localizedStatus,
@@ -33,6 +34,11 @@ function EquipmentCard({
 }) {
   const { t, lang } = useI18n();
   const name = equipmentDisplayName(item, lang);
+  const secondaryName = equipmentSecondaryName(item, lang);
+  const visibleAliasHint =
+    aliasHint && aliasHint !== secondaryName && (lang === 'vi' || isAsciiAlias(aliasHint))
+      ? aliasHint
+      : undefined;
   const summary = equipmentSummary(item, lang);
   const statsSection =
     item.sections.find((section) => /thuộc tính cơ bản|basic stats/i.test(`${section.title} ${section.titleEn}`)) ??
@@ -62,10 +68,18 @@ function EquipmentCard({
 
       <div className="flex flex-1 flex-col p-4">
         <h2 className="text-[17px] font-extrabold leading-snug tracking-tight text-ink">{name}</h2>
-        {aliasHint && (
+        {secondaryName && (
+          <p
+            data-testid="gear-english-name"
+            className="mt-0.5 text-[11px] font-medium italic leading-snug text-muted"
+          >
+            {secondaryName}
+          </p>
+        )}
+        {visibleAliasHint && (
           <p
             data-testid="gear-alias-hint"
-            className="mt-0.5 text-[11px] font-medium leading-snug text-muted"
+            className="mt-0.5 text-[11px] font-medium italic leading-snug text-muted"
           >
             {t.home.searchAliasHint}:{' '}
             <span className="font-semibold text-inksoft">{aliasHint}</span>

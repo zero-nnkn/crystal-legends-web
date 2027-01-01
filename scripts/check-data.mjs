@@ -39,8 +39,9 @@
  *  - Faerie Fire, Yasha and Kaya (unreleased Common Gear) are fully removed
  *    from data and images
  *  - Hero names stay English; the 12 Global Gear items use their official
- *    Crystal Legends Global in-game names (legacy Dota names preserved as
- *    search-only aliases on the 10 renamed items)
+ *    Crystal Legends Global English names (name/nameEn) and official
+ *    Vietnamese names (nameVi, shown only in VI mode), with legacy Dota names
+ *    and official English names preserved as ASCII search aliases
  *  - Every Hero skill and every Gear section/text has clean English text with
  *    zero Vietnamese diacritics
  *  - releases.json is a curated 3-week Release Hub with only 2 releases:
@@ -311,18 +312,35 @@ const EQUIPMENT_ENGLISH_NAMES = {
   'falcon-blade': 'Eagle Blade',
   sange: 'Aurora',
 };
-// Legacy Dota names kept as search-only aliases on renamed gear.
+// Official Vietnamese names shown as the primary gear name in VI mode.
+const EQUIPMENT_VIETNAMESE_NAMES = {
+  'heart-of-tarrasque': 'Tim Rồng',
+  'shiva-s-guard': 'Giáp Băng',
+  'manta-style': 'Rìu Ảo Ảnh',
+  'blade-mail': 'Giáp Gai',
+  radiance: 'Kiếm Ánh Sáng',
+  maelstrom: 'Búa Sét',
+  dagon: 'Trượng Dagon',
+  vanguard: 'Khiên Tiên Phong',
+  'veil-of-discord': 'Đầu Lâu Tím',
+  'oblivion-staff': 'Trượng Khỉ',
+  'falcon-blade': 'Kiếm Chim Ưng',
+  sange: 'Kiếm Tím',
+};
+// ASCII-only search aliases (legacy Dota names + official English names).
 const EQUIPMENT_ALIASES = {
-  'heart-of-tarrasque': ['Heart of Tarrasque', 'Heart'],
-  'shiva-s-guard': ["Shiva's Guard", 'Shiva'],
-  'manta-style': ['Manta Style', 'Manta'],
-  'blade-mail': ['Blade Mail'],
-  maelstrom: ['Maelstrom'],
-  vanguard: ['Vanguard'],
-  'veil-of-discord': ['Veil of Discord', 'Veil'],
-  'oblivion-staff': ['Oblivion Staff', 'Oblivion'],
-  'falcon-blade': ['Falcon Blade', 'Falcon'],
-  sange: ['Sange'],
+  'heart-of-tarrasque': ['Heart of Tarrasque', 'Heart', 'Dragoncore'],
+  'shiva-s-guard': ["Shiva's Guard", 'Shiva', 'Frost Armor'],
+  'manta-style': ['Manta Style', 'Manta', 'Phantom Axe'],
+  'blade-mail': ['Blade Mail', 'Spiked Armor'],
+  radiance: ['Radiance'],
+  maelstrom: ['Maelstrom', 'Whirlpool'],
+  dagon: ['Dagon'],
+  vanguard: ['Vanguard', 'Vanguard Shield'],
+  'veil-of-discord': ['Veil of Discord', 'Veil', 'Hades Veil'],
+  'oblivion-staff': ['Oblivion Staff', 'Oblivion', 'MKB', 'Zen Staff'],
+  'falcon-blade': ['Falcon Blade', 'Falcon', 'Eagle Blade'],
+  sange: ['Sange', 'Aurora'],
 };
 const EXCLUDED_EQUIPMENT = [
   'ghost-scepter',
@@ -2206,6 +2224,17 @@ for (const item of equipment) {
   check(item.name === expectedName, `equipment name must be the official Global name: ${item.slug} (found ${item.name})`);
   check(item.nameEn === expectedName, `equipment nameEn mismatch: ${item.slug} (found ${item.nameEn})`);
   check(!VI_DIACRITIC_RE.test(item.name || ''), `equipment proper name has Vietnamese text: ${item.slug}`);
+  const expectedViName = EQUIPMENT_VIETNAMESE_NAMES[item.slug];
+  check(Boolean(expectedViName), `unexpected equipment item for Vietnamese name: ${item.slug}`);
+  check(
+    item.nameVi === expectedViName,
+    `equipment nameVi mismatch: ${item.slug} (expected ${JSON.stringify(expectedViName)}, found ${JSON.stringify(item.nameVi)})`,
+  );
+  check(
+    typeof item.nameVi === 'string' && item.nameVi.trim().length > 0 && item.nameVi === item.nameVi.trim(),
+    `equipment Vietnamese name must be a clean non-empty string: ${item.slug}`,
+  );
+  check(!CJK_RE.test(item.nameVi || ''), `equipment nameVi has CJK text: ${item.slug}`);
   const expectedAliases = EQUIPMENT_ALIASES[item.slug];
   if (expectedAliases) {
     check(Array.isArray(item.aliases), `equipment aliases missing: ${item.slug}`);
@@ -2221,7 +2250,11 @@ for (const item of equipment) {
       check(!CJK_RE.test(String(alias || '')), `equipment ${item.slug}: CJK characters in alias ${JSON.stringify(alias)}`);
       check(
         !VI_DIACRITIC_RE.test(String(alias || '')),
-        `equipment ${item.slug}: Vietnamese diacritics in alias ${JSON.stringify(alias)}`,
+        `equipment ${item.slug}: aliases must stay ASCII (found Vietnamese diacritics in ${JSON.stringify(alias)})`,
+      );
+      check(
+        /^[\x20-\x7E]+$/.test(String(alias || '')),
+        `equipment ${item.slug}: aliases must be printable ASCII (found ${JSON.stringify(alias)})`,
       );
     }
   } else {
@@ -2259,7 +2292,7 @@ for (const slug of UNRELEASED_EQUIPMENT) {
 for (const slug of EXCLUDED_EQUIPMENT) {
   check(!equipment.some((item) => item.slug === slug), `excluded / post-Dagon item present: ${slug}`);
 }
-for (const retiredName of ['Faerie Fire', 'Yasha', 'Kaya', 'Tim Rồng', 'Băng Giáp', 'Thần Lực Dagon']) {
+for (const retiredName of ['Faerie Fire', 'Yasha', 'Kaya', 'Băng Giáp', 'Thần Lực Dagon']) {
   check(
     !JSON.stringify(equipmentFile).includes(retiredName),
     `retired gear proper name still present in equipment.json: ${retiredName}`,

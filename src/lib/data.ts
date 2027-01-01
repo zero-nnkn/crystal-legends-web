@@ -237,10 +237,10 @@ export function equipmentSummary(item: EquipmentItem, lang: Lang): string {
   return item.summary || '';
 }
 
-/** Short search identity fields for gear: official name, category/type and status tag. */
+/** Short search identity fields for gear: VI/EN names, category/type and status tag. */
 function equipmentDisplaySearchFields(item: EquipmentItem): string[] {
   const categoryText = item.category === 'unique' ? 'Unique Gear unique' : 'Common Gear common';
-  return [item.name, item.nameEn, categoryText, item.status];
+  return [item.name, item.nameEn, item.nameVi ?? '', categoryText, item.status];
 }
 
 /** Legacy Dota / community names, matched with the same word-boundary rules. */
@@ -352,10 +352,25 @@ export function tagLabel(tag: string, lang: Lang): string {
 }
 
 /**
- * Proper names of gear stay in their original English form in both languages.
+ * Gear primary display name: official Vietnamese name in vi mode, official
+ * Crystal Legends Global English name in en mode.
  */
-export function equipmentDisplayName(item: EquipmentItem, _lang?: Lang): string {
-  return item.nameEn || item.name;
+export function equipmentDisplayName(item: EquipmentItem, lang?: Lang): string {
+  if (lang === 'en') return item.nameEn || item.name;
+  return item.nameVi || item.nameEn || item.name;
+}
+
+/**
+ * Subtle secondary name for gear cards: in vi mode only, show the official
+ * English Global name below the Vietnamese primary name. In en mode nothing
+ * extra is rendered so the UI stays clean and free of Vietnamese diacritics.
+ */
+export function equipmentSecondaryName(item: EquipmentItem, lang?: Lang): string | undefined {
+  if (lang === 'en') return undefined;
+  const english = item.nameEn || item.name;
+  const vietnamese = item.nameVi;
+  if (!english || english === vietnamese) return undefined;
+  return english;
 }
 
 export function skillName(skill: Skill, lang: Lang): string {
