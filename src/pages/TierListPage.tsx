@@ -351,43 +351,68 @@ function HeroTile({
   onDragEnd?: (event: DragEvent<HTMLButtonElement>) => void;
   onTouchStart?: (event: ReactTouchEvent<HTMLButtonElement>) => void;
 }) {
+  const removeLabel = removable
+    ? interpolate(t.tierList.removeFromTier, { name: hero.name })
+    : undefined;
   return (
-    <div className="group flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[64px]">
-      <button
-        type="button"
-        draggable={true}
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
-        onTouchStart={onTouchStart}
-        onClick={removable ? onRemove : onSelect}
-        aria-label={removable ? interpolate(t.tierList.removeFromTier, { name: hero.name }) : hero.name}
-        aria-pressed={selected}
-        title={hero.name}
-        data-hero={hero.slug}
-        data-hero-id={hero.id}
-        data-element={hero.element ?? undefined}
-        data-dragging={dragging ? 'true' : undefined}
-        className={cx(
-          'relative aspect-[328/526] w-full cursor-grab select-none overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition active:cursor-grabbing',
-          selected ? 'border-teal ring-2 ring-teal/30' : 'border-amber/70 hover:border-teal',
-          dragging && 'scale-95 opacity-45',
-        )}
-      >
-        <img
-          src={assetUrl(hero.image)}
-          alt={hero.name}
-          className="h-full w-full object-cover"
-          draggable={false}
-          loading="lazy"
-          decoding="async"
-        />
-        <span className="portrait-vignette" aria-hidden="true" />
+    <div
+      className="group flex w-[58px] shrink-0 flex-col items-center gap-1 sm:w-[64px]"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="relative w-full">
+        <button
+          type="button"
+          draggable={true}
+          onDragStart={onDragStart}
+          onDragEnd={onDragEnd}
+          onTouchStart={onTouchStart}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect?.();
+          }}
+          aria-label={hero.name}
+          aria-pressed={selected}
+          title={hero.name}
+          data-hero={hero.slug}
+          data-hero-id={hero.id}
+          data-element={hero.element ?? undefined}
+          data-selected={selected ? 'true' : undefined}
+          data-dragging={dragging ? 'true' : undefined}
+          className={cx(
+            'relative block aspect-[328/526] w-full cursor-grab select-none overflow-hidden rounded-md border-2 bg-[#2a1a0e] transition active:cursor-grabbing',
+            selected
+              ? 'border-teal ring-2 ring-teal/60 ring-offset-1 ring-offset-paper'
+              : 'border-amber/70 hover:border-teal',
+            dragging && 'scale-95 opacity-45',
+          )}
+        >
+          <img
+            src={assetUrl(hero.image)}
+            alt={hero.name}
+            className="h-full w-full object-cover"
+            draggable={false}
+            loading="lazy"
+            decoding="async"
+          />
+          <span className="portrait-vignette" aria-hidden="true" />
+        </button>
         {removable && (
-          <span className="absolute right-0.5 top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2a1a0e]/85 text-ivory opacity-0 transition group-hover:opacity-100">
-            <IconX size={10} />
-          </span>
+          <button
+            type="button"
+            data-testid="tier-remove-button"
+            data-remove-id={hero.id}
+            aria-label={removeLabel}
+            title={removeLabel}
+            onClick={(event) => {
+              event.stopPropagation();
+              onRemove?.();
+            }}
+            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
+          >
+            <IconX size={13} strokeWidth={2.4} />
+          </button>
         )}
-      </button>
+      </div>
       <span className="line-clamp-2 w-full break-normal text-center text-[10px] font-semibold leading-[1.2] tracking-[-0.01em] text-inksoft sm:text-[11px]">
         {hero.name}
       </span>
@@ -422,47 +447,70 @@ function GearTile({
 }) {
   const name = equipmentDisplayName(item, lang);
   const isUnique = item.category === 'unique';
+  const removeLabel = removable
+    ? interpolate(t.tierList.removeFromTier, { name })
+    : undefined;
   return (
-    <div className="group flex w-[92px] shrink-0 flex-col items-center gap-1 sm:w-[106px]">
-      <button
-        type="button"
-        draggable={true}
-        onDragStart={onDragStart}
-        onDragEnd={onDragEnd}
-        onTouchStart={onTouchStart}
-        onClick={removable ? onRemove : onSelect}
-        aria-label={removable ? interpolate(t.tierList.removeFromTier, { name }) : name}
-        aria-pressed={selected}
-        title={`${name} · ${isUnique ? t.equipment.categoryUnique : t.equipment.categoryCommon}`}
-        data-gear={item.slug}
-        data-gear-id={item.id}
-        data-dragging={dragging ? 'true' : undefined}
-        className={cx(
-          'group relative block w-full cursor-grab select-none text-left transition active:cursor-grabbing',
-          dragging && 'scale-95 opacity-45',
-        )}
-      >
-        <GearArtwork
-          image={item.image}
-          name={name}
-          category={item.category}
-          compact
+    <div
+      className="group flex w-[92px] shrink-0 flex-col items-center gap-1 sm:w-[106px]"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="relative w-full">
+        <button
+          type="button"
+          draggable={true}
+          onDragStart={onDragStart}
+          onDragEnd={onDragEnd}
+          onTouchStart={onTouchStart}
+          onClick={(event) => {
+            event.stopPropagation();
+            onSelect?.();
+          }}
+          aria-label={name}
+          aria-pressed={selected}
+          title={`${name} · ${isUnique ? t.equipment.categoryUnique : t.equipment.categoryCommon}`}
+          data-gear={item.slug}
+          data-gear-id={item.id}
+          data-selected={selected ? 'true' : undefined}
+          data-dragging={dragging ? 'true' : undefined}
           className={cx(
-            'rounded-md border-2 transition',
-            selected
-              ? 'border-teal ring-2 ring-teal/30'
-              : isUnique
-                ? 'border-amber/70 group-hover:border-teal'
-                : 'border-teal/55 group-hover:border-amber',
+            'group relative block w-full cursor-grab select-none text-left transition active:cursor-grabbing',
+            dragging && 'scale-95 opacity-45',
           )}
         >
-          {removable && (
-            <span className="absolute right-0.5 top-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#2a1a0e]/85 text-ivory opacity-0 transition group-hover:opacity-100">
-              <IconX size={10} />
-            </span>
-          )}
-        </GearArtwork>
-      </button>
+          <GearArtwork
+            image={item.image}
+            name={name}
+            category={item.category}
+            compact
+            badgeClassName={removable ? 'left-5 top-1' : undefined}
+            className={cx(
+              'rounded-md border-2 transition',
+              selected
+                ? 'border-teal ring-2 ring-teal/60 ring-offset-1 ring-offset-paper'
+                : isUnique
+                  ? 'border-amber/70 group-hover:border-teal'
+                  : 'border-teal/55 group-hover:border-amber',
+            )}
+          />
+        </button>
+        {removable && (
+          <button
+            type="button"
+            data-testid="tier-remove-button"
+            data-remove-id={item.id}
+            aria-label={removeLabel}
+            title={removeLabel}
+            onClick={(event) => {
+              event.stopPropagation();
+              onRemove?.();
+            }}
+            className="absolute -left-1.5 -top-1.5 z-20 inline-flex h-6 w-6 items-center justify-center rounded-full border border-ivory/80 bg-[#2a1a0e] text-ivory shadow-[0_2px_6px_rgba(21,13,7,0.45)] transition hover:bg-[#B3261E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal active:scale-95 sm:h-[18px] sm:w-[18px] sm:opacity-80 sm:group-hover:opacity-100 sm:hover:opacity-100"
+          >
+            <IconX size={13} strokeWidth={2.4} />
+          </button>
+        )}
+      </div>
       <span className="w-full truncate text-center text-[9.5px] font-semibold leading-tight text-inksoft">
         {name}
       </span>
@@ -802,6 +850,20 @@ export function TierListPage({ mode }: { mode: Mode }) {
 
   const handleTierClick = (tier: BoardTierKey) => {
     if (selectedId) placeItem(selectedId, tier);
+  };
+
+  const toggleSelection = (id: string) => {
+    setSelectedId((prev) => (prev === id ? null : id));
+  };
+
+  const removeRankedItem = (id: string) => {
+    removeItem(id);
+    setSelectedId((prev) => (prev === id ? null : prev));
+  };
+
+  const handleUnrankedPoolClick = () => {
+    if (!selectedId || !placedIds.has(selectedId)) return;
+    removeRankedItem(selectedId);
   };
 
   const updateDragOverTarget = (target: DropTarget | null) => {
@@ -1311,49 +1373,39 @@ export function TierListPage({ mode }: { mode: Mode }) {
                   </div>
                 ) : isHeroes ? (
                   heroesInRow.map((hero) => (
-                    <div
+                    <HeroTile
                       key={hero.id}
-                      className="group"
-                      onClick={(event) => {
-                        if (selectedId) event.stopPropagation();
-                      }}
-                    >
-                      <HeroTile
-                        hero={hero}
-                        t={t}
-                        removable
-                        dragging={draggingId === hero.id}
-                        onRemove={() => runTileClick(() => removeItem(hero.id))}
-                        onDragStart={(event) => handleTileDragStart(event, hero.id)}
-                        onDragEnd={handleTileDragEnd}
-                        onTouchStart={(event) => beginTouchPress(event, hero.id)}
-                      />
-                    </div>
+                      hero={hero}
+                      t={t}
+                      removable
+                      selected={selectedHeroId === hero.id}
+                      dragging={draggingId === hero.id}
+                      onSelect={() => runTileClick(() => toggleSelection(hero.id))}
+                      onRemove={() => runTileClick(() => removeRankedItem(hero.id))}
+                      onDragStart={(event) => handleTileDragStart(event, hero.id)}
+                      onDragEnd={handleTileDragEnd}
+                      onTouchStart={(event) => beginTouchPress(event, hero.id)}
+                    />
                   ))
                 ) : (
                   ids
                     .map((id) => gearById.get(id))
                     .filter((item): item is EquipmentItem => Boolean(item))
                     .map((item) => (
-                      <div
+                      <GearTile
                         key={item.id}
-                        className="group"
-                        onClick={(event) => {
-                          if (selectedId) event.stopPropagation();
-                        }}
-                      >
-                        <GearTile
-                          item={item}
-                          t={t}
-                          lang={lang}
-                          removable
-                          dragging={draggingId === item.id}
-                          onRemove={() => runTileClick(() => removeItem(item.id))}
-                          onDragStart={(event) => handleTileDragStart(event, item.id)}
-                          onDragEnd={handleTileDragEnd}
-                          onTouchStart={(event) => beginTouchPress(event, item.id)}
-                        />
-                      </div>
+                        item={item}
+                        t={t}
+                        lang={lang}
+                        removable
+                        selected={selectedGearId === item.id}
+                        dragging={draggingId === item.id}
+                        onSelect={() => runTileClick(() => toggleSelection(item.id))}
+                        onRemove={() => runTileClick(() => removeRankedItem(item.id))}
+                        onDragStart={(event) => handleTileDragStart(event, item.id)}
+                        onDragEnd={handleTileDragEnd}
+                        onTouchStart={(event) => beginTouchPress(event, item.id)}
+                      />
                     ))
                 )}
               </div>
@@ -1442,9 +1494,11 @@ export function TierListPage({ mode }: { mode: Mode }) {
               ? 'px-4 py-8 text-center text-[13px] text-muted'
               : 'flex flex-wrap gap-2.5 p-3',
             dragOverTarget === 'unranked' && 'ring-2 ring-inset ring-amber bg-amber/10',
+            selectedId && placedIds.has(selectedId) && 'cursor-pointer',
           )}
           data-testid="tierlist-unranked"
           data-drop-tier="unranked"
+          onClick={handleUnrankedPoolClick}
           onDragEnter={(event) => handleDragOver(event, 'unranked')}
           onDragOver={(event) => handleDragOver(event, 'unranked')}
           onDragLeave={(event) => handleDragLeave(event, 'unranked')}
@@ -1460,11 +1514,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                     t={t}
                     selected={selectedHeroId === hero.id}
                     dragging={draggingId === hero.id}
-                    onSelect={() =>
-                      runTileClick(() =>
-                        setSelectedHeroId((prev) => (prev === hero.id ? null : hero.id)),
-                      )
-                    }
+                    onSelect={() => runTileClick(() => toggleSelection(hero.id))}
                     onDragStart={(event) => handleTileDragStart(event, hero.id)}
                     onDragEnd={handleTileDragEnd}
                     onTouchStart={(event) => beginTouchPress(event, hero.id)}
@@ -1478,11 +1528,7 @@ export function TierListPage({ mode }: { mode: Mode }) {
                     lang={lang}
                     selected={selectedGearId === item.id}
                     dragging={draggingId === item.id}
-                    onSelect={() =>
-                      runTileClick(() =>
-                        setSelectedGearId((prev) => (prev === item.id ? null : item.id)),
-                      )
-                    }
+                    onSelect={() => runTileClick(() => toggleSelection(item.id))}
                     onDragStart={(event) => handleTileDragStart(event, item.id)}
                     onDragEnd={handleTileDragEnd}
                     onTouchStart={(event) => beginTouchPress(event, item.id)}

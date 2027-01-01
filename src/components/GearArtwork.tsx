@@ -10,9 +10,11 @@ import { assetUrl, cx } from '../lib/utils';
 export function GearCategoryBadge({
   category,
   compact = false,
+  placementClassName,
 }: {
   category: EquipmentCategory;
   compact?: boolean;
+  placementClassName?: string;
 }) {
   const { t } = useI18n();
   return (
@@ -22,7 +24,7 @@ export function GearCategoryBadge({
       data-compact={compact ? 'true' : undefined}
       className={cx(
         'absolute z-10 inline-flex items-center rounded-md border px-1.5 py-0.5 text-[10px] font-extrabold leading-none tracking-[0.01em] shadow-[0_1px_2px_rgba(21,13,7,0.18)]',
-        compact ? 'left-1 top-1' : 'left-1.5 top-1.5',
+        placementClassName ?? (compact ? 'left-1 top-1' : 'left-1.5 top-1.5'),
         category === 'unique'
           ? 'border-amber bg-amber text-[#2B1A0E]'
           : 'border-borderwarm bg-paper text-ink',
@@ -47,6 +49,7 @@ export function GearArtwork({
   imageTestId,
   compact,
   loading = 'lazy',
+  badgeClassName,
   children,
 }: {
   image?: string;
@@ -58,6 +61,7 @@ export function GearArtwork({
   imageTestId?: string;
   compact?: boolean;
   loading?: 'eager' | 'lazy';
+  badgeClassName?: string;
   children?: ReactNode;
 }) {
   return (
@@ -78,7 +82,11 @@ export function GearArtwork({
         loading={loading}
         decoding="async"
       />
-      <GearCategoryBadge category={category} compact={compact} />
+      <GearCategoryBadge
+        category={category}
+        compact={compact}
+        placementClassName={badgeClassName}
+      />
       {children}
     </span>
   );
