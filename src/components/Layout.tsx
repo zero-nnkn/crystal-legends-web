@@ -259,29 +259,109 @@ function IconMonitor({ size = 16 }: { size?: number }) {
   );
 }
 
-function ThemeToggle() {
-  const { theme, cycleTheme } = useTheme();
+const THEME_MENU_ID = 'theme-menu';
+
+function ThemeDropdown() {
+  const { theme, setTheme } = useTheme();
   const { t } = useI18n();
-  const labels: Record<ThemeMode, string> = {
-    system: t.common.themeSystem,
-    light: t.common.themeLight,
-    dark: t.common.themeDark,
-  };
-  const label = labels[theme];
-  const Icon = theme === 'system' ? IconMonitor : theme === 'light' ? IconSun : IconMoon;
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  const options: { mode: ThemeMode; label: string; Icon: (props: { size?: number; className?: string }) => ReactNode }[] = [
+    { mode: 'system', label: t.common.themeSystem, Icon: IconMonitor },
+    { mode: 'light', label: t.common.themeLight, Icon: IconSun },
+    { mode: 'dark', label: t.common.themeDark, Icon: IconMoon },
+  ];
+  const current = options.find((option) => option.mode === theme) ?? options[0];
+  const CurrentIcon = current.Icon;
+  const currentLabel = `${t.common.theme}: ${current.label}`;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (event: MouseEvent | TouchEvent) => {
+      if (!wrapRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
   return (
-    <button
-      type="button"
-      onClick={cycleTheme}
-      aria-label={label}
-      title={label}
-      data-testid="theme-toggle"
-      data-theme={theme}
-      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-borderwarm bg-paper/90 text-inksoft shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-soft hover:text-ink"
-    >
-      <Icon size={16} />
-    </button>
+    <div ref={wrapRef} className="relative" data-testid="theme-dropdown">
+      <button
+        ref={triggerRef}
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? THEME_MENU_ID : undefined}
+        aria-label={currentLabel}
+        title={currentLabel}
+        data-testid="theme-toggle"
+        data-theme={theme}
+        className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-borderwarm bg-paper/90 px-2 text-inksoft shadow-[0_1px_2px_rgba(58,38,22,0.05)] transition-colors hover:border-amber/70 hover:bg-soft hover:text-ink"
+      >
+        <CurrentIcon size={16} />
+        <IconChevronDown
+          size={13}
+          className={cx('text-muted transition-transform', open && 'rotate-180')}
+        />
+      </button>
+      {open && (
+        <div
+          id={THEME_MENU_ID}
+          role="menu"
+          aria-label={t.common.theme}
+          data-testid="theme-menu"
+          className="absolute right-0 top-[calc(100%+0.4rem)] z-50 w-[196px] max-w-[calc(100vw-1.5rem)] overflow-hidden bg-[#FFFDF9] dark:bg-[#17212B] border border-[#E5DCC9] dark:border-[#2A394A] shadow-xl rounded-xl p-1.5"
+        >
+          {options.map(({ mode, label, Icon }) => {
+            const active = mode === theme;
+            return (
+              <button
+                key={mode}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                onClick={() => {
+                  setTheme(mode);
+                  setOpen(false);
+                  triggerRef.current?.focus();
+                }}
+                data-theme-option={mode}
+                data-testid={`theme-option-${mode}`}
+                className={cx(
+                  'flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13px] transition-colors',
+                  active
+                    ? 'bg-[#F4EAD2] font-bold text-ink dark:bg-[#22303F]'
+                    : 'font-medium text-inksoft hover:bg-[#F4EAD2]/70 dark:hover:bg-[#22303F]/70 hover:text-ink',
+                )}
+              >
+                <Icon size={16} className={active ? 'text-amber' : 'text-muted'} />
+                <span className="flex-1 whitespace-nowrap">{label}</span>
+                {active && (
+                  <span aria-hidden="true" className="text-[13px] font-bold text-amber">
+                    ✓
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -392,7 +472,7 @@ export function Layout() {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 flex h-12 items-center gap-2 border-b border-borderwarm/70 bg-creamlight/90 px-3 backdrop-blur sm:px-5">
+        <header className="sticky top-0 z-50 flex h-12 items-center gap-2 border-b border-borderwarm/70 bg-creamlight/90 px-3 backdrop-blur sm:px-5">
           <button
             type="button"
             onClick={() => setCollapsed((value) => !value)}
@@ -418,7 +498,7 @@ export function Layout() {
 
           <div className="ml-auto flex items-center gap-2">
             <LanguageDropdown />
-            <ThemeToggle />
+            <ThemeDropdown />
           </div>
         </header>
 
