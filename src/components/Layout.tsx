@@ -134,16 +134,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <span className="mt-0.5 block text-[12px] font-medium text-muted">{t.brandSub}</span>
       </Link>
 
-      <div className="mx-4 mb-4 flex items-center justify-between gap-2 rounded-lg border border-borderwarm bg-soft/75 px-3 py-2">
-        <div className="min-w-0">
-          <p className="text-[10.5px] leading-tight text-muted">{t.patch.current}</p>
-          <p className="truncate text-[13px] font-bold leading-snug text-ink">{t.patch.dome}</p>
-        </div>
-        <span className="rounded-md bg-amber px-1.5 py-0.5 text-[10.5px] font-extrabold leading-tight text-[#2b1a0e]">
-          {t.patch.o2}
-        </span>
-      </div>
-
       <nav aria-label={t.nav.groupDatabase} className="scroll-slim flex-1 overflow-y-auto px-3 pb-4">
         <div data-nav-home="true">
           <SidebarNavLink item={HOME_NAV_ITEM} onNavigate={onNavigate} />

@@ -38,11 +38,6 @@ const vi = {
     collapse: 'Thu gọn thanh điều hướng',
     expand: 'Mở rộng thanh điều hướng',
   },
-  patch: {
-    current: 'Bản hiện tại',
-    dome: 'Bản Dome',
-    o2: 'O2',
-  },
   common: {
     language: 'Ngôn ngữ',
     vi: 'Tiếng Việt',
@@ -575,11 +570,6 @@ const en: typeof vi = {
     close: 'Close menu',
     collapse: 'Collapse sidebar',
     expand: 'Expand sidebar',
-  },
-  patch: {
-    current: 'Current patch',
-    dome: 'Dome Patch',
-    o2: 'O2',
   },
   common: {
     language: 'Language',
