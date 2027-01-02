@@ -67,14 +67,16 @@
  *    renders clean code rows with no status badges, status legend, subtitle or
  *    Notion/owner mentions
  *  - internal-only data/promotion-zh-map.json (root data/, never imported by
- *    src/ and never bundled into dist/) maps all 186 promotion items
- *    (promo-01..promo-186) to their exact Simplified Chinese in-game names
- *    (zh), en: null and matching rarity, with zero duplicate names; the 5
- *    owner hero videos add 53 new items and 27 new recipes (63 total, zero
- *    duplicate recipes per item / ingredient) for 6 visible promotion heroes
+ *    src/ and never bundled into dist/) maps all 223 promotion items
+ *    (promo-01..promo-223) to their exact Simplified Chinese in-game names
+ *    (zh), en: null and matching rarity, with zero duplicate names; the
+ *    Batch 1 hero videos add 37 new items and 15 new recipes (78 total, zero
+ *    duplicate recipes per item / ingredient) for 14 visible promotion heroes
  *    (tidal-wave, dragon-knight, axe-monarch, captain, little,
- *    slaughterflower) plus hidden unreleased son-of-odin (`hidden: true`),
- *    all with 15 stored ranks (W..O3) x 6 icon-only 112x112 JPEG items
+ *    slaughterflower, branco-bull, dark-knight, bone-monarch, alchemist,
+ *    stoutback, chaos-knight, gearwork, warrior-monk) plus hidden unreleased
+ *    son-of-odin (`hidden: true`), all with 15 stored ranks (W..O3) x 6
+ *    icon-only 112x112 JPEG items
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -87,8 +89,8 @@ const DATA_DIR = path.join(ROOT, 'src', 'data');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const PROMOTION_MAP_PATH = path.join(ROOT, 'data', 'promotion-zh-map.json');
 const PROMOTION_MAP_ZH_RE = /^[\u3400-\u4dbf\u4e00-\u9fff0-9]+$/;
-const PROMOTION_ITEM_COUNT = 186;
-const PROMOTION_RECIPE_COUNT = 63;
+const PROMOTION_ITEM_COUNT = 223;
+const PROMOTION_RECIPE_COUNT = 78;
 const PROMOTION_RANK_COUNT = 15;
 const PROMOTION_IMAGE_SIZE = 112;
 const PROMOTION_RARITIES = ['orange', 'purple', 'blue', 'green', 'white'];
@@ -116,6 +118,14 @@ const PROMOTION_VISIBLE_HERO_SLUGS = [
   'captain',
   'little',
   'slaughterflower',
+  'branco-bull',
+  'dark-knight',
+  'bone-monarch',
+  'alchemist',
+  'stoutback',
+  'chaos-knight',
+  'gearwork',
+  'warrior-monk',
 ];
 const PROMOTION_HIDDEN_HERO_SLUGS = ['son-of-odin'];
 
@@ -822,7 +832,7 @@ const promotionGearFile = await readJson('promotionGear.json');
 
 // ---- Promotion Gear data + internal-only Chinese name map -----------------
 // Root-level data/promotion-zh-map.json is a translation/extraction reference
-// only. It must cover all 186 promotion items and must never be referenced by
+// only. It must cover all 223 promotion items and must never be referenced by
 // src/ (or shipped in dist/). src/data/promotionGear.json stays icon-only with
 // zero CJK; unreleased heroes are stored with `hidden: true`.
 const promoItems = promotionGearFile.items ?? {};

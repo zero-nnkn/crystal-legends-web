@@ -928,5 +928,190 @@
     "zh": "小人书2阶",
     "en": null,
     "rarity": "purple"
+  },
+  "promo-187": {
+    "zh": "掠夺之斧",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-188": {
+    "zh": "远古遗物",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-189": {
+    "zh": "艺人面罩",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-190": {
+    "zh": "梅肯",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-191": {
+    "zh": "梅肯2阶",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-192": {
+    "zh": "治疗指环",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-193": {
+    "zh": "极限球",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-194": {
+    "zh": "虚空宝石",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-195": {
+    "zh": "梅肯3阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-196": {
+    "zh": "梅肯4阶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-197": {
+    "zh": "水晶之塔",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-198": {
+    "zh": "苍鳞护腿",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-199": {
+    "zh": "雪岭战甲",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-200": {
+    "zh": "吸血面具",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-201": {
+    "zh": "疯脸",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-202": {
+    "zh": "大天使之剑",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-203": {
+    "zh": "脉律行步",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-204": {
+    "zh": "天意宝铠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-205": {
+    "zh": "智力假腿",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-206": {
+    "zh": "红莲圣铠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-207": {
+    "zh": "怀古誓约",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-208": {
+    "zh": "魔抗斗篷",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-209": {
+    "zh": "穷鬼盾",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-210": {
+    "zh": "敏捷之刃",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-211": {
+    "zh": "天鹰之戒",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-212": {
+    "zh": "蝴蝶",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-213": {
+    "zh": "群星之怒",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-214": {
+    "zh": "鹰羽指环",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-215": {
+    "zh": "毁灭之伤",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-216": {
+    "zh": "恶魔短刃",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-217": {
+    "zh": "王者之锤",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-218": {
+    "zh": "凌波战戟",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-219": {
+    "zh": "疾风游冕",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-220": {
+    "zh": "野心家",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-221": {
+    "zh": "神圣种子",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-222": {
+    "zh": "轻盈之刃",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-223": {
+    "zh": "幻影手刃",
+    "en": null,
+    "rarity": "orange"
   }
 }
