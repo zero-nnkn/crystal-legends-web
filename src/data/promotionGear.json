@@ -1,9 +1,9 @@
 {
   "meta": {
-    "hero": "tidal-wave, dragon-knight, axe-monarch, captain, little, slaughterflower, son-of-odin, branco-bull, dark-knight, bone-monarch, alchemist, stoutback, chaos-knight, gearwork, warrior-monk",
+    "hero": "tidal-wave, dragon-knight, axe-monarch, captain, little, slaughterflower, son-of-odin, branco-bull, dark-knight, bone-monarch, alchemist, stoutback, chaos-knight, gearwork, warrior-monk, crimson-count, undead-lord, naix, phantom-assassin-reverse-blade, abyss-lord, grim",
     "rankCount": 15,
-    "itemCount": 223,
-    "recipeCount": 78,
+    "itemCount": 244,
+    "recipeCount": 84,
     "imageSize": 112
   },
   "items": {
@@ -1557,15 +1557,204 @@
       "rarity": "orange",
       "image": "images/promotion-items/promo-223.jpg"
     },
+    "promo-224": {
+      "id": "promo-224",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-224.jpg"
+    },
+    "promo-225": {
+      "id": "promo-225",
+      "rarity": "green",
+      "image": "images/promotion-items/promo-225.jpg"
+    },
+    "promo-226": {
+      "id": "promo-226",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-226.jpg"
+    },
+    "promo-227": {
+      "id": "promo-227",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-227.jpg"
+    },
+    "promo-228": {
+      "id": "promo-228",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-228.jpg"
+    },
+    "promo-229": {
+      "id": "promo-229",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-229.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-230",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-61",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-82",
+          "qty": 1
+        }
+      ]
+    },
     "promo-23": {
       "id": "promo-23",
       "rarity": "green",
       "image": "images/promotion-items/promo-23.jpg"
     },
+    "promo-230": {
+      "id": "promo-230",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-230.jpg"
+    },
+    "promo-231": {
+      "id": "promo-231",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-231.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-78",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-87",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-89",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-232": {
+      "id": "promo-232",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-232.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-68",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-87",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-89",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-233": {
+      "id": "promo-233",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-233.jpg"
+    },
+    "promo-234": {
+      "id": "promo-234",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-234.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-72",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-32",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-25",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-235": {
+      "id": "promo-235",
+      "rarity": "white",
+      "image": "images/promotion-items/promo-235.jpg"
+    },
+    "promo-236": {
+      "id": "promo-236",
+      "rarity": "white",
+      "image": "images/promotion-items/promo-236.jpg"
+    },
+    "promo-237": {
+      "id": "promo-237",
+      "rarity": "green",
+      "image": "images/promotion-items/promo-237.jpg"
+    },
+    "promo-238": {
+      "id": "promo-238",
+      "rarity": "white",
+      "image": "images/promotion-items/promo-238.jpg"
+    },
+    "promo-239": {
+      "id": "promo-239",
+      "rarity": "green",
+      "image": "images/promotion-items/promo-239.jpg"
+    },
     "promo-24": {
       "id": "promo-24",
       "rarity": "green",
       "image": "images/promotion-items/promo-24.jpg"
+    },
+    "promo-240": {
+      "id": "promo-240",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-240.jpg"
+    },
+    "promo-241": {
+      "id": "promo-241",
+      "rarity": "green",
+      "image": "images/promotion-items/promo-241.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-78",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-223",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-222",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-242": {
+      "id": "promo-242",
+      "rarity": "orange",
+      "image": "images/promotion-items/promo-242.jpg",
+      "recipe": [
+        {
+          "itemId": "promo-68",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-223",
+          "qty": 1
+        },
+        {
+          "itemId": "promo-222",
+          "qty": 1
+        }
+      ]
+    },
+    "promo-243": {
+      "id": "promo-243",
+      "rarity": "blue",
+      "image": "images/promotion-items/promo-243.jpg"
+    },
+    "promo-244": {
+      "id": "promo-244",
+      "rarity": "purple",
+      "image": "images/promotion-items/promo-244.jpg"
     },
     "promo-25": {
       "id": "promo-25",
@@ -4093,6 +4282,753 @@
           "promo-03",
           "promo-92",
           "promo-93",
+          "promo-08"
+        ]
+      }
+    },
+    "crimson-count": {
+      "ranks": {
+        "O3": [
+          "promo-232",
+          "promo-55",
+          "promo-56",
+          "promo-57",
+          "promo-154",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-231",
+          "promo-198",
+          "promo-199",
+          "promo-52",
+          "promo-53",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-45",
+          "promo-61",
+          "promo-46",
+          "promo-162",
+          "promo-47",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-42",
+          "promo-61",
+          "promo-43",
+          "promo-162",
+          "promo-44",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-229",
+          "promo-32",
+          "promo-230",
+          "promo-30",
+          "promo-40",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-61",
+          "promo-137",
+          "promo-170",
+          "promo-148",
+          "promo-162",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-34",
+          "promo-18",
+          "promo-172",
+          "promo-160",
+          "promo-82",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-32",
+          "promo-136",
+          "promo-159",
+          "promo-228",
+          "promo-137",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-29",
+          "promo-161",
+          "promo-162",
+          "promo-27",
+          "promo-158",
+          "promo-205"
+        ],
+        "B2": [
+          "promo-170",
+          "promo-160",
+          "promo-171",
+          "promo-157",
+          "promo-227",
+          "promo-205"
+        ],
+        "B1": [
+          "promo-163",
+          "promo-21",
+          "promo-226",
+          "promo-18",
+          "promo-189",
+          "promo-139"
+        ],
+        "B0": [
+          "promo-136",
+          "promo-94",
+          "promo-137",
+          "promo-06",
+          "promo-19",
+          "promo-139"
+        ],
+        "G1": [
+          "promo-224",
+          "promo-96",
+          "promo-225",
+          "promo-11",
+          "promo-18",
+          "promo-20"
+        ],
+        "G0": [
+          "promo-05",
+          "promo-161",
+          "promo-01",
+          "promo-06",
+          "promo-157",
+          "promo-09"
+        ],
+        "W": [
+          "promo-93",
+          "promo-02",
+          "promo-03",
+          "promo-155",
+          "promo-03",
+          "promo-155"
+        ]
+      }
+    },
+    "undead-lord": {
+      "ranks": {
+        "O3": [
+          "promo-122",
+          "promo-55",
+          "promo-124",
+          "promo-180",
+          "promo-58",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-49",
+          "promo-234",
+          "promo-51",
+          "promo-176",
+          "promo-53",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-45",
+          "promo-34",
+          "promo-174",
+          "promo-29",
+          "promo-151",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-173",
+          "promo-34",
+          "promo-42",
+          "promo-29",
+          "promo-150",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-38",
+          "promo-35",
+          "promo-39",
+          "promo-32",
+          "promo-40",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-32",
+          "promo-35",
+          "promo-61",
+          "promo-138",
+          "promo-233",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-34",
+          "promo-186",
+          "promo-30",
+          "promo-11",
+          "promo-136",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-34",
+          "promo-138",
+          "promo-29",
+          "promo-06",
+          "promo-33",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-29",
+          "promo-11",
+          "promo-193",
+          "promo-13",
+          "promo-10",
+          "promo-31"
+        ],
+        "B2": [
+          "promo-162",
+          "promo-21",
+          "promo-96",
+          "promo-160",
+          "promo-27",
+          "promo-28"
+        ],
+        "B1": [
+          "promo-136",
+          "promo-23",
+          "promo-15",
+          "promo-11",
+          "promo-14",
+          "promo-28"
+        ],
+        "B0": [
+          "promo-136",
+          "promo-18",
+          "promo-17",
+          "promo-16",
+          "promo-05",
+          "promo-20"
+        ],
+        "G1": [
+          "promo-12",
+          "promo-11",
+          "promo-19",
+          "promo-16",
+          "promo-14",
+          "promo-09"
+        ],
+        "G0": [
+          "promo-02",
+          "promo-06",
+          "promo-14",
+          "promo-06",
+          "promo-134",
+          "promo-09"
+        ],
+        "W": [
+          "promo-08",
+          "promo-03",
+          "promo-93",
+          "promo-03",
+          "promo-93",
+          "promo-92"
+        ]
+      }
+    },
+    "naix": {
+      "hidden": true,
+      "ranks": {
+        "O3": [
+          "promo-54",
+          "promo-123",
+          "promo-56",
+          "promo-168",
+          "promo-145",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-118",
+          "promo-182",
+          "promo-152",
+          "promo-144",
+          "promo-121",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-115",
+          "promo-37",
+          "promo-116",
+          "promo-33",
+          "promo-117",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-112",
+          "promo-107",
+          "promo-113",
+          "promo-35",
+          "promo-164",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-38",
+          "promo-34",
+          "promo-39",
+          "promo-33",
+          "promo-40",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-34",
+          "promo-103",
+          "promo-37",
+          "promo-21",
+          "promo-36",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-110",
+          "promo-29",
+          "promo-107",
+          "promo-108",
+          "promo-35",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-34",
+          "promo-98",
+          "promo-106",
+          "promo-15",
+          "promo-26",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-25",
+          "promo-21",
+          "promo-103",
+          "promo-18",
+          "promo-104",
+          "promo-31"
+        ],
+        "B2": [
+          "promo-109",
+          "promo-19",
+          "promo-104",
+          "promo-06",
+          "promo-135",
+          "promo-28"
+        ],
+        "B1": [
+          "promo-108",
+          "promo-14",
+          "promo-15",
+          "promo-06",
+          "promo-18",
+          "promo-24"
+        ],
+        "B0": [
+          "promo-21",
+          "promo-149",
+          "promo-102",
+          "promo-208",
+          "promo-200",
+          "promo-24"
+        ],
+        "G1": [
+          "promo-17",
+          "promo-208",
+          "promo-11",
+          "promo-148",
+          "promo-16",
+          "promo-09"
+        ],
+        "G0": [
+          "promo-07",
+          "promo-02",
+          "promo-06",
+          "promo-08",
+          "promo-14",
+          "promo-09"
+        ],
+        "W": [
+          "promo-03",
+          "promo-02",
+          "promo-03",
+          "promo-92",
+          "promo-93",
+          "promo-04"
+        ]
+      }
+    },
+    "phantom-assassin-reverse-blade": {
+      "hidden": true,
+      "ranks": {
+        "O3": [
+          "promo-242",
+          "promo-123",
+          "promo-124",
+          "promo-168",
+          "promo-145",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-241",
+          "promo-50",
+          "promo-152",
+          "promo-144",
+          "promo-153",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-217",
+          "promo-212",
+          "promo-218",
+          "promo-109",
+          "promo-165",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-215",
+          "promo-107",
+          "promo-216",
+          "promo-109",
+          "promo-164",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-213",
+          "promo-34",
+          "promo-214",
+          "promo-103",
+          "promo-202",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-37",
+          "promo-26",
+          "promo-133",
+          "promo-136",
+          "promo-109",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-107",
+          "promo-136",
+          "promo-240",
+          "promo-211",
+          "promo-106",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-212",
+          "promo-26",
+          "promo-103",
+          "promo-23",
+          "promo-98",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-103",
+          "promo-22",
+          "promo-73",
+          "promo-136",
+          "promo-201",
+          "promo-239"
+        ],
+        "B2": [
+          "promo-109",
+          "promo-17",
+          "promo-97",
+          "promo-200",
+          "promo-105",
+          "promo-239"
+        ],
+        "B1": [
+          "promo-22",
+          "promo-18",
+          "promo-23",
+          "promo-238",
+          "promo-21",
+          "promo-24"
+        ],
+        "B0": [
+          "promo-97",
+          "promo-99",
+          "promo-240",
+          "promo-149",
+          "promo-11",
+          "promo-239"
+        ],
+        "G1": [
+          "promo-210",
+          "promo-211",
+          "promo-96",
+          "promo-238",
+          "promo-200",
+          "promo-239"
+        ],
+        "G0": [
+          "promo-237",
+          "promo-149",
+          "promo-209",
+          "promo-01",
+          "promo-238",
+          "promo-09"
+        ],
+        "W": [
+          "promo-03",
+          "promo-92",
+          "promo-235",
+          "promo-08",
+          "promo-02",
+          "promo-236"
+        ]
+      }
+    },
+    "abyss-lord": {
+      "hidden": true,
+      "ranks": {
+        "O3": [
+          "promo-54",
+          "promo-166",
+          "promo-56",
+          "promo-57",
+          "promo-145",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-118",
+          "promo-50",
+          "promo-206",
+          "promo-144",
+          "promo-121",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-115",
+          "promo-34",
+          "promo-174",
+          "promo-29",
+          "promo-151",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-112",
+          "promo-107",
+          "promo-113",
+          "promo-33",
+          "promo-114",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-38",
+          "promo-34",
+          "promo-39",
+          "promo-25",
+          "promo-111",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-37",
+          "promo-97",
+          "promo-110",
+          "promo-11",
+          "promo-106",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-110",
+          "promo-104",
+          "promo-30",
+          "promo-10",
+          "promo-21",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-34",
+          "promo-23",
+          "promo-33",
+          "promo-11",
+          "promo-26",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-103",
+          "promo-243",
+          "promo-29",
+          "promo-13",
+          "promo-97",
+          "promo-31"
+        ],
+        "B2": [
+          "promo-25",
+          "promo-10",
+          "promo-21",
+          "promo-102",
+          "promo-105",
+          "promo-28"
+        ],
+        "B1": [
+          "promo-22",
+          "promo-96",
+          "promo-104",
+          "promo-16",
+          "promo-15",
+          "promo-28"
+        ],
+        "B0": [
+          "promo-97",
+          "promo-225",
+          "promo-19",
+          "promo-149",
+          "promo-201",
+          "promo-28"
+        ],
+        "G1": [
+          "promo-243",
+          "promo-06",
+          "promo-11",
+          "promo-147",
+          "promo-06",
+          "promo-28"
+        ],
+        "G0": [
+          "promo-03",
+          "promo-146",
+          "promo-02",
+          "promo-06",
+          "promo-93",
+          "promo-09"
+        ],
+        "W": [
+          "promo-93",
+          "promo-01",
+          "promo-93",
+          "promo-92",
+          "promo-04",
+          "promo-08"
+        ]
+      }
+    },
+    "grim": {
+      "ranks": {
+        "O3": [
+          "promo-220",
+          "promo-123",
+          "promo-124",
+          "promo-207",
+          "promo-145",
+          "promo-48"
+        ],
+        "O2": [
+          "promo-219",
+          "promo-143",
+          "promo-152",
+          "promo-120",
+          "promo-153",
+          "promo-48"
+        ],
+        "O1": [
+          "promo-217",
+          "promo-110",
+          "promo-218",
+          "promo-25",
+          "promo-165",
+          "promo-48"
+        ],
+        "O0": [
+          "promo-215",
+          "promo-212",
+          "promo-216",
+          "promo-73",
+          "promo-164",
+          "promo-41"
+        ],
+        "P4": [
+          "promo-213",
+          "promo-37",
+          "promo-214",
+          "promo-103",
+          "promo-111",
+          "promo-41"
+        ],
+        "P3": [
+          "promo-37",
+          "promo-25",
+          "promo-34",
+          "promo-29",
+          "promo-35",
+          "promo-31"
+        ],
+        "P2": [
+          "promo-25",
+          "promo-181",
+          "promo-107",
+          "promo-26",
+          "promo-106",
+          "promo-31"
+        ],
+        "P1": [
+          "promo-212",
+          "promo-100",
+          "promo-109",
+          "promo-18",
+          "promo-104",
+          "promo-31"
+        ],
+        "P0": [
+          "promo-109",
+          "promo-98",
+          "promo-244",
+          "promo-101",
+          "promo-100",
+          "promo-31"
+        ],
+        "B2": [
+          "promo-109",
+          "promo-21",
+          "promo-95",
+          "promo-11",
+          "promo-15",
+          "promo-239"
+        ],
+        "B1": [
+          "promo-105",
+          "promo-19",
+          "promo-136",
+          "promo-99",
+          "promo-181",
+          "promo-24"
+        ],
+        "B0": [
+          "promo-136",
+          "promo-211",
+          "promo-12",
+          "promo-13",
+          "promo-102",
+          "promo-24"
+        ],
+        "G1": [
+          "promo-208",
+          "promo-135",
+          "promo-12",
+          "promo-11",
+          "promo-96",
+          "promo-09"
+        ],
+        "G0": [
+          "promo-169",
+          "promo-06",
+          "promo-02",
+          "promo-06",
+          "promo-05",
+          "promo-09"
+        ],
+        "W": [
+          "promo-03",
+          "promo-92",
+          "promo-236",
+          "promo-93",
+          "promo-04",
           "promo-08"
         ]
       }

@@ -1113,5 +1113,110 @@
     "zh": "幻影手刃",
     "en": null,
     "rarity": "orange"
+  },
+  "promo-224": {
+    "zh": "智力法杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-225": {
+    "zh": "玄铁盾牌",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-226": {
+    "zh": "阿托斯",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-227": {
+    "zh": "纷争",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-228": {
+    "zh": "绿杖",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-229": {
+    "zh": "无尽长夜法杖",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-230": {
+    "zh": "水晶球",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-231": {
+    "zh": "禁咒灵面",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-232": {
+    "zh": "颂歌面罩",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-233": {
+    "zh": "虚灵",
+    "en": null,
+    "rarity": "purple"
+  },
+  "promo-234": {
+    "zh": "铁卫护腿",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-235": {
+    "zh": "敏捷丝袜",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-236": {
+    "zh": "防御指环",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-237": {
+    "zh": "敏捷皮靴",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-238": {
+    "zh": "敏捷系带",
+    "en": null,
+    "rarity": "white"
+  },
+  "promo-239": {
+    "zh": "敏捷假腿",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-240": {
+    "zh": "散失",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-241": {
+    "zh": "森语藤面",
+    "en": null,
+    "rarity": "green"
+  },
+  "promo-242": {
+    "zh": "吟游羽冠",
+    "en": null,
+    "rarity": "orange"
+  },
+  "promo-243": {
+    "zh": "暗影符",
+    "en": null,
+    "rarity": "blue"
+  },
+  "promo-244": {
+    "zh": "散失2阶",
+    "en": null,
+    "rarity": "purple"
   }
 }
