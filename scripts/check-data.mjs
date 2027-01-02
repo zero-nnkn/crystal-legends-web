@@ -67,17 +67,19 @@
  *    renders clean code rows with no status badges, status legend, subtitle or
  *    Notion/owner mentions
  *  - internal-only data/promotion-zh-map.json (root data/, never imported by
- *    src/ and never bundled into dist/) maps all 244 promotion items
- *    (promo-01..promo-244) to their exact Simplified Chinese in-game names
+ *    src/ and never bundled into dist/) maps all 250 promotion items
+ *    (promo-01..promo-250) to their exact Simplified Chinese in-game names
  *    (zh), en: null and matching rarity, with zero duplicate names; the
- *    Batch 1 + Batch 2 hero videos add 58 new items and 21 new recipes (84
- *    total, zero duplicate recipes per item / ingredient) for 17 visible
- *    promotion heroes (tidal-wave, dragon-knight, axe-monarch, captain,
- *    little, slaughterflower, branco-bull, dark-knight, bone-monarch,
+ *    Batch 1 + Batch 2 + Batch 3 hero videos add 64 new items and 26 new
+ *    recipes (89 total, zero duplicate recipes per item / ingredient) for 21
+ *    visible promotion heroes (tidal-wave, dragon-knight, axe-monarch,
+ *    captain, little, slaughterflower, branco-bull, dark-knight, bone-monarch,
  *    alchemist, stoutback, chaos-knight, gearwork, warrior-monk,
- *    crimson-count, undead-lord, grim) plus hidden unreleased son-of-odin,
- *    naix, phantom-assassin-reverse-blade and abyss-lord (`hidden: true`),
- *    all with 15 stored ranks (W..O3) x 6 icon-only 112x112 JPEG items
+ *    crimson-count, undead-lord, grim, silver-sting, timbernatic,
+ *    guardian-treant, centaur) plus hidden unreleased son-of-odin, naix,
+ *    phantom-assassin-reverse-blade, abyss-lord, roshan and golem
+ *    (`hidden: true`), all with 15 stored ranks (W..O3) x 6 icon-only
+ *    112x112 JPEG items
  *  - zero CJK characters in data or image filenames
  */
 import { promises as fs } from 'node:fs';
@@ -90,8 +92,8 @@ const DATA_DIR = path.join(ROOT, 'src', 'data');
 const IMAGES_DIR = path.join(ROOT, 'public', 'images');
 const PROMOTION_MAP_PATH = path.join(ROOT, 'data', 'promotion-zh-map.json');
 const PROMOTION_MAP_ZH_RE = /^[\u3400-\u4dbf\u4e00-\u9fff0-9]+$/;
-const PROMOTION_ITEM_COUNT = 244;
-const PROMOTION_RECIPE_COUNT = 84;
+const PROMOTION_ITEM_COUNT = 250;
+const PROMOTION_RECIPE_COUNT = 89;
 const PROMOTION_RANK_COUNT = 15;
 const PROMOTION_IMAGE_SIZE = 112;
 const PROMOTION_RARITIES = ['orange', 'purple', 'blue', 'green', 'white'];
@@ -130,12 +132,18 @@ const PROMOTION_VISIBLE_HERO_SLUGS = [
   'crimson-count',
   'undead-lord',
   'grim',
+  'silver-sting',
+  'timbernatic',
+  'guardian-treant',
+  'centaur',
 ];
 const PROMOTION_HIDDEN_HERO_SLUGS = [
   'son-of-odin',
   'naix',
   'phantom-assassin-reverse-blade',
   'abyss-lord',
+  'roshan',
+  'golem',
 ];
 
 const HERO_CUTOFF_DATE = '2025-11-04';
@@ -841,7 +849,7 @@ const promotionGearFile = await readJson('promotionGear.json');
 
 // ---- Promotion Gear data + internal-only Chinese name map -----------------
 // Root-level data/promotion-zh-map.json is a translation/extraction reference
-// only. It must cover all 244 promotion items and must never be referenced by
+// only. It must cover all 250 promotion items and must never be referenced by
 // src/ (or shipped in dist/). src/data/promotionGear.json stays icon-only with
 // zero CJK; unreleased heroes are stored with `hidden: true`.
 const promoItems = promotionGearFile.items ?? {};
